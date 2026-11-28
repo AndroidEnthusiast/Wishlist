@@ -290,7 +290,7 @@ private fun ThemePreview(modifier: Modifier) {
     )
     val emojis = listOf("🎧", "🪴", "👟", "📚", "🎲", "🕯️")
     Box(modifier.clip(frame).background(cs.background).border(1.dp, cs.outlineVariant, frame)) {
-        Column(Modifier.fillMaxSize().lookBackdrop(look)) {
+        Column(Modifier.fillMaxSize().lookBackdrop(look, fullScreen = false)) {
             // Fixed at the top, like the top of a real list.
             Column(
                 Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 10.dp),

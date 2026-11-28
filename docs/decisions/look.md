@@ -323,3 +323,7 @@ Moved here word for word from `docs/decisions/screens.md` on 12 November 2026 (i
   "the name should always be visible unless there's an absurdly long wishlist name".
 - Built: every screen title (`ScreenTitle`) shrinks step by step to fit its bar, down to 16 sp (a wish title's size),
   and only then is cut off with …. Big and small bar alike. Check: `TitleFitsTest`.
+- **Gen Z chaos: nothing under the status bar (owner, 28 November 2026, 2.307):** a slice of the pink circle showed next
+  to the clock, above the top bar ("buggy"). The dots and circles are no longer drawn in the status bar strip on any
+  full screen; the strip is the plain page colour. Check: `StatusBarStripTest`.
+

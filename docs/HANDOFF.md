@@ -5,6 +5,7 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **2.307:** ask whether the top of the screens in Gen Z chaos looks clean now (the status bar strip; not seen here).
 - **2.305–2.306:** ask whether the levels page now fits and feels roomy enough on the owner's phone.
 - **2.304:** ask whether holding a wish now feels right (ticked at once; moving drags). `wish-cards.md`, last section.
 - **2.302–2.303:** ask how the livelier levels page and the lilac twinkle look on the phone (`home-and-kinds.md`, last section).

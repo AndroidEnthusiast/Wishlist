@@ -9,6 +9,9 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.composed
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
@@ -152,10 +155,23 @@ fun Look.chipContent(on: Boolean): Color = when {
 }
 
 /**
- * What is drawn behind the screens: chaos's polka dots and big coloured circles. Quiet stays plain.
+ * What is drawn behind the screens: chaos's polka dots and big coloured circles. Quiet stays plain. Nothing is drawn
+ * under the phone's status bar (owner, 28 November 2026: a slice of the pink circle showed next to the clock, above the
+ * top bar); that strip stays the plain page colour.
  */
-fun Modifier.lookBackdrop(look: Look): Modifier = when (look.design) {
-    "chaos" -> drawBehind {
+fun Modifier.lookBackdrop(look: Look, fullScreen: Boolean = true): Modifier = when (look.design) {
+    "chaos" -> composed {
+        // [fullScreen] false: a small preview of the style, not at the top of the screen.
+        val bar = if (!fullScreen) 0f
+            else androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(androidx.compose.ui.platform.LocalDensity.current).toFloat()
+        drawBehind { clipRect(top = bar) { chaosBackdrop(look) } }
+    }
+    else -> this
+}
+
+/** Chaos's dots and circles (see [lookBackdrop]). */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.chaosBackdrop(look: Look) {
+    run {
         val dots = look.blobs[3]
         val step = 18.dp.toPx()
         var y = step / 2
@@ -168,7 +184,6 @@ fun Modifier.lookBackdrop(look: Look): Modifier = when (look.design) {
         drawCircle(look.blobs[1].copy(alpha = 0.85f), 40.dp.toPx(), Offset(size.width * 0.06f, 340.dp.toPx()))
         drawCircle(look.blobs[2].copy(alpha = 0.85f), 56.dp.toPx(), Offset(size.width * 0.98f, 620.dp.toPx()))
     }
-    else -> this
 }
 
 /** The accent as a colour for text, icons and focus rings (your accent in both styles). */
