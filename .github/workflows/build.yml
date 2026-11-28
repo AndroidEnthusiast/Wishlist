@@ -135,7 +135,9 @@ jobs:
   # A suite that fails is tried once more (one browser check fails now and then without a cause). The three suites
   # that need a PostgreSQL, and the database checks of tests/sql, run against a throw-away one (R5, 10 November 2026).
   web-checks:
-    runs-on: ubuntu-latest
+    # Pinned (28 November 2026): on GitHub's newer Ubuntu 26.04, Playwright's browser setup can't install its font
+    # packages and the job failed before any check ran. Move up once Playwright supports 26.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:

@@ -10,7 +10,8 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Pinned to 24.04 for Playwright's browser setup (see build.yml, web-checks).
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       issues: write
