@@ -298,3 +298,7 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
 - **Folders for the 258 app files: not done.** Owner asked whether folders make the app smoother or builds quicker:
   no to both (they only change how the code is organised; real build gains would need modules, a big job with little
   gain on GitHub, which builds from scratch). Nothing chosen, so files stay where they are.
+- **The repository stays public** (owner, 29 November 2026): the owner made it private for a moment, afraid of idea
+  theft. Private would take down the GitHub Pages site (free plan), stop the APK download for friends and the app's
+  Update button, and use Actions minutes. Offered: split into a private code repository plus a public one for the
+  pages and the APK, or GitHub Pro; the owner chose public again (the `LICENSE` stays "all rights reserved").
