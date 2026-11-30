@@ -41,3 +41,6 @@ internal suspend fun LazyGridState.showWhole(index: Int, cover: () -> Int, margi
         animateScrollBy(by.toFloat())
     }
 }
+
+/** How long a Co-op list opened from a notification waits for the wish to arrive from the server (30 November 2026). */
+internal const val FOCUS_WAIT_MS = 10_000L

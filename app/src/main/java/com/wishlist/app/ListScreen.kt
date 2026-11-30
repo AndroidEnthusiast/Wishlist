@@ -187,17 +187,19 @@ fun HomeScreen(
     }
     var stickyHeight by remember { mutableIntStateOf(0) }
     val density = androidx.compose.ui.platform.LocalDensity.current
-    LaunchedEffect(WishFocus.target, sel, query) {
+    // Again when the wishes change: a Co-op list shows its saved copy first, the server's a moment later (owner, 30 Nov 2026).
+    val ids = remember(list) { list.map { it.id } }
+    LaunchedEffect(WishFocus.target, sel, query, ids) {
         val t = WishFocus.target ?: return@LaunchedEffect
         val i = list.indexOfFirst { it.id == t }
         if (i < 0) {
             if (sel != "All" || query.isNotEmpty()) {
                 model.cat = "All"; model.stopSearch()
             } else {
+                if (Shared.active != null) delay(FOCUS_WAIT_MS) // still loading? (restarts when the wishes change)
                 WishFocus.target = null
-                // Not on this list (any more): say so rather than leave you looking (owner, 20 November 2026). A
-                // shared list may still be loading, so only on your own lists, which are on the phone.
-                if (Shared.active == null) scope.launch { snack.showToast(tr("This wish is no longer on the list")) }
+                // Not on this list (any more): say so rather than leave you looking (owner, 20 November 2026).
+                scope.launch { snack.showToast(tr("This wish is no longer on the list")) }
             }
             return@LaunchedEffect
         }
@@ -395,4 +397,3 @@ fun HomeScreen(
         PriceHistoryDialog(w) { model.historyId = null }
     }
 }
-

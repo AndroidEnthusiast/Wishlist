@@ -25,3 +25,6 @@ Earlier notification decisions stay where they were (`docs/decisions/ideas.md` "
   wish as before.
 - **Missing groups:** price changes found while the app was closed sometimes didn't show on the Notifications page
   (owner: not because of Co-op lists; the app was closed). Find the cause and fix it, with a check.
+- **A Co-op list's wish, first tap (owner, 30 November 2026, a screen recording, 2.310):** a notification opened the
+  list at the top when it wasn't open yet (its wish arrives from the server a moment later); now the list waits up to
+  10 seconds for the wish, then says "This wish is no longer on the list". Check: `CoopFocusTest`.
