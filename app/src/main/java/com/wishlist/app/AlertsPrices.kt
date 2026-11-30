@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat
 /** Price changes found during a check, told together afterwards (see [collectPrices]). */
 internal object PriceAlertQueue {
     /** One price change waiting to be told (see [collectPrices]). */
-    class PriceAlert(val drop: Boolean, val id: Int, val item: String, val old: Double, val now: Double, val currency: String, val heading: String, val wishId: Long = 0L, val listKey: String = "")
+    class PriceAlert(val drop: Boolean, val id: Int, val item: String, val old: Double, val now: Double, val currency: String, val heading: String, val wishId: Long = 0L, val listKey: String = "", val low: Boolean = false)
     val pending = ArrayList<PriceAlert>()
     var collecting = 0
 }
@@ -48,7 +48,8 @@ internal fun Alerts.postSummary(c: Context, drop: Boolean, l: List<PriceAlertQue
     val title = if (drop) tr("%d wishes got cheaper", l.size) else tr("%d wishes got more expensive", l.size)
     val lines = l.map { a ->
         val pct = if (a.old > 0) Math.round(kotlin.math.abs(1 - a.now / a.old) * 100) else 0L
-        tr("%1\$s: %2\$s (%3\$s%4\$d%%)", a.item, money(a.now, a.currency), if (drop) "-" else "+", pct)
+        if (a.low) tr("%1\$s: %2\$s (-%3\$d%%, historic low)", a.item, money(a.now, a.currency), pct)
+        else tr("%1\$s: %2\$s (%3\$s%4\$d%%)", a.item, money(a.now, a.currency), if (drop) "-" else "+", pct)
     }
     val style = NotificationCompat.InboxStyle()
     lines.take(6).forEach { style.addLine(it) }
@@ -87,9 +88,11 @@ private fun summaryListName(c: Context, listKey: String): String? =
     }?.takeIf { it.isNotBlank() }
 
 /** Title says a price dropped, the text says which item and by how much. During a check: told afterwards. */
-fun Alerts.notifyDrop(c: Context, id: Int, item: String, old: Double, now: Double, currency: String, heading: String = tr("Price drop on your wishlist"), wishId: Long = 0L, listKey: String = "") {
-    synchronized(PriceAlertQueue.pending) { if (PriceAlertQueue.collecting > 0) { PriceAlertQueue.pending.add(PriceAlertQueue.PriceAlert(true, id, item, old, now, currency, heading, wishId, listKey)); return } }
-    postDrop(c, id, item, old, now, currency, heading, wishId, listKey)
+fun Alerts.notifyDrop(c: Context, id: Int, item: String, old: Double, now: Double, currency: String, heading: String = tr("Price drop on your wishlist"), wishId: Long = 0L, listKey: String = "", low: Boolean = false) {
+    // A new historic low says so (owner, 30 November 2026): "Historic low: €8.00" as the title, "historic low" in a summary.
+    val h = if (low) tr("Historic low: %s", money(now, currency)) else heading
+    synchronized(PriceAlertQueue.pending) { if (PriceAlertQueue.collecting > 0) { PriceAlertQueue.pending.add(PriceAlertQueue.PriceAlert(true, id, item, old, now, currency, h, wishId, listKey, low)); return } }
+    postDrop(c, id, item, old, now, currency, h, wishId, listKey)
 }
 
 /**

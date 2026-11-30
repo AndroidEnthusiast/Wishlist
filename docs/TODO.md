@@ -11,7 +11,7 @@ Details of each item are in the doc named after it.
   search the row ends with that icon; a link shared with several pictures fills in the first wish; price changes found
   while the app was closed show on the Notifications page; a summary of several opens that page.
 - **Build the five features planned on 30 November 2026** (`docs/decisions/five-features.md`), each its own version,
-  in this order: Historic low; Sold out / back in stock; Price drop for givers; Reservations run out (server script
+  in this order: Historic low (done, 2.309); Sold out / back in stock; Price drop for givers; Reservations run out (server script
   for the owner); Shopping list by shop. Sold out on friends' web pages: add a line under "Web pages to catch up".
 - **Import, step 2 (owner, 18 November 2026; `docs/decisions/import.md`):** the owner makes a small PUBLIC test list on
   GoWish, Giftful, Amazon, bol.com, Etsy and Pinterest (3–4 wishes: one with a price, one without a photo, one marked

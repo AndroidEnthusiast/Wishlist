@@ -181,6 +181,21 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
         repeat(10) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
         tap("Edit"); shot("edit")
     }
+    // Historic low (owner, 30 November 2026): the green line on a large card, a row and two per row.
+    @Test fun historicLow() {
+        val now = System.currentTimeMillis() / 1000
+        compose.runOnUiThread {
+            Repo.myWishes.firstOrNull { it.id == 5L }?.let { Repo.replace(compose.activity, it.copy(price = 39.95, oldPrice = 44.95)) }
+            History.showForPictures(5L, listOf(PricePoint(now - 40 * 86400, 49.95), PricePoint(now - 15 * 86400, 44.95), PricePoint(now - 2 * 86400, 39.95)))
+        }
+        for (v in listOf("list", "rows", "grid")) {
+            compose.runOnUiThread { Repo.setView(compose.activity, v) }
+            if (v == "list") { tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000) }
+            repeat(10) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+            org.junit.Assert.assertTrue("$v shows Historic low", compose.onAllNodes(androidx.compose.ui.test.hasText("Historic low")).fetchSemanticsNodes().isNotEmpty())
+            shot("historic_low_$v")
+        }
+    }
     // Two per row and large cards (2.210: "Top wish" on every view, next to a price change on a narrow card).
     @Test fun grid() {
         compose.runOnUiThread {

@@ -111,4 +111,16 @@ class AlertsPartsTest {
         /** What NotificationCompat.setSilent(true) sets on a grouped notification. */
         const val NotificationCompatSilent = Notification.GROUP_ALERT_SUMMARY
     }
+
+    /** Historic low (owner, 30 November 2026): a drop to a new low says so, alone and in a summary. */
+    @Test fun aNewHistoricLowSaysSo() = runBlocking {
+        Alerts.notifyDrop(c, 71, "Lamp", 50.0, 40.0, "EUR", wishId = 701, listKey = "m:L1", low = true)
+        assertEquals("Historic low: €40.00", shown(71).extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        Alerts.collectPrices(c) {
+            Alerts.notifyDrop(c, 72, "Mug", 10.0, 8.0, "EUR", wishId = 702, listKey = "m:L2", low = true)
+            Alerts.notifyDrop(c, 73, "Pan", 50.0, 25.0, "EUR", wishId = 703, listKey = "m:L2")
+        }
+        val text = shown(summaryId(true, "m:L2")).extras.getCharSequence(Notification.EXTRA_TEXT).toString()
+        assertTrue(text, text.contains("Mug: €8.00 (-20%, historic low)") && text.contains("Pan: €25.00 (-50%)"))
+    }
 }

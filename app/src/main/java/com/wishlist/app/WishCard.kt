@@ -165,6 +165,8 @@ fun WishCard(
                 buttons = { actions() },
                 modifier = Modifier.padding(top = 8.dp)
             )
+            // Historic low (owner, 30 November 2026): under the price and its buttons.
+            HistoricLowLabel(w, Modifier.padding(top = 2.dp))
             // The reactions on their own line under the price (owner, 7 November 2026): 3 at most, then "+N".
             ReactionBar(w, max = 3)
         }

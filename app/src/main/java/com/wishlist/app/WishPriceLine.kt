@@ -40,8 +40,10 @@ fun PriceLine(
                 color = if (drop) look.drop else if (rise) look.rise else ink
             )
             val was = if ((drop || rise) && oldP != null) money(oldP, w.currency) else null
-            // No old price: an empty line of the same height (no strike-through, or it drew a small dash).
-            if (was != null) OldPrice(w, was, Modifier) else Text(" ", style = MaterialTheme.typography.bodySmall, maxLines = 1)
+            // No old price: an empty line of the same height (no strike-through, or it drew a small dash). A historic
+            // low takes this line instead (owner, 30 November 2026): side by side cards keep the same height.
+            if (HistoricLow.of(w)) HistoricLowLabel(w)
+            else if (was != null) OldPrice(w, was, Modifier) else Text(" ", style = MaterialTheme.typography.bodySmall, maxLines = 1)
         }
         return
     }
@@ -53,6 +55,8 @@ fun PriceLine(
             modifier = Modifier.alignByBaseline()
         )
         if ((drop || rise) && oldP != null) OldPrice(w, money(oldP, w.currency), Modifier.alignByBaseline())
+        // Historic low (owner, 30 November 2026): beside the price, or on the next line when it doesn't fit.
+        HistoricLowLabel(w, Modifier.alignByBaseline())
     }
 }
 
