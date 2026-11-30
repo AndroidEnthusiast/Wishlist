@@ -16,7 +16,6 @@ internal class SettingsModel(private val ctx: Context) {
     /** A switch kept by Show: "show_summary", "home_summary", "home_swipe", "nt_req", "nt_bday", "nt_msg", "nt_react". */
     fun setShown(key: String, on: Boolean) = Show.set(ctx, key, on)
     fun setPriceDrops(on: Boolean) = Repo.setNotifyDrops(ctx, on)
-    fun setPriceRises(on: Boolean) = Repo.setNotifyRises(ctx, on)
     /** One-tap delete: wishes are deleted without "Delete wish?" first (owner, 27 November 2026). */
     fun setOneTap(on: Boolean) = DeleteFlow.setOneTap(ctx, on)
     /** How often prices are checked: the background check is planned again at once. */

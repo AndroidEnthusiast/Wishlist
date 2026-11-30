@@ -1,7 +1,8 @@
 # Decisions: the price tracker's accuracy
 
 Index: `docs/DECISIONS.md`. Earlier price decisions: `screens.md` ("Prices"), `PriceWatch.kt` (rules 1–4, 10 November
-2026). Add new decisions about reading prices and price checks here.
+2026). Add new decisions about reading prices and price checks here. The meaning of the old price and of price
+notifications: "Since added" (last section).
 
 ## The false "−20%" on bol.com (owner, 23 November 2026; built in 2.282)
 - Owner: an Elho pot on bol.com showed "−20%" (€7.50 → €6.01) while the shop showed €8.09; "the price tracker is a USP
@@ -55,3 +56,33 @@ Index: `docs/DECISIONS.md`. Earlier price decisions: `screens.md` ("Prices"), `P
   same list open that list**, for Co-op lists **and** your own lists (before: Price changes). One change still opens
   as before: your own wish its price page, a Co-op wish its list on that wish. Check: `AlertsPartsTest`
   (`priceSummariesComeOnePerListAndOpenThatList`).
+
+## Since added: discounts, colours and price notifications (owner, 30 November 2026, 2.311)
+- Owner asked whether a discount is measured from the price when the wish was added ("when a user was first interested
+  in it"); it was the price before the last change. Owner: "guide me towards the best strategy" (interview).
+- **The crossed-out price is the price when the wish was added** (the "starting price"), **on your own lists and Co-op
+  lists alike** (owner: "I need uniformity"). Kept in the existing old price (`oldPrice`, "old"): no new field; a check
+  sets it at the first change and never overwrites it (`PriceStart.kt`, `startPrice`).
+- **Shown only when the wish is cheaper now than its starting price** (`priceDropped`, "−20%"); the same or dearer shows
+  the plain price. No rises on cards.
+- **Drops are red everywhere, like a shop's sale** (owner; was green): card price, badge, Notifications page, price
+  history, the Historic low label. **Rises are the calm grey** of other secondary text (price history, older entries).
+  Red has one meaning on prices. Gen Z chaos's badge is a pastel red block.
+- **Typing a price by hand starts again** (the typed price is the new start; as before, it clears the old price).
+- **Notifications: every drop that ends below the starting price** (owner: no minimum percentage; "notify every drop,
+  bounces too"); a drop that is still dearer than when added (€100 → €110 → €105) is **not** told (`tellDrop`). The
+  notification's "was" and percentage are the starting price's, as on the card. Co-op lists the same.
+- **Rise notifications removed everywhere** (owner): no rise notification, no rise entries on the Notifications page,
+  the "Price increases" switch left App settings. Rises stay in each wish's price history. This replaces the rise
+  switch planned for "Price drop for givers" (`five-features.md`, 3: only the drops switch).
+- **Existing wishes** (owner): your own lists start from the first point of their price history (kept on the phone
+  since the wish was added; `Repo.startPricesOnce`, once); Co-op wishes keep the old price they had as their start
+  (no history there), or today's price without one.
+- Not chosen: a 5% or 10% minimum drop; "only below the lowest price already told"; rises on cards; a new "first
+  price" field for Co-op lists.
+- **Known limits, told to the owner:** a friend on an older app version can still overwrite a Co-op wish's old price
+  with "the price before the last change" until they update; a wish's history whose first point was a wrong reading
+  (corrected quietly later) starts from that reading; the web pages still show drops green and rises red against the
+  old price (on hold, `TODO.md` "Web pages to catch up").
+- Checks: `PriceStartTest` (start, tellDrop, cards, Co-op newPrice and drops, existing wishes), `PriceCheckTest` (kept
+  through changes, −29% on the Notifications page, rises never told, bounces told again).

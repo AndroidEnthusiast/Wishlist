@@ -7,6 +7,7 @@ import org.json.JSONArray
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -113,5 +114,39 @@ class PriceCheckTest {
         Repo.updateMine(c, MAIN_LIST) { emptyList() }
         check()
         assertNull(notes())
+    }
+
+    // Since added (owner, 30 November 2026, PriceStart.kt): the old price is the price when the wish was added.
+    private fun note() = Notifications.all.firstOrNull { it.wishId == 7L && it.kind == "price" }
+
+    @Test fun theStartingPriceIsKeptThroughEveryChange() {
+        shop(34.95); check()
+        shop(29.95); assertEquals(1, check())
+        shop(24.95); assertEquals(1, check())
+        assertEquals(24.95, teapot().price!!, 0.0)
+        assertEquals(34.95, teapot().oldPrice!!, 0.0)
+        // The Notifications page says how much cheaper than when it was added: −29%, not −17%.
+        assertEquals(-29.0, Math.round(note()!!.pct).toDouble(), 0.0)
+    }
+
+    @Test fun aRiseIsNeverToldAndADropStillAboveTheStartIsNot() {
+        Notifications.forget(c) { it.wishId == 7L }
+        shop(34.95); check()
+        shop(40.0); assertEquals(0, check())
+        assertEquals(34.95, teapot().oldPrice!!, 0.0)
+        assertTrue(Notifications.shown.none { it.wishId == 7L && it.kind == "price" })
+        shop(37.0); assertEquals(0, check())
+        assertEquals(37.0, teapot().price!!, 0.0)
+        assertEquals(34.95, teapot().oldPrice!!, 0.0)
+        // Below the start again: told.
+        shop(30.0); assertEquals(1, check())
+    }
+
+    @Test fun aBounceBackDownIsToldAgain() {
+        shop(34.95); check()
+        shop(29.95); assertEquals(1, check())
+        shop(34.95); assertEquals(0, check())
+        shop(29.95); assertEquals(1, check())
+        assertEquals(34.95, teapot().oldPrice!!, 0.0)
     }
 }

@@ -2,7 +2,7 @@
 open=main ids=[main, L2] names={L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, Home, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, Home, Garden] code=null photos=[]
@@ -42,7 +42,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -64,7 +63,7 @@ db cats=[Tech, Home, Garden] friends=[Friend(code=FRIENDAA, name=Sam)]
 open=main ids=[main, L2] names={L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, Home, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, Home, Garden] code=null photos=[]
@@ -106,7 +105,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -132,7 +130,7 @@ db history 4 [10.0]
 open=main ids=[main, L2] names={L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -174,7 +172,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -200,7 +197,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -245,7 +242,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -273,7 +269,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -315,7 +311,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -342,7 +337,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -387,7 +382,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -415,7 +409,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -459,7 +453,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -487,7 +480,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -532,7 +525,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -560,7 +552,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -604,7 +596,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -632,7 +623,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -677,7 +668,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -705,7 +695,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -747,7 +737,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -774,7 +763,7 @@ db history 4 [10.0]
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -816,7 +805,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -843,7 +831,7 @@ db history 4 [10.0]
 open=L2 ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Garden about=for the garden
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -885,7 +873,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=L2
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -912,7 +899,7 @@ db history 4 [10.0]
 open=L2 ids=[main, L2, T1] names={T1=Birthday, L2=Wishlist, main=Main list} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=quiet/dark/indigo/ font=google_sans view=list sort=low
-instant=true drops=true rises=true interval=3 last=1234 saveTo=private
+instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Main list' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -954,7 +941,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=L2
 pref name=Mine
 pref notify_drops=true
-pref notify_rises=true
 pref palette=indigo
 pref recent={"m:L2":5000}
 pref sort=low
@@ -981,7 +967,7 @@ db history 4 [10.0]
 open=L2 ids=[main, L2, T1] names={T1=Birthday, L2=Wishlist, main=Main list} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false rises=false interval=12 last=777 saveTo=mine
+instant=false drops=false interval=12 last=777 saveTo=mine
 friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Main list' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
@@ -1023,7 +1009,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=L2
 pref name=Mine
 pref notify_drops=false
-pref notify_rises=false
 pref palette=teal
 pref recent={"s:SHARED11":T7,"m:T1":T6}
 pref sort=az
@@ -1050,7 +1035,7 @@ db history 4 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false rises=false interval=12 last=777 saveTo=mine
+instant=false drops=false interval=12 last=777 saveTo=mine
 friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
@@ -1089,7 +1074,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=false
-pref notify_rises=false
 pref palette=teal
 pref recent={"s:SHARED11":T7,"m:T1":T6}
 pref sort=az
@@ -1115,7 +1099,7 @@ db history 4 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false rises=false interval=12 last=777 saveTo=mine
+instant=false drops=false interval=12 last=777 saveTo=mine
 friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
@@ -1153,7 +1137,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=false
-pref notify_rises=false
 pref palette=teal
 pref recent={"s:SHARED11":T7,"m:T1":T6}
 pref sort=az
@@ -1178,7 +1161,7 @@ db history 4 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false rises=false interval=12 last=777 saveTo=mine
+instant=false drops=false interval=12 last=777 saveTo=mine
 friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
@@ -1214,7 +1197,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=false
-pref notify_rises=false
 pref palette=teal
 pref recent={"s:SHARED11":T7,"m:T1":T6}
 pref sort=az
@@ -1236,7 +1218,7 @@ db history 2 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false rises=false interval=12 last=777 saveTo=mine
+instant=false drops=false interval=12 last=777 saveTo=mine
 friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
@@ -1272,7 +1254,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=false
-pref notify_rises=false
 pref palette=teal
 pref recent={"s:SHARED11":T7,"m:T1":T6}
 pref sort=az
@@ -1295,7 +1276,7 @@ db history 2 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false rises=false interval=12 last=777 saveTo=mine
+instant=false drops=false interval=12 last=777 saveTo=mine
 friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
@@ -1331,7 +1312,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=false
-pref notify_rises=false
 pref palette=teal
 pref recent={"s:SHARED11":T7,"m:T1":T6}
 pref sort=az
@@ -1354,7 +1334,7 @@ db history 2 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=new
-instant=false drops=false rises=false interval=12 last=777 saveTo=mine
+instant=false drops=false interval=12 last=777 saveTo=mine
 friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
@@ -1390,7 +1370,6 @@ pref mine_ids=["main","L2"]
 pref mine_open=main
 pref name=Mine
 pref notify_drops=false
-pref notify_rises=false
 pref palette=teal
 pref recent={"s:SHARED11":T7,"m:T1":T6}
 pref sort=az

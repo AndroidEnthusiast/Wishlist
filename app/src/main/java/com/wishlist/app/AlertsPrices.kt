@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 
-// Price notifications: a drop, a rise, and the summary after a check (a part of [Alerts] since the data rebuild,
+// Price notifications: a drop and the summary after a check (a part of [Alerts] since the data rebuild,
 // owner 19 November 2026; callers keep writing Alerts.…).
 
 /** Price changes found during a check, told together afterwards (see [collectPrices]). */
@@ -18,7 +18,8 @@ internal object PriceAlertQueue {
 
 /**
  * Runs a price check and tells its price changes afterwards (owner, 2.122): one change is one notification as
- * before; several drops become one "3 wishes got cheaper" (and several rises one "… more expensive"), listing them.
+ * before; several drops become one "3 wishes got cheaper", listing them. No rises (owner, 30 November 2026: rise
+ * notifications were removed; rises stay in each wish's price history).
  * One summary per list (owner, 27 November 2026, after a Co-op summary opened Price changes, which only shows your
  * own lists): drops on a Co-op list and on your own list are two notifications, and each opens its own list.
  */
@@ -32,10 +33,10 @@ suspend fun <T> Alerts.collectPrices(c: Context, check: suspend () -> T): T {
             if (PriceAlertQueue.collecting > 0) emptyList() else PriceAlertQueue.pending.toList().also { PriceAlertQueue.pending.clear() }
         }
         try {
-            for (drop in listOf(true, false)) for (l in now.filter { it.drop == drop }.groupBy { it.listKey }.values) {
+            for (l in now.filter { it.drop }.groupBy { it.listKey }.values) {
                 when {
-                    l.size == 1 -> l[0].let { if (drop) postDrop(c, it.id, it.item, it.old, it.now, it.currency, it.heading, it.wishId, it.listKey) else postRise(c, it.id, it.item, it.old, it.now, it.currency, it.heading, it.wishId, it.listKey) }
-                    l.size > 1 -> postSummary(c, drop, l)
+                    l.size == 1 -> l[0].let { postDrop(c, it.id, it.item, it.old, it.now, it.currency, it.heading, it.wishId, it.listKey) }
+                    l.size > 1 -> postSummary(c, true, l)
                 }
             }
         } catch (e: Exception) {
@@ -125,26 +126,3 @@ internal fun Alerts.postDrop(c: Context, id: Int, item: String, old: Double, now
     NotifyPace.post(c, id, n)
 }
 
-/** A price went up (only when switched on in Settings). Title and text like [notifyDrop]. */
-fun Alerts.notifyRise(c: Context, id: Int, item: String, old: Double, now: Double, currency: String, heading: String = tr("Price increase on your wishlist"), wishId: Long = 0L, listKey: String = "") {
-    synchronized(PriceAlertQueue.pending) { if (PriceAlertQueue.collecting > 0) { PriceAlertQueue.pending.add(PriceAlertQueue.PriceAlert(false, id, item, old, now, currency, heading, wishId, listKey)); return } }
-    postRise(c, id, item, old, now, currency, heading, wishId, listKey)
-}
-
-internal fun Alerts.postRise(c: Context, id: Int, item: String, old: Double, now: Double, currency: String, heading: String, wishId: Long = 0L, listKey: String = "") {
-    ensureChannel(c)
-    val pct = if (old > 0) Math.round((now / old - 1) * 100) else 0L
-    val text = tr("%1\$s is now %2\$s (was %3\$s, +%4\$d%%)", item, money(now, currency), money(old, currency), pct)
-    val pi = PendingIntent.getActivity(
-        c, id, priceIntent(c, wishId, listKey), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-    )
-    val n = NotificationCompat.Builder(c, CHANNEL)
-        .setSmallIcon(R.drawable.ic_stat)
-        .setContentTitle(heading)
-        .setContentText(text)
-        .setStyle(NotificationCompat.BigTextStyle().bigText(text))
-        .setPriority(NotificationCompat.PRIORITY_HIGH)
-        .setContentIntent(pi)
-        .setAutoCancel(true)
-    NotifyPace.post(c, id, n)
-}

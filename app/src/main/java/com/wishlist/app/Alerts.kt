@@ -53,7 +53,7 @@ object Alerts {
         nm.deleteNotificationChannel("drops") // the older, quieter channel from earlier versions
         fun ch(id: String, name: String, about: String) =
             nm.createNotificationChannel(NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH).apply { description = about })
-        ch(CHANNEL, tr("Price changes"), tr("Tells you when something on your wishlists gets cheaper or more expensive"))
+        ch(CHANNEL, tr("Price changes"), tr("Tells you when something on your wishlists gets cheaper"))
         ch(BIN_CHANNEL, tr("Reserved gifts"), tr("Tells you when a gift you reserved is no longer on a wishlist"))
         ch(FRIENDS_CHANNEL, tr("Friend requests"), tr("Someone wants to be your friend"))
         ch(BIRTHDAY_CHANNEL, tr("Friends’ birthdays"), tr("A few days before a friend’s birthday"))

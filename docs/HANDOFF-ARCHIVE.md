@@ -1,3 +1,8 @@
+### 29–30 November 2026: repository public again, web pages on hold (notes only)
+The owner made the repository private (fear of idea theft); told what breaks (Pages, APK download, minutes) and it
+is public again. Web pages on hold: app only, web touched only to stop breakage, skipped parts listed in `TODO.md`.
+Pages back on, build and publish passed. No app or web change, no build.
+
 ### 27 November 2026: the levels page and the Iconic prize (2.300)
 Badge tap opens the levels page; "You're Iconic" once with three prizes (ring, glowing reactions, holo share card),
 App settings › Iconic with personal previews. Server: `supabase-together.sql` v2 (owner runs it). Web: glow on every

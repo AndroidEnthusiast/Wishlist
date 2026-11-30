@@ -73,16 +73,13 @@ object SharedPrices {
                 }
             }
             val (alerts, seen) = drops(readSeen(c, l.code), wishes)
-            dropped += alerts.count { (w, was) -> (w.price ?: was) < was }
-            for ((w, was) in alerts) {
+            dropped += alerts.size
+            // "was" is the starting price, as on the card (owner, 30 November 2026); no rise notifications.
+            for ((w, start) in alerts) {
                 val now = w.price ?: continue
                 val id = l.code.hashCode() * 31 + w.id.hashCode()
-                Notifications.priceChanged(c, "s:" + l.code, w, was, now)
-                if (now < was) {
-                    if (Repo.notifyDrops) Alerts.notifyDrop(c, id, w.label, was, now, w.currency, tr("Price drop on %s", r.list.name), w.id, "s:" + l.code)
-                } else if (Repo.notifyRises) {
-                    Alerts.notifyRise(c, id, w.label, was, now, w.currency, tr("Price increase on %s", r.list.name), w.id, "s:" + l.code)
-                }
+                Notifications.priceChanged(c, "s:" + l.code, w, start, now)
+                if (Repo.notifyDrops) Alerts.notifyDrop(c, id, w.label, start, now, w.currency, tr("Price drop on %s", r.list.name), w.id, "s:" + l.code)
             }
             writeSeen(c, l.code, seen)
         }
@@ -97,16 +94,16 @@ object SharedPrices {
         val cur = w.price
         return when {
             cur == null -> w.copy(price = np)
-            np < cur - 0.005 -> w.copy(price = np, oldPrice = cur)
-            np > cur + 0.005 -> w.copy(price = np, oldPrice = cur)
+            // The old price is the starting price: set by the first change, kept after that (PriceStart.kt).
+            np < cur - 0.005 || np > cur + 0.005 -> w.copy(price = np, oldPrice = startPrice(w))
             else -> null
         }
     }
 
     /**
-     * Which wishes got cheaper or more expensive since this phone last looked (with the price it saw then), and the
-     * prices to remember now. Only a change found by a price check counts (it has an old price), never a price typed
-     * in by hand. A wish seen for the first time gives no alert.
+     * Which wishes got cheaper since this phone last looked and are now below their starting price (with that starting
+     * price, owner 30 November 2026), and the prices to remember now. Only a change found by a price check counts (it
+     * has an old price), never a price typed in by hand. A wish seen for the first time gives no alert; rises none.
      */
     fun drops(seen: Map<Long, Double>, wishes: List<Wish>): Pair<List<Pair<Wish, Double>>, Map<Long, Double>> {
         val alerts = ArrayList<Pair<Wish, Double>>()
@@ -115,9 +112,8 @@ object SharedPrices {
             val p = w.price ?: continue
             next[w.id] = p
             val was = seen[w.id] ?: continue
-            val old = w.oldPrice
-            if (old != null && old > p + 0.005 && p < was - 0.005) alerts.add(w to was)
-            else if (old != null && old < p - 0.005 && p > was + 0.005) alerts.add(w to was)
+            val old = w.oldPrice ?: continue
+            if (tellDrop(was, p, old)) alerts.add(w to old)
         }
         return alerts to next
     }

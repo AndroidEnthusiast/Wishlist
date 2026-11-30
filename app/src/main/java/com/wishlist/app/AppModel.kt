@@ -345,6 +345,8 @@ internal class AppState(
         if (Config.enabled && Friends.hasProfile(ctx)) try { News.poll(ctx) } catch (e: Exception) {}
         // Wish names without article numbers and the shop's name, once (owner, 2.135).
         try { Repo.cleanTitlesOnce(ctx) } catch (e: Exception) {}
+        // Your wishes' starting prices: the price when they were added, once (owner, 30 November 2026, PriceStart.kt).
+        try { Repo.startPricesOnce(ctx) } catch (e: Exception) { Crash.report(e) }
         // Gift exchanges and their invitations (2.129): the red dot on the menu item.
         Exchanges.load(ctx)
         if (Config.enabled && Friends.hasProfile(ctx)) try { Exchanges.refresh(ctx) } catch (e: Exception) {}

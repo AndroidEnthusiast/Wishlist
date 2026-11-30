@@ -58,6 +58,8 @@ object PriceCheck {
      */
     suspend fun mine(c: Context): Int = lock.withLock {
         var dropped = 0
+        // A check before the app was opened after the update still compares with the price when added (PriceStart.kt).
+        try { Repo.startPricesOnce(c) } catch (e: Exception) { Crash.report(e) }
         // A wish copied to several of your lists is one wish (the same id, owner 2.90): read once, told once.
         val todo = LinkedHashMap<Long, String>()
         val onLists = HashSet<Long>()
@@ -110,22 +112,23 @@ object PriceCheck {
                     PriceWatch.Verdict.CHANGED -> {
                         val np = j.price ?: continue
                         val cur = w.price
-                        // A price that went up keeps the old price too, so the wish shows "+12%".
-                        val nw = w.copy(price = np, oldPrice = cur)
-                        change(c, id) { it.copy(price = np, oldPrice = cur) }
+                        // The old price is the starting price (owner, 30 November 2026): the price when the wish was
+                        // added, kept through every later change; only the first change sets it (startPrice).
+                        val start = startPrice(w)
+                        val nw = w.copy(price = np, oldPrice = start)
+                        change(c, id) { it.copy(price = np, oldPrice = startPrice(it)) }
                         PriceWatch.put(c, j.row)
                         // Came down to your price alert? (see Targets.kt)
                         Targets.check(c, "m:$listId", nw)
                         // A changed price becomes a point in the price history.
                         History.record(c, id, np)
-                        if (cur == null) continue
-                        // Kept for the Notifications page (drops and rises as switched on in App settings).
-                        Notifications.priceChanged(c, "m:$listId", w, cur, np)
-                        if (np < cur - 0.005) {
-                            if (Repo.notifyDrops) Alerts.notifyDrop(c, id.toInt(), w.label, cur, np, w.currency, wishId = id, listKey = "m:$listId", low = HistoricLow.isLow(History.of(id), np))
+                        if (cur == null || start == null) continue
+                        // Every drop that ends below the starting price is told, with "was" = the starting price and
+                        // its percentage, as on the card (owner, 30 November 2026). No rise notifications.
+                        if (tellDrop(cur, np, start)) {
+                            Notifications.priceChanged(c, "m:$listId", w, start, np)
+                            if (Repo.notifyDrops) Alerts.notifyDrop(c, id.toInt(), w.label, start, np, w.currency, wishId = id, listKey = "m:$listId", low = HistoricLow.isLow(History.of(id), np))
                             dropped++
-                        } else if (np > cur + 0.005) {
-                            if (Repo.notifyRises) Alerts.notifyRise(c, id.toInt(), w.label, cur, np, w.currency, wishId = id, listKey = "m:$listId")
                         }
                     }
                 }

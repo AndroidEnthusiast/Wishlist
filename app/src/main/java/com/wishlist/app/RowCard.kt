@@ -58,10 +58,6 @@ fun RowCard(
     val ui = LocalUriHandler.current
     var viewing by remember { mutableStateOf(false) }
     if (viewing) ImageViewer(w) { viewing = false }
-    val oldP = w.oldPrice
-    val newP = w.price
-    val drop = newP != null && oldP != null && oldP > newP
-    val rise = priceRose(w)
     val label = listOf(host(w.url), w.category.takeIf { it.isNotBlank() && it != "All" })
         .filter { !it.isNullOrBlank() }.joinToString(" · ")
     val card = Modifier.fillMaxWidth().alpha(dimmed(dim)).then(

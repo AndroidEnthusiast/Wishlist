@@ -9,15 +9,22 @@ import androidx.compose.ui.graphics.Color
 
 // Split in the rebuild (owner, 19 November 2026): the cards are CompactCard.kt (Two per row), WishCard.kt (Large
 // cards) and RowCard.kt (Rows), with WishCardParts.kt and WishPriceLine.kt; this file keeps what they share.
-private val Green = Color(0xFF0B7A3E)
-/** A price that went up: the opposite of the green of a drop. */
-private val Rise = Color(0xFFBA1A1A)
-
-/** True when a price check found a higher price than before (old price lower than the price now). */
-fun priceRose(w: Wish): Boolean {
+/**
+ * True when the wish is cheaper now than its starting price: the price when it was added (owner, 30 November 2026;
+ * `oldPrice` keeps that price, see [startPrice]). Only then a card shows the crossed-out price and "−20%"; a price at
+ * or above the starting price shows plainly (no rises on cards).
+ */
+fun priceDropped(w: Wish): Boolean {
     val p = w.price
     val o = w.oldPrice
-    return p != null && o != null && p > o + 0.005
+    return p != null && o != null && o > p + 0.005
+}
+
+/** "−20%": how much cheaper than the starting price. */
+fun dropText(w: Wish): String {
+    val p = w.price ?: return ""
+    val o = w.oldPrice ?: return ""
+    return "−${Math.round((1 - p / o) * 100)}%"
 }
 
 internal fun host(url: String): String = try {

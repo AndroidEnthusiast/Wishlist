@@ -121,7 +121,8 @@ object Notifications {
     /** What the page shows: only the kinds switched on in App settings > Notifications. */
     val shown: List<PriceNote>
         get() = all.filter {
-            if (it.kind == "price") (if (it.pct < 0) Repo.notifyDrops else Repo.notifyRises)
+            // Only drops: rises were removed (owner, 30 November 2026), older rise entries stay hidden.
+            if (it.kind == "price") it.pct < 0 && Repo.notifyDrops
             else Show.keyFor(it.kind)?.let { k -> Show[k] } ?: true
         }
 
@@ -166,8 +167,7 @@ object Notifications {
     @Synchronized
     fun priceChanged(c: Context, listKey: String, w: Wish, was: Double, now: Double) {
         if (was <= 0.0 || abs(now - was) < 0.005) return
-        if (now < was && !Repo.notifyDrops) return
-        if (now > was && !Repo.notifyRises) return
+        if (now > was || !Repo.notifyDrops) return
         load(c)
         val pct = (now - was) / was * 100
         // The newest change of a wish on a list replaces an older one, so the page doesn't fill up with one wish.

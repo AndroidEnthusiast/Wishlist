@@ -50,7 +50,7 @@ class PartsScreenshotTest {
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator()
-                        PriceBadge("−20%", rise = false, small = false); PriceBadge("+5%", rise = true, small = false)
+                        PriceBadge("−20%", small = false)
                         StatusBadge("Reserved", small = false)
                         PlaceholderIcon("gift", 48.dp)
                     }

@@ -59,7 +59,7 @@ class DataSameTest {
         out.append("open=${r.openMine} ids=${r.mineIds} names=${r.mineNames.toSortedMap()} name=${r.myName} about=${r.myAbout}\n")
         out.append("cats=${r.myCats} code=${r.shareCode} token=${r.ownerToken} photos=${r.uploadedPhotos.sorted()}\n")
         out.append("look=${r.design}/${r.theme}/${r.palette}/${r.colours} font=${r.font} view=${r.view} sort=${r.sort}\n")
-        out.append("instant=${r.instantDelete} drops=${r.notifyDrops} rises=${r.notifyRises} interval=${r.intervalHours} last=${r.lastCheck} saveTo=${r.lastSaveTo}\n")
+        out.append("instant=${r.instantDelete} drops=${r.notifyDrops} interval=${r.intervalHours} last=${r.lastCheck} saveTo=${r.lastSaveTo}\n")
         out.append("friends=${r.friends} device=${r.deviceId} recent=${r.recent.toSortedMap()}\n")
         out.append("hero=${r.hero} edit=${r.heroEdit} cut=${r.heroCut}\n")
         for (m in r.allMine(c)) {
@@ -137,7 +137,7 @@ class DataSameTest {
         Repo.setListName(c, "  "); note("renamed")
         tick(); Repo.touchRecent(c, "m:$b"); tick(); Repo.touchRecent(c, "s:SHARED11"); Repo.forgetRecent(c, "m:L2")
         Repo.setLook(c, "chaos", "light", "teal"); Repo.setFont(c, "google_sans"); Repo.setInstantDelete(c, false)
-        Repo.setNotifyDrops(c, false); Repo.setNotifyRises(c, false); Repo.setView(c, "grid"); Repo.setSort(c, "az")
+        Repo.setNotifyDrops(c, false); Repo.setView(c, "grid"); Repo.setSort(c, "az")
         Repo.setInterval(c, 12); Repo.setLastCheck(c, 777L); Repo.setLastSaveTo(c, "mine")
         Repo.addFriend(c, Friend("FRIENDBB", "Alex")); Repo.renameFriend(c, "FRIENDAA", "Sammy"); Repo.removeFriend(c, "FRIENDBB")
         note("settings and friends")

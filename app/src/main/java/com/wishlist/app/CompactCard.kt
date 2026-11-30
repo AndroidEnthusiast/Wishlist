@@ -73,10 +73,7 @@ fun CompactCard(
     if (viewing) ImageViewer(w) { viewing = false }
     val cs = MaterialTheme.colorScheme
     var menu by remember { mutableStateOf(false) }
-    val oldP = w.oldPrice
-    val newP = w.price
-    val drop = newP != null && oldP != null && oldP > newP
-    val rise = priceRose(w)
+    val drop = priceDropped(w)
 
     // The frame comes from the design (Design.kt): shape, colour, lines and shadow.
     Column(
@@ -107,11 +104,8 @@ fun CompactCard(
             // right, never overlapping; the reservation is under the photo.
             PictureTopRow(
                 8.dp,
-                left = if ((drop || rise) && newP != null && oldP != null) ({
-                    PriceBadge(
-                        if (rise) "+${Math.round((newP / oldP - 1) * 100)}%" else "−${Math.round((1 - newP / oldP) * 100)}%",
-                        rise, small = true
-                    )
+                left = if (drop) ({
+                    PriceBadge(dropText(w), small = true)
                 }) else null,
                 right = { compact -> StarCorner(w, onStar, small = true, compact = compact) },
                 modifier = Modifier.align(Alignment.TopStart)

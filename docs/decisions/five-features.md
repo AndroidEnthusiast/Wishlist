@@ -23,7 +23,8 @@ Reservations run out, Shopping list by shop. Each its own version, each with che
 
 ## 3. Price drop for givers
 - **A setting in App settings > Notifications, off by default** ("Price drops on gifts I reserved"), and **a second
-  switch for rises** (owner: "drops and rises, but make it a setting"), also off.
+  switch for rises** (owner: "drops and rises, but make it a setting"), also off. *(Superseded 30 November 2026: rise
+  notifications were removed, so only the drops switch; `prices.md`, "Since added".)*
 - **The price comes from the friend's list** (owner, after Claude corrected itself: the wisher's phone checks prices
   in the background every few hours, so the list is usually up to date): the giver's phone watches the list price of
   the gifts it reserved; everyone sees the same price. No shop checks on the giver's phone.

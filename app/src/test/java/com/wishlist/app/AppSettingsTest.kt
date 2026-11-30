@@ -31,7 +31,7 @@ class AppSettingsTest : NavigationBase() {
     @Test fun priceAlertsAreWithTheNotifications() {
         fromSheet("App settings")
         tap("Notifications")
-        for (s in listOf("Friend requests", "New messages", "Price drops", "Price increases")) shows(s)
+        for (s in listOf("Friend requests", "New messages", "Price drops")) shows(s)
         phoneBack()
         shows("Display")
         phoneBack()

@@ -118,7 +118,7 @@ class Look(
     val blobs: List<Color>,
     /** The font of names, headings and prices. */
     val display: FontFamily?,
-    /** A cheaper and a dearer price. */
+    /** A cheaper price (red, a sale) and a dearer one (grey). */
     val drop: Color,
     val rise: Color,
     /** The colour of filled blocks (buttons, the chosen chip, Add wish, the + buttons) and what goes on them. */
@@ -219,10 +219,10 @@ fun lookFor(style: String, accentKey: String, mode: String): Look {
     val a = c(if (dark) ac.dark else ac.light)
     val onA = inkOn(a)
     val white = Color.White
-    val greenL = c(0xFF1F8A4C); val redL = c(0xFFC4321F)
-    val greenD = c(0xFF4CD98A); val redD = c(0xFFFF7B6E)
-    val drop = if (dark) greenD else greenL
-    val rise = if (dark) redD else redL
+    // A cheaper price is red, like a shop's sale (owner, 30 November 2026; it was green); a dearer one is the calm
+    // grey of other secondary text (set per style below), so red has one meaning on prices.
+    val redL = c(0xFFC4321F); val redD = c(0xFFFF7B6E)
+    val drop = if (dark) redD else redL
     return when (styleFor(style).key) {
         "chaos" -> {
             val bg = if (black) Color.Black else if (dark) c(0xFF0D0D0D) else c(0xFFFFF7E8)
@@ -235,7 +235,7 @@ fun lookFor(style: String, accentKey: String, mode: String): Look {
                 scheme(dark, ink, if (dark) c(0xFF0D0D0D) else white, mix(a, surface, 0.6f), ink, bg, surface, ink, muted, ink, mix(ink, bg, 0.7f)),
                 listOf(surface), listOf(lime, mix(hot, white, 0.35f), sun, mix(a, white, 0.45f)), ink,
                 listOf(if (dark) hot else ink), listOf(hot, sun, lime, ink.copy(alpha = if (dark) 0.10f else 0.12f)),
-                bungee, drop, rise, accent = a, onAccent = onA
+                bungee, drop, muted, accent = a, onAccent = onA
             )
         }
         else -> {
@@ -273,7 +273,7 @@ fun lookFor(style: String, accentKey: String, mode: String): Look {
                     error = if (dark) c(0xFFFF6B5E) else c(0xFFC62828)),
                 listOf(surface), listOf(if (dark) c(0xFFECE8E4) else mix(c(0xFFF4F1ED), a, 0.10f)), hair,
                 listOf(Color.Black.copy(alpha = if (dark) 0.5f else 0.06f)), emptyList(),
-                jakarta, drop, rise, accent = a, onAccent = onQ, page = bg, card = surface, raised = raised
+                jakarta, drop, muted, accent = a, onAccent = onQ, page = bg, card = surface, raised = raised
             )
         }
     }

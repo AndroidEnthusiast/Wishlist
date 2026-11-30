@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.311:** a wish that got cheaper since you added it shows that price crossed out and "−20%" in red (on your
+  own lists and Co-op lists); a dearer price shows plainly; the Notifications page and price history show drops in
+  red and rises in grey; App settings > Notifications has no "Price increases" any more.
 - **Try 2.309 and 2.310:** a wish whose price is the lowest since you added it (after 2 weeks) shows a green
   "Historic low"; a price notification of a Co-op list that isn't open yet opens on its wish and lets it glow.
 - **Try 2.308 on the phone:** a shop opened from its tile has the "Open in Chrome" icon top right (try bol.com); in a
@@ -56,7 +59,9 @@ Details of each item are in the doc named after it.
 - **Update the roadmap's "Honest state"** (it still describes the state before 12 November evening).
 
 ## Web pages to catch up (on hold since 30 November 2026, `docs/decisions/roadmap.md`)
-One line per app feature whose web part was skipped. Nothing yet.
+One line per app feature whose web part was skipped.
+- **Since added (2.311, `docs/decisions/prices.md`):** `web/index.html` and `web/edit.js` (`isDrop`/`isRise`) should
+  show only a drop below the old price (now the price when added), in red, and no rises.
 
 ## Owner's next projects (in this order)
 1. **The app's final name** (also the package name and maybe an own web address; permanent once on Google Play).

@@ -5,6 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **2.311 (30 November 2026, night), read first.** Since added (`prices.md`, last section). Ask how the red drops and
+  "−20%" since added look on the phone (all views, Gen Z chaos), and whether the Co-op lists look right after
+  everyone updated. Then go on with Sold out / back in stock (below); "Price drop for givers" gets only a drops switch.
 - **30 November 2026 (evening), read first.** Built: 2.308 (the to-do fixes), 2.309 (Historic low), 2.310 (a Co-op
   wish opens from a notification also the first time). Next: the other four of `docs/decisions/five-features.md` in
   order, one version each: **Sold out / back in stock** (new wish field, Rule 1 everywhere incl. `web/edit.js`; Fetch +
@@ -166,6 +169,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 30 November 2026 (night): Since added, 2.311
+Owner's question (discount from the price when added?) became an interview: the old price is now the starting
+price on own and Co-op lists, drops red like a sale, rises grey and never notified (switch gone), every drop below the
+start told (`prices.md`, "Since added"). Checks: `PriceStartTest`, `PriceCheckTest`. Not checkable here: the real
+phone, real notifications, colours on a real screen; the web pages still show the old colours (TODO).
+
 ### 30 November 2026 (evening): 2.308–2.310 built
 To-do fixes (kr/zł, Amazon codes, price notes lost while closed: background jobs now wait for their saves, summaries
 open Notifications, Open in Chrome icon, link with several pictures, chaos text, S2.5 comparing start, pages v4),
@@ -176,8 +185,3 @@ GitHub (leftover database); fixed. Not checkable here: the real phone, real noti
 Owner ticked off 2.277–2.282, the server script, web pages, R7, R8 and S2.5; chose fixes for this session (TODO
 "Build in this session") and moved styles and post-rebuild jobs to Later. Interview: Historic low, Sold out (own +
 Co-op), Price drop for givers, Reservations run out, Shopping list (`five-features.md`). No app change, no build.
-
-### 29–30 November 2026: repository public again, web pages on hold (notes only)
-The owner made the repository private (fear of idea theft); told what breaks (Pages, APK download, minutes) and it
-is public again. Web pages on hold: app only, web touched only to stop breakage, skipped parts listed in `TODO.md`.
-Pages back on, build and publish passed. No app or web change, no build.

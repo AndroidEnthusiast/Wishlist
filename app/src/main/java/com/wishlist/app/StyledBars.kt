@@ -193,16 +193,16 @@ fun ScreenTitle(text: String, big: Boolean = false) {
 /** The smallest a screen's title gets to fit a long name in its bar (the size of a wish's title). */
 val TITLE_MIN = 16.sp
 
-/** The price change on a wish ("−20%", "+5%"; plus and minus, not arrows: it isn't a stock trade). */
+/** How much cheaper a wish is than when it was added ("−20%"; a minus, not an arrow: it isn't a stock trade). Red like a shop's sale (owner, 30 November 2026). */
 @Composable
-fun PriceBadge(text: String, rise: Boolean, small: Boolean) {
+fun PriceBadge(text: String, small: Boolean) {
     val look = LocalLook.current
-    val col = if (rise) look.rise else look.drop
+    val col = look.drop
     val bg: Color
     val fg: Color
     when (look.design) {
         // Chaos and Bauhaus: bold pastel blocks with ink text.
-        "chaos" -> { bg = if (rise) Color(0xFFFFB3B3) else Color(0xFFB8F5C8); fg = Color(0xFF111111) }
+        "chaos" -> { bg = Color(0xFFFFB3B3); fg = Color(0xFF111111) }
         else -> { bg = lerp(col, look.scheme.surfaceVariant, if (look.dark) 0.78f else 0.88f); fg = col }
     }
     StyleBadge(text, bg, fg, small, null)

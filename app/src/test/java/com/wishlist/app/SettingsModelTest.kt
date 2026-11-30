@@ -22,7 +22,6 @@ class SettingsModelTest {
     @Test fun switchesAreKept() {
         m.setShown("home_swipe", false); assertFalse(Show["home_swipe"])
         m.setShown("home_swipe", true); assertTrue(Show["home_swipe"])
-        m.setPriceRises(true); assertTrue(Repo.notifyRises)
         m.setPriceDrops(false); assertFalse(Repo.notifyDrops)
     }
 

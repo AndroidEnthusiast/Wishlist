@@ -32,10 +32,8 @@ internal object AppPrefs {
     /** On: wishes are deleted without asking first (Undo is still offered). Off (the default): "Delete this wish?" is asked. */
     var instantDelete by mutableStateOf(false)
         internal set
-    /** Notifications when a price drops (on unless switched off) or goes up (off unless switched on). */
+    /** Notifications when a price drops (on unless switched off). Rises are never told (owner, 30 November 2026). */
     var notifyDrops by mutableStateOf(true)
-        internal set
-    var notifyRises by mutableStateOf(false)
         internal set
     /** How the wishes are shown: "list" (large cards) or "grid" (two per row). */
     var view by mutableStateOf("rows")
@@ -113,7 +111,6 @@ internal object AppPrefs {
         font = p.getString("font", "google_sans") ?: "google_sans"
         instantDelete = p.getBoolean("instant_delete", false)
         notifyDrops = p.getBoolean("notify_drops", true)
-        notifyRises = p.getBoolean("notify_rises", false)
         // "gallery" (images only) was removed in 2.34: it falls back to the large cards.
         // Two per row is the default since 2.100 (owner); the large cards are the "details" view. Everyone who used an
         // older version has "view" saved already, so they keep what they had.
@@ -153,7 +150,7 @@ internal object AppPrefs {
             .putInt("interval", intervalHours)
             .putBoolean("instant_delete", instantDelete)
             .putBoolean("notify_drops", notifyDrops)
-            .putBoolean("notify_rises", notifyRises)
+            .remove("notify_rises")
             .putLong("lastCheck", lastCheck)
             .putString("last_save_to", lastSaveTo)
     }
@@ -187,7 +184,6 @@ fun Repo.setFont(c: Context, f: String) { AppPrefs.font = f; persist(c) }
 
 fun Repo.setInstantDelete(c: Context, on: Boolean): Unit = synchronized(this) { AppPrefs.instantDelete = on; persist(c) }
 fun Repo.setNotifyDrops(c: Context, on: Boolean) { AppPrefs.notifyDrops = on; persist(c) }
-fun Repo.setNotifyRises(c: Context, on: Boolean) { AppPrefs.notifyRises = on; persist(c) }
 
 fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = v; persist(c) }
 

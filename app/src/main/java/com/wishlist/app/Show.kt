@@ -7,8 +7,8 @@ import androidx.compose.runtime.setValue
 
 /**
  * What you see and which notifications you get (owner, 2.101): App settings > Display and Notifications (the price badge and descriptions are always shown since 18 November 2026).
- * For all your lists, only on this phone. Price drops and increases keep their own settings in [Repo]
- * (notifyDrops, notifyRises).
+ * For all your lists, only on this phone. Price drops keep their own setting in [Repo] (notifyDrops;
+ * rise notifications were removed on 30 November 2026).
  *
  * The switches are read straight from the preferences too ([on]), because the background checks can run before the
  * app's screens have loaded them.

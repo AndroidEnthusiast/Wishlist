@@ -58,8 +58,7 @@ fun WishCard(
     val cs = MaterialTheme.colorScheme
     val oldP = w.oldPrice
     val newP = w.price
-    val drop = newP != null && oldP != null && oldP > newP
-    val rise = priceRose(w)
+    val drop = priceDropped(w)
     val label = listOf(host(w.url), w.category.takeIf { it.isNotBlank() && it != "All" })
         .filter { !it.isNullOrBlank() }.joinToString(" · ")
 
@@ -91,11 +90,8 @@ fun WishCard(
             // One row on the photo (CardLabels.kt, owner 20 November 2026): the price change left, Love right, one height.
             PictureTopRow(
                 12.dp,
-                left = if ((drop || rise) && newP != null && oldP != null) ({
-                    PriceBadge(
-                        if (rise) "+${Math.round((newP / oldP - 1) * 100)}%" else "−${Math.round((1 - newP / oldP) * 100)}%",
-                        rise, small = false
-                    )
+                left = if (drop) ({
+                    PriceBadge(dropText(w), small = false)
                 }) else null,
                 right = { compact -> StarCorner(w, onStar, compact = compact) },
                 modifier = Modifier.align(Alignment.TopStart)
@@ -153,10 +149,10 @@ fun WishCard(
                         if (newP != null) money(newP, w.currency) else tr("No price"),
                         // The style's display font, as on Rows and Two per row (owner, 7 November 2026).
                         style = MaterialTheme.typography.titleLarge, fontWeight = look.priceWeight, fontFamily = look.display,
-                        color = if (drop) look.drop else if (rise) look.rise else ink, maxLines = 1, softWrap = false
+                        color = if (drop) look.drop else ink, maxLines = 1, softWrap = false
                     )
                 },
-                old = if ((drop || rise) && oldP != null) ({
+                old = if (drop && oldP != null) ({
                     Text(
                         money(oldP, w.currency), style = MaterialTheme.typography.bodyMedium,
                         textDecoration = TextDecoration.LineThrough, color = muted, maxLines = 1, softWrap = false

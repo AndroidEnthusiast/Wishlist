@@ -97,18 +97,16 @@ class AlertsSameTest {
         note("background checks: 6 hours, changed to 12, kept; a check now; the bin check twice")
 
         Alerts.notifyDrop(c, 11, "Teapot", 40.0, 30.0, "EUR", wishId = 101)
-        Alerts.notifyRise(c, 12, "Lamp", 20.0, 25.0, "GBP")
         out.append("test=${Alerts.sendTest(c)}\n")
-        note("a drop, a rise, the test notification")
+        note("a drop, the test notification")
         runBlocking {
             Alerts.collectPrices(c) {
                 Alerts.notifyDrop(c, 21, "Mug", 10.0, 8.0, "EUR", wishId = 201)
                 Alerts.collectPrices(c) { Alerts.notifyDrop(c, 22, "Pan", 50.0, 25.0, "EUR") }
                 for (i in 0 until 7) Alerts.notifyDrop(c, 30 + i, "Thing $i", 10.0 + i, 9.0, "EUR")
-                Alerts.notifyRise(c, 40, "Kettle", 30.0, 33.0, "EUR", wishId = 401)
             }
         }
-        note("a price check: drops gathered into one summary, one rise on its own")
+        note("a price check: drops gathered into one summary")
 
         Alerts.notifyGiftLost(c, "SAMLIST1", false, 5, "AirPods", "", "Sam’s wishlist", false)
         Alerts.notifyGiftLost(c, "SAMLIST1", false, 6, "Scarf", "", "Sam’s wishlist", true)

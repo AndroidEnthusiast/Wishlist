@@ -154,13 +154,13 @@ class RepoPartsTest {
     @Test fun settingsComeBackAfterAStart() {
         start()
         Repo.setLook(c, "chaos", "dark", "teal"); Repo.setView(c, "grid"); Repo.setSort(c, "low")
-        Repo.setInterval(c, 12); Repo.setInstantDelete(c, true); Repo.setNotifyRises(c, true)
+        Repo.setInterval(c, 12); Repo.setInstantDelete(c, true); Repo.setNotifyDrops(c, false)
         Repo.touchRecent(c, "m:$MAIN_LIST")
         start(keep = true)
         assertEquals(listOf("chaos", "dark", "teal"), listOf(Repo.design, Repo.theme, Repo.palette))
         assertEquals(listOf("grid", "low"), listOf(Repo.view, Repo.sort))
         assertEquals(12, Repo.intervalHours)
-        assertTrue(Repo.instantDelete); assertTrue(Repo.notifyRises)
+        assertTrue(Repo.instantDelete); assertFalse(Repo.notifyDrops)
         assertTrue("m:$MAIN_LIST" in Repo.recent)
     }
 

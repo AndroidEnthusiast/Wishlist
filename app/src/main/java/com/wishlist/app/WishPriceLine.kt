@@ -12,7 +12,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/* A wish as a card (see WishCards.kt): the price line with its old price and the drop or rise. */
+/* A wish as a card (see WishCards.kt): the price line with its starting price crossed out when it is cheaper now. */
 
 /**
  * The price with, after a change, the old price crossed out next to it (owner, 2.126: also on Two per row and Rows,
@@ -30,16 +30,15 @@ fun PriceLine(
     val ink = look.cardInk(w.id)
     val oldP = w.oldPrice
     val newP = w.price
-    val drop = newP != null && oldP != null && oldP > newP
-    val rise = priceRose(w)
+    val drop = priceDropped(w)
     if (stacked) {
         androidx.compose.foundation.layout.Column(modifier) {
             Text(
                 if (newP != null) money(newP, w.currency) else tr("No price"),
                 style = style, fontWeight = look.priceWeight, fontFamily = look.display, maxLines = 1,
-                color = if (drop) look.drop else if (rise) look.rise else ink
+                color = if (drop) look.drop else ink
             )
-            val was = if ((drop || rise) && oldP != null) money(oldP, w.currency) else null
+            val was = if (drop && oldP != null) money(oldP, w.currency) else null
             // No old price: an empty line of the same height (no strike-through, or it drew a small dash). A historic
             // low takes this line instead (owner, 30 November 2026): side by side cards keep the same height.
             if (HistoricLow.of(w)) HistoricLowLabel(w)
@@ -51,10 +50,10 @@ fun PriceLine(
         Text(
             if (newP != null) money(newP, w.currency) else tr("No price"),
             style = style, fontWeight = look.priceWeight, fontFamily = look.display, maxLines = 1,
-            color = if (drop) look.drop else if (rise) look.rise else ink,
+            color = if (drop) look.drop else ink,
             modifier = Modifier.alignByBaseline()
         )
-        if ((drop || rise) && oldP != null) OldPrice(w, money(oldP, w.currency), Modifier.alignByBaseline())
+        if (drop && oldP != null) OldPrice(w, money(oldP, w.currency), Modifier.alignByBaseline())
         // Historic low (owner, 30 November 2026): beside the price, or on the next line when it doesn't fit.
         HistoricLowLabel(w, Modifier.alignByBaseline())
     }

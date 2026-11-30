@@ -43,7 +43,6 @@ object Repo {
     val font: String get() = AppPrefs.font
     val instantDelete: Boolean get() = AppPrefs.instantDelete
     val notifyDrops: Boolean get() = AppPrefs.notifyDrops
-    val notifyRises: Boolean get() = AppPrefs.notifyRises
     val view: String get() = AppPrefs.view
     val sort: String get() = AppPrefs.sort
     val intervalHours: Int get() = AppPrefs.intervalHours
