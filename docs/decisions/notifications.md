@@ -18,3 +18,10 @@ Earlier notification decisions stay where they were (`docs/decisions/ideas.md` "
   notifications and make sure they'll arrive."): the code is gone through for what could stop a notification arriving
   (permission, channels, the background check's schedule, instant pushes, Android's battery rules) and fixed.
 - Not chosen: a "Check notifications" status page.
+
+## Price summaries open the Notifications page (owner, 30 November 2026)
+- **A notification of several price changes** ("3 wishes got cheaper") opens the Notifications page with all of them,
+  not the list (this replaces the 27 November 2026 choice "each opens its own list"). One price change still opens its
+  wish as before.
+- **Missing groups:** price changes found while the app was closed sometimes didn't show on the Notifications page
+  (owner: not because of Co-op lists; the app was closed). Find the cause and fix it, with a check.

@@ -165,7 +165,7 @@ Small steps; each one protects against something that can't be undone later.
   oldest version that still works, and an optional notice. The app shows "Update available" (with the download) and,
   below the minimum, a kind "Please update" screen. One moving part that covers updates, a server move and
   maintenance. Interview first (how often to nag, wording).
-- [ ] **R7 The two-phone test of Stage 3** (owner, 11 November 2026: "not today"; the list below is done whenever the
+- [x] **R7 The two-phone test of Stage 3** *(30 November 2026: done, owner.)* (owner, 11 November 2026: "not today"; the list below is done whenever the
   partner's phone is free, on the newest app, after the newest scripts). Phone A is yours, phone B your partner's.
   1. *Collab wishlist, live:* both open the same collab wishlist. A adds a wish: it shows on B within about 5 seconds
      without pulling down. B changes its price: A sees it. A reserves it: B sees "Reserved". B moves it to the bin:
@@ -184,7 +184,7 @@ Small steps; each one protects against something that can't be undone later.
      `live connect` and the total into S3.4's table instead of the estimate. Settings > Battery > Wishlist: the
      percentage of the day.
   Anything that fails: a screen recording, then it is fixed first.
-- [ ] **R8 Account and repository safety (owner, with steps):** *(11 November 2026: Dependabot alerts switched on by the owner (Claude can't read the alerts from a session: GitHub e-mails the owner; when one comes, the owner pastes it into the session). Only two-step sign-in is left, "remind me later". The licence is decided, all rights reserved (`LICENSE`, the font licence moved to `docs/licences-OFL.txt`; jsoup's MIT notice added to the app's Licences page, it was missing). Dependabot alerts: steps given. Two-step sign-in: the owner asked to be reminded later.)* two-step sign-in and saved recovery codes on GitHub,
+- [x] **R8 Account and repository safety (owner, with steps):** *(30 November 2026: done, owner.)* *(11 November 2026: Dependabot alerts switched on by the owner (Claude can't read the alerts from a session: GitHub e-mails the owner; when one comes, the owner pastes it into the session). Only two-step sign-in is left, "remind me later". The licence is decided, all rights reserved (`LICENSE`, the font licence moved to `docs/licences-OFL.txt`; jsoup's MIT notice added to the app's Licences page, it was missing). Dependabot alerts: steps given. Two-step sign-in: the owner asked to be reminded later.)* two-step sign-in and saved recovery codes on GitHub,
   Supabase and the Google account; Dependabot **alerts** on (Settings > Advanced Security; alerts only, no pull
   requests); move `FONT-LICENSE-OFL.txt` out of the top folder so GitHub stops labelling the whole project with the
   font's licence, and choose what the code's licence is.

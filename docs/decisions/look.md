@@ -327,3 +327,5 @@ Moved here word for word from `docs/decisions/screens.md` on 12 November 2026 (i
   to the clock, above the top bar ("buggy"). The dots and circles are no longer drawn in the status bar strip on any
   full screen; the strip is the plain page colour. Check: `StatusBarStripTest`.
 
+- **Gen Z chaos, coloured text (owner, 30 November 2026):** with the Orange, Green or Pink accent in light mode,
+  coloured text (unread chats, "Replying to") becomes a darker shade of the accent so it reads at 4.5 : 1 (not ink).

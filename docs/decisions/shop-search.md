@@ -35,3 +35,10 @@
   app is on the Play Store (it is downloaded from GitHub now). (3) A "support the maker" tip as a small extra.
   Not: ads, sponsored ideas, selling data.
 - This would revisit the 16 November choice "no affiliate links" (`ideas.md`): ask the owner before building any of it.
+
+## Open in Chrome (owner, 30 November 2026, from the review of 22 November)
+- **"Open in Chrome" for every shop**, also a tapped shop tile that refuses to open (bol.com: a dead end today).
+- **In the row of shops it is only an icon** (owner: the button was "very big in that row"), the size of the shop
+  buttons, with a spoken label for screen readers.
+- Not chosen (22 November review): the app's offline message on shop tiles; sheets for "How many will you buy?" and
+  the Leave forms.

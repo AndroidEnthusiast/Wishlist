@@ -311,3 +311,11 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   "catch up the web pages" later. The CLAUDE.md upkeep rule before this change read:
   "3. *Upkeep*: every feature exists in the app, on the web pages and in the database. Prefer the option that adds the fewest new moving parts, and name the extra work when an idea would add a lot."
   Done 30 November 2026: the owner chose Source "GitHub Actions" under Settings > Pages and ran "Build APK and publish page"; all jobs passed, incl. `pages` and `publish`.
+
+## Going through the to-do list (owner, 30 November 2026)
+- After the rebuild, "checks on a few real phones" and "fewer copies of app logic in `web/`" move to Later.
+- Design styles (a new one, polishing Gen Z chaos) move to Later.
+- Order: tick off the list, then plan the four ideas of 26 November together with Sold out / back in stock; a wish's
+  own page and the "logical experience" review (Friends, chat and groups; Lists and wishes; Settings and profile)
+  after that. GitHub's "Publish the web page" step gets fixed even though it hasn't failed since 23 November.
+- R7 (two-phone test), R8 (account safety) and S2.5's wait (both phones on a new version) are done (owner).

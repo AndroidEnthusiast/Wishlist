@@ -42,3 +42,6 @@ it becomes a proper wish (cropped, named) without retyping or saving it to the g
   with a message if that fails.
 - **Android closes the app halfway:** the wishes already saved stay, the rest are gone; the confirmations show what
   was saved.
+
+## A link shared with several pictures (owner, 30 November 2026)
+- The link fills in the wish (shop, title, price) and the shared pictures stay as its photos.
