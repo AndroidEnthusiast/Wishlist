@@ -322,6 +322,7 @@ class BinWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, p
         } catch (e: Exception) {
         }
         Pulse.finish(c, plan)
+        ListStore.finishBackground() // the changes are written before Android may stop the app (30 November 2026)
         return Result.success()
     }
 }

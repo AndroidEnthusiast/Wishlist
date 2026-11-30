@@ -7,24 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Build in this session (owner, 30 November 2026, going through this list), each with a check:**
-  1. *Price reading:* a price in kronor or złoty ("1.299,00 kr" on a .se shop, "20 zł" on a .pl shop) gets the
-     phone's own currency; an Amazon link written as …/Some-Name/dp/B0…/ref=…?th=1 keeps its "ref" part (duplicates
-     may not be spotted). Shared price reading (`Fetch.kt` + `web/parse.js`, Rule 2), cases in `tests/parse`.
-  2. *Price notifications:* a summary of several price changes opens the Notifications page, not the list
-     (`docs/decisions/notifications.md`); and find why groups of price changes found while the app was closed are
-     missing from the Notifications page (owner: "the app was closed"; it is not because of Co-op lists).
-  3. *Search the shops:* "Open in Chrome" for every shop, also a tapped shop tile (bol.com refusing is a dead end),
-     and the "Open in Chrome" button in the row of shops becomes only an icon (owner: "very big in that row").
-  4. *Screenshot to wish:* a link shared together with several pictures: the link fills in the wish, the pictures
-     stay as its photos (`docs/decisions/screenshots.md`).
-  5. *Gen Z chaos, coloured text:* a darker shade of the accent (Orange, Green, Pink in light mode) so it reads at
-     4.5 : 1 (`docs/decisions/look.md`).
-  6. *GitHub's "Publish the web page" step:* failed now and then until 23 November ("No artifacts named
-     github-pages were found"); owner: fix it anyway (`.github/workflows/build.yml`, e.g. the newer
-     upload-pages-artifact).
-  7. *S2.5:* both phones run a new version (owner, 30 November 2026), so the old storage code can be removed
-     (`docs/ROADMAP.md`).
+- **Try 2.308 on the phone:** a shop opened from its tile has the "Open in Chrome" icon top right (try bol.com); in a
+  search the row ends with that icon; a link shared with several pictures fills in the first wish; price changes found
+  while the app was closed show on the Notifications page; a summary of several opens that page.
 - **Build the five features planned on 30 November 2026** (`docs/decisions/five-features.md`), each its own version,
   in this order: Historic low; Sold out / back in stock; Price drop for givers; Reservations run out (server script
   for the owner); Shopping list by shop. Sold out on friends' web pages: add a line under "Web pages to catch up".

@@ -48,7 +48,6 @@ class ListStoreTest {
         prefs.edit().clear().putString("wishes", arr(w(1, "Teapot"), w(2, "Lamp"))).putString("cats", "Home").commit()
         start()
         assertTrue(ListStore.live)
-        assertEquals(true, ListStore.matched)
         assertEquals("1", db { dao.meta("store_frozen") })
         assertEquals(listOf("Teapot", "Lamp"), ListStore.get(MAIN_LIST)!!.wishes.map { it.title })
         assertEquals(listOf("Teapot", "Lamp"), titles())
@@ -98,7 +97,6 @@ class ListStoreTest {
         assertEquals(before, prefs.all.toMap())
         // The next start reads the database and doesn't compare with that old copy (it would "repair" it back).
         start()
-        assertEquals(null, ListStore.matched)
         assertEquals(listOf("Teapot", "Book"), ListStore.get(MAIN_LIST)!!.wishes.map { it.title })
     }
 
@@ -122,16 +120,18 @@ class ListStoreTest {
         assertTrue(prefs.getString("wishes", "")!!.contains("Teapot"))
     }
 
-    @Test fun aDifferenceAtTheLastComparingStartIsRepaired() {
-        // A phone on 2.167–2.170 whose database fell behind: the settings store wins once, then it freezes.
+    // "aDifferenceAtTheLastComparingStartIsRepaired" (2.167–2.171: a database that fell behind the settings store was
+    // copied over once) went with S2.5's last part (owner, 30 November 2026): both phones moved long ago. Now a
+    // database that is already in use always wins, and gets frozen if it wasn't.
+    @Test fun aDatabaseInUseIsTheOnlySource() {
         prefs.edit().clear().putString("wishes", arr(w(1, "Teapot"), w(2, "Lamp"))).putString("cats", "Home").commit()
         db {
             DbMove.copy(WishlistDb.get(c), ListStore.same(Snapshot(listOf(MineData(MAIN_LIST, "My wishlist", "", listOf("Home"), listOf(w(1, "Teapot")), null, null, emptySet())), emptyList(), listOf("Home"), emptyMap(), emptyList(), emptyList())), "t")
             dao.putMeta(MetaRow("lists_live", "1"))
         }
         start()
-        assertEquals(false, ListStore.matched)
-        assertEquals(listOf("Teapot", "Lamp"), titles())
+        assertEquals(listOf("Teapot"), titles())
+        assertEquals(listOf("Teapot"), ListStore.get(MAIN_LIST)!!.wishes.map { it.title })
         assertEquals("1", db { dao.meta("store_frozen") })
     }
 
@@ -148,7 +148,6 @@ class ListStoreTest {
             .putString("notes", JSONArray().put(JSONObject().put("id", 1).put("list", "m:main").put("title", "Teapot").put("pct", -10.0).put("time", 5L)).toString())
             .commit()
         start()
-        assertEquals(true, ListStore.matched)
         assertEquals(listOf("Old lamp"), ListStore.bin()!!.map { it.title })
         assertEquals(mapOf(20L to "gone_1"), ListStore.binOwners())
         // In time order, without the empty history.
@@ -167,5 +166,31 @@ class ListStoreTest {
         start()
         assertEquals(listOf("Novel", "Copied teapot"), ListStore.get("b7")!!.wishes.map { it.title })
         assertEquals(listOf("main", "b7"), ListStore.ids())
+    }
+
+    /**
+     * Owner, 30 November 2026: price changes found while the app was closed were missing from the Notifications page.
+     * A background job's changes were only saved "soon" (on the screen's thread); with the app closed Android can stop
+     * it before that. The end of every background job now waits until they are written.
+     */
+    @Test fun aBackgroundJobWaitsUntilItsChangesAreWritten() {
+        prefs.edit().clear().putString("wishes", arr(w(1, "Teapot"))).putString("cats", "Home").commit()
+        start()
+        val note = PriceNote(1L, "m:" + MAIN_LIST, "Teapot", "", -20.0, 1_000L, false)
+        memory = ListStore.same(Snapshot(listOf(ListStore.get(MAIN_LIST)!!), emptyList(), listOf("Home"), emptyMap(), emptyList(), listOf(note)))
+        org.robolectric.shadows.ShadowLooper.pauseMainLooper()
+        ListStore.changed()
+        assertTrue("not written yet: it waits for the screen's thread", db { dao.notes() }.isEmpty())
+        // As in PriceWorker, BinWorker and a push: the job ends here, before the screen's thread ever runs.
+        val job = java.util.concurrent.Executors.newSingleThreadExecutor().submit { ListStore.finishBackground() }
+        while (!job.isDone) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(5) }
+        job.get()
+        assertEquals(listOf("Teapot"), db { dao.notes() }.map { it.title })
+    }
+
+    @Test fun everyBackgroundJobEndsByWritingItsChanges() {
+        val dir = java.io.File("src/main/java/com/wishlist/app")
+        for (f in listOf("PriceWorker.kt", "Bin.kt", "Push.kt"))
+            assertTrue("$f ends its background job with ListStore.finishBackground()", java.io.File(dir, f).readText().contains("ListStore.finishBackground()"))
     }
 }

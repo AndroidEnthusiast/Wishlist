@@ -50,6 +50,7 @@ object AppIcons {
     val Swap: ImageVector @Composable get() = set.swap
     val Move: ImageVector @Composable get() = set.moveOut
     val Copy: ImageVector @Composable get() = set.copy
+    val OpenOutside: ImageVector @Composable get() = set.openOutside
     val Camera: ImageVector @Composable get() = set.camera
     val Flag: ImageVector @Composable get() = set.flag
     val Block: ImageVector @Composable get() = set.block

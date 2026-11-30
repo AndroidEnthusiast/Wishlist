@@ -21,6 +21,10 @@ for (const [text, host, want] of cases.currency) {
   const got = w.WLParse.currencyOf(text, host);
   check("currency " + text + " on " + host + " = " + want + " (got " + got + ")", got === want);
 }
+for (const [text, want] of cases.cleanUrl) {
+  const got = w.WLParse.cleanUrl(text);
+  check("cleanUrl " + text + " = " + want + " (got " + got + ")", got === want);
+}
 for (const [o, today, want] of cases.occasion) {
   const [y, m, d] = today.split("-").map(Number);
   const got = w.occasionLine(o, new w.Date(y, m - 1, d));

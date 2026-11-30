@@ -73,9 +73,10 @@ class AlertsPartsTest {
 
     /**
      * Owner, 27 November 2026 (a screen recording): a summary of Co-op price drops opened Price changes, which only
-     * shows your own lists. Now each list gets its own notification, and a summary opens that list.
+     * shows your own lists. Now each list gets its own notification. Owner, 30 November 2026: a summary opens the
+     * Notifications page with all of them (it opened that list before).
      */
-    @Test fun priceSummariesComeOnePerListAndOpenThatList() = runBlocking {
+    @Test fun priceSummariesComeOnePerListAndOpenTheNotificationsPage() = runBlocking {
         Alerts.collectPrices(c) {
             Alerts.notifyDrop(c, 51, "Polo", 90.0, 60.0, "EUR", "Price drop on Mum", 501, "s:COOP1")
             Alerts.notifyDrop(c, 52, "Sweat", 120.0, 80.0, "EUR", "Price drop on Mum", 502, "s:COOP1")
@@ -85,10 +86,11 @@ class AlertsPartsTest {
         }
         val coop = summaryId(true, "s:COOP1")
         assertEquals("2 wishes got cheaper", shown(coop).extras.getCharSequence(Notification.EXTRA_TITLE).toString())
-        assertEquals("the Co-op list opens", "s:COOP1", tap(coop).getStringExtra(MainActivity.OPEN_NOTE))
+        assertTrue("the Notifications page opens", tap(coop).getBooleanExtra(MainActivity.OPEN_NOTES, false))
+        assertTrue("not the list", !tap(coop).hasExtra(MainActivity.OPEN_NOTE))
         assertTrue("not Price changes", !tap(coop).getBooleanExtra(MainActivity.OPEN_PRICES, false))
         val own = summaryId(true, "m:L2")
-        assertEquals("your own list opens too", "m:L2", tap(own).getStringExtra(MainActivity.OPEN_NOTE))
+        assertTrue("the Notifications page opens for your own list too", tap(own).getBooleanExtra(MainActivity.OPEN_NOTES, false))
         assertTrue("not Price changes", !tap(own).getBooleanExtra(MainActivity.OPEN_PRICES, false))
         assertTrue("one per list", coop != own)
         assertEquals("one drop on a list is its own notification: the price page", 503L, tap(53).getLongExtra(MainActivity.HISTORY_ID, 0))

@@ -115,6 +115,9 @@ fun ShopBrowser(shop: Shop, onClose: () -> Unit, onFound: (String, Meta?) -> Uni
                         st.pageTitle, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(start = 10.dp).weight(1f)
                     )
+                    // "Open in Chrome" for every shop opened from its tile too (owner, 30 November 2026: a shop that refuses
+                    // the app's browser, like bol.com, was a dead end there). In a search it sits at the end of the row.
+                    if (search == null) IconButton(onClick = { st.openOutside() }) { Icon(AppIcons.OpenOutside, tr("Open in Chrome")) }
                     // "+ Add shop" while the site isn't one of yours; "✓ In My shops" right after adding it.
                     if (!known || st.justAdded == st.host) {
                         val added = st.justAdded == st.host
@@ -260,6 +263,7 @@ private fun SearchShopRow(st: ShopBrowserState) {
                 )
             }
         }
-        TextButton(onClick = { st.openOutside() }) { Text(tr("Open in Chrome"), maxLines = 1) }
+        // Only the icon (owner, 30 November 2026: the words were "very big in that row"); its name is read out.
+        IconButton(onClick = { st.openOutside() }) { Icon(AppIcons.OpenOutside, tr("Open in Chrome")) }
     }
 }

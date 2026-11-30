@@ -233,7 +233,8 @@ class ShareEntryTest {
         val d = deepOf(many) as Deep.Shots
         org.junit.Assert.assertEquals(10, d.pictures.size)
         org.junit.Assert.assertTrue(d.more)
-        org.junit.Assert.assertNull("no link with several pictures", d.link)
+        // Owner, 30 November 2026: the link comes along with several pictures too (it goes on the first wish).
+        org.junit.Assert.assertEquals("the link comes along", "https://www.example.com/p/x", d.link)
         org.junit.Assert.assertNull("no picture: not a screenshot", deepOf(Intent(Intent.ACTION_SEND).setType("image/png")))
     }
 }

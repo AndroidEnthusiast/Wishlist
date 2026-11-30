@@ -216,9 +216,11 @@ jobs:
           json.dump(out, open("web/app.json", "w"))
           print(out)
           PY
+      # v4 (owner, 30 November 2026: fix the "no artifacts named github-pages" step for good): GitHub's current
+      # version on its newer artifact store; it leaves out hidden files (web/ has none). The second try below stays.
       - name: Package the web page
         if: steps.web.outputs.found == 'yes'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: web
       - name: Publish the web page

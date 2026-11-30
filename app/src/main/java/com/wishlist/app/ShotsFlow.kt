@@ -83,7 +83,7 @@ internal fun ShotsFlow(d: Deep.Shots, onDone: (String?, String?) -> Unit) {
         }
         ShotStep.FORM -> key(s.index) {
             WishDialog(
-                null, if (s.several) "" else s.link.orEmpty(), chooseList = true, startTarget = s.target,
+                null, s.formLink, chooseList = true, startTarget = s.target,
                 initialImage = s.cut.orEmpty(),
                 step = if (s.several) (s.index + 1) to s.queue.size else null,
                 onSkip = if (s.several) ({ s.skip() }) else null,

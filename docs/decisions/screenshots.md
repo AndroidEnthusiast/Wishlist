@@ -44,4 +44,6 @@ it becomes a proper wish (cropped, named) without retyping or saving it to the g
   was saved.
 
 ## A link shared with several pictures (owner, 30 November 2026)
-- The link fills in the wish (shop, title, price) and the shared pictures stay as its photos.
+- First noted as "the link fills in the wish and the pictures stay as its photos"; asked again while building
+  (a wish has one photo): **each picture still becomes its own wish, the link goes on the first one** (the first
+  wish saved; a skipped one passes it on). Checks: `ShotsModelTest`, `EntryTest`.

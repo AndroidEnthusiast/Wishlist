@@ -50,6 +50,13 @@ internal class ShotsState(private val ctx: Context, val pictures: List<String>, 
     // "Stop adding? 2 added, 3 left." is open.
     var askStop by mutableStateOf(false)
 
+    // A link shared with the pictures goes on the first wish that is saved (owner, 30 November 2026); a skipped
+    // one passes it on to the next.
+    var linkUsed by mutableStateOf(false)
+        private set
+    /** The shop link for the form on screen: the shared link until one wish was saved with it, then none. */
+    val formLink: String get() = if (linkUsed) "" else link.orEmpty()
+
     val current: Shot? get() = queue.getOrNull(index)
     val usable: List<Shot> get() = shots.filter { it.file != null }
     val pickedCount: Int get() = shots.count { it.picked && it.file != null }
@@ -111,6 +118,7 @@ internal class ShotsState(private val ctx: Context, val pictures: List<String>, 
     /** The form was saved: the wish now owns the cut photo; the screenshot's own copy goes. */
     fun saved(name: String, listKey: String, listName: String) {
         added++
+        linkUsed = true
         notice = tr("“%s” added to %s", name, listName)
         if (lists.none { it.first == listKey }) lists = lists + (listKey to listName)
         current?.let { s -> if (s.file != cut) drop(s) }

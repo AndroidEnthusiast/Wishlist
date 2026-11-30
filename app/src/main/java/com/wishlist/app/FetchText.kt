@@ -20,8 +20,9 @@ fun cleanUrl(s: String): String? {
 private fun amazonCanonical(u: String): String {
     val host = Regex("https?://([^/?#]+)").find(u)?.groupValues?.get(1) ?: return u
     if (!host.contains("amazon.")) return u
-    val asin = Regex("/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})").find(u)?.groupValues?.get(1) ?: return u
-    return "https://$host/dp/$asin"
+    // The product code in any case ("…/dp/b0abcdefgh/ref=…" too, 30 November 2026), always written in capitals.
+    val asin = Regex("/(?:dp|gp/product|gp/aw/d)/([A-Za-z0-9]{10})(?=[/?#]|$)").find(u)?.groupValues?.get(1) ?: return u
+    return "https://$host/dp/${asin.uppercase()}"
 }
 
 /** Trims Etsy links to https://host/listing/ID, dropping the long tracking part. */
@@ -49,7 +50,7 @@ internal fun String.toNum(): Double? {
 }
 
 /** True when [text] itself says which currency it is: a symbol or a three-letter code ("€ 12", "12 EUR"). */
-internal fun namesCurrency(text: String): Boolean = Regex("[€£\$₹¥]|\\b(EUR|GBP|USD|CAD|AUD|CHF|SEK|NOK|DKK|PLN|JPY|INR)\\b").containsMatchIn(text)
+internal fun namesCurrency(text: String): Boolean = Regex("[€£\$₹¥]|zł|\\b(EUR|GBP|USD|CAD|AUD|CHF|SEK|NOK|DKK|PLN|JPY|INR)\\b").containsMatchIn(text)
 
 /**
  * The languages a shop is asked for (2.178): the phone's own first, like its browser sends, then English. Before, every
@@ -72,9 +73,15 @@ internal fun currencyOf(text: String, host: String): String = when {
         host.endsWith(".it") || host.endsWith(".es") || host.endsWith(".nl") -> "EUR"
     text.contains("₹") || host.endsWith(".in") -> "INR"
     text.contains("¥") || host.endsWith(".co.jp") -> "JPY"
+    // Złoty and kronor (30 November 2026): "20 zł", or a Polish, Swedish, Norwegian or Danish shop ("1.299,00 kr").
+    text.contains("zł") -> "PLN"
     host.endsWith(".ca") -> "CAD"
     host.endsWith(".com.au") -> "AUD"
     host.endsWith(".com.mx") -> "MXN"
+    host.endsWith(".pl") -> "PLN"
+    host.endsWith(".se") -> "SEK"
+    host.endsWith(".no") -> "NOK"
+    host.endsWith(".dk") -> "DKK"
     text.contains("$") -> "USD"
     // Nothing on the page says (owner, 2.120): the currency of the phone's country, else the euro. Before, this was $.
     else -> localCurrency()

@@ -54,14 +54,14 @@ price '€ 39,99'  -> (39.99, EUR)
 price 'EUR 39.99'  -> (39.99, EUR)
 price '£12.50'  -> (12.5, GBP)
 price '$5'  -> (5.0, USD)
-price '1.299,00 kr' shop.se -> (1299.0, USD)
+price '1.299,00 kr' shop.se -> (1299.0, SEK)
 price '12' bol.com -> (12.0, USD)
 price 'free'  -> null
 price ''  -> null
 price '0'  -> null
 price '99999999'  -> null
 price 'CHF 20'  -> (20.0, CHF)
-price '20 zł' shop.pl -> (20.0, USD)
+price '20 zł' shop.pl -> (20.0, PLN)
 ## notes
 found Found(title=Lego set, url=, image=, price=39.0, currency=EUR, love=false)
 found Found(title=Book, url=https://shop.example/book, image=, price=null, currency=USD, love=false)

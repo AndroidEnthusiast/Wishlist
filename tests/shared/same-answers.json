@@ -1,5 +1,5 @@
 {
- "_about": "One list of questions, answered by both the app (app/src/test/.../SameAnswersTest.kt, plain JUnit) and the web pages (tests/shared/test.js). The app and web/ must give the same answer to each: add a case here when a rule changes in Fetch.kt/parse.js or Occasion.kt/occasion.js. \"pages\" are whole product pages (2.178): the same page must give the same price, currency and 'did the page name the currency itself' (sure) in both readers; a shop that reads badly gets its page added here (ROADMAP S0.3).",
+ "_about": "One list of questions, answered by both the app (app/src/test/.../SameAnswersTest.kt, plain JUnit) and the web pages (tests/shared/test.js). The app and web/ must give the same answer to each: add a case here when a rule changes in Fetch.kt/parse.js or Occasion.kt/occasion.js. \"cleanUrl\" (30 November 2026) is the link a pasted or shared text becomes. \"pages\" are whole product pages (2.178): the same page must give the same price, currency and 'did the page name the currency itself' (sure) in both readers; a shop that reads badly gets its page added here (ROADMAP S0.3).",
  "toNum": [
   [
    "725.000",
@@ -124,6 +124,54 @@
    "19.99",
    "shop.com.mx",
    "MXN"
+  ],
+  [
+   "1.299,00 kr",
+   "shop.se",
+   "SEK"
+  ],
+  [
+   "499 kr",
+   "shop.no",
+   "NOK"
+  ],
+  [
+   "249,95 kr.",
+   "shop.dk",
+   "DKK"
+  ],
+  [
+   "20 zł",
+   "shop.example",
+   "PLN"
+  ],
+  [
+   "20,00",
+   "sklep.pl",
+   "PLN"
+  ],
+  [
+   "20 zł",
+   "shop.ca",
+   "PLN"
+  ]
+ ],
+ "cleanUrl": [
+  [
+   "https://www.amazon.nl/Some-Name/dp/B0ABCDEFGH/ref=sr_1_1?th=1",
+   "https://www.amazon.nl/dp/B0ABCDEFGH"
+  ],
+  [
+   "https://www.amazon.se/Some-Name/dp/b0abcdefgh/ref=sr_1_1?th=1",
+   "https://www.amazon.se/dp/B0ABCDEFGH"
+  ],
+  [
+   "https://www.amazon.de/-/en/Some-Name/dp/B0ABCDEFGH/ref=x?th=1&psc=1",
+   "https://www.amazon.de/dp/B0ABCDEFGH"
+  ],
+  [
+   "Look: https://www.amazon.co.uk/gp/product/B0ABCDEFGH?tag=x",
+   "https://www.amazon.co.uk/dp/B0ABCDEFGH"
   ]
  ],
  "occasion": [

@@ -31,6 +31,11 @@ class SameAnswersTest {
         for (r in rows("currency")) assertEquals("${r.getString(0)} on ${r.getString(1)}", r.getString(2), currencyOf(r.getString(0), r.getString(1)))
     }
 
+    /** Links (30 November 2026): Amazon's product code in any case, "ref" and "th" parts dropped. */
+    @Test fun links() {
+        for (r in rows("cleanUrl")) assertEquals(r.getString(0), r.getString(1), cleanUrl(r.getString(0)))
+    }
+
     /** Whole product pages (2.178): the same page, the same price, currency and "the page named the currency itself". */
     @Test fun pages() {
         val a = cases.getJSONArray("pages")

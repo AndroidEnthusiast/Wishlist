@@ -137,6 +137,10 @@ class OwnIcons(private val stroke: Float) {
     val moveOut by lazy {
         icon("Move", line("M13,5.5H7A2,2 0 0,0 5,7.5v9a2,2 0 0,0 2,2h9a2,2 0 0,0 2,-2V14"), line("M11,13L19.5,4.5"), line("M14.5,4.5h5v5"))
     }
+    /** "Open in Chrome" (owner, 30 November 2026: the words were too big in the row of shops): a box, an arrow out. */
+    val openOutside by lazy {
+        icon("OpenOutside", line("M12,5.5H7A2,2 0 0,0 5,7.5v9.5a2,2 0 0,0 2,2h9.5a2,2 0 0,0 2,-2V12"), line("M11.5,12.5L19,5"), line("M14.5,5H19v4.5"))
+    }
     val copy by lazy {
         icon("Copy", line("M9.5,8.5h8A1.5,1.5 0 0,1 19,10v8.5A1.5,1.5 0 0,1 17.5,20h-8A1.5,1.5 0 0,1 8,18.5V10A1.5,1.5 0 0,1 9.5,8.5z"),
             line("M16,8.5V6A1.5,1.5 0 0,0 14.5,4.5h-8A1.5,1.5 0 0,0 5,6v8.5A1.5,1.5 0 0,0 6.5,16H8"))
@@ -178,7 +182,7 @@ class OwnIcons(private val stroke: Float) {
     val all: List<ImageVector> get() = listOf(
         add, close, check, back, chevron, palette, dropDown, bin, edit, heart, heartFilled, home, homeFilled, lock, lockOpen, list, bell, more,
         person, personFilled, friends, friendsFilled, refresh, search, gear, share, group, gift, bag, swap, store, storeFilled, chat, chatFilled, eye, eyeOff, gallery,
-        moveOut, copy, camera, flag, block, leave
+        moveOut, openOutside, copy, camera, flag, block, leave
     )
 }
 

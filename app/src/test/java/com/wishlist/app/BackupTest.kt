@@ -79,7 +79,6 @@ class BackupTest {
         Backup.import(c, Uri.fromFile(file))
         // The app restarts after an Import: a new start.
         ListStore.reset(); ListStore.start(c)
-        assertEquals(true, ListStore.matched)
         assertEquals(listOf("Teapot"), ListStore.get(MAIN_LIST)!!.wishes.map { it.title })
         ListStore.reset(); WishlistDb.reset()
     }

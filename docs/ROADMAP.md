@@ -15,7 +15,7 @@ order, one stage at a time**; tick off steps here (`[x]`) in the same commit tha
 
 ## Honest state on 12 November 2026 (version 2.190)
 Stages 0–4 and Stage R are done, except what waits on the owner or on time (R4 real shop pages as they come, R7 the
-two-phone test and R8 account safety: "later", S2.5 removing the old storage code once the partner's phone updated).
+two-phone test and R8 account safety: "later", S2.5 done 2.308: the comparing start removed, the old copy kept as the safety net).
 - **Solid now:** a real database on the phone (Room, migrations checked); small saves and live updates; every screen a
   route; the app’s own checks (179) and the web and database checks (about 1,300) run on every push before anything is
   published; crash reports; weekly backups that are test-restored; limits against abuse; clean-up after 12 months; a

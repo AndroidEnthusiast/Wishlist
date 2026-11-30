@@ -98,5 +98,6 @@ class PushService : FirebaseMessagingService() {
                 }
             }
         }
+        ListStore.finishBackground() // the changes are written before Android may stop the app (30 November 2026)
     }
 }

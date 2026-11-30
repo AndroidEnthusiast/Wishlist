@@ -125,11 +125,11 @@ page 'bol name first' https://www.bol.com/nl/nl/p/lamp/1/ 200
   product=null shown=null
   foreign=0
 page 'kronor' https://shop.se/p/1 200
-  meta=Meta(title=Ljus, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=)
+  meta=Meta(title=Ljus, desc=, image=, price=null, currency=SEK, blocked=false, product=false, currencySure=false, src=)
   product=null shown=null
   foreign=0
 page 'zloty' https://shop.pl/p/1 200
-  meta=Meta(title=Świeca, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=)
+  meta=Meta(title=Świeca, desc=, image=, price=null, currency=PLN, blocked=false, product=false, currencySure=false, src=)
   product=null shown=null
   foreign=0
 page 'empty' https://shop.example/empty 200
@@ -174,18 +174,18 @@ namesCurrency 'EUR 2' -> true
 namesCurrency '3 kr' -> false
 namesCurrency '£' -> true
 namesCurrency 'SEK 4' -> true
-namesCurrency 'zł 5' -> false
+namesCurrency 'zł 5' -> true
 namesCurrency '¥6' -> true
 namesCurrency 'plain 7' -> false
 currencyOf '12' shop.co.uk -> GBP
 currencyOf '12' shop.de -> EUR
-currencyOf '12' shop.se -> USD
-currencyOf '12' shop.pl -> USD
+currencyOf '12' shop.se -> SEK
+currencyOf '12' shop.pl -> PLN
 currencyOf '12' shop.ch -> USD
 currencyOf '12' amazon.com -> USD
 currencyOf '12' amazon.co.jp -> JPY
 currencyOf '$12' shop.ca -> CAD
-currencyOf '12 kr' shop.no -> USD
+currencyOf '12 kr' shop.no -> NOK
 currencyOf '€12' shop.com -> EUR
 currencyOf '12'  -> USD
 currencyOf 'CHF 1' x.de -> EUR

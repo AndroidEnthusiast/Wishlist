@@ -16,8 +16,8 @@
   function amazonCanonical(u) {
     var host = hostOfUrl(u);
     if (!host || host.indexOf("amazon.") < 0) return u;
-    var m = /\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/.exec(u);
-    return m ? "https://" + host + "/dp/" + m[1] : u;
+    var m = /\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Za-z0-9]{10})(?=[\/?#]|$)/.exec(u); // any case (30 Nov 2026), in capitals
+    return m ? "https://" + host + "/dp/" + m[1].toUpperCase() : u;
   }
 
   // Trims Etsy links to https://host/listing/ID, dropping the long tracking part.
@@ -66,7 +66,7 @@
 
   // True when the text itself says which currency it is: a symbol or a three-letter code. Same as Fetch.kt.
   function namesCurrency(text) {
-    return /[€£$₹¥]|\b(EUR|GBP|USD|CAD|AUD|CHF|SEK|NOK|DKK|PLN|JPY|INR)\b/.test(String(text || ""));
+    return /[€£$₹¥]|zł|\b(EUR|GBP|USD|CAD|AUD|CHF|SEK|NOK|DKK|PLN|JPY|INR)\b/.test(String(text || ""));
   }
 
   function currencyOf(text, host) {
@@ -76,9 +76,9 @@
         endsWith(host, ".es") || endsWith(host, ".nl")) return "EUR";
     if (text.indexOf("₹") >= 0 || endsWith(host, ".in")) return "INR";
     if (text.indexOf("¥") >= 0 || endsWith(host, ".co.jp")) return "JPY";
-    if (endsWith(host, ".ca")) return "CAD";
-    if (endsWith(host, ".com.au")) return "AUD";
-    if (endsWith(host, ".com.mx")) return "MXN";
+    if (text.indexOf("zł") >= 0) return "PLN"; // złoty and kronor by the shop's country since 30 November 2026
+    var ends = [[".ca", "CAD"], [".com.au", "AUD"], [".com.mx", "MXN"], [".pl", "PLN"], [".se", "SEK"], [".no", "NOK"], [".dk", "DKK"]];
+    for (var i = 0; i < ends.length; i++) if (endsWith(host, ends[i][0])) return ends[i][1];
     if (text.indexOf("$") >= 0) return "USD";
     // Nothing on the page says (owner, 2.120): the currency of the browser's country, else the euro. Before, this was $.
     return localCurrency();

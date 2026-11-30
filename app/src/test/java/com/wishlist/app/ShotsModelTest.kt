@@ -97,4 +97,15 @@ class ShotsModelTest {
         assertEquals(ShotStep.DONE, bad.step)
         assertTrue(bad.shots.all { it.failed })
     }
+
+    /** Owner, 30 November 2026: a link shared with several pictures goes on the first wish that is saved. */
+    @Test fun aSharedLinkGoesOnTheFirstSavedWishOnly() = runBlocking {
+        val s = ShotsState(ctx, listOf("content://m/1", "content://m/2", "content://m/3"), "https://shop.example/p", false).also { Repo.load(ctx) }
+        s.loadFake(); s.begin()
+        assertEquals("the first wish gets the link", "https://shop.example/p", s.formLink)
+        s.skip()
+        assertEquals("a skipped one passes it on", "https://shop.example/p", s.formLink)
+        s.photoDone("a"); s.saved("A", "mine", "My wishlist")
+        assertEquals("the next ones get no link", "", s.formLink)
+    }
 }

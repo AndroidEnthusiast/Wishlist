@@ -53,13 +53,11 @@ internal fun Alerts.postSummary(c: Context, drop: Boolean, l: List<PriceAlertQue
     val style = NotificationCompat.InboxStyle()
     lines.take(6).forEach { style.addLine(it) }
     if (lines.size > 6) style.setSummaryText(tr("and %d more", lines.size - 6))
-    // All of one list ([collectPrices]): that list opens (owner, 27 November 2026), also one of your own lists.
-    // Without a list (older callers): "Price changes", as since 7 November 2026.
+    // Several changes open the Notifications page with all of them (owner, 30 November 2026; before: that list,
+    // 27 November 2026). Still one notification per list ([collectPrices]), so the list's name shows on top.
     val key = l[0].listKey
     val id = summaryId(drop, key)
-    val open = if (key.startsWith("m:") || key.startsWith("s:"))
-        Intent(c, MainActivity::class.java).note("price", key).putExtra(MainActivity.OPEN_NOTE, key)
-    else Intent(c, MainActivity::class.java).note("price").also { if (l.any { it.wishId != 0L }) it.putExtra(MainActivity.OPEN_PRICES, true) }
+    val open = NotifyPace.notesIntent(c).note("price", key)
     val pi = PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     val n = NotificationCompat.Builder(c, CHANNEL)
         .setSmallIcon(R.drawable.ic_stat)

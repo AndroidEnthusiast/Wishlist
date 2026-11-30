@@ -10,6 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import androidx.compose.ui.graphics.toArgb
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config as Robo
@@ -173,5 +174,21 @@ class LookTest {
     // sheet took surfaceVariant's grey text). A plain sheet's text is the full text colour in every style and mode.
     @Test fun aPlainSheetsTextIsNotGrey() = every { st, m, look ->
         assertEquals("$st $m", look.scheme.onSurface, sheetContent(look, look.scheme.surface))
+    }
+
+    // Owner, 30 November 2026 (found 13 November): in Gen Z chaos's light mode, coloured text (unread chats, "Replying
+    // to") with a bright accent read at only 2.8–3.8 : 1. It is now a darker shade of the accent (not ink): 4.5 : 1 on
+    // the page and the cards, the same hue, and unchanged in dark mode and in Quiet.
+    @Test fun chaosColouredTextIsADarkerShadeThatReads() {
+        for (a in ACCENTS.map { it.key } + listOf("#FF8A00", "#C6FF00", "#FF2BD6", "#00E5FF")) {
+            val look = lookFor("chaos", a, "light")
+            val t = look.textAccent
+            for (bg in listOf(look.page, look.card)) assertTrue("$a: ${"%.2f".format(contrast(t, bg))} : 1", contrast(t, bg) >= 4.5)
+            val hsv = FloatArray(3); val want = FloatArray(3)
+            android.graphics.Color.colorToHSV(t.toArgb(), hsv); android.graphics.Color.colorToHSV(look.accent.toArgb(), want)
+            assertTrue("$a keeps its hue", Math.abs(hsv[0] - want[0]) < 6f || want[1] < 0.1f)
+            assertEquals("$a: dark mode unchanged", lookFor("chaos", a, "dark").accent, lookFor("chaos", a, "dark").textAccent)
+            assertEquals("$a: Quiet unchanged", lookFor("quiet", a, "light").accent, lookFor("quiet", a, "light").textAccent)
+        }
     }
 }

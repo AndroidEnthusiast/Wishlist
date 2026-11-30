@@ -34,6 +34,9 @@ class PriceWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
             Sync.pushNow()
         } catch (e: Exception) {
         }
+        // Wait until the new prices and Notifications-page lines are in the database: with the app closed, Android may
+        // stop it right after this (owner, 30 November 2026: price changes were missing from the Notifications page).
+        ListStore.finishBackground()
         return Result.success()
     }
 }

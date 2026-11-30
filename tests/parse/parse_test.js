@@ -29,6 +29,10 @@ check("1,234", P.toNum("1,234") === 1234);
 const etsy = "https://www.etsy.com/listing/4449560594/laugh-a-little-louder-planter-pot?ls=r&ref=rlp-listing-grid-2&external=1&logging_key=d16c614478df6b64aea28b2839de6621%3ALT0325754c171cdb6034a126bb0d75f239c924f6e5";
 check("etsy trimmed", P.cleanUrl(etsy) === "https://www.etsy.com/listing/4449560594");
 check("amazon trimmed", P.cleanUrl("https://www.amazon.com/Some-Item/dp/B0ABCDEFGH/ref=sr_1_3?crid=1") === "https://www.amazon.com/dp/B0ABCDEFGH");
+// 30 November 2026: a lowercase product code is trimmed too; kronor and złoty get their own currency.
+check("amazon lowercase code trimmed", P.cleanUrl("https://www.amazon.se/Some-Name/dp/b0abcdefgh/ref=sr_1_1?th=1") === "https://www.amazon.se/dp/B0ABCDEFGH");
+check("kronor on a Swedish shop", P.currencyOf("1.299,00 kr", "www.shop.se") === "SEK");
+check("złoty named on the page", P.currencyOf("20 zł", "shop.example") === "PLN");
 check("plain untouched", P.cleanUrl("https://shop.example/item?id=3") === "https://shop.example/item?id=3");
 check("link inside text", P.cleanUrl("Look at this https://shop.example/a?b=1 please") === "https://shop.example/a?b=1");
 check("bare host", P.cleanUrl("store.com/item") === "https://store.com/item");

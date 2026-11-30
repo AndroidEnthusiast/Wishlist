@@ -13,7 +13,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  *
  * Since 2.171 (S2.5, owner's OK) the database is the only source:
  *  - At start ([start]) everything is read from the database. The first start of 2.171 (or of any version for a phone
- *    coming from an old one) still moves the settings store in and checks it, then marks the database "frozen-store":
+ *    coming from an old one, an Import, "Get my lists back") moves the settings store in and marks the database
+ *    "frozen-store" (the start that also compared the two was removed with S2.5's last part, 30 November 2026):
  *    from then on the settings store (SharedPreferences) is no longer written for these, and its last values stay on
  *    the phone untouched.
  *  - Every change goes from the app's memory ([source], Repo.memory) to the database, only what changed (DbDiff), on
@@ -33,9 +34,6 @@ object ListStore {
      * Import. ROADMAP R1 replaces this silent fallback with a clear screen and a way to get the online copy back.
      */
     var stale by androidx.compose.runtime.mutableStateOf(false)
-        private set
-    /** Whether the database matched the settings store at this start (null: not read). For the checks. */
-    @Volatile var matched: Boolean? = null
         private set
     private val lists = HashMap<String, MineData>()
     /** What the database held at this start (checked), for the parts that are read once: bin, history, friends, notes. */
@@ -74,36 +72,25 @@ object ListStore {
             // The database is read on its own thread (Room refuses the screen's thread); the start waits for it, as it
             // waited for the settings store before. It is small: one row per wish.
             val db = WishlistDb.get(c)
-            val (fromDb, frozen, old) = io.submit<Triple<Snapshot, Boolean, Boolean>> {
+            val (fromDb, old) = io.submit<Pair<Snapshot, Boolean>> {
                 val dao = db.dao()
                 if (dao.meta("lists_live") != "1") {
                     // An empty database on a phone where it was the only source: the file was lost or damaged
                     // (Android then starts a new one). The settings store's old copy is all there is; it is used,
                     // and marked, so it is never sent online over the newer lists there (2.178).
                     val lost = p.getBoolean(DB_ONLY, false)
+                    // Also an Import (the file's data was put in the settings store) and "Get my lists back".
                     DbMove.copy(db, fromStore, version(c))
                     dao.putMeta(MetaRow("lists_live", "1"))
                     if (lost) dao.putMeta(MetaRow(OLD_COPY, "1"))
                 }
-                Triple(read(dao), dao.meta("store_frozen") == "1", dao.meta(OLD_COPY) == "1")
+                // S2.5's last part (owner, 30 November 2026, both phones moved long ago): the start that compared the
+                // database with the settings store (2.167–2.171) is gone; the database is the only source.
+                if (dao.meta("store_frozen") != "1") dao.putMeta(MetaRow("store_frozen", "1"))
+                read(dao) to (dao.meta(OLD_COPY) == "1")
             }.get()
-            if (frozen) {
-                // The database is the only source (S2.5): the settings store holds an old copy, never compared.
-                data = fromDb
-                inDb = fromDb
-            } else {
-                // The last start that compares: the settings store is still up to date. When they differ, the settings
-                // store wins and is copied over (now, before freezing).
-                val expected = same(fromStore)
-                matched = fromDb == expected
-                if (fromDb != expected) {
-                    Crash.report(IllegalStateException("The database differed from the settings store (" + diff(fromDb, expected) + "); copied again"))
-                    io.submit { DbMove.copy(db, expected, version(c)) }.get()
-                }
-                data = expected
-                inDb = expected
-                io.submit { db.dao().putMeta(MetaRow("store_frozen", "1")) }.get()
-            }
+            data = fromDb
+            inDb = fromDb
             data!!.lists.forEach { lists[it.id] = it }
             live = true
             stale = old
@@ -152,12 +139,6 @@ object ListStore {
         s.friends.distinctBy { it.code },
         s.notes
     )
-
-    /** Which parts differ (names only, never their contents: the crash report must not hold your wishes). */
-    private fun diff(a: Snapshot, b: Snapshot) = listOfNotNull(
-        "lists".takeIf { a.lists != b.lists }, "bin".takeIf { a.bin != b.bin }, "categories".takeIf { a.categories != b.categories },
-        "history".takeIf { a.history != b.history }, "friends".takeIf { a.friends != b.friends }, "notes".takeIf { a.notes != b.notes }
-    ).joinToString()
 
     private fun version(c: Context) = try { c.packageManager.getPackageInfo(c.packageName, 0).versionName.orEmpty() } catch (e: Exception) { "" }
 
@@ -299,6 +280,15 @@ object ListStore {
         io.submit {}.get()
     }
 
+    /**
+     * The end of a background job (price check, the half-hourly check, a push): waits until its changes are written.
+     * Before, they were only saved "soon", and with the app closed Android could stop it first (owner, 30 November
+     * 2026: price changes missing from the Notifications page). Never throws.
+     */
+    fun finishBackground() {
+        try { flush() } catch (e: Throwable) { Crash.report(e) }
+    }
+
     /** Your lists' ids in their order, as the database had them at this start, or null. */
     @Synchronized fun ids(): List<String>? = if (live) data?.lists?.map { it.id } else null
 
@@ -310,6 +300,6 @@ object ListStore {
     @Synchronized
     internal fun reset() {
         source = null; building.set(false); latest = null
-        started = false; live = false; stale = false; matched = null; lists.clear(); data = null; inDb = null; written = DbDiff.Written(0, 0); app = null
+        started = false; live = false; stale = false; lists.clear(); data = null; inDb = null; written = DbDiff.Written(0, 0); app = null
     }
 }

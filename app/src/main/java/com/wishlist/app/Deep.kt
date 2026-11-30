@@ -154,7 +154,7 @@ internal fun deepOf(i: Intent): Deep? {
 
 /**
  * Pictures shared into the app (Screenshot to wish): one picture (with a shop link if the app sent one along, e.g.
- * Instagram or a shop app), or several at once (the first [Deep.Shots.MAX]; a link is not used then, owner). Null when
+ * Instagram or a shop app), or several at once (the first [Deep.Shots.MAX]; a link then goes on the first wish, owner, 30 November 2026). Null when
  * the Intent carries no picture. Taken off the Intent, like everything else here.
  */
 @Suppress("DEPRECATION")
@@ -167,7 +167,8 @@ private fun shotsOf(i: Intent): Deep.Shots? {
         else -> return null
     }.filter { it.isNotBlank() }.distinct()
     if (all.isEmpty()) return null
-    val link = if (all.size == 1) i.getStringExtra(Intent.EXTRA_TEXT)?.let { t -> Regex("https?://\\S+").find(t)?.value }?.let { cleanUrl(it) } else null
+    // With several pictures too (owner, 30 November 2026): it goes on the first wish (ShotsState.formLink).
+    val link = i.getStringExtra(Intent.EXTRA_TEXT)?.let { t -> Regex("https?://\\S+").find(t)?.value }?.let { cleanUrl(it) }
     i.action = null
     return Deep.Shots(all.take(Deep.Shots.MAX), link, more = all.size > Deep.Shots.MAX)
 }

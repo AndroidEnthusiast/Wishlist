@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
@@ -186,8 +187,29 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.chaosBackdrop(look:
     }
 }
 
-/** The accent as a colour for text, icons and focus rings (your accent in both styles). */
-val Look.textAccent: Color get() = accent
+/**
+ * The accent as a colour for text, icons and focus rings (your accent in both styles). In Gen Z chaos's light mode a
+ * bright accent (Orange, Green, Pink) read at only 2.8–3.8 : 1, so there it is a darker shade of the same colour until
+ * it reads at 4.5 : 1 on the page, the cards and their fills (owner, 30 November 2026: "darker shade", not ink).
+ */
+val Look.textAccent: Color get() = if (design == "chaos" && !dark) readableShade(accent, listOf(page, card, raised) + fills) else accent
+
+/** WCAG contrast of two colours (1 to 21). */
+internal fun textContrast(a: Color, b: Color): Float {
+    val x = a.luminance() + 0.05f; val y = b.luminance() + 0.05f
+    return if (x > y) x / y else y / x
+}
+
+/** [c], darkened step by step (same hue) until it reads at 4.5 : 1 on every one of [on]. */
+internal fun readableShade(c: Color, on: List<Color>): Color {
+    var k = 1f
+    var out = c
+    while (k > 0.05f && on.any { textContrast(out, it) < 4.5f }) {
+        k -= 0.04f
+        out = Color(c.red * k, c.green * k, c.blue * k, c.alpha)
+    }
+    return out
+}
 
 /** Quiet's warm neutrals (2.210, docs/styles/identity.md), in one place for the parts that draw them directly. */
 object QuietColours {

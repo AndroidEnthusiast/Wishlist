@@ -319,3 +319,7 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   own page and the "logical experience" review (Friends, chat and groups; Lists and wishes; Settings and profile)
   after that. GitHub's "Publish the web page" step gets fixed even though it hasn't failed since 23 November.
 - R7 (two-phone test), R8 (account safety) and S2.5's wait (both phones on a new version) are done (owner).
+- **S2.5's last part (owner, 30 November 2026, asked while building):** only the start that compared the database
+  with the settings store (2.167–2.171) is removed; the settings store's old copy stays as the safety net when the
+  database can't be read ("Get my lists back", Import still move it in). Removing all of it would lose private wishes
+  after a damaged database (Claude pushed back). Check: `ListStoreTest.aDatabaseInUseIsTheOnlySource`.
