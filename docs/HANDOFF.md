@@ -5,11 +5,11 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **30 November 2026, read first.** The owner went through `docs/TODO.md`: build its "Build in this session" list
-  (price reading kr/zł + Amazon ref; price summaries open the Notifications page + price notes lost while the app was
-  closed; "Open in Chrome" for every shop, icon only in the shop row; link + pictures in Screenshot to wish; darker
-  accent text in Gen Z chaos; the Pages step; S2.5 old storage code), then the five features in
-  `docs/decisions/five-features.md`, in its order, one version each. Tell the owner the Crashlytics steps if asked.
+- **30 November 2026 (evening), read first.** Built: 2.308 (the to-do fixes), 2.309 (Historic low), 2.310 (a Co-op
+  wish opens from a notification also the first time). Next: the other four of `docs/decisions/five-features.md` in
+  order, one version each: **Sold out / back in stock** (new wish field, Rule 1 everywhere incl. `web/edit.js`; Fetch +
+  parse.js together, Rule 2; two readings), Price drop for givers, Reservations run out (server script), Shopping list.
+  Ask how 2.308–2.310 feel (TODO "Try 2.308"). The owner asked "Build everything": go on without asking again.
 - **Web pages on hold (owner, 30 November 2026, `roadmap.md` last section):** app only; touch `web/` only to stop a
   break or data loss; add each skipped web part to `docs/TODO.md` "Web pages to catch up". Pages is back on (checked 30 Nov).
 - **2.307:** ask whether the top of the screens in Gen Z chaos looks clean now (the status bar strip; not seen here).
@@ -166,6 +166,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 30 November 2026 (evening): 2.308–2.310 built
+To-do fixes (kr/zł, Amazon codes, price notes lost while closed: background jobs now wait for their saves, summaries
+open Notifications, Open in Chrome icon, link with several pictures, chaos text, S2.5 comparing start, pages v4),
+Historic low (2.309), Co-op wish focus on first tap (2.310, from the owner's recording). A new check was flaky on
+GitHub (leftover database); fixed. Not checkable here: the real phone, real notifications, real shop pages.
+
 ### 30 November 2026: the to-do list gone through, five features planned (notes only)
 Owner ticked off 2.277–2.282, the server script, web pages, R7, R8 and S2.5; chose fixes for this session (TODO
 "Build in this session") and moved styles and post-rebuild jobs to Later. Interview: Historic low, Sold out (own +
@@ -175,8 +181,3 @@ Co-op), Price drop for givers, Reservations run out, Shopping list (`five-featur
 The owner made the repository private (fear of idea theft); told what breaks (Pages, APK download, minutes) and it
 is public again. Web pages on hold: app only, web touched only to stop breakage, skipped parts listed in `TODO.md`.
 Pages back on, build and publish passed. No app or web change, no build.
-
-### 27 November 2026: the levels page and the Iconic prize (2.300)
-Badge tap opens the levels page; "You're Iconic" once with three prizes (ring, glowing reactions, holo share card),
-App settings › Iconic with personal previews. Server: `supabase-together.sql` v2 (owner runs it). Web: glow on every
-page, holo edge on the friends' page. Not checkable here: the real phone, two real phones seeing each other's ring.

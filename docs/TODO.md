@@ -7,6 +7,8 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.309 and 2.310:** a wish whose price is the lowest since you added it (after 2 weeks) shows a green
+  "Historic low"; a price notification of a Co-op list that isn't open yet opens on its wish and lets it glow.
 - **Try 2.308 on the phone:** a shop opened from its tile has the "Open in Chrome" icon top right (try bol.com); in a
   search the row ends with that icon; a link shared with several pictures fills in the first wish; price changes found
   while the app was closed show on the Notifications page; a summary of several opens that page.
