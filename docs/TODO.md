@@ -69,8 +69,6 @@ Details of each item are in the doc named after it.
   similar things behave differently. Ask the owner which area next.
 
 ## Waiting on the owner (things only the owner can do)
-- **Switch the web pages back on** (30 November 2026, after the repository was private for a while): Settings >
-  Pages > Source: GitHub Actions, then Actions > "Build APK and publish page" > Run workflow. Then check an invite link.
 - **Crashlytics:** check that version 2.194 shows up (it said "Latest release 2.182" on 12 November); if not, crash
   reports may have stopped after 2.191. Close the two old 2.154 issues.
 - **R7, the two-phone test** (syncing, restoring with the recovery key, notifications, block and report).

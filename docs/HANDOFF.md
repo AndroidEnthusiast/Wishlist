@@ -6,7 +6,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Next session
 - **Web pages on hold (owner, 30 November 2026, `roadmap.md` last section):** app only; touch `web/` only to stop a
-  break or data loss; add each skipped web part to `docs/TODO.md` "Web pages to catch up". Ask whether Pages is back on.
+  break or data loss; add each skipped web part to `docs/TODO.md` "Web pages to catch up". Pages is back on (checked 30 Nov).
 - **2.307:** ask whether the top of the screens in Gen Z chaos looks clean now (the status bar strip; not seen here).
 - **2.305–2.306:** ask whether the levels page now fits and feels roomy enough on the owner's phone.
 - **2.304:** ask whether holding a wish now feels right (ticked at once; moving drags). `wish-cards.md`, last section.
@@ -166,7 +166,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 ### 29–30 November 2026: repository public again, web pages on hold (notes only)
 The owner made the repository private (fear of idea theft); told what breaks (Pages, APK download, minutes) and it
 is public again. Web pages on hold: app only, web touched only to stop breakage, skipped parts listed in `TODO.md`.
-Pages still needs switching back on (owner). No app or web change, no build.
+Pages back on, build and publish passed. No app or web change, no build.
 
 ### 27 November 2026: the levels page and the Iconic prize (2.300)
 Badge tap opens the levels page; "You're Iconic" once with three prizes (ring, glowing reactions, holo share card),
