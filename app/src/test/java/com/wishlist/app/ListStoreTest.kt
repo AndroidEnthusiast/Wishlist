@@ -174,6 +174,7 @@ class ListStoreTest {
      * it before that. The end of every background job now waits until they are written.
      */
     @Test fun aBackgroundJobWaitsUntilItsChangesAreWritten() {
+        ListStore.flush(); ListStore.reset(); WishlistDb.reset(); c.deleteDatabase("wishlist.db")
         prefs.edit().clear().putString("wishes", arr(w(1, "Teapot"))).putString("cats", "Home").commit()
         start()
         val note = PriceNote(1L, "m:" + MAIN_LIST, "Teapot", "", -20.0, 1_000L, false)
