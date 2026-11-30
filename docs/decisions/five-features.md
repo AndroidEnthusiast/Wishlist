@@ -1,0 +1,57 @@
+# Decisions: the five features planned on 30 November 2026
+
+Planned with the owner on 30 November 2026 (interview), from the ideas of 26 November 2026 (`ideas.md`, last
+section) and Sold out / back in stock (`ideas.md`, "Solo use"). Owner: "All of them should be built". Build order
+(Claude's recommendation, owner didn't pick one): Historic low, Sold out / back in stock, Price drop for givers,
+Reservations run out, Shopping list by shop. Each its own version, each with checks. Newest at the bottom.
+
+## 1. Historic low
+- For you, on your own lists (Co-op lists have no price history, Rule 4).
+- **A "Historic low" label on the wish card**, and a price drop alert that reaches a new low says so
+  ("Historic low: €X").
+- **Only counts after 14 days of watching and at least one higher price before**, so a new wish never gets it.
+
+## 2. Sold out / back in stock
+- A grey **"Sold out"** label on the picture; a **"Back in stock"** notification. **No** notification when a wish
+  sells out (owner).
+- **Own lists and Co-op lists** (owner): a new wish field (Rule 1: `Wish`, `wishToJson`, `wishFromJson`,
+  `Shared.changedFields`, `Shared.applyFields`, `web/edit.js` `normWish`/`wishJson`/`FIELDS`).
+- **Friends see "Sold out" on your lists in the app** (owner); the web pages later (TODO "Web pages to catch up").
+- **Only when the whole product is sold out:** read from the shop's own product data, never from words on the page;
+  unsure = not marked; two readings like prices (`PriceWatch.judge` / `SharedPrices`). Not per size or colour.
+  `Fetch*.kt` and `web/parse.js` together (Rule 2), with cases in `tests/parse`.
+
+## 3. Price drop for givers
+- **A setting in App settings > Notifications, off by default** ("Price drops on gifts I reserved"), and **a second
+  switch for rises** (owner: "drops and rises, but make it a setting"), also off.
+- **The price comes from the friend's list** (owner, after Claude corrected itself: the wisher's phone checks prices
+  in the background every few hours, so the list is usually up to date): the giver's phone watches the list price of
+  the gifts it reserved; everyone sees the same price. No shop checks on the giver's phone.
+- **Which gifts:** reserved on a Friend's list (app or link), on your gift exchange name's list, on lists in a
+  wishlist group. **Co-op lists keep their own alerts** (unchanged, so no drop is told twice).
+- **A tap opens the gift on the friend's list**; it is also on the Notifications page.
+- **Stops when it's no longer reserved by you** (unreserved, received/owned, in the bin); its notes go too.
+
+## 4. Reservations run out
+- **Asked on its own 30 days after reserving** "Still buying …?" (on top of today's "someone else asks", which keeps
+  its 2 days). **7 days to answer, a reminder on day 5**; no answer = the gift is free.
+- **Buttons: Still buying / I bought it / Unreserve** ("Unreserve" as the existing Unreserve; owner). "I bought it"
+  stops the questions for that gift for good. "Still buying" asks again after another 30 days.
+- **Friends' lists, Co-op lists and wishlist groups**; **not** gift exchanges.
+- **Reservations from before the update count from the update**, not from when they were made.
+- **Phones on an old app version are never asked automatically** (nothing freed without a real chance to answer).
+- Needs a server script (pg_cron timer, like `supabase-together.sql`): the owner runs it.
+- The wish's owner never sees any of it (surprise).
+
+## 5. Shopping list by shop
+- What it is (owner didn't remember it, then: "Yes, plan it"): your own open wishes grouped by shop, to order several
+  from one shop in one go. Kept from 26 November: a "Shopping list" row on Home for all your lists plus a "By shop"
+  view inside a list; one card per shop with ticks and a total; "Order at …" opens the ticked products one by one
+  ("Next (2 of 3)"); **an App settings switch, off by default**.
+- **Which wishes:** every open wish of all your lists (not got, not in the bin), private ones too; wishes without a
+  shop in an "Other" card.
+- **"Mark as ordered" = "Got it"** (no new data). On My wishlist first a warning ("A friend may be buying this for
+  you."); the owner's "got it" overrules a reservation, the owner never learns it was reserved, and the giver gets the
+  existing "is already owned. Tap to pick another gift." (`Alerts.notifyGiftLost`).
+- **Totals: one per currency** ("€45.00 + £12.00"), never converted.
+- **Offline or a shop that won't open:** the app's own message with Try again / "Open in Chrome", as Search the shops.

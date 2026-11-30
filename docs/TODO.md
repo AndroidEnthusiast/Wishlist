@@ -25,10 +25,9 @@ Details of each item are in the doc named after it.
      upload-pages-artifact).
   7. *S2.5:* both phones run a new version (owner, 30 November 2026), so the old storage code can be removed
      (`docs/ROADMAP.md`).
-- **Plan the four ideas chosen on 26 November 2026** (`docs/decisions/ideas.md`, last section): price drop for
-  givers (a setting, any reserved gift), reservations run out (server script), Shopping list by shop (own wishes,
-  App settings switch off by default), Historic low. Interview on details and risks first; plan Sold out / back in stock
-  (chosen 16 November 2026, `docs/decisions/ideas.md` "Solo use") together with them (owner, 30 November 2026).
+- **Build the five features planned on 30 November 2026** (`docs/decisions/five-features.md`), each its own version,
+  in this order: Historic low; Sold out / back in stock; Price drop for givers; Reservations run out (server script
+  for the owner); Shopping list by shop. Sold out on friends' web pages: add a line under "Web pages to catch up".
 - **Import, step 2 (owner, 18 November 2026; `docs/decisions/import.md`):** the owner makes a small PUBLIC test list on
   GoWish, Giftful, Amazon, bol.com, Etsy and Pinterest (3–4 wishes: one with a price, one without a photo, one marked
   favourite) and sends the links. Then: put them in `tests/import/lists.json`, look at each real page through the
