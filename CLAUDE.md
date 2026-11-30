@@ -28,7 +28,7 @@ The rules for every session; details are in other docs, read only the part you n
 - **Keep three things in mind when they're relevant, without auditing the whole app each session** (owner, 4 November 2026; it would waste effort):
   1. *No dead ends or loops*: for the feature you touch, check what a person sees when they are offline, on an old app version, on a new phone, in the browser instead of the app, after a link was renewed, or after the other person left or deleted something. Every error says what happened and what to do next; every screen has a way out.
   2. *Safety*: wish data, names, notes and chat come from other people, so never put them into the page as HTML (build elements and use `textContent`), let links through only as `http(s)` (`safeUrl`), and every new Supabase table gets row level security with no open policies and is only reached through `security definer` functions that check the key or token. Never trust what a browser sends. Mention a risk when you see one, even outside the task.
-  3. *Upkeep*: every feature exists in the app, on the web pages and in the database. Prefer the option that adds the fewest new moving parts, and name the extra work when an idea would add a lot.
+  3. *Upkeep*: every feature exists in the app, on the web pages (on hold: TODO.md) and in the database. Prefer the option that adds the fewest new moving parts, and name the extra work when an idea would add a lot.
 
 ## Pushing, the changelog and the download link
 - **Push only to `main`, always** (owner's standing instruction): at the start run `git fetch origin main && git

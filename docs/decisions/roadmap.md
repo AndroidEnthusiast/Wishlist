@@ -302,3 +302,11 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   theft. Private would take down the GitHub Pages site (free plan), stop the APK download for friends and the app's
   Update button, and use Actions minutes. Offered: split into a private code repository plus a public one for the
   pages and the APK, or GitHub Pro; the owner chose public again (the `LICENSE` stays "all rights reserved").
+- **Web pages on hold** (owner, 30 November 2026: only the owner and their partner use the app for now; web pages
+  are wanted, but later). The site stays online as it is (Pages switched back on after the private spell), because
+  the app's links, the "new version is ready" check and the privacy page live there. New features go into the app
+  only; the web pages are touched only when an app change would otherwise break them or lose data (for example a new
+  wish field the browser editor would drop: keep Rule 1's `web/edit.js` part), and `tests/run-all.sh` must still
+  pass. Every skipped web part gets one line in `docs/TODO.md` under "Web pages to catch up"; the owner will say
+  "catch up the web pages" later. The CLAUDE.md upkeep rule before this change read:
+  "3. *Upkeep*: every feature exists in the app, on the web pages and in the database. Prefer the option that adds the fewest new moving parts, and name the extra work when an idea would add a lot."

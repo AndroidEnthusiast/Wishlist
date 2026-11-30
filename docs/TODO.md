@@ -69,6 +69,8 @@ Details of each item are in the doc named after it.
   similar things behave differently. Ask the owner which area next.
 
 ## Waiting on the owner (things only the owner can do)
+- **Switch the web pages back on** (30 November 2026, after the repository was private for a while): Settings >
+  Pages > Source: GitHub Actions, then Actions > "Build APK and publish page" > Run workflow. Then check an invite link.
 - **Crashlytics:** check that version 2.194 shows up (it said "Latest release 2.182" on 12 November); if not, crash
   reports may have stopped after 2.191. Close the two old 2.154 issues.
 - **R7, the two-phone test** (syncing, restoring with the recovery key, notifications, block and report).
@@ -94,6 +96,9 @@ Details of each item are in the doc named after it.
   the slimmer route, area by area when a feature lands there; a full rewrite would be 3–5 sessions (owner: remind
   later). `WishFocus` (the wish that glows) is the last screen-state global.
 - **Update the roadmap's "Honest state"** (it still describes the state before 12 November evening).
+
+## Web pages to catch up (on hold since 30 November 2026, `docs/decisions/roadmap.md`)
+One line per app feature whose web part was skipped. Nothing yet.
 
 ## Owner's next projects (in this order)
 1. **The app's final name** (also the package name and maybe an own web address; permanent once on Google Play).
