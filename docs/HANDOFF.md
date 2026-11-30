@@ -5,6 +5,11 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **30 November 2026, read first.** The owner went through `docs/TODO.md`: build its "Build in this session" list
+  (price reading kr/zł + Amazon ref; price summaries open the Notifications page + price notes lost while the app was
+  closed; "Open in Chrome" for every shop, icon only in the shop row; link + pictures in Screenshot to wish; darker
+  accent text in Gen Z chaos; the Pages step; S2.5 old storage code), then the five features in
+  `docs/decisions/five-features.md`, in its order, one version each. Tell the owner the Crashlytics steps if asked.
 - **Web pages on hold (owner, 30 November 2026, `roadmap.md` last section):** app only; touch `web/` only to stop a
   break or data loss; add each skipped web part to `docs/TODO.md` "Web pages to catch up". Pages is back on (checked 30 Nov).
 - **2.307:** ask whether the top of the screens in Gen Z chaos looks clean now (the status bar strip; not seen here).
@@ -20,9 +25,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 - **2.297 (27 November 2026):** ask how "Delete wish?" feels (photo, tickbox, the one-time message) and whether the red
   buttons look right. Open risk told to the owner: the browser's gift exchange page deletes a wish without asking or Undo.
 - **2.296 (27 November 2026):** ask whether tapping a price summary now opens the right list (`prices.md`, last section).
-- **Owner, 26 November 2026: four ideas chosen to plan** (`ideas.md`, last section): price drop for
-  givers, reservations run out, Shopping list by shop, Historic low. Interview on details and risks first, one at a
-  time; ask which to start with. Nothing is built yet.
+- **Owner, 26 November 2026: four ideas chosen to plan**: planned on 30 November 2026 (`five-features.md`), see the top.
 - **2.295 (26 November 2026):** one "Invite people" sheet everywhere and whole list names (`people.md`, `look.md`,
   last sections). Ask how both feel. Then **sketch and ask** (owner chose all four): group settings, cover photo
   buttons, the gift exchange before the draw, Import; build nothing before the owner picks a sketch.
@@ -163,6 +166,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 30 November 2026: the to-do list gone through, five features planned (notes only)
+Owner ticked off 2.277–2.282, the server script, web pages, R7, R8 and S2.5; chose fixes for this session (TODO
+"Build in this session") and moved styles and post-rebuild jobs to Later. Interview: Historic low, Sold out (own +
+Co-op), Price drop for givers, Reservations run out, Shopping list (`five-features.md`). No app change, no build.
+
 ### 29–30 November 2026: repository public again, web pages on hold (notes only)
 The owner made the repository private (fear of idea theft); told what breaks (Pages, APK download, minutes) and it
 is public again. Web pages on hold: app only, web touched only to stop breakage, skipped parts listed in `TODO.md`.
@@ -172,8 +180,3 @@ Pages back on, build and publish passed. No app or web change, no build.
 Badge tap opens the levels page; "You're Iconic" once with three prizes (ring, glowing reactions, holo share card),
 App settings › Iconic with personal previews. Server: `supabase-together.sql` v2 (owner runs it). Web: glow on every
 page, holo edge on the friends' page. Not checkable here: the real phone, two real phones seeing each other's ring.
-
-### 27 November 2026: value levels built (2.299)
-Two more previews: gradients (no green/red), drawn icons on top (sun, star, bolt, crown), Iconic holographic, a line
-under the amount gliding three times. Only your own Home and list totals; Display > Value levels. 2.298's first
-build stopped on the web size rule (together.js shrank: limit lowered), rebuilt fine.

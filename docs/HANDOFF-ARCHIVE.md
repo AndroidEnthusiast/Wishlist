@@ -1,3 +1,8 @@
+### 27 November 2026: value levels built (2.299)
+Two more previews: gradients (no green/red), drawn icons on top (sun, star, bolt, crown), Iconic holographic, a line
+under the amount gliding three times. Only your own Home and list totals; Display > Value levels. 2.298's first
+build stopped on the web size rule (together.js shrank: limit lowered), rebuilt fine.
+
 
 
 ### Next-session plan of 27 November 2026, done in 2.303 (moved here)
