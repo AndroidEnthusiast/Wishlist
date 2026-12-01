@@ -160,8 +160,8 @@ class NavigationTest : NavigationBase() {
     @Test fun receivedAndReservedFromTheSheet() {
         // Full-screen pop-ups until 2.156, routes now: Back returns to the tab they were opened on.
         tap("Friends")
-        fromSheet("Received gifts")
-        shows("Received gifts"); noBar()
+        fromSheet("Bought & received")
+        shows("Bought & received"); noBar()
         phoneBack()
         tabOn("Friends")
         fromSheet("Gifts I reserved")
@@ -400,7 +400,7 @@ class WishPressTest : NavigationBase() {
         // ⋮ opens the sheet: the wish's name at the top, then its actions.
         compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
-        for (t in listOf("Edit", "Share", "Move or copy…", "Private", "I have it", "Price history")) shows(t)
+        for (t in listOf("Mark as bought", "Mark as received", "Edit", "Share", "Move or copy…", "Private", "Price history")) shows(t)
     }
 }
 
@@ -451,9 +451,9 @@ class WishlistSheetTest : NavigationBase() {
 // "Loved" pages together with the chips that opened them (docs/decisions/screens.md).
 
 /**
- * "I have it" (owner, 12 November 2026: it replaces Owned and Received). Since 20 November 2026 (owner) it goes
- * straight to Received gifts with no question: the "Got it!" stamp for a moment (24 November 2026), then off the list,
- * the total down, "Moved to Received gifts" + Undo.
+ * "I have it" (owner, 12 November 2026: it replaces Owned and Received), since 1 December 2026 "Mark as received". It
+ * goes straight to Bought & received with no question: the "Got it!" stamp for a moment (24 November 2026), then off
+ * the list, the total down, "Moved to Bought & received" + Undo. "Mark as bought" asks what you paid first.
  */
 class HaveItTest : NavigationBase() {
     @Test fun movesToReceivedGifts() {
@@ -467,13 +467,40 @@ class HaveItTest : NavigationBase() {
         compose.waitForIdle()
         compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
-        tap("I have it")
+        tap("Mark as received")
         compose.waitForIdle()
         org.junit.Assert.assertTrue("no question", compose.onAllNodes(hasText("You have it!")).fetchSemanticsNodes().isEmpty())
         org.junit.Assert.assertEquals(1, Repo.myWishes.size)
         org.junit.Assert.assertTrue(Repo.myBin.any { it.recv > 0L })
         org.junit.Assert.assertEquals("the total went down", 1, Repo.myWishes.count { it.price != null })
-        shows("Moved to Received gifts")
+        shows("Moved to Bought & received")
+    }
+
+    /**
+     * "Mark as bought" (owner, 1 December 2026): "What did you pay?" with today's price filled in; cheaper than when
+     * added, the piggy bank ("Worth the wait"), then "Moved to Bought & received", and Home's "Saved".
+     */
+    @Test fun markAsBoughtShowsThePiggy() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread { Repo.addMine(app, Wish(44, "https://example.com/p", "Perfume", "", "", 39.95, 104.95, "EUR", "")) }
+        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
+        compose.waitForIdle()
+        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
+        compose.waitForIdle()
+        tap("Mark as bought")
+        // A pop-up with a text field never "settles" here (its cursor keeps blinking), so the clock is moved by hand.
+        compose.mainClock.autoAdvance = false
+        fun step() { repeat(5) { compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper() } }
+        fun there(t: String) = org.junit.Assert.assertTrue(t, compose.onAllNodes(hasText(t)).fetchSemanticsNodes().isNotEmpty())
+        step(); there("What did you pay?")
+        // Today's price is filled in.
+        there("39.95")
+        compose.onAllNodes(hasText("Save") and hasClickAction()).onFirst().performClick()
+        step(); there("Worth the wait")
+        org.junit.Assert.assertEquals(39.95, Repo.myBin.single { it.id == 44L }.paid!!, 0.0)
+        compose.onAllNodes(hasText("Done") and hasClickAction()).onFirst().performClick()
+        step(); there("Moved to Bought & received")
+        org.junit.Assert.assertEquals(money(65.0, "EUR"), savedTotal(Repo.myBin))
     }
 
     /** With animations on (owner, 24 November 2026): first the "Got it!" stamp on the card, the wish still there; then it moves. */
@@ -486,7 +513,7 @@ class HaveItTest : NavigationBase() {
         compose.waitForIdle()
         compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
-        tap("I have it")
+        tap("Mark as received")
         compose.waitForIdle()
         shows("Got it!")
         org.junit.Assert.assertEquals("still on the list while stamped", before, Repo.myWishes.size)
@@ -494,7 +521,7 @@ class HaveItTest : NavigationBase() {
         compose.waitForIdle()
         org.junit.Assert.assertEquals(before - 1, Repo.myWishes.size)
         org.junit.Assert.assertTrue(ReceivedFlow.stamping.isEmpty())
-        shows("Moved to Received gifts")
+        shows("Moved to Bought & received")
     }
 }
 

@@ -116,7 +116,7 @@ fun ReceivedDialog(listId: String, onClose: () -> Unit) {
     // A bottom sheet like every picker (owner, 22 November 2026; PickSheet.kt): tick, then Done.
     PickSheet(
         tr("What did you get?"), onClose = onClose,
-        note = tr("Tick the wishes you have. They move to Received gifts, and whoever gave them gets a thank-you."),
+        note = tr("Tick the wishes you have. They move to Bought & received, and whoever gave them gets a thank-you."),
         action = tr("Done"), onAction = {
             if (picked.isEmpty()) onClose()
             else if (animationsOff(ctx)) receiveTicked()
@@ -138,16 +138,37 @@ fun ReceivedDialog(listId: String, onClose: () -> Unit) {
     }
 }
 
-/** "Received gifts" (owner, 2.128): every wish you ticked in "What did you get?", newest first; "Put back" returns one. */
+/** The wishes of "Bought & received" for [show] (newest first): bought ones have a paid price (Bought.kt). */
+internal fun receivedItems(bin: List<Wish>, show: String): List<Wish> = bin.filter { it.recv > 0L }
+    .filter { when (show) { "bought" -> it.bought; "received" -> !it.bought; else -> true } }
+    .sortedByDescending { it.recv }
+
+/** Under a bought wish: what you paid and, when cheaper than when added, what you saved. */
+internal fun boughtLine(w: Wish): String {
+    val paid = money(w.paid ?: 0.0, w.currency)
+    val saved = w.savedFor()
+    return if (saved > 0.0) tr("Bought for %1\$s · saved %2\$s", paid, money(saved, w.currency)) else tr("Bought for %s", paid)
+}
+
+/**
+ * "Bought & received" (was "Received gifts", owner 1 December 2026): every wish you marked as bought or received,
+ * newest first, with what you paid and saved on the bought ones; "Put back" returns one.
+ */
 @Composable
 fun ReceivedList(modifier: Modifier = Modifier) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
-    val items = Repo.myBin.filter { it.recv > 0L }.sortedByDescending { it.recv }
+    val places = LocalPlaces.current
+    val items = receivedItems(Repo.myBin, places.receivedShow)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current
         if (items.isEmpty()) EmptyState(
-            AppIcons.Gift, tr("No received gifts yet. After a wishlist’s occasion you can mark the wishes you got, and they show up here."),
+            AppIcons.Gift,
+            when (places.receivedShow) {
+                "bought" -> tr("Nothing bought yet. Tap ⋮ on a wish, then Mark as bought.")
+                "received" -> tr("No received gifts yet. After a wishlist’s occasion you can mark the wishes you got, and they show up here.")
+                else -> tr("Nothing here yet. Tap ⋮ on a wish to mark it as bought or received.")
+            },
             tr("Back"), { back?.onBackPressedDispatcher?.onBackPressed() },
             art = { RestingStamp() }
         )
@@ -162,6 +183,10 @@ fun ReceivedList(modifier: Modifier = Modifier) {
                         Repo.binListName(w.id) + " · " + d.dayOfMonth + " " + d.month.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.UK) + " " + d.year,
                         style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant
                     )
+                    Text(
+                        if (w.bought) boughtLine(w) else tr("Received"),
+                        style = MaterialTheme.typography.bodySmall, color = if (w.savedFor() > 0.0) berryInk() else cs.onSurfaceVariant
+                    )
                 }
                 TextButton(onClick = { Repo.unreceive(ctx, w.id) }) { Text(tr("Put back")) }
             }
@@ -169,13 +194,16 @@ fun ReceivedList(modifier: Modifier = Modifier) {
     }
 }
 
-/** The "Received gifts" page (profile sheet): a route (Nav.kt, 2.156), ← or Back returns to where it was opened. */
+/** The "Bought & received" page (profile sheet): a route (Nav.kt, 2.156), ← or Back returns to where it was opened. */
 @Composable
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 fun ReceivedScreen(onClose: () -> Unit) {
     // "Mark as received" at any time (owner, 2.129), not only after an occasion: pick a list, then tick.
     var pickList by remember { mutableStateOf(false) }
     var askList by remember { mutableStateOf<String?>(null) }
+    val places = LocalPlaces.current
+    // Home's "Saved" opens it on Bought; leaving starts it on All again next time.
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { places.receivedShow = "all" } }
     val cs = MaterialTheme.colorScheme
     // The app's own frame and top bar (owner, 22 November 2026): the big title that shrinks as you scroll, like every
     // screen; it had its own small header with Android's own back button before.
@@ -183,13 +211,28 @@ fun ReceivedScreen(onClose: () -> Unit) {
         containerColor = cs.background,
         topBar = {
             TopAppBar(
-                title = { ScreenTitle(tr("Received gifts")) },
+                title = { ScreenTitle(tr("Bought & received")) },
                 navigationIcon = { IconButton(onClick = onClose) { androidx.compose.material3.Icon(AppIcons.ArrowBack, tr("Back")) } },
                 colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
             )
         }
     ) { pad ->
             Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState())) {
+                // What you saved in all (owner, 1 December 2026), with the piggy, once above 0.
+                savedTotal(Repo.myBin)?.let { t ->
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PiggyIcon(40.dp)
+                        Text(tr("You saved %s", t), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 12.dp))
+                    }
+                }
+                // All, Bought, Received: only once something was bought (before, everything here was received).
+                if (Repo.myBin.any { it.bought }) {
+                    val tabs = listOf("all", "bought", "received")
+                    SegmentedTabs(
+                        listOf(tr("All"), tr("Bought"), tr("Received")), tabs.indexOf(places.receivedShow).coerceAtLeast(0),
+                        { places.receivedShow = tabs[it] }, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
+                }
                 TextButton(
                     onClick = { if (Repo.mineIds.size == 1) askList = Repo.mineIds.first() else pickList = true },
                     modifier = Modifier.padding(horizontal = 8.dp)

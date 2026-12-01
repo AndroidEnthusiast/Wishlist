@@ -94,7 +94,7 @@ fun AccountSheet(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Tile(AppIcons.Bag, tr("Gifts I reserved"), onReserved, Modifier.weight(1f))
-                    Tile(AppIcons.Gift, tr("Received gifts"), onReceived, Modifier.weight(1f))
+                    Tile(AppIcons.Gift, tr("Bought & received"), onReceived, Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Tile(AppIcons.Notifications, tr("Notifications"), onNotes, Modifier.weight(1f))

@@ -16,6 +16,8 @@ sealed interface Deep {
     object Prices : Deep
     /** The levels page (tapping your Total value with its level, owner 27 November 2026). */
     object Levels : Deep
+    /** Home's "Saved" (owner, 1 December 2026): Bought & received showing the wishes you bought and what you saved. */
+    object Bought : Deep
     /** App settings › Iconic ("Choose what's on" in the "You're Iconic" pop-up). */
     object IconicSettings : Deep
     /** One price change (or a target price) of your own wish: its price page. */

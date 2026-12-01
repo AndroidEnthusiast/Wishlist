@@ -87,7 +87,7 @@ notifications: "Since added" (last section).
 - Checks: `PriceStartTest` (start, tellDrop, cards, Co-op newPrice and drops, existing wishes), `PriceCheckTest` (kept
   through changes, −29% on the Notifications page, rises never told, bounces told again).
 
-## Bought and saved, and one wish menu for every list (owner, 1 December 2026; interview, not built yet)
+## Bought and saved, and one wish menu for every list (owner, 1 December 2026; built in 2.312)
 - Owner: the wish's ⋮ sheet on a Co-op list and on your own list "don't feel the same and look different"; and a
   "total saved" when you buy a wish for less than when you added it, which needs marking as bought to be clear.
 - **One shape for the wish sheet on every list**: the main action alone on its own card at the top (Reserve on Co-op
@@ -116,3 +116,9 @@ notifications: "Since added" (last section).
   (`ideas.md`, 17) may come later. **Wishes received before** stay received and count €0 saved.
 - Not chosen: a "Did you buy it?" bar after visiting the shop (owner: intrusive), "Each visit" reminders, a "Buy it now
   and you'd save" hint. Other reward animations: reserve already has the padlock and received the stamp (owner).
+- **Built (2.312), Claude's choices where nothing was decided, told to the owner:** the piggy pop-up's title "Worth the
+  wait"; Bought & received gets All · Bought · Received tabs (only once something was bought; Home's "Saved" opens it on
+  Bought); a wish marked "Owned" before keeps its "I have it" switch; Save with the field empty counts as bought at the
+  starting price (no saving); the rows' icons: a bag (bought), the gift (received). Files: `Bought.kt`, `Piggy.kt`,
+  `WishSheet.kt`, `HomeHero.kt` (`SavedLine`), `Reminders.kt` (the page); database version 4 (`paid`). Checks:
+  `BoughtTest`, `WishSheetTest`, `DbMigrationTest`, `BoughtScreenshotTest` (frames).

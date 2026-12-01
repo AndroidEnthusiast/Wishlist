@@ -80,6 +80,51 @@ object ReceivedFlow {
         moved = id
     }
 
+    /**
+     * "Mark as bought" (owner, 1 December 2026; Bought.kt): like [receive], with what you paid. With a saving the piggy
+     * bank is the moment (no stamp) and "Moved to Bought & received" waits for its Done ([tellMoved]).
+     */
+    fun buy(c: Context, w: Wish, paid: Double, everywhere: Boolean, piggy: Boolean) {
+        val move = {
+            if (everywhere || Repo.hasCopies(w.id)) Repo.receiveEverywhere(c, w.id, paid) else Repo.receive(c, Repo.openMine, setOf(w.id), paid)
+        }
+        if (piggy) move() else afterStamp(c, w.id) { move(); moved = w.id }
+    }
+
+    /** "Moved to Bought & received" with Undo, for a wish that already moved. */
+    fun tellMoved(id: Long) { moved = id }
+
+    // "Mark as bought" (owner, 1 December 2026; Bought.kt): the question, then the move and perhaps the piggy bank.
+    /** The wish being asked "What did you pay?", and whether it comes from All your wishes (every copy). */
+    var asking by mutableStateOf<Pair<Wish, Boolean>?>(null)
+        private set
+
+    /** The piggy bank showing now: the wish as it was, what was paid and saved. */
+    var piggy by mutableStateOf<Piggy?>(null)
+        private set
+
+    class Piggy(val wish: Wish, val paid: Double, val saved: Double)
+
+    fun ask(w: Wish, everywhere: Boolean = false) { asking = w to everywhere }
+
+    fun cancel() { asking = null }
+
+    fun save(c: Context, typed: String) {
+        val (w, all) = asking ?: return
+        asking = null
+        val paid = paidOnSave(w, typed)
+        val saved = w.savedFor(paid)
+        buy(c, w, paid, all, piggy = saved > 0.0)
+        if (saved > 0.0) piggy = Piggy(w, paid, saved)
+    }
+
+    /** Done on the piggy bank: then "Moved to Bought & received" with Undo. */
+    fun piggyDone() {
+        val p = piggy ?: return
+        piggy = null
+        tellMoved(p.wish.id)
+    }
+
     /** Back on its list (the original's list; copies don't come back). */
     fun undo(c: Context) {
         val id = moved ?: return
@@ -113,7 +158,7 @@ fun OwnedHost(snack: SnackbarHostState) {
     LaunchedEffect(rc) {
         if (rc == null) return@LaunchedEffect
         snack.currentSnackbarData?.dismiss()
-        val r = snack.showToast(tr("Moved to Received gifts"), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
+        val r = snack.showToast(tr("Moved to Bought & received"), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
         if (r == SnackbarResult.ActionPerformed) ReceivedFlow.undo(ctx) else ReceivedFlow.done()
     }
 }

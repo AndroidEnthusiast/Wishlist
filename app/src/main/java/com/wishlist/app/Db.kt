@@ -57,7 +57,9 @@ data class WishCols(
     val priv: Boolean,
     val qty: Int,
     val exact: String,
-    val recv: Long
+    val recv: Long,
+    /** What you paid ("Mark as bought", 1 December 2026); null when not bought. Added in database version 4. */
+    val paid: Double? = null
 )
 
 /** A wish on one of your lists, in its place on that list. Deleting a list deletes its wishes. */
@@ -149,12 +151,12 @@ data class MetaRow(@PrimaryKey val key: String, val value: String)
 
 fun Wish.cols() = WishCols(
     url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked, priv,
-    qty, exact, recv
+    qty, exact, recv, paid
 )
 
 fun WishCols.toWish(id: Long) = Wish(
     id, url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked,
-    priv, qty, exact, recv
+    priv, qty, exact, recv, paid
 )
 
 fun PriceNote.toRow(position: Int) = NoteRow(
@@ -220,7 +222,7 @@ interface WishlistDao {
         ListRow::class, WishRow::class, BinRow::class, CategoryRow::class, PricePointRow::class,
         FriendListRow::class, NoteRow::class, MetaRow::class, PriceWatchRow::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 abstract class WishlistDb : RoomDatabase() {
@@ -259,6 +261,13 @@ abstract class WishlistDb : RoomDatabase() {
             object : androidx.room.migration.Migration(2, 3) {
                 override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                     db.execSQL("ALTER TABLE `price_watch` ADD COLUMN `src` TEXT NOT NULL DEFAULT ''")
+                }
+            },
+            // 4 (owner, 1 December 2026, "Mark as bought"): what you paid, on wishes and in the bin (empty for all).
+            object : androidx.room.migration.Migration(3, 4) {
+                override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE `wishes` ADD COLUMN `paid` REAL")
+                    db.execSQL("ALTER TABLE `bin` ADD COLUMN `paid` REAL")
                 }
             }
         )

@@ -47,6 +47,9 @@ class Places {
     /** Which page of Home is open: null (Home itself), "lists", "wishes" or "top". */
     var homePage by mutableStateOf<String?>(null)
 
+    /** What "Bought & received" shows: "all", "bought" (Home's "Saved", 1 December 2026) or "received". */
+    var receivedShow by mutableStateOf("all")
+
     /** A group or exchange just made (its id): its page opens with "Invite friends" once (was GroupNav/ExchangeNav). */
     var inviteNow by mutableStateOf<String?>(null)
     /** "X is free. Reserve it now?" and friends (2.142): the list that opens next opens on that wish (was AskNav). */

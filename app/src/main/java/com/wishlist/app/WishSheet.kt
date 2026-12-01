@@ -39,9 +39,11 @@ import androidx.compose.ui.unit.dp
  * the same in every view and on every list, instead of a small drop-down that differed per view. At the top the wish
  * itself (photo, name, price), so it's clear which one; then big rows with icons, like the profile sheet.
  *
- * Order (owner): on a collab wishlist or a friend's list Reserve comes first (what you do most there); then Edit,
- * Share, Move to…; on your own lists Private, Mark as owned and Price history. Only what applies shows. The bin stays
- * on the card; selecting several wishes is a long press (ListScreen).
+ * One shape on every list (owner, 1 December 2026: the Co-op sheet and your own "didn't feel the same"): the main
+ * action on its own card at the top (Reserve on Co-op and friends' lists; on your own lists Mark as bought and Mark as
+ * received), then Edit, Share, Move or copy… in that order, then the extras of that list (your own: Private, Price
+ * history; someone else's: Add to my wishlist, Chat about this wish). Only what applies shows. The bin stays on the
+ * card; selecting several wishes is a long press (ListScreen).
  */
 class WishActions(
     /** Reserve or Unreserve (collab wishlists and friends' lists), or null. */
@@ -73,26 +75,29 @@ fun wishSheetRows(w: Wish, a: WishActions): List<String> = buildList {
         true -> add("unreserve")
         false -> {} // someone else reserved it: nothing to do
     }
+    // Your own lists (owner, 1 December 2026): "I have it" became two exact rows. A wish marked "Owned" before (the
+    // old choice, dimmed on the list) keeps its "I have it" switch so it can be un-ticked.
+    if (a.own) { if (w.got) add("have") else { add("bought"); add("received") } }
     if (a.onEdit != null) add("edit")
     add("share")
+    if (a.onMove != null) add("move")
+    if (a.own) add("private")
+    if (a.own && a.onHistory != null) add("history")
     // Someone else's wish (a friend's, a group member's, a gift exchange's or a collab wishlist's): copy it into one of
     // your own lists (owner, 18 November 2026).
     if (a.shareAsIdea) add("addmine")
     if (a.chatAbout != null) add("chat")
-    if (a.onMove != null) add("move")
-    if (a.own) { add("private"); add("have") }
-    if (a.own && a.onHistory != null) add("history")
 }
 
 /**
- * The rows of a wish's sheet in groups (2.210, owner 15 November 2026: grouped cards instead of Google-Settings rows):
- * what you do with it (reserve, edit, share, move), its switches (private, I have it), and information (price history).
+ * The rows of a wish's sheet in grouped cards (2.210), the same three on every list (owner, 1 December 2026): the main
+ * action (reserve, or bought and received), the usual three (edit, share, move), then the extras of that list.
  * The order inside each group stays [wishSheetRows]'s.
  */
 fun sheetGroups(rows: List<String>): List<List<String>> {
-    val doing = setOf("reserve", "unreserve", "edit", "share", "addmine", "chat", "move")
-    val switches = setOf("private", "have")
-    return listOf(rows.filter { it in doing }, rows.filter { it in switches }, rows.filter { it !in doing && it !in switches })
+    val main = setOf("reserve", "unreserve", "bought", "received", "have")
+    val usual = setOf("edit", "share", "move")
+    return listOf(rows.filter { it in main }, rows.filter { it in usual }, rows.filter { it !in main && it !in usual })
         .filter { it.isNotEmpty() }
 }
 
@@ -167,15 +172,19 @@ fun WishSheet(w: Wish, a: WishActions, onClose: () -> Unit) {
                     keep("private") { a.everywhere?.setPrivate?.invoke(!w.priv) ?: togglePrivate(ctx, w) },
                     checked = w.priv
                 )
-                // "I have it" (owner, 20 November 2026): straight to Received gifts, no question; the list's total goes
-                // down at once and "Moved to Received gifts" offers Undo. A wish marked "Owned" before (the old choice)
-                // can still be un-ticked here.
+                // Mark as bought (owner, 1 December 2026; Bought.kt): "What did you pay?", then Bought & received.
+                "bought" -> SheetRow({ Icon(AppIcons.Bag, null, tint = cs.onSurfaceVariant) }, tr("Mark as bought"), then { ReceivedFlow.ask(w, everywhere = a.everywhere != null) })
+                // Mark as received (was "I have it", owner 20 November 2026): straight to Bought & received with the
+                // "Got it!" stamp; "Moved to Bought & received" offers Undo.
+                "received" -> SheetRow(
+                    { Icon(AppIcons.Gift, null, tint = cs.onSurfaceVariant) }, tr("Mark as received"),
+                    then { a.everywhere?.received?.invoke() ?: ReceivedFlow.receive(ctx, w) }
+                )
+                // A wish marked "Owned" before (the old choice): its switch, to un-tick it.
                 "have" -> SheetRow(
                     { Icon(AppIcons.Check, null, tint = cs.onSurfaceVariant) }, tr("I have it"),
-                    if (w.got) keep("have") { a.everywhere?.setOwned?.invoke(false) ?: OwnedFlow.toggle(ctx, w) }
-                    else then { a.everywhere?.received?.invoke() ?: ReceivedFlow.receive(ctx, w) },
-                    // An action now (it moves the wish), so no switch, unless it was marked "Owned" before.
-                    checked = if (w.got) true else null
+                    keep("have") { a.everywhere?.setOwned?.invoke(false) ?: OwnedFlow.toggle(ctx, w) },
+                    checked = true
                 )
                 "history" -> SheetRow({ HistoryIcon(cs.onSurfaceVariant) }, tr("Price history"), then { a.onHistory?.invoke() })
                 else -> {}

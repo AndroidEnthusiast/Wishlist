@@ -55,7 +55,13 @@ data class Wish(
      * is in the "Received gifts" archive, not on the list; it stays online with "bin" too, so givers' phones learn
      * it was received and say thank you instead of "pick another gift". Own lists only (not on gift lists).
      */
-    val recv: Long = 0L
+    val recv: Long = 0L,
+    /**
+     * "Mark as bought" (owner, 1 December 2026; docs/decisions/prices.md "Bought and saved"): what you paid, else null.
+     * Like "priv" it stays on this phone and in your backup: [Cloud.listItems] and [Cloud.shPut] leave it out, so
+     * friends never see what you paid. Set together with [recv] (the wish is then in "Bought & received").
+     */
+    val paid: Double? = null
 )
 
 /** A wishlist that someone else shared with you. */
@@ -78,6 +84,7 @@ fun wishToJson(w: Wish): JSONObject = JSONObject().apply {
     if (w.qty > 1) put("qty", w.qty)
     if (w.exact.isNotBlank()) put("exact", w.exact)
     if (w.recv > 0L) put("recv", w.recv)
+    if (w.paid != null) put("paid", w.paid)
 }
 
 fun wishFromJson(o: JSONObject): Wish = Wish(
@@ -89,7 +96,8 @@ fun wishFromJson(o: JSONObject): Wish = Wish(
     o.optBoolean("star"), o.optString("note", ""), o.optString("size", ""), o.optString("by", ""),
     o.optLong("bin", 0L), o.optString("binBy", ""), o.optLong("chk", 0L), o.optBoolean("priv"),
     o.optInt("qty", 1).coerceIn(1, 99), o.optString("exact", "").takeIf { it == "exact" || it == "similar" }.orEmpty(),
-    o.optLong("recv", 0L)
+    o.optLong("recv", 0L),
+    if (o.has("paid") && !o.isNull("paid")) o.optDouble("paid").takeIf { !it.isNaN() && it >= 0.0 } else null
 )
 
 fun money(p: Double, cur: String): String = try {

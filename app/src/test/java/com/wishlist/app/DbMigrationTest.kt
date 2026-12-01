@@ -61,6 +61,8 @@ class DbMigrationTest {
                 assertEquals("Teapot", w.w.title)
                 assertEquals(34.95, w.w.price!!, 0.0)
                 assertTrue(w.w.star)
+                // 4 (1 December 2026): what you paid, empty for every wish that was there.
+                assertNull(w.w.paid)
                 assertEquals(1, dao.countPricePoints())
                 // The new table is there and works.
                 assertNull(dao.watch(7))

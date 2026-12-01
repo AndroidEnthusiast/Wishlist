@@ -70,13 +70,13 @@ class IdentityTest {
         assertEquals("indigo", startPalette(hasPalette = false, hasLook = true, saved = null))
     }
 
-    /** A wish's sheet in groups: doing, switches, information, in the sheet's own order. */
+    /** A wish's sheet in groups: the main action, the usual three, the extras (1 December 2026), in the sheet's own order. */
     @Test fun sheetGroupsKeepOrder() {
         assertEquals(
-            listOf(listOf("edit", "share", "move"), listOf("private", "have"), listOf("history")),
-            sheetGroups(listOf("edit", "share", "move", "private", "have", "history"))
+            listOf(listOf("bought", "received"), listOf("edit", "share", "move"), listOf("private", "history")),
+            sheetGroups(listOf("bought", "received", "edit", "share", "move", "private", "history"))
         )
-        assertEquals(listOf(listOf("reserve", "edit", "share", "move")), sheetGroups(listOf("reserve", "edit", "share", "move")))
+        assertEquals(listOf(listOf("reserve"), listOf("edit", "share", "move")), sheetGroups(listOf("reserve", "edit", "share", "move")))
     }
 }
 

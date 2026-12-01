@@ -134,7 +134,14 @@ internal fun HomeHero(onProfile: () -> Unit) {
                 val go = LocalGo.current
                 // A tap opens the levels page, also before the first level, without a hint (owner, 27 November 2026:
                 // "lean on serendipity"); not with Value levels switched off.
-                HomeStat(homeTotal(all), tr("Total value"), Modifier.weight(1.4f), level, if (Show[ValueLevels.SHOW]) ({ go(Deep.Levels) }) else null)
+                // What you saved by buying for less (owner, 1 December 2026: Home only, under Total value in its block,
+                // once above 0; a tap shows every wish you bought and what you saved on each; Bought.kt).
+                val saved = savedTotal(Repo.myBin)
+                HomeStat(
+                    homeTotal(all), tr("Total value"), Modifier.weight(1.4f), level,
+                    extra = saved?.let { s -> { SavedLine(s) { go(Deep.Bought) } } },
+                    onClick = if (Show[ValueLevels.SHOW]) ({ go(Deep.Levels) }) else null
+                )
             }
         }
         // A person's big name in the title font, like a wishlist's name (owner, 21 November 2026).
@@ -152,10 +159,14 @@ internal fun HomeHero(onProfile: () -> Unit) {
 
 /** One of the three blocks next to your photo: the number (never cut off: it shrinks, FitText) and its name. */
 @Composable
-private fun HomeStat(value: String, label: String, modifier: Modifier, level: ValueLevel? = null, onClick: (() -> Unit)?) {
+private fun HomeStat(
+    value: String, label: String, modifier: Modifier, level: ValueLevel? = null,
+    extra: (@Composable () -> Unit)? = null, onClick: (() -> Unit)?
+) {
     val look = LocalLook.current
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
     Column(
-        modifier.clip(RoundedCornerShape(10.dp)).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 4.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -165,5 +176,24 @@ private fun HomeStat(value: String, label: String, modifier: Modifier, level: Va
         // With large phone text the word shrinks a little to fit, like the number (the review of 20 November 2026:
         // it crowded the next block; two lines broke words in half).
         FitText(label, MaterialTheme.typography.bodySmall, look.cardMuted(5L))
+    }
+    extra?.invoke()
+    }
+}
+
+/**
+ * "Saved €65.00" with the little pink piggy, under Total value (owner, 1 December 2026). Its own tap: every wish you
+ * bought. 32 dp tall so the block stays compact; Compose widens a small tap area to 48 dp by itself.
+ */
+@Composable
+private fun SavedLine(text: String, onClick: () -> Unit) {
+    val look = LocalLook.current
+    Row(
+        Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClickLabel = tr("Wishes you bought"), onClick = onClick)
+            .heightIn(min = 32.dp).padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        PiggyIcon(16.dp)
+        FitText(tr("Saved %s", text), MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), look.cardInk(5L))
     }
 }

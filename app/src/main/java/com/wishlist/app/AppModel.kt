@@ -278,6 +278,7 @@ internal class AppState(
             Deep.Notes -> nav.openOnTop(Route.NOTES)
             Deep.Prices -> nav.openOnTop(Route.PRICES)
             Deep.Levels -> nav.openOnTop(Route.LEVELS)
+            Deep.Bought -> { places.receivedShow = "bought"; nav.openOnTop(Route.RECEIVED) }
             Deep.IconicSettings -> { places.settingsPage = "iconic"; nav.openOnTop(Route.SETTINGS) }
             // The price page is a pop-up over whatever is on screen.
             is Deep.History -> if (stillThere("", d.wishId, kind = "target")) history = d.wishId

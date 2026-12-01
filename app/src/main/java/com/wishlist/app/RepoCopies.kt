@@ -48,14 +48,14 @@ fun Repo.changeEverywhere(c: Context, id: Long, change: (Wish) -> Wish): Unit = 
  * "I have it" → Received gifts for a wish on one or more of your lists: the copies leave their lists, the original
  * goes to Received gifts (one entry), givers get their thank-you as with "What did you get?".
  */
-fun Repo.receiveEverywhere(c: Context, id: Long): Unit = synchronized(this) {
+fun Repo.receiveEverywhere(c: Context, id: Long, paid: Double? = null): Unit = synchronized(this) {
     val orig = originalOf(c, id) ?: return
     for (l in listsWith(c, id)) if (l != orig) {
         updateMine(c, l) { ws -> ws.filter { it.id != id } }
         OwnCopies.copies = dropCopy(OwnCopies.copies, l, id)
     }
     persist(c)
-    receive(c, orig, setOf(id))
+    receive(c, orig, setOf(id), paid)
 }
 
 internal fun Repo.dropCopy(m: Map<String, Set<Long>>, list: String, id: Long): Map<String, Set<Long>> {

@@ -7,6 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.312:** the ⋮ of a wish looks the same on your own and Co-op lists (main action on top); "Mark as bought" asks
+  what you paid and shows the pink piggy bank when it was cheaper than when added (does it feel fun, not slow?); Home
+  shows "Saved €…" under Total value; "Bought & received" (was Received gifts) shows the saving per wish. Words to
+  check: "Worth the wait" as the piggy's title.
 - **Try 2.311:** a wish that got cheaper since you added it shows that price crossed out and "−20%" in red (on your
   own lists and Co-op lists); a dearer price shows plainly; the Notifications page and price history show drops in
   red and rises in grey; App settings > Notifications has no "Price increases" any more.
@@ -18,8 +22,6 @@ Details of each item are in the doc named after it.
 - **Build the five features planned on 30 November 2026** (`docs/decisions/five-features.md`), each its own version,
   in this order: Historic low (done, 2.309); Sold out / back in stock; Price drop for givers; Reservations run out (server script
   for the owner); Shopping list by shop. Sold out on friends' web pages: add a line under "Web pages to catch up".
-- **Bought and saved + one wish menu for every list** (owner, 1 December 2026, interviewed; `docs/decisions/prices.md`,
-  last section): ask the owner when to build it (before or after Sold out / back in stock).
 - **Import, step 2 (owner, 18 November 2026; `docs/decisions/import.md`):** the owner makes a small PUBLIC test list on
   GoWish, Giftful, Amazon, bol.com, Etsy and Pinterest (3–4 wishes: one with a price, one without a photo, one marked
   favourite) and sends the links. Then: put them in `tests/import/lists.json`, look at each real page through the

@@ -375,7 +375,7 @@ class OneNewWishlistTest {
 class SettingsSheetTest {
     @Test fun everyPlaceIsStillThere() {
         val f = File("src/main/java/com/wishlist/app/Account.kt").readText()
-        for (t in listOf("Gifts I reserved", "Received gifts", "Notifications", "Bin", "Theme", "App settings", "Share"))
+        for (t in listOf("Gifts I reserved", "Bought & received", "Notifications", "Bin", "Theme", "App settings", "Share"))
             assertTrue(t, f.contains("tr(\"$t\")"))
         // A menu since 21 November 2026: it closes like every menu (swipe down, tap outside), so no ✕.
         assertTrue(f.contains("onProfile") && f.contains("FormSheetHost(onClose, menu = true)") && !f.contains("AppIcons.Close"))

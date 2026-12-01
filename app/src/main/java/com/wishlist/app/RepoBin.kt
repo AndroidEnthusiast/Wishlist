@@ -119,11 +119,12 @@ fun Repo.untrash(c: Context, t: Trashed): Unit = synchronized(this) {
  * for friends) and go to "Received gifts": kept in the bin with "recv" (never cleaned up after 30 days), marked as
  * owned, and online with "bin" and "recv", so givers' phones say thank you.
  */
-fun Repo.receive(c: Context, listId: String, ids: Set<Long>): Unit = synchronized(this) {
+fun Repo.receive(c: Context, listId: String, ids: Set<Long>, paid: Double? = null): Unit = synchronized(this) {
     if (ids.isEmpty() || listId !in mineIds) return
     val now = System.currentTimeMillis()
     val src = if (listId == openMine) myWishes else MyLists.read(prefs(c), listId).wishes
-    val got = src.filter { it.id in ids }.map { it.copy(bin = now, recv = now, got = true) }
+    // [paid]: "Mark as bought" (1 December 2026), what you paid; it stays on this phone (Cloud.listItems leaves it out).
+    val got = src.filter { it.id in ids }.map { it.copy(bin = now, recv = now, got = true, paid = paid) }
     if (got.isEmpty()) return
     OwnBin.myBin = got + myBin.filter { b -> got.none { it.id == b.id } }
     OwnBin.binOwner = OwnBin.binOwner + got.associate { it.id to listId }
@@ -139,7 +140,7 @@ fun Repo.receive(c: Context, listId: String, ids: Set<Long>): Unit = synchronize
 
 /** A received gift goes back on its list (from "Received gifts"), as it was before. */
 fun Repo.unreceive(c: Context, id: Long): Boolean = synchronized(this) {
-    OwnBin.myBin = myBin.map { if (it.id == id) it.copy(recv = 0L, got = false) else it }
+    OwnBin.myBin = myBin.map { if (it.id == id) it.copy(recv = 0L, got = false, paid = null) else it }
     return restoreMine(c, id)
 }
 

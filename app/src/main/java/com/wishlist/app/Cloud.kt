@@ -178,7 +178,9 @@ object Cloud {
         wishes: List<Wish>, about: String = "", cover: String = "", coverEdit: String = "", occ: Occasion? = null
     ): JSONArray {
         val items = JSONArray()
-        wishes.filter { !it.priv }.forEach { items.put(wishToJson(if (ImageStore.isLocal(it.image)) it.copy(image = "") else it)) }
+        // What you paid ("Mark as bought") never goes online (owner, 1 December 2026).
+        wishes.filter { !it.priv }.map { it.copy(paid = null) }
+            .forEach { items.put(wishToJson(if (ImageStore.isLocal(it.image)) it.copy(image = "") else it)) }
         if (about.isNotBlank() || cover.isNotEmpty() || occ != null) {
             val o = JSONObject().put("id", ABOUT_ITEM_ID).put("kind", "about").put("about", about)
                 .put("url", "").put("title", "")
@@ -303,7 +305,7 @@ object Cloud {
      * that is missing from the wish is cleared); without, the whole wish is replaced. Pictures that only exist on this phone are never sent.
      */
     suspend fun shPut(key: String, w: Wish, fields: List<String>? = null) {
-        val clean = if (ImageStore.isLocal(w.image)) w.copy(image = "") else w
+        val clean = (if (ImageStore.isLocal(w.image)) w.copy(image = "") else w).copy(paid = null)
         val body = JSONObject().put("p_key", key).put("p_item", wishToJson(clean))
         if (fields != null) body.put("p_fields", JSONArray(fields))
         rpc("wl_sh_put_item", body)

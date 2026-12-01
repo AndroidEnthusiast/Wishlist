@@ -5,8 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **1 December 2026, read first.** Interviewed (not built): bought and saved, one wish menu for every list
-  (`prices.md`, last section; TODO "Now"). Ask the owner whether to build it before or after Sold out / back in stock.
+- **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
+  piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
+  then go on with Sold out / back in stock (below).
 - **2.311 (30 November 2026, night), read first.** Since added (`prices.md`, last section). Ask how the red drops and
   "−20%" since added look on the phone (all views, Gen Z chaos), and whether the Co-op lists look right after
   everyone updated. Then go on with Sold out / back in stock (below); "Price drop for givers" gets only a drops switch.
@@ -174,7 +175,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 ### 1 December 2026: bought and saved, one wish menu (notes only)
 Owner: the wish sheet feels different on Co-op and own lists; wants a "total saved". Interview: one sheet shape,
 "Mark as bought" / "Mark as received", "What did you pay?", a pink piggy bank, saved total on Home only, "Bought &
-received" page, paid price kept on the phone (`prices.md`, last section). No app change, no build.
+received" page, paid price on the phone only; built as 2.312 (database 4). Not checkable here: the real phone, the feel.
 
 ### 30 November 2026 (night): Since added, 2.311
 Owner's question (discount from the price when added?) became an interview: the old price is now the starting

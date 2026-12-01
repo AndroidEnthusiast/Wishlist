@@ -47,8 +47,9 @@ class UiSweepTest : NavigationBase() {
         assertTrue(src("QuietParts.kt").contains("else if (look.dark) look.scheme.onSurface.copy(alpha = 0.34f) else look.line"))
     }
 
-    /** "I have it" is an action now: no switch unless the wish was marked Owned before. */
+    /** Mark as bought / Mark as received are actions (no switch); only a wish marked Owned before has the "I have it" switch. */
     @Test fun haveItIsNoSwitch() {
-        assertTrue(src("WishSheet.kt").contains("checked = if (w.got) true else null"))
+        val s = src("WishSheet.kt")
+        assertTrue(s.contains("if (a.own) { if (w.got) add(\"have\") else { add(\"bought\"); add(\"received\") } }"))
     }
 }

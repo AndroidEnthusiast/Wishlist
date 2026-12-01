@@ -170,6 +170,7 @@ internal fun AppPopups(a: AppState, snack: SnackbarHostState, goStable: (Deep) -
     AddToMineHost(snack)
     PrivateHost(snack)
     OwnedHost(snack)
+    BoughtHost()
     if (a.askBackground) BackgroundQuestion()
     // The share card of one of your lists (owner, 7 November 2026; HomeShare.kt).
     a.shareCard?.let { id -> key(id) { ListShareDialog(id) { a.shareCard = null } } }

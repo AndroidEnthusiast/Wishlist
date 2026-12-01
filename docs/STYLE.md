@@ -112,7 +112,7 @@ new screen, dialog and feature follows this guide; when a rule here doesn't fit,
 - Animations are short and calm. When the phone's animations are switched off (Settings > Accessibility > Remove
   animations), nothing moves (see `Snow.kt`); information never depends on an animation.
 - **The app's little real objects** (owner, 24 November 2026; `Padlock.kt`, `Objects.kt`): the golden padlock and
-  the "Got it!" stamp are the app's signature (the price tag was taken out again on 25 November 2026). A new moment that deserves a flourish gets one of these
+  the "Got it!" stamp are the app's signature, with the pink piggy bank since 2.312 (`Piggy.kt`, about 1.5 s: a rare moment) (the price tag was taken out again on 25 November 2026). A new moment that deserves a flourish gets one of these
   (or a new object drawn the same way, asked first), never confetti or a generic animation; at most about five.
 - **Animations show what you did** (owner, 25 November 2026; `CardMotion.kt`, `docs/decisions/look.md`): one per
   family, the same everywhere: leaving (into the bin, to the Home icon), a copy peels off, arriving (drops in),
@@ -137,6 +137,6 @@ new screen, dialog and feature follows this guide; when a rule here doesn't fit,
 - **Rows in a group have a thin line between them** (owner, 22 November 2026, after Move and Copy looked like one
   block in dark mode): starting after the icon tile, in the colour `look.groupLine()` (made from the group's own
   colour, visible in every theme; `LookTest` checks it). `SheetGroup` and every menu (`RowLines`) draw it by themselves.
-- Vibration only at a few relevant moments (now: start selecting, reserving). Celebrations only on reserving and on
-  a price drop.
+- Vibration only at a few relevant moments (now: start selecting, reserving, the piggy bank). Celebrations only on
+  reserving, a price drop and buying for less (the pink piggy bank, owner 1 December 2026, `Piggy.kt`).
 - Voice: a warm friend, short and kind, never silly or long ("Nothing here yet. Tap + to add the first thing you’d love.").
