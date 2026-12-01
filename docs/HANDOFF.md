@@ -5,6 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **1 December 2026, read first.** Interviewed (not built): bought and saved, one wish menu for every list
+  (`prices.md`, last section; TODO "Now"). Ask the owner whether to build it before or after Sold out / back in stock.
 - **2.311 (30 November 2026, night), read first.** Since added (`prices.md`, last section). Ask how the red drops and
   "−20%" since added look on the phone (all views, Gen Z chaos), and whether the Co-op lists look right after
   everyone updated. Then go on with Sold out / back in stock (below); "Price drop for givers" gets only a drops switch.
@@ -169,6 +171,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 1 December 2026: bought and saved, one wish menu (notes only)
+Owner: the wish sheet feels different on Co-op and own lists; wants a "total saved". Interview: one sheet shape,
+"Mark as bought" / "Mark as received", "What did you pay?", a pink piggy bank, saved total on Home only, "Bought &
+received" page, paid price kept on the phone (`prices.md`, last section). No app change, no build.
+
 ### 30 November 2026 (night): Since added, 2.311
 Owner's question (discount from the price when added?) became an interview: the old price is now the starting
 price on own and Co-op lists, drops red like a sale, rises grey and never notified (switch gone), every drop below the
@@ -180,8 +187,3 @@ To-do fixes (kr/zł, Amazon codes, price notes lost while closed: background job
 open Notifications, Open in Chrome icon, link with several pictures, chaos text, S2.5 comparing start, pages v4),
 Historic low (2.309), Co-op wish focus on first tap (2.310, from the owner's recording). A new check was flaky on
 GitHub (leftover database); fixed. Not checkable here: the real phone, real notifications, real shop pages.
-
-### 30 November 2026: the to-do list gone through, five features planned (notes only)
-Owner ticked off 2.277–2.282, the server script, web pages, R7, R8 and S2.5; chose fixes for this session (TODO
-"Build in this session") and moved styles and post-rebuild jobs to Later. Interview: Historic low, Sold out (own +
-Co-op), Price drop for givers, Reservations run out, Shopping list (`five-features.md`). No app change, no build.

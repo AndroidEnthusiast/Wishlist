@@ -18,3 +18,8 @@ build stopped on the web size rule (together.js shrank: limit lowered), rebuilt 
 ### Next-session plan of 27 November 2026, done in 2.303 (moved here)
 - **Levels page starter icon (open):** before the first level the page has no top icon; owner wants a "starter level" icon
   that shows some progress and turned down many ideas (`home-and-kinds.md`, last section). Ask with new ideas.
+
+### 30 November 2026: the to-do list gone through, five features planned (notes only)
+Owner ticked off 2.277–2.282, the server script, web pages, R7, R8 and S2.5; chose fixes for this session (TODO
+"Build in this session") and moved styles and post-rebuild jobs to Later. Interview: Historic low, Sold out (own +
+Co-op), Price drop for givers, Reservations run out, Shopping list (`five-features.md`). No app change, no build.

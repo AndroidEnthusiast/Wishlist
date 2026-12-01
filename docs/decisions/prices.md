@@ -86,3 +86,33 @@ notifications: "Since added" (last section).
   old price (on hold, `TODO.md` "Web pages to catch up").
 - Checks: `PriceStartTest` (start, tellDrop, cards, Co-op newPrice and drops, existing wishes), `PriceCheckTest` (kept
   through changes, −29% on the Notifications page, rises never told, bounces told again).
+
+## Bought and saved, and one wish menu for every list (owner, 1 December 2026; interview, not built yet)
+- Owner: the wish's ⋮ sheet on a Co-op list and on your own list "don't feel the same and look different"; and a
+  "total saved" when you buy a wish for less than when you added it, which needs marking as bought to be clear.
+- **One shape for the wish sheet on every list**: the main action alone on its own card at the top (Reserve on Co-op
+  and friends' lists; on your own lists "Mark as bought" and "Mark as received"), then Edit · Share · Move or copy… in
+  that order, then the extras of that list (own: Private, Price history; others: Add to my wishlist, Chat about this
+  wish). Replaces the 2.210 groups (`WishSheet.kt`, `sheetGroups`).
+- **Wording** (owner: short, exact UX copy, no hint lines under rows): "I have it" becomes two rows, **"Mark as
+  bought"** and **"Mark as received"** (the words "Mark as received" already used on Received gifts). Bought asks
+  **"What did you pay?"** with today's price filled in and Save. Received works as "I have it" does now (the "Got it!"
+  stamp, Undo). Not chosen: "I got it" (vague), one row with a question after it, hint lines.
+- **Saved** = the starting price (the crossed-out old price, `prices.md` "Since added"; today's price without one) minus
+  what you paid, only when above 0. **No saving** (same price or dearer): no piggy, the usual move message with Undo;
+  the total never goes down.
+- **The piggy bank** (owner's idea, Claude's labels added): after Save with a saving: the wish's picture left, a pile of
+  coins in the middle (the starting price above it), a **pink** piggy bank right (owner: "as you'd expect", not gold).
+  Most coins slide into the picture ("Paid €39.95" under it), the rest hop into the piggy, which wiggles, and "Saved
+  €65.00" counts up under it; then Done. A rare-moment exception to "under a second": about 1.5 s, tap to skip, one
+  vibration, the end picture with Remove animations. A new member of the object family (`look.md`, little real objects).
+- **Where the total shows: Home only** (Claude pushed back on a second total per list: two different numbers with the
+  same label confuse), under Total value in its block. **Tapping it** shows every wish you ever bought with what you
+  saved on each.
+- **"Received gifts" is renamed "Bought & received"** (owner; not chosen: "Wishes come true", "Ticked off", "Wishes
+  granted": fun but vague).
+- **The paid price stays on your phone and in your backup / recovery key**, never sent to friends (like `priv`); friends
+  see a bought wish leave the list, as with a received one. **Own lists only**; a giver's "Bought" after "Reserved"
+  (`ideas.md`, 17) may come later. **Wishes received before** stay received and count €0 saved.
+- Not chosen: a "Did you buy it?" bar after visiting the shop (owner: intrusive), "Each visit" reminders, a "Buy it now
+  and you'd save" hint. Other reward animations: reserve already has the padlock and received the stamp (owner).
