@@ -128,7 +128,8 @@ Every screen must pass all eight; they come before every other rule here.
 - **Animations show what you did** (owner, 25 November 2026; `CardMotion.kt`, `docs/decisions/look.md`): one per
   family, the same everywhere: leaving (into the bin, to the Home icon), a copy peels off, arriving (drops in),
   an icon acting out its change (eye, heart, padlock, the old price's line). Checked frame by frame before release.
-- Screens move like Signal's (owner, 12 November 2026), always through `Motion.kt`, about 0.25 s: going deeper slides
+- **Replaced on 3 December 2026** (owner; `docs/decisions/look.md`, "The prototype, first round"): a list slides in from the right while the screen behind moves back and dims, a wish's page grows out of its card. Until that is built, the old rule:
+  Screens move like Signal's (owner, 12 November 2026), always through `Motion.kt`, about 0.25 s: going deeper slides
   in a short way from the right while fading in, Back reverses it, the bottom bar's tabs fade through. A new route
   gets this by itself; a place inside a screen that switches without being a route (an open chat, a friend's page)
   uses `Moving(…)` with its depth. No other screen transitions.

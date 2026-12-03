@@ -9,7 +9,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   `docs/STYLE.md`). The clickable prototype of the four journeys is made (same canvas, it opens on it:
   https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh; adding, browsing, sharing, reserving; new in it, not decided:
   a wish's own page that grows from its card, the clipboard "Paste the link you copied", one notice at a time on
-  Home). Ask how it feels on the phone, fix it, then build in a few versions (interview on the order). Gen Z chaos paused. Sold out / back in stock waits until the reset is built.
+  Home). Round 1 of the owner's notes is in (`look.md`, "The prototype, first round"). Ask how it feels
+  now, fix it, then build in a few versions (interview on the order). Gen Z chaos paused. Sold out / back in stock waits until the reset is built.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).

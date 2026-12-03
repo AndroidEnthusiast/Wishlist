@@ -317,3 +317,18 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
     must be so good that everything is neatly by design and optimal" — that is the bar; choice stays only where people
     really differ (principle 8). If testers miss a switch, it can come back.
   - Bottom bar: My shops **kept**. Prices: the check interval choice goes (every 6 hours); currency stays.
+
+## The prototype, first round of the owner's notes (3 December 2026)
+- **+ opens the menu first, as now** (Add a wish on top, then New wishlist, group, gift exchange, Import). Add a wish
+  keeps its photo block (Take / Choose a photo) and More details; a pasted link still fills in name, photo and price.
+- **Search in a list: a search icon in the top bar** that turns the bar into a search field (Android's way). Replaces
+  "search when pulling down" in the cut list above (an iPhone habit).
+- **Screen movement: like the prototype** (owner's choice over Android's container transform): a list slides in from
+  the right while the screen behind moves back a little and dims; a wish's page grows out of its card and shrinks back
+  into it; sheets rise from the bottom. **This replaces "Screens move like Signal's" (12 November 2026, 2.195).**
+- **One tap does one thing:** tapping a wish always opens the wish's own page (owner's idea); tapping the big photo
+  there opens it full screen with pinch and double-tap zoom. Replaces "a tap shows the photo or opens the shop".
+- Owner's worry: an Android app must not look like an iPhone app; "Apple" meant only the fluid, effortless feel.
+  Keep Android's own parts (bottom sheets, Undo bars, the back gesture, search in the top bar).
+- Bought & received, Gifts I reserved and the Bin stay in the panel under your photo (top right of Home).
+- Prototype fix: swiping Home between Personal and Co-op works anywhere below the tab names.
