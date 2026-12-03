@@ -1,7 +1,7 @@
 ## first start of the new version
 open=main ids=[main, L2] names={L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, Home, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -48,7 +48,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, Home, Garden] code=null token=null photos=[]
@@ -62,7 +62,7 @@ db cats=[Tech, Home, Garden] friends=[Friend(code=FRIENDAA, name=Sam)]
 ## added and changed (copy follows)
 open=main ids=[main, L2] names={L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, Home, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -111,7 +111,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, Home, Garden] code=null token=null photos=[]
@@ -129,7 +129,7 @@ db history 4 [10.0]
 ## categories
 open=main ids=[main, L2] names={L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -178,7 +178,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -196,7 +196,7 @@ db history 4 [10.0]
 ## new list with a copy
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -248,7 +248,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -268,7 +268,7 @@ db history 4 [10.0]
 ## original in the bin takes its copy
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -317,7 +317,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -336,7 +336,7 @@ db history 4 [10.0]
 ## undo brings both back
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -388,7 +388,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -408,7 +408,7 @@ db history 4 [10.0]
 ## private wish in the bin
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -459,7 +459,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -479,7 +479,7 @@ db history 4 [10.0]
 ## restored and no longer private
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -531,7 +531,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -551,7 +551,7 @@ db history 4 [10.0]
 ## received on a list that isn't open
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -602,7 +602,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -622,7 +622,7 @@ db history 4 [10.0]
 ## received gift back
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -674,7 +674,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -694,7 +694,7 @@ db history 4 [10.0]
 ## I have it on every list
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -743,7 +743,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -762,7 +762,7 @@ db history 4 [10.0]
 ## moved
 open=main ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Mine about=Sizes: M
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -811,7 +811,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -830,7 +830,7 @@ db history 4 [10.0]
 ## another list open
 open=L2 ids=[main, L2, T1] names={T1=Birthday, L2=Garden, main=Mine} name=Garden about=for the garden
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -879,7 +879,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Mine' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]
@@ -898,7 +898,7 @@ db history 4 [10.0]
 ## renamed
 open=L2 ids=[main, L2, T1] names={T1=Birthday, L2=Wishlist, main=Main list} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
-look=quiet/dark/indigo/ font=google_sans view=list sort=low
+look=quiet/dark/indigo/ font=google_sans view=grid sort=low
 instant=true drops=true interval=3 last=1234 saveTo=private
 friends=[Friend(code=FRIENDAA, name=Sam)] device=device-1 recent={m:L2=5000}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
@@ -947,7 +947,7 @@ pref sort=low
 pref style=quiet
 pref style_colours=
 pref theme=dark
-pref view=list
+pref view=grid
 pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"about Teapot","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"about Lamp ABC123","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"note":"blue","priv":true,"qty":2,"exact":"similar"}]
 db list main 'Main list' about='Sizes: M' cats=[Tech, House, Garden] code=null token=null photos=[]

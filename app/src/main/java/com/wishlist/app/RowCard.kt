@@ -84,7 +84,8 @@ fun RowCard(
                 PrivateBadge(Modifier.align(Alignment.BottomStart).padding(6.dp), size = 12.dp, onClick = onPrivate, shown = w.priv)
                 // The Love label on the picture (owner, 16 November 2026: not in the words); the reservation is under the
                 // words now, above the buttons (owner, 20 November 2026: it didn't fit on the picture).
-                PictureTopRow(6.dp, left = null, right = { compact -> StarCorner(w, onStar, small = true, buttonSize = 28.dp, compact = compact) }, modifier = Modifier.align(Alignment.TopStart))
+                // Quiet: the heart sits at the top right of the words instead (design reset, owner 3 December 2026).
+                if (look.design != "quiet") PictureTopRow(6.dp, left = null, right = { compact -> StarCorner(w, onStar, small = true, buttonSize = 28.dp, compact = compact) }, modifier = Modifier.align(Alignment.TopStart))
             }
     }
     // The words and buttons next to the picture.
@@ -102,14 +103,26 @@ fun RowCard(
                         onLongClick = onLongPress
                     )
                 ) {
-                    // The shop and category ("Love it" sits on the picture, owner 16 November 2026).
-                    if (label.isNotEmpty()) Text(
+                    // The shop and category ("Love it" sits on the picture, owner 16 November 2026). Quiet: none (design
+                    // reset, owner 3 December 2026: the photo, name and price carry the card).
+                    if (label.isNotEmpty() && look.design != "quiet") Text(
                         label,
                         // Quiet: details at 13 (its smallest size for something you read, 2.207).
                         style = if (look.design == "quiet") MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelSmall,
                         color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
-                    Text(w.label, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, color = if (w.title.isBlank()) ink.copy(alpha = 0.55f) else ink)
+                    val name: @Composable (Modifier) -> Unit = { m ->
+                        Text(w.label, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, color = if (w.title.isBlank()) ink.copy(alpha = 0.55f) else ink, modifier = m)
+                    }
+                    // Quiet: the heart at the top right, next to the name (the prototype; CalmCard.kt).
+                    if (look.design == "quiet") Row(verticalAlignment = Alignment.Top) {
+                        name(Modifier.weight(1f).padding(top = 2.dp))
+                        Box(Modifier.layout { m, c ->
+                            // Up into the card's top padding, so the heart's 44 dp touch area doesn't push the name down.
+                            val p = m.measure(c); val up = 10.dp.roundToPx()
+                            layout(p.width, (p.height - up).coerceAtLeast(0)) { p.place(0, -up) }
+                        }) { CalmHeartPlain(w, onStar) }
+                    } else name(Modifier)
                         // "2×" and "Exactly this" / "Similar is fine" (owner, 2.128).
                         wishTags(w).takeIf { it.isNotEmpty() }?.let { t ->
                             Text(t, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = ink)

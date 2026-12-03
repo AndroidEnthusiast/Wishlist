@@ -82,5 +82,4 @@ class CardLayoutTest : NavigationBase() {
 
     @Test fun rows() = check("rows")
     @Test fun twoPerRow() = check("grid")
-    @Test fun largeCards() = check("cards")
 }

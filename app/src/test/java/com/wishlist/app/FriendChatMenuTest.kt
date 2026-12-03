@@ -42,6 +42,5 @@ class FriendChatMenuTest : NavigationBase() {
 
     @Test fun rows() = assertTrue(menuHasChat("rows", "p2"))
     @Test fun twoPerRow() = assertTrue(menuHasChat("grid", "p2"))
-    @Test fun largeCards() = assertTrue(menuHasChat("cards", "p2"))
     @Test fun notWithoutAFriend() = assertTrue(!menuHasChat("grid", null))
 }

@@ -203,6 +203,9 @@ fun PriceBadge(text: String, small: Boolean) {
     when (look.design) {
         // Chaos and Bauhaus: bold pastel blocks with ink text.
         "chaos" -> { bg = Color(0xFFFFB3B3); fg = Color(0xFF111111) }
+        // Quiet: a small white chip with red words on the photo, in light and dark (design reset, owner 3 December
+        // 2026); the red is the light mode's, as it sits on white.
+        "quiet" -> { bg = Color.White; fg = Color(0xFFC62828) }
         else -> { bg = lerp(col, look.scheme.surfaceVariant, if (look.dark) 0.78f else 0.88f); fg = col }
     }
     StyleBadge(text, bg, fg, small, null)

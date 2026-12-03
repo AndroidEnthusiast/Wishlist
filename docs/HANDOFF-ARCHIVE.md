@@ -1,3 +1,21 @@
+### 30 November 2026 (night): Since added, 2.311
+Owner's question (discount from the price when added?) became an interview: the old price is now the starting
+price on own and Co-op lists, drops red like a sale, rises grey and never notified (switch gone), every drop below the
+start told (`prices.md`, "Since added"). Checks: `PriceStartTest`, `PriceCheckTest`. Not checkable here: the real
+phone, real notifications, colours on a real screen; the web pages still show the old colours (TODO).
+
+### Next-session plan of 3 December 2026, replaced by "one part per version" (2.313; moved here)
+- **START HERE (3 December 2026): build the design reset** (`look.md`, the last four sections; the eight principles
+  at the top of `docs/STYLE.md`; the approved prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh, its
+  `Prototype.dc.html` shows every screen and movement). Owner wants **one big version** with everything: calmer cards
+  (Grid + Rows, Large cards go), tap = the wish's own page (empty fields hidden) with photo zoom, delete at once with
+  Undo (asks only for shared / reserved), the Delete row in ⋮ and a one-time tip, the list's top (one line, search
+  icon, Share + ⋮), Home (one line, notices one at a time, safety card when there is something to lose), Display page
+  and price interval removed, the prototype's movement, and **gestures that follow the finger everywhere**. Quiet only;
+  Gen Z chaos keeps today's screens. It takes several sessions. **First ask the owner how to keep work safe between
+  sessions** (asked 3 December, not answered yet; recommended: push each finished part behind a "new design" switch
+  that stays off, then turn it on at the end = one version). Then the first start for new people: prototype first.
+
 ### 30 November 2026 (evening): 2.308–2.310 built
 To-do fixes (kr/zł, Amazon codes, price notes lost while closed: background jobs now wait for their saves, summaries
 open Notifications, Open in Chrome icon, link with several pictures, chaos text, S2.5 comparing start, pages v4),

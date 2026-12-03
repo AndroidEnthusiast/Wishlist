@@ -76,7 +76,7 @@ fun ListTools(
             SortButton(sortMode, withStar = withStar, quiet = true, withMine = withMine, onPick = onSort)
             Spacer(Modifier.width(8.dp))
         }
-        // One icon for the view (owner, 2.130): it shows the view in use and opens Rows, Two per row, Large cards.
+        // One icon that switches between Grid and Rows (design reset, owner 3 December 2026; Large cards went).
         ViewMenuButton(view, onView)
     }
 }

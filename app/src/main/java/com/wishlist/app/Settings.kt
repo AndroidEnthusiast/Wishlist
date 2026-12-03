@@ -136,12 +136,7 @@ private fun SettingsMain(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                 if (Iconic.reached) ValueRow(icon = { IconicCrown(24.dp) }, label = tr("Iconic"), value = null) { onOpen("iconic") }
                 ValueRow(icon = { Icon(AppIcons.Gift, null) }, label = tr("About"), value = appVersion(ctx)) { onOpen("about") }
             }
-            // One-tap delete (owner, 27 November 2026): also turned on from "Delete wish?", whose message points here.
-            val model = rememberSettings()
-            Show.load(ctx)
-            SettingsGroup("") {
-                SettingSwitch(tr("One-tap delete"), tr("Delete wishes without asking first. Undo is still there."), Show[DeleteFlow.ONE_TAP]) { model.setOneTap(it) }
-            }
+            // One-tap delete went in the design reset (owner, 3 December 2026): deleting never asks on your own lists.
         }
     }
 }

@@ -188,9 +188,9 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
             Repo.myWishes.firstOrNull { it.id == 5L }?.let { Repo.replace(compose.activity, it.copy(price = 39.95, oldPrice = 44.95)) }
             History.showForPictures(5L, listOf(PricePoint(now - 40 * 86400, 49.95), PricePoint(now - 15 * 86400, 44.95), PricePoint(now - 2 * 86400, 39.95)))
         }
-        for (v in listOf("list", "rows", "grid")) {
+        for ((i, v) in listOf("rows", "grid").withIndex()) {
             compose.runOnUiThread { Repo.setView(compose.activity, v) }
-            if (v == "list") { tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000) }
+            if (i == 0) { tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000) }
             repeat(10) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
             org.junit.Assert.assertTrue("$v shows Historic low", compose.onAllNodes(androidx.compose.ui.test.hasText("Historic low")).fetchSemanticsNodes().isNotEmpty())
             shot("historic_low_$v")
@@ -205,14 +205,6 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
         }
         tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
         shot("grid")
-    }
-    @Test fun large() {
-        compose.runOnUiThread {
-            Repo.setView(compose.activity, "list")
-            Repo.myWishes.firstOrNull { it.id == 5L }?.let { Repo.replace(compose.activity, it.copy(star = true)) }
-        }
-        tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
-        shot("large")
     }
     // A dialog (2.210: Quiet's own centred dialog with stacked buttons): Move to… from selecting.
     @Test fun dialog() {

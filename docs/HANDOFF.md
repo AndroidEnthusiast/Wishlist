@@ -5,16 +5,13 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE (3 December 2026): build the design reset** (`look.md`, the last four sections; the eight principles
-  at the top of `docs/STYLE.md`; the approved prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh, its
-  `Prototype.dc.html` shows every screen and movement). Owner wants **one big version** with everything: calmer cards
-  (Grid + Rows, Large cards go), tap = the wish's own page (empty fields hidden) with photo zoom, delete at once with
-  Undo (asks only for shared / reserved), the Delete row in ⋮ and a one-time tip, the list's top (one line, search
-  icon, Share + ⋮), Home (one line, notices one at a time, safety card when there is something to lose), Display page
-  and price interval removed, the prototype's movement, and **gestures that follow the finger everywhere**. Quiet only;
-  Gen Z chaos keeps today's screens. It takes several sessions. **First ask the owner how to keep work safe between
-  sessions** (asked 3 December, not answered yet; recommended: push each finished part behind a "new design" switch
-  that stays off, then turn it on at the end = one version). Then the first start for new people: prototype first.
+- **START HERE (3 December 2026, after 2.313): the design reset goes on, one part per version** (owner changed
+  "one big version" to "one by one"; `look.md`, "The design reset, part 1"). Part 1 is built (2.313: calmer cards,
+  Delete in ⋮, delete at once with Undo, Grid ↔ Rows, the tip). Ask how it feels (TODO "Try 2.313"), then **ask which
+  part next** (pop-up): the list's top + settings cuts, a wish's own page with zoom, Home, movement and gestures (the
+  phone's back swipe follows the finger; owner's choice). The approved prototype:
+  https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh (`Prototype.dc.html`). Gen Z chaos keeps its look; removals apply
+  to it too (owner). Then the first start for new people: prototype first.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -182,6 +179,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 3 December 2026: the design reset, part 1, 2.313
+Owner chose one part per version (not one big version), cards + delete first, the phone's own back swipe for
+gestures, removals in Gen Z chaos too. Built: Quiet cards with only photo, name, price, heart, ⋮; Delete as the red last
+row in ⋮; delete at once with Undo (a shared list asks); Large cards and One-tap delete gone; the ⋮ tip. Checks:
+`CalmCardsTest`. Not checkable here: the real phone, how the cards look and feel.
+
 ### 3 December 2026: why it doesn't feel sleek (notes and mock-up only)
 Owner: the app is good but not "sleek" like Giftful. Looked at screenshots, named six causes; interview: cards, Home,
 colour in that order, mock-up first, Quiet first, heart + ⋮ on cards, Delete into the ⋮ sheet, a one-time tip,
@@ -192,10 +195,3 @@ Design canvas, then a clickable prototype. Not checkable here: the real phone, r
 Owner: the wish sheet feels different on Co-op and own lists; wants a "total saved". Interview: one sheet shape,
 "Mark as bought" / "Mark as received", "What did you pay?", a pink piggy bank, saved total on Home only, "Bought &
 received" page, paid price on the phone only; built as 2.312 (database 4). Not checkable here: the real phone, the feel.
-
-### 30 November 2026 (night): Since added, 2.311
-Owner's question (discount from the price when added?) became an interview: the old price is now the starting
-price on own and Co-op lists, drops red like a sale, rises grey and never notified (switch gone), every drop below the
-start told (`prices.md`, "Since added"). Checks: `PriceStartTest`, `PriceCheckTest`. Not checkable here: the real
-phone, real notifications, colours on a real screen; the web pages still show the old colours (TODO).
-

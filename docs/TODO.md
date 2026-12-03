@@ -7,6 +7,14 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.313 (the design reset, part 1):** in Quiet the cards show only photo, name, price, the heart and ⋮; ⋮ › Delete
+  deletes at once with Undo (a shared wishlist still asks); one button switches Grid ↔ Rows; the tip "Tap ⋮ on a wish…"
+  shows once. Does the gold heart read well, and the white "−20%" chip on dark photos?
+- **Gen Z chaos, Rows on a narrow phone with large text:** a friend's wish "Reserved by you" pushes the share and ⋮
+  off the card (seen in the 2.313 screenshots; was so before). Quiet was fixed in 2.313 (Reserve takes the room left).
+- **Design reset, next parts** (owner: one part per version; ask the order): the list's top + settings cuts (Display
+  page, price interval), a wish's own page with photo zoom, Home, movement and gestures (the phone's back swipe
+  follows the finger). `docs/decisions/look.md`, the last sections.
 - **Try 2.312:** the ⋮ of a wish looks the same on your own and Co-op lists (main action on top); "Mark as bought" asks
   what you paid and shows the pink piggy bank when it was cheaper than when added (does it feel fun, not slow?); Home
   shows "Saved €…" under Total value; "Bought & received" (was Received gifts) shows the saving per wish. Words to
@@ -64,6 +72,9 @@ Details of each item are in the doc named after it.
 
 ## Web pages to catch up (on hold since 30 November 2026, `docs/decisions/roadmap.md`)
 One line per app feature whose web part was skipped.
+- **Delete with Undo (2.313, `docs/decisions/look.md`, "The design reset, part 1"):** the browser editor (`edit.js`)
+  still asks "Delete wish?" with its One-tap delete tickbox; it should delete at once with Undo on own lists (a
+  shared wishlist keeps asking), and the cards on the web pages should get the calmer look.
 - **Since added (2.311, `docs/decisions/prices.md`):** `web/index.html` and `web/edit.js` (`isDrop`/`isRise`) should
   show only a drop below the old price (now the price when added), in red, and no rises.
 

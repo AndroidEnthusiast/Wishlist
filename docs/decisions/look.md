@@ -345,3 +345,27 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
 - **One big version** with everything (owner's choice over one version per step; told that a problem is then harder
   to trace): cards, the wish's page with zoom, delete with Undo, the list's top, Home, settings cuts, movement and
   gestures. Pushed once, at the end.
+
+## The design reset, part 1: calmer cards and delete with Undo (owner, 3 December 2026; built in 2.313)
+- **One part per version** (owner, replacing "one big version"): "do it one by one, so a session can finish
+  something". Order picked by the owner: **cards + delete first**; then (each its own version, ask the order) the
+  list's top + settings cuts, a wish's own page with zoom, Home, movement and gestures.
+- **Going back follows the finger with the phone's own back swipe** (owner's choice): the phone's edge swipe drives
+  the slide (from either edge), not a drag from the middle (it would clash with Home's swipe and dragging wishes).
+- **The removals apply in Gen Z chaos too** (owner): no Large cards, no "Delete wish?" on own lists, no One-tap delete
+  (and later the Display page and the price interval). Only Gen Z chaos's look and layout stay as today.
+- Built, Quiet: cards as in the approved prototype: photo, name, price, heart, ⋮; no shop · category line, no share or
+  bin on cards (own, Co-op and friends' lists). Grid: a round white heart disc on the photo that turns gold, the price
+  drop as a white chip with red words top left. Rows: a plain heart at the top right of the name, gold when loved.
+  Reserve, statuses, reactions, the private eye and Historic low stay. Taps still open the photo / the shop until the
+  wish's own page is built. Gen Z chaos keeps its card buttons (its bin now deletes at once too).
+- Built: Delete is a red row in its own group at the bottom of the ⋮ sheet (own lists, Co-op lists, All your wishes).
+  Deleting goes to the bin at once with "Wish moved to the bin · Undo"; **only a shared (Co-op) wishlist asks** ("It
+  goes for everyone on this list.", no tickbox). A reserved wish on your own list can't ask: you never see those
+  reservations (surprise, Rule 4). One-tap delete removed from App settings (its saved value is ignored).
+- Built: Large cards removed; one button switches Grid ↔ Rows (its icon shows the view you switch to). A saved Large
+  cards becomes Grid. The Theme screen's preview and the photo editor's previews show Grid and Rows.
+- Built: the one-time tip "Tap ⋮ on a wish to share, move or delete it." + Got it, above the first open list with a
+  wish, Quiet only; also done once any ⋮ sheet was opened. It comes before the heart's tip, never both at once.
+- Checks: `CalmCardsTest`, `DeleteQuestionTest`, `WishSheetTest` (Delete last). Not checkable here: how it looks and
+  feels on the phone (the gold heart's contrast on white, the chip on dark photos).

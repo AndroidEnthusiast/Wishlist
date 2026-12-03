@@ -116,7 +116,9 @@ internal object AppPrefs {
         // older version has "view" saved already, so they keep what they had.
         // Rows is the default for new installs since 2.126 (owner); a saved choice is kept (owner: nobody's screen
         // changes by surprise).
-        view = p.getString("view", null)?.let { v -> if (v == "list" || v == "rows") v else "grid" } ?: "rows"
+        // Large cards ("list") went in the design reset (owner, 3 December 2026): it becomes the grid, the view
+        // closest to it (big photos); only Grid and Rows are left.
+        view = p.getString("view", null)?.let { v -> viewOrGrid(v) } ?: "rows"
         sort = p.getString("sort", "new")?.takeIf { s -> SORT_OPTIONS.any { it.first == s } } ?: "new"
         intervalHours = p.getInt("interval", 6).let { if (it in listOf(1, 3, 6, 12, 24)) it else 6 }
         lastCheck = p.getLong("lastCheck", 0L)
@@ -185,7 +187,10 @@ fun Repo.setFont(c: Context, f: String) { AppPrefs.font = f; persist(c) }
 fun Repo.setInstantDelete(c: Context, on: Boolean): Unit = synchronized(this) { AppPrefs.instantDelete = on; persist(c) }
 fun Repo.setNotifyDrops(c: Context, on: Boolean) { AppPrefs.notifyDrops = on; persist(c) }
 
-fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = v; persist(c) }
+fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = viewOrGrid(v); persist(c) }
+
+/** The two views (design reset, owner 3 December 2026): "rows" stays, anything else (Large cards, old views) is the grid. */
+fun viewOrGrid(v: String): String = if (v == "rows") "rows" else "grid"
 
 fun Repo.setSort(c: Context, s: String): Unit = synchronized(this) { AppPrefs.sort = s; persist(c) }
 

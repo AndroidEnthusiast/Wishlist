@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.dp
 /*
  * The photo editor (see HeroEdit.kt): "How it looks in your list" under a wish photo (owner, 20 November 2026: "make
  * sure they know the picture they edit will look great in their wishlist"). Three small cards in the user's own style
- * (Two per row, Large cards, Rows), drawn live from the frame while the photo is moved, zoomed, turned or made lighter.
+ * (the grid and Rows; Large cards went in the design reset, owner 3 December 2026), drawn live from the frame while the photo is moved, zoomed, turned or made lighter.
  * Each card is laid out at the size it has in a list and shrunk, so its corners, shadows and padding are in proportion.
  */
 
@@ -82,8 +82,7 @@ internal fun WishPhotoPreviews(painter: Painter, cut: LiveCut?, onDark: Color) {
         Text(tr("How it looks in your list"), style = MaterialTheme.typography.labelLarge, color = onDark.copy(alpha = 0.8f))
         // Widths in proportion to the cards' shapes, so the three are about the same height.
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
-            Mini(tr("Two per row"), 170.dp, 214.dp, Modifier.weight(1f), onDark) { PreviewCard(painter, cut, small = true) }
-            Mini(tr("Large cards"), 340.dp, 299.dp, Modifier.weight(1.4f), onDark) { PreviewCard(painter, cut, small = false) }
+            Mini(tr("Grid"), 170.dp, 214.dp, Modifier.weight(1f), onDark) { PreviewCard(painter, cut, small = true) }
             Mini(tr("Rows"), 340.dp, 124.dp, Modifier.weight(1.9f), onDark) { PreviewRow(painter, cut) }
         }
     }

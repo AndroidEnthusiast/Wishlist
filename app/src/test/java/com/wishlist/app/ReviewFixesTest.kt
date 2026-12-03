@@ -64,7 +64,7 @@ class ReviewFixesTest {
         assertFalse("one loved: not needed", LoveTip.shows(app, listOf(w(1), w(2), w(3).copy(star = true))))
         LoveTip.finish(app)
         assertFalse("closed: never again", LoveTip.shows(app, listOf(w(1), w(2), w(3))))
-        assertTrue(src("ListScreen.kt").contains("LoveTipCard(ctx, Repo.wishes)"))
+        assertTrue(src("MoreTip.kt").contains("LoveTipCard(ctx, wishes)"))
     }
 
     /** Friends in the bottom bar is two people, filled when open. */

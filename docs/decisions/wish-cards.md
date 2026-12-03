@@ -142,6 +142,8 @@ Moved here from `people.md` on 18 November 2026 (its size limit); newest at the 
   else now also clears its reservations, on screen and on the phone (they could linger on screen after a close).
 
 ## "Delete wish?" with the photo, no bin animation, red buttons (owner, 27 November 2026; built in 2.297)
+- **Replaced on 3 December 2026 (2.313):** deleting is at once with Undo, only a shared wishlist asks, One-tap delete
+  is gone (`look.md`, "The design reset, part 1"). The notes below stay as the history.
 - Owner (with GoWish's pop-up as the example): "I don't like the animation of binning wishes. Remove it entirely.
   Pressing the bin should ask you if you really want to delete the wish", less text than GoWish, the wish's image
   centred at the top, a red button, and a way to stop being asked. Chosen from a preview

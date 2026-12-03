@@ -107,7 +107,8 @@ fun CompactCard(
                 left = if (drop) ({
                     PriceBadge(dropText(w), small = true)
                 }) else null,
-                right = { compact -> StarCorner(w, onStar, small = true, compact = compact) },
+                // Quiet: the round heart (design reset, owner 3 December 2026; CalmCard.kt).
+                right = { compact -> if (look.design == "quiet") CalmHeartDisc(w, onStar) else StarCorner(w, onStar, small = true, compact = compact) },
                 modifier = Modifier.align(Alignment.TopStart)
             )
             // Bottom left: the eye of a private wish (the price change has the top left to itself).
@@ -159,12 +160,14 @@ fun CompactCard(
                     w, WishActions(
                         reserve = reserve, onEdit = if (readOnly) null else onEdit, onMove = onMove,
                         own = reserve == null && !readOnly, onHistory = onHistory,
-                        shareAsIdea = readOnly || reserve != null, chatAbout = chatAbout
+                        shareAsIdea = readOnly || reserve != null, chatAbout = chatAbout,
+                        onDelete = if (readOnly) null else ({ DeleteFlow.request(ctx, w) })
                     )
                 ) { menu = false }
             }
-            // "Delete wish?" first, unless One-tap delete is on (DeleteUi.kt, owner 27 November 2026).
-            if (!readOnly) IconButton(onClick = { if (!inert) DeleteFlow.request(ctx, w) }) {
+            // Gen Z chaos keeps the bin under the ⋮ for now; Quiet has Delete in the ⋮ sheet (design reset, owner
+            // 3 December 2026). Straight to the bin with Undo; a shared wishlist asks first (DeleteFlow).
+            if (!readOnly && look.design != "quiet") IconButton(onClick = { if (!inert) DeleteFlow.request(ctx, w) }) {
                 Icon(AppIcons.CardDelete, tr("Delete"), tint = muted, modifier = Modifier.size(if (look.design == "quiet") 20.dp else 24.dp))
             }
             }

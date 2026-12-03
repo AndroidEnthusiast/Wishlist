@@ -308,9 +308,10 @@ private fun ThemePreview(modifier: Modifier) {
                         Icon(AppIcons.ArrowDropDown, null, tint = cs.onSurface)
                     }
                     Spacer(Modifier.weight(1f))
-                    ViewButton("list", tr("Large cards"), !grid) { grid = false }
+                    // Grid and Rows (Large cards went in the design reset, owner 3 December 2026).
+                    ViewButton("rows", tr("Rows"), !grid) { grid = false }
                     Spacer(Modifier.width(6.dp))
-                    ViewButton("grid", tr("Two per row"), grid) { grid = true }
+                    ViewButton("grid", tr("Grid"), grid) { grid = true }
                 }
             }
             // The wishes scroll underneath.
@@ -330,9 +331,8 @@ private fun ThemePreview(modifier: Modifier) {
                     }
                 } else {
                     sample.forEachIndexed { i, w ->
-                        WishCard(w, emoji = emojis[i]) {
-                            Icon(AppIcons.Edit, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(12.dp))
-                            Icon(AppIcons.Check, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(12.dp))
+                        RowCard(w) {
+                            Icon(AppIcons.MoreVert, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(12.dp))
                         }
                     }
                 }

@@ -35,7 +35,7 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
 ### Your lists and wishes
 - `ListScreen.kt` (the open list; rebuilt in 2.236: layout only) + `ListModel.kt` (its state holder: category, search, selection, open dialog, Reserve, Love, view, sort; `shownWishes`, `keptOrder`) + `ListWishItem.kt` (one wish's card and buttons) + `ListDrag.kt` (drag to reorder) + `ListViewButtons.kt` (view switch, a wish's ⋮); checks `ListModelTest`
 - `Overview.kt` (`WishFocus`: a wish opened from elsewhere scrolls into view and glows, `GlowBox`, `placedWishes`, `ProfileSummary`) + `OverviewScreen.kt` (All your wishes / Wishes you love, rebuilt in 2.255) + state holder `OverviewModel.kt` (`OverviewState`); checks `OverviewModelTest`, screenshots `OverviewScreenshotTest`
-- `WishCards.kt` (wish cards; split in 2.245: `CompactCard.kt` Two per row, `WishCard.kt` Large cards, `RowCard.kt` Rows, `WishCardParts.kt` (`CardButtons`, `cardIcon`), `WishPriceLine.kt`; `WishCards.kt` keeps the shared bits: `Reserving`, `reserveButton`, `priceRose`)
+- `WishCards.kt` (wish cards; split in 2.245: `CompactCard.kt` the grid, `RowCard.kt` Rows (`WishCard.kt`, Large cards, removed in 2.313), `CalmCard.kt` (Quiet's hearts, design reset), `MoreTip.kt` (the ⋮ tip), `WishCardParts.kt` (`CardButtons`, `cardIcon`), `WishPriceLine.kt`; `WishCards.kt` keeps the shared bits: `Reserving`, `reserveButton`, `priceRose`)
 - `CardLabels.kt` (2.268: the labels of every wish card: `PictureTopRow`, `StatusLine`, `PriceAndOld`, `PriceThenButtons`); checks `CardLayoutTest`
 - `WishForm.kt` (Add/Edit wish; rebuilt in 2.246) + `WishFormParts.kt` (photo block, Take or Choose photo, More details) + state holder `WishFormModel.kt` (`WishFormState`: the fields, reading a link, the photo, the list, saving); checks `WishFormModelTest`, screenshots `WishFormScreenshotTest`
 - Chat about this wish (2.266): `ChatWish` in `Chat.kt` (the wish inside a text message, `"w"`; wish cards carry `code` and `id`), `Deep.WishIn` → `AppState.openWishIn`, the ⋮ row "chat" in `WishSheet.kt` (`FriendScreen(chatWith = …)`); checks `ChatAboutTest`
@@ -56,7 +56,7 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
 - `ListSharing.kt` (who can see a list, `ListVisibility`)
 - `MostWanted.kt` ("Top wish": the star, its gold label and effect)
 - `ValueLevels.kt` + `ValueLevelViews.kt` (value levels on your own Total value) + `LevelsModel.kt` + `LevelsScreen.kt` (the levels page) + `Iconic.kt` + `IconicLook.kt` + `IconicViews.kt` + `IconicCard.kt` (the Iconic prize: ring, glow, holo share card; server in `supabase-together.sql`; web `iconic.js`); checks `ValueLevelsTest`, `IconicTest`
-- `Delete.kt` + `DeleteUi.kt` + `Trash.kt` ("Delete wish?" with the photo and One-tap delete, then Undo; no animation; web: `deleteask.js`)
+- `Delete.kt` + `DeleteUi.kt` + `Trash.kt` (at once with Undo since 2.313; "Delete wish?" with the photo only on a shared wishlist; web: `deleteask.js`, still the old question)
 - `Bin.kt` + `BinUi.kt` (the bin, 30 days, and the "reserved gift moved to the bin" alert)
 - `Private.kt` (private wishes, the eye icon)
 - `Sorting.kt` + `Browse.kt` + `ListOrder.kt` (a sort per list and "My order": hold and move a wish to drag it, in `ListScreen.kt`)

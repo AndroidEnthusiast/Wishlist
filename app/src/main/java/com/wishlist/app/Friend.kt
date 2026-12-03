@@ -232,8 +232,8 @@ fun FriendScreen(
                             modifier = Modifier.fadeThroughOn(Repo.view),
                             columns = if (Repo.view == "grid") GridCells.Fixed(2) else GridCells.Adaptive(300.dp),
                             contentPadding = PaddingValues(16.dp, if (pre == 0) 12.dp else 0.dp, 16.dp, 32.dp),
-                            horizontalArrangement = Arrangement.spacedBy(if (Repo.view == "list") 16.dp else 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(if (Repo.view == "list") 16.dp else 12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             if (hasCover) item(key = "cover", span = { GridItemSpan(maxLineSpan) }) { cover(Modifier) }
                             item(key = "cats", span = { GridItemSpan(maxLineSpan) }) {
@@ -256,12 +256,13 @@ fun FriendScreen(
                                         reserve = rs?.let { state -> {
                                             ReserveButton(w, state, reserveButtonText(w, c, state), { on -> st.toggle(w, on) }, onTaken = deco.onBadge?.let { b -> { b(w) } })
                                         } },
-                                        icons = {
+                                        // Quiet: Share is in the ⋮ sheet (design reset, owner 3 December 2026).
+                                        icons = if (LocalLook.current.design == "quiet") ({}) else ({
                                             // Share as its own button too (owner, 12 November 2026).
                                             IconButton(onClick = { shareItem(ctx, w, idea = true) }) {
                                                 Icon(AppIcons.CardShare, tr("Share"), tint = LocalLook.current.cardMuted(w.id), modifier = Modifier.size(ico))
                                             }
-                                        }
+                                        })
                                     ) {
                                         // The wish's ⋮ sheet, as on every list (WishSheet.kt, 12 November 2026): Reserve and
                                         // Share this gift idea (its shop link, owner 7 November 2026).
@@ -285,8 +286,7 @@ fun FriendScreen(
                                         reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },
                                         chatAbout = chatWith?.let { p -> { go(Deep.Chat(p, ChatWish.of(w, f.code))) } }
                                     ) {}
-                                    "rows" -> RowCard(w, badge = label, dim = w.got || rs == "taken", actions = actions)
-                                    else -> WishCard(w, badge = label, dim = w.got || rs == "taken", actions = actions)
+                                    else -> RowCard(w, badge = label, dim = w.got || rs == "taken", actions = actions)
                                 }
                                 // New since you last opened this list (owner, 23 November 2026).
                                 if (w.id in st.fresh) NewRibbon(LocalLook.current.cardShape(w.id, Repo.view == "grid"))

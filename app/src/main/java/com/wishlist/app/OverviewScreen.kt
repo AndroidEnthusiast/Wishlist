@@ -164,7 +164,9 @@ fun OverviewScreen(
                                 setPrivate = { on -> st.setPrivate(p, on) },
                                 setOwned = { on -> st.setOwned(p, on) },
                                 received = { st.received(p) }
-                            )
+                            ),
+                            // As Delete in the selection bar: "From which list?" only when it is on several.
+                            onDelete = { start("delete", setOf(p.w.id)) }
                         )
                     )
                 }

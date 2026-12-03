@@ -12,9 +12,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * "Delete wish?" (owner, 27 November 2026, chosen from a preview): the wish's photo on top, the title, the wish's
- * name, a tickbox "Turn on one-tap delete" that only counts with Delete, a red Delete and Cancel. One-tap delete
- * (App settings) skips the question; the first delete that turned it on says where to switch it off.
+ * Deleting (design reset, owner 3 December 2026; replaces "Delete wish?" of 27 November 2026 and One-tap delete): on
+ * your own lists a wish goes to the bin at once with Undo, no question. Only a shared wishlist asks first (it goes for
+ * everyone on it): the wish's photo, the title, the name, that it goes for everyone, a red Delete and Cancel.
  */
 class DeleteQuestionTest : NavigationBase() {
     private val app get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
@@ -22,19 +22,26 @@ class DeleteQuestionTest : NavigationBase() {
     private val mug = Wish(1_700_000_000_002, "https://example.com/m", "Mug", "", "", 8.0, null, "EUR", "")
     private val pan = Wish(1_700_000_000_003, "https://example.com/p", "Pan", "", "", 25.0, null, "EUR", "")
 
-    private fun show(ask: DeleteFlow.Ask, design: String, mode: String, onDelete: (Boolean) -> Unit = {}, onCancel: () -> Unit = {}) =
+    private fun show(ask: DeleteFlow.Ask, design: String, mode: String, onDelete: () -> Unit = {}, onCancel: () -> Unit = {}) =
         compose.runOnUiThread { compose.activity.setContent { LookTheme(lookFor(design, "blue", mode)) { DeleteQuestion(ask, onDelete, onCancel) } } }
 
-    @Test fun oneWishShowsItsNameTheTickboxAndDelete() {
-        var ticked: Boolean? = null
-        show(DeleteFlow.Ask(listOf(teapot)) {}, "quiet", "dark", onDelete = { ticked = it })
+    private fun <T> onShared(f: () -> T): T {
+        val before = Shared.active
+        Shared.active = "LISTAAAA"
+        try { return f() } finally { Shared.active = before; DeleteFlow.cancel() }
+    }
+
+    @Test fun oneWishShowsItsNameAndThatItGoesForEveryone() {
+        var deleted = false
+        show(DeleteFlow.Ask(listOf(teapot)) {}, "quiet", "dark", onDelete = { deleted = true })
         compose.onNodeWithText("Delete wish?").assertExists()
         compose.onNodeWithText("Blue teapot").assertExists()
+        compose.onNodeWithText("It goes for everyone on this list.").assertExists()
         compose.onNodeWithText("Cancel").assertExists()
+        compose.onNodeWithText("Turn on one-tap delete").assertDoesNotExist()
         captureScreenRoboImage("build/outputs/roborazzi/delete_question_quiet_dark.png")
-        compose.onNodeWithText("Turn on one-tap delete").performClick()
         compose.onNodeWithText("Delete").performClick()
-        assertEquals("the tickbox goes along with Delete", true, ticked)
+        assertTrue(deleted)
     }
 
     @Test fun severalWishesShowTheCountAndTheFirstNames() {
@@ -45,27 +52,24 @@ class DeleteQuestionTest : NavigationBase() {
         assertEquals("Blue teapot and Mug", deleteNames(listOf(teapot, mug)))
     }
 
-    @Test fun theTickboxOnlyCountsWithDelete() {
-        DeleteFlow.setOneTap(app, false)
+    @Test fun ownListsDeleteAtOnceWithoutAQuestion() {
+        Shared.active = null
         DeleteFlow.request(app, teapot)
-        assertNotNull("asked first", DeleteFlow.asking)
-        DeleteFlow.cancel()
-        assertFalse("Cancel changes nothing", DeleteFlow.oneTap(app))
-
-        DeleteFlow.request(app, teapot)
-        DeleteFlow.confirm(app, oneTapFromNowOn = true)
-        assertTrue("Delete with the tick turns it on", DeleteFlow.oneTap(app))
-        assertTrue("its message says where to switch it off", DeleteFlow.justTurnedOn)
-        DeleteFlow.toldOneTap()
-
-        DeleteFlow.request(app, mug)
-        assertNull("one-tap: no question", DeleteFlow.asking)
-        assertFalse("told once only", DeleteFlow.justTurnedOn)
-        DeleteFlow.setOneTap(app, false)
+        assertNull("no question on your own lists", DeleteFlow.asking)
+        var ended = false
+        DeleteFlow.requestMany(app, listOf(mug, pan)) { ended = true }
+        assertNull(DeleteFlow.asking)
+        assertTrue("the selection ends at once", ended)
     }
 
-    @Test fun cancellingKeepsTheSelection() {
-        DeleteFlow.setOneTap(app, false)
+    @Test fun aSharedWishlistAsksFirst() = onShared {
+        DeleteFlow.request(app, teapot)
+        assertNotNull("asked first: it goes for everyone", DeleteFlow.asking)
+        DeleteFlow.cancel()
+        assertNull(DeleteFlow.asking)
+    }
+
+    @Test fun cancellingKeepsTheSelection() = onShared {
         var ended = false
         DeleteFlow.requestMany(app, listOf(teapot, mug)) { ended = true }
         DeleteFlow.cancel()
@@ -73,13 +77,10 @@ class DeleteQuestionTest : NavigationBase() {
         DeleteFlow.requestMany(app, listOf(teapot, mug)) { ended = true }
         DeleteFlow.confirm(app)
         assertTrue(ended)
-        assertFalse("off unless ticked", DeleteFlow.oneTap(app))
     }
 
-    @Test fun theSwitchIsInAppSettingsAndOffAtFirst() {
+    @Test fun oneTapDeleteIsGoneFromAppSettings() {
         val s = java.io.File("src/main/java/com/wishlist/app/Settings.kt").readText()
-        assertTrue(s.contains("tr(\"One-tap delete\")"))
-        assertFalse(Show.on(app, DeleteFlow.ONE_TAP))
+        assertFalse(s.contains("tr(\"One-tap delete\")"))
     }
-
 }

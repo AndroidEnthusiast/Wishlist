@@ -84,7 +84,7 @@ import kotlinx.coroutines.launch
 
 /*
  * One wish on the open list (split out of ListScreen.kt in the rebuild, owner 19 November 2026; MAP "How a screen is
- * built"): its card in the chosen view (Rows, Two per row, Large cards), the dragged card following the finger, the
+ * built"): its card in the chosen view (Rows or the grid), the dragged card following the finger, the
  * soft glow of a wish opened from elsewhere, the tick while selecting, and its buttons (CardButtons). What a tap
  * changes goes through [ListModel].
  */
@@ -129,7 +129,8 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
             chatAbout = if (inShared) chatOnShared(w) else null,
             onHistory = if (inShared || w.url.isBlank()) null else ({ model.historyId = w.id })
         ) { model.editing = w }
-        // The buttons of Rows and Large cards: Share, the eye (or Reserve on a gift list), Delete.
+        // The buttons of Rows. Quiet (design reset, owner 3 December 2026): only Reserve (on a shared list) and the ⋮;
+        // Share and Delete are in the ⋮ sheet. Gen Z chaos keeps its share and bin for now.
         else -> {
         // Rows has smaller icons than the large cards (owner, 2.127: bigger than the private badge,
         // smaller than before); the tap area stays the same.
@@ -144,18 +145,18 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
                 reserve = rs?.let { state -> {
                     ReserveButton(w, state, reserveButtonText(w, c, state), { on -> model.reserve(w, on) }, onTaken = LocalWishDeco.current?.onBadge?.let { b -> { b(w) } })
                 } },
-                icons = {
+                icons = if (look.design == "quiet") ({}) else ({
                     // Share as its own button too (owner, 12 November 2026: sharing a wish should be one tap).
                     // On a shared wishlist with Reserve showing, Reserve + share + bin + ⋮ don't fit:
                     // Share is then only in the ⋮ (owner, 18 November 2026).
                     if (rs == null) IconButton(onClick = { shareItem(ctx, w, idea = inShared) }) {
                         Icon(AppIcons.CardShare, tr("Share"), tint = look.cardMuted(w.id), modifier = Modifier.size(ico))
                     }
-                    // "Delete wish?" first, unless One-tap delete is on (DeleteUi.kt, owner 27 November 2026).
+                    // Straight to the bin with Undo; a shared wishlist asks first (DeleteFlow).
                     IconButton(onClick = { DeleteFlow.request(ctx, w) }) {
                         Icon(AppIcons.CardDelete, tr("Delete"), tint = look.cardMuted(w.id), modifier = Modifier.size(ico))
                     }
-                }
+                })
             ) {
                 // The bin stays, the rest is in one ⋮ (owner, 2.135: calmer rows), the same sheet as Two
                 // per row on every list (12 November 2026; a collab wishlist had only Share here).
@@ -164,23 +165,16 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
                     if (inShared) WishActions(
                         reserve = Reserving(r, reserveLine(w, c), c) { on -> model.reserve(w, on) },
                         onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, shareAsIdea = true,
-                        chatAbout = chatOnShared(w)
+                        chatAbout = chatOnShared(w), onDelete = { DeleteFlow.request(ctx, w) }
                     ) else WishActions(
                         onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, own = true,
-                        onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id })
+                        onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id }),
+                        onDelete = { DeleteFlow.request(ctx, w) }
                     )
                 )
             }
         } }
-        if (view == "rows") RowCard(
-            w,
-            badge = if (inShared) reserveLine(w, c) else if (w.got) tr("Owned") else null,
-            dim = if (inShared) rs == "taken" else w.got,
-            onLongPress = { onHold(w) },
-            onStar = if (inShared) null else ({ model.toggleLove(w) }),
-            onPrivate = if (inShared) null else ({ PrivateFlow.set(ctx, w, false) }),
-            actions = actions
-        ) else WishCard(
+        RowCard(
             w,
             badge = if (inShared) reserveLine(w, c) else if (w.got) tr("Owned") else null,
             dim = if (inShared) rs == "taken" else w.got,

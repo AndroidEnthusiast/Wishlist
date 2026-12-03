@@ -137,7 +137,6 @@ catch Targets.kt 1
 catch Totals.kt 1
 catch Welcome.kt 1
 catch Wish.kt 1
-catch WishCard.kt 2
 catch WishCards.kt 1
 catch WishForm.kt 3
 
@@ -180,6 +179,8 @@ state ListStore
 state ListVisibility
 state Live
 state LoveTip
+# MoreTip: the ⋮ tip (design reset, 2.313); like LoveTip it saves its own "done" in the phone's settings.
+state MoreTip
 state Members
 state MineSync
 state MoveFlow

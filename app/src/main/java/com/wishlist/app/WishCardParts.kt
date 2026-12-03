@@ -24,10 +24,17 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun RowScope.CardButtons(spread: Boolean, reserve: (@Composable () -> Unit)?, icons: @Composable () -> Unit, more: @Composable () -> Unit) {
-    if (reserve != null) Box(Modifier.padding(start = if (spread) 0.dp else 8.dp)) {
+    // Rows: Reserve gets the room left after the icons and the ⋮, so the ⋮ always stays on the card (2.313: a narrow
+    // card with large text pushed it off); its words get smaller rather than cut off (FitWords).
+    // Quiet only: Gen Z chaos's buttons don't shrink, it keeps its layout (TODO, the ⋮ on a narrow card).
+    val fit = spread && LocalLook.current.design == "quiet"
+    if (reserve != null) Box(
+        if (fit) Modifier.weight(1f) else Modifier.padding(start = if (spread) 0.dp else 8.dp),
+        contentAlignment = androidx.compose.ui.Alignment.CenterStart
+    ) {
         CompositionLocalProvider(LocalCardButton provides true) { reserve() }
     }
-    if (spread && reserve != null) Spacer(Modifier.weight(1f))
+    if (spread && !fit && reserve != null) Spacer(Modifier.weight(1f))
     icons()
     more()
 }

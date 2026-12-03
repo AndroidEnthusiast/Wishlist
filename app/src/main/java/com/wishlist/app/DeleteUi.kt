@@ -30,21 +30,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /**
- * "Delete wish?" and the "Wish moved to the bin · Undo" message. Placed once, in the main screen. The question (owner,
- * 27 November 2026, with a preview): the wish's photo centred on top (several: up to three fanned), the title, the
- * wish's name, the tickbox "Turn on one-tap delete" (counts only with Delete), a red Delete and Cancel. No animation.
+ * "Wish moved to the bin · Undo" and, on a shared wishlist only, "Delete wish?" (DeleteFlow; design reset, owner
+ * 3 December 2026). Placed once, in the main screen. The question: the wish's photo centred on top (several: up to
+ * three fanned), the title, the wish's name, that it goes for everyone on the list, a red Delete and Cancel.
  */
 @Composable
 fun DeleteHost(snack: SnackbarHostState) {
     val ctx = LocalContext.current
     val ask = DeleteFlow.asking
-    if (ask != null) DeleteQuestion(ask, onDelete = { oneTap -> DeleteFlow.confirm(ctx, oneTap) }) { DeleteFlow.cancel() }
+    if (ask != null) DeleteQuestion(ask, onDelete = { DeleteFlow.confirm(ctx) }) { DeleteFlow.cancel() }
 
     val t = DeleteFlow.undoable
     LaunchedEffect(t) {
         if (t == null) return@LaunchedEffect
         snack.currentSnackbarData?.dismiss()
-        val r = snack.showToast(message = binMessage(tr("Wish moved to the bin")), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
+        val r = snack.showToast(message = tr("Wish moved to the bin"), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
         if (r == SnackbarResult.ActionPerformed) DeleteFlow.undo(ctx) else DeleteFlow.finish(t)
     }
     val many = DeleteFlow.undoableMany
@@ -52,7 +52,7 @@ fun DeleteHost(snack: SnackbarHostState) {
         if (many == null) return@LaunchedEffect
         snack.currentSnackbarData?.dismiss()
         val r = snack.showToast(
-            message = binMessage(if (many.size == 1) tr("Wish moved to the bin") else tr("%d wishes moved to the bin", many.size)),
+            message = (if (many.size == 1) tr("Wish moved to the bin") else tr("%d wishes moved to the bin", many.size)),
             actionLabel = tr("Undo"),
             duration = SnackbarDuration.Short
         )
@@ -60,17 +60,9 @@ fun DeleteHost(snack: SnackbarHostState) {
     }
 }
 
-/** The message after a delete; right after the tickbox turned One-tap delete on, once, where to switch it off. */
-private fun binMessage(moved: String): String {
-    if (!DeleteFlow.justTurnedOn) return moved
-    DeleteFlow.toldOneTap()
-    return moved + "\n" + tr("One-tap delete is on: App settings")
-}
-
-/** The question itself ([onDelete] gets whether "Turn on one-tap delete" is ticked). */
+/** The question itself (shared wishlists only). */
 @Composable
-internal fun DeleteQuestion(ask: DeleteFlow.Ask, onDelete: (Boolean) -> Unit, onCancel: () -> Unit) {
-    var oneTap by remember(ask) { mutableStateOf(false) }
+internal fun DeleteQuestion(ask: DeleteFlow.Ask, onDelete: () -> Unit, onCancel: () -> Unit) {
     val ws = ask.wishes
     AlertDialog(
         onDismissRequest = onCancel,
@@ -79,17 +71,13 @@ internal fun DeleteQuestion(ask: DeleteFlow.Ask, onDelete: (Boolean) -> Unit, on
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(deleteNames(ws), maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                // The whole row is the tap target (48 dp tall), the label says it lasts (owner chose the words).
-                Row(
-                    Modifier.heightIn(min = 48.dp).toggleable(oneTap, role = Role.Checkbox) { oneTap = it },
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Checkbox(checked = oneTap, onCheckedChange = null)
-                    Text(tr("Turn on one-tap delete"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-                }
+                Text(
+                    tr("It goes for everyone on this list."), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center
+                )
             }
         },
-        confirmButton = { TextButton(danger = true, onClick = { onDelete(oneTap) }) { Text(tr("Delete")) } },
+        confirmButton = { TextButton(danger = true, onClick = onDelete) { Text(tr("Delete")) } },
         dismissButton = { TextButton(onClick = onCancel) { Text(tr("Cancel")) } }
     )
 }

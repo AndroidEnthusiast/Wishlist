@@ -94,7 +94,7 @@ Every screen must pass all eight; they come before every other rule here.
 - **Picking from a list** (a wishlist, a person): plain rows, tap = pick; "+ New …" last, in your colour.
 - **Show what it's about:** a dialog or picker that acts on a wish shows it on top (photo, name, price; several: their
   photos and "3 wishes"). A centred pop-up puts the photo in `AlertDialog(icon = …)`, above the title
-  ("Delete wish?").
+  ("Delete wish?", now only on a shared wishlist, 2.313).
 - **Every menu is a bottom sheet** (owner, 21 November 2026; `MenuSheet.kt`, `StyleRulesTest`): every ⋮ (a wish, a
   list, a chat, a group, a gift exchange, a friend), the + menu, a chat message's long press, a photo's "Take a photo /
   Choose a photo". Rows in one group, each with its icon in a tinted tile (`DropdownMenuItem(leadingIcon = …)`), red

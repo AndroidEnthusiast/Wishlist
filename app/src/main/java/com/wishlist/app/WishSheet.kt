@@ -42,8 +42,9 @@ import androidx.compose.ui.unit.dp
  * One shape on every list (owner, 1 December 2026: the Co-op sheet and your own "didn't feel the same"): the main
  * action on its own card at the top (Reserve on Co-op and friends' lists; on your own lists Mark as bought and Mark as
  * received), then Edit, Share, Move or copy… in that order, then the extras of that list (your own: Private, Price
- * history; someone else's: Add to my wishlist, Chat about this wish). Only what applies shows. The bin stays on the
- * card; selecting several wishes is a long press (ListScreen).
+ * history; someone else's: Add to my wishlist, Chat about this wish). Only what applies shows. Selecting several
+ * wishes is a long press (ListScreen). The design reset (owner, 3 December 2026): the bin left the card; Delete is a
+ * red row in its own group at the very bottom (lists you can delete from).
  */
 class WishActions(
     /** Reserve or Unreserve (collab wishlists and friends' lists), or null. */
@@ -62,7 +63,9 @@ class WishActions(
      */
     val everywhere: Everywhere? = null,
     /** Someone else's wish whose owner is your friend: "Chat about this wish" (owner, 20 November 2026). */
-    val chatAbout: (() -> Unit)? = null
+    val chatAbout: (() -> Unit)? = null,
+    /** Delete (the red row at the bottom; design reset, owner 3 December 2026): lists you can delete from. */
+    val onDelete: (() -> Unit)? = null
 )
 
 /** What the sheet does to every copy of a wish (All your wishes). */
@@ -87,6 +90,7 @@ fun wishSheetRows(w: Wish, a: WishActions): List<String> = buildList {
     // your own lists (owner, 18 November 2026).
     if (a.shareAsIdea) add("addmine")
     if (a.chatAbout != null) add("chat")
+    if (a.onDelete != null) add("delete")
 }
 
 /**
@@ -97,7 +101,10 @@ fun wishSheetRows(w: Wish, a: WishActions): List<String> = buildList {
 fun sheetGroups(rows: List<String>): List<List<String>> {
     val main = setOf("reserve", "unreserve", "bought", "received", "have")
     val usual = setOf("edit", "share", "move")
-    return listOf(rows.filter { it in main }, rows.filter { it in usual }, rows.filter { it !in main && it !in usual })
+    // Delete on its own at the bottom, away from the rest (owner, 3 December 2026).
+    val last = setOf("delete")
+    val other = main + usual + last
+    return listOf(rows.filter { it in main }, rows.filter { it in usual }, rows.filter { it !in other }, rows.filter { it in last })
         .filter { it.isNotEmpty() }
 }
 
@@ -121,6 +128,8 @@ fun WishSheet(w: Wish, a: WishActions, onClose: () -> Unit) {
     // Private was "very annoying"); tapping it again is the undo.
     fun then(f: () -> Unit): () -> Unit = { onClose(); f() }
     fun keep(row: String, f: () -> Unit): () -> Unit = if (sheetRowCloses(row, w)) then(f) else f
+    // Found the ⋮: its one-time tip is done (MoreTip.kt).
+    androidx.compose.runtime.LaunchedEffect(Unit) { MoreTip.finish(ctx) }
     ModalBottomSheet(
         onDismissRequest = onClose,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -187,6 +196,8 @@ fun WishSheet(w: Wish, a: WishActions, onClose: () -> Unit) {
                     checked = true
                 )
                 "history" -> SheetRow({ HistoryIcon(cs.onSurfaceVariant) }, tr("Price history"), then { a.onHistory?.invoke() })
+                // Straight to the bin with Undo; only a shared wishlist asks first (DeleteFlow).
+                "delete" -> SheetRow({ Icon(AppIcons.CardDelete, null, tint = cs.error) }, tr("Delete"), then { a.onDelete?.invoke() }, danger = true)
                 else -> {}
             }
             for (g in sheetGroups(wishSheetRows(w, a))) SheetGroup(g.map { r -> { rowContent(r) } })

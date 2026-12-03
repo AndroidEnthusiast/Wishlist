@@ -86,7 +86,7 @@ import kotlinx.coroutines.launch
  * 2026; MAP "How a screen is built").
  */
 
-/** One of the three view buttons in the row above the wishes. */
+/** A view button (the Theme screen's preview). */
 @Composable
 fun ViewButton(kind: String, label: String, selected: Boolean, onClick: () -> Unit) {
     val look = LocalLook.current
@@ -104,8 +104,7 @@ fun ViewButton(kind: String, label: String, selected: Boolean, onClick: () -> Un
 }
 
 /**
- * ⋮ on a wish in Rows and Large cards (owner, 2.135; a sheet since 12 November 2026, WishSheet.kt): the same sheet as
- * in Two per row. The bin stays next to it.
+ * ⋮ on a wish in Rows (owner, 2.135; a sheet since 12 November 2026, WishSheet.kt): the same sheet as in the grid.
  */
 @Composable
 fun WishMoreButton(w: Wish, tint: Color, ico: androidx.compose.ui.unit.Dp, actions: WishActions) {
@@ -114,32 +113,23 @@ fun WishMoreButton(w: Wish, tint: Color, ico: androidx.compose.ui.unit.Dp, actio
     if (menu) WishSheet(w, actions) { menu = false }
 }
 
-/** The view in use as one icon; tapping it opens the three views with their names (owner, 2.130). */
+/**
+ * Grid and Rows (design reset, owner 3 December 2026; was a menu of three views): one tap switches to the other view.
+ * The icon shows the view you switch to, as in the prototype.
+ */
 @Composable
 fun ViewMenuButton(view: String, onPick: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
-    var open by remember { mutableStateOf(false) }
-    val names = listOf("rows" to tr("Rows"), "grid" to tr("Two per row"), "list" to tr("Large cards"))
-    Box {
-        Box(
-            Modifier.size(44.dp).clip(CircleShape)
-                .semantics { contentDescription = tr("View: %s", names.firstOrNull { it.first == view }?.second ?: "") }
-                .clickable { open = true },
-            contentAlignment = Alignment.Center
-        ) { ViewIcon(view, cs.onSurfaceVariant) }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            names.forEach { (k, label) ->
-                DropdownMenuItem(
-                    text = { Text(label) }, selected = k == view,
-                    leadingIcon = { ViewIcon(k, androidx.compose.material3.LocalContentColor.current) },
-                    onClick = { open = false; onPick(k) }
-                )
-            }
-        }
-    }
+    val next = if (view == "rows") "grid" else "rows"
+    Box(
+        Modifier.size(48.dp).clip(CircleShape)
+            .semantics { contentDescription = if (next == "rows") tr("Show as rows") else tr("Show as grid") }
+            .clickable { onPick(next) },
+        contentAlignment = Alignment.Center
+    ) { ViewIcon(next, cs.onSurfaceVariant) }
 }
 
-/** Tiny drawn icons that look like each view: Rows, Two per row (a 2x2 grid) and Large cards. */
+/** Tiny drawn icons that look like each view: Rows and the grid (2x2). */
 @Composable
 fun ViewIcon(kind: String, tint: Color) {
     Canvas(Modifier.size(22.dp)) {
@@ -149,8 +139,6 @@ fun ViewIcon(kind: String, tint: Color) {
             cornerRadius = CornerRadius(1.6f * u, 1.6f * u)
         )
         when (kind) {
-            // Large cards: one big picture with a line of text under it.
-            "list" -> { box(3f, 3f, 18f, 12f); box(3f, 17f, 18f, 2.5f); box(3f, 20.5f, 11f, 2.5f) }
             // Rows: a small square with two lines next to it, twice.
             "rows" -> {
                 box(3f, 3f, 8f, 8f); box(13f, 4f, 8f, 2.5f); box(13f, 7.5f, 5f, 2.5f)

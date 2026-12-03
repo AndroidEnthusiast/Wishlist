@@ -344,7 +344,7 @@ fun HomeScreen(
                     )
                 }
             } else {
-                val gap = if (view == "list") 16.dp else 12.dp
+                val gap = 12.dp
                 androidx.compose.runtime.CompositionLocalProvider(LocalWishDeco provides listDeco) {
                 // The end of a hold: moved = the new order is kept (the list becomes "My order"); not moved = the wish
                 // stays selected (it was ticked when the hold began). The whole list order is saved, so wishes hidden by
@@ -371,10 +371,8 @@ fun HomeScreen(
                 ) {
                     if (hasCover) item(key = "header", span = { GridItemSpan(maxLineSpan) }) { ListHeader(Repo.wishes, snack) }
                     item(key = "filters", span = { GridItemSpan(maxLineSpan) }) { stickyTop(!pinned) }
-                    // The heart explained once (LoveTip.kt, owner 16 November 2026), on your own lists.
-                    if (!inShared && LoveTip.shows(ctx, Repo.wishes)) item(key = "lovetip", span = { GridItemSpan(maxLineSpan) }) {
-                        LoveTipCard(ctx, Repo.wishes)
-                    }
+                    // The one-time tips, one at a time (MoreTip.kt, LoveTip.kt).
+                    listTips(ctx, Repo.wishes, look.design, own = !inShared)
                     gridItems(list, key = { it.id }) { w -> ListWishItem(w, res[w.id], view, inShared, model, drag, holdSelect) }
                 }
                 }

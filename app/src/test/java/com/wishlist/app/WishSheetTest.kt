@@ -32,6 +32,17 @@ class WishSheetTest {
         assertEquals(listOf(listOf("reserve"), listOf("share"), listOf("addmine")), friend)
     }
 
+    /** Delete is the last row, red, in its own group at the bottom (design reset, owner 3 December 2026). */
+    @Test fun deleteIsLastOnItsOwn() {
+        val rows = wishSheetRows(w, WishActions(onEdit = none, onMove = none, own = true, onHistory = none, onDelete = none))
+        assertEquals("delete", rows.last())
+        assertEquals(listOf("delete"), sheetGroups(rows).last())
+        val coop = sheetGroups(wishSheetRows(w, WishActions(reserve = Reserving(null) {}, onEdit = none, onMove = none, shareAsIdea = true, onDelete = none)))
+        assertEquals(listOf(listOf("reserve"), listOf("edit", "share", "move"), listOf("addmine"), listOf("delete")), coop)
+        // A friend's list: nothing to delete.
+        org.junit.Assert.assertFalse("delete" in wishSheetRows(w, WishActions(reserve = Reserving(null) {}, shareAsIdea = true)))
+    }
+
     @Test fun aCollabListHasReserveFirst() {
         val free = Reserving(null) {}
         assertEquals(listOf("reserve", "edit", "share", "move", "addmine"), wishSheetRows(w, WishActions(reserve = free, onEdit = none, onMove = none, shareAsIdea = true)))

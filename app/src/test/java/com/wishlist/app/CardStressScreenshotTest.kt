@@ -60,10 +60,8 @@ open class CardStressScreenshotTest : NavigationBase() {
 
     @Test fun rowsQuiet() { show("rows", "quiet", "dark") }
     @Test fun gridQuiet() { show("grid", "quiet", "dark") }
-    @Test fun cardsQuiet() { show("cards", "quiet", "dark") }
     @Test fun rowsChaos() { show("rows", "chaos", "light") }
     @Test fun gridChaos() { show("grid", "chaos", "light") }
-    @Test fun cardsChaos() { show("cards", "chaos", "light") }
 }
 
 /** The same on a narrow phone (360 dp) with the phone's text at 130 %. */
@@ -108,8 +106,6 @@ class OwnListStressScreenshotTest : NavigationBase() {
 
     @Test fun rowsQuiet() = show("rows", "quiet", "dark")
     @Test fun gridQuiet() = show("grid", "quiet", "light")
-    @Test fun cardsQuiet() = show("cards", "quiet", "dark")
     @Test fun rowsChaos() = show("rows", "chaos", "light")
     @Test fun gridChaos() = show("grid", "chaos", "dark")
-    @Test fun cardsChaos() = show("cards", "chaos", "light")
 }
