@@ -3,8 +3,10 @@
 Owner: "I like how the demo worked, so I don't want to deviate from it." The approved prototype is
 https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh; its source is `prototype.dc.html` in this folder (a web page:
 the markup is the layout, the `<style>` block the movements, the script the behaviour). **When this spec and the
-prototype disagree, the prototype wins; when a choice isn't in either, ask the owner.** Decisions: `docs/decisions/look.md`
-(last four sections); the eight principles: top of `docs/STYLE.md`. Quiet only; Gen Z chaos keeps today's screens.
+prototype disagree, the prototype wins; when a choice isn't in either, ask the owner.** **What the prototype leaves
+out stays as it is today** (it was kept small: Mark as received, Private and Price history in ⋮, reactions, chat about
+a wish, co-op lists, groups, gift exchanges, Messages, My shops…); only what the decisions remove goes.
+Decisions: `docs/decisions/look.md` (last four sections); the eight principles: top of `docs/STYLE.md`. Quiet only; Gen Z chaos keeps today's screens.
 
 ## Movement (owner chose this "iOS effect": it feels good). Numbers from the prototype's `<style>`.
 - **Opening a list, a friend, "Bought & received" (a deeper screen):** it slides in from the right edge
