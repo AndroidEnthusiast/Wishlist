@@ -5,7 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE (3 December 2026): build the design reset** (`look.md`, the last four sections; the eight principles
+- **START HERE (3 December 2026): build the design reset exactly as the prototype** (`docs/designs/reset/SPEC.md`
+  first, with the prototype's source next to it; `look.md`, the last four sections; the eight principles
   at the top of `docs/STYLE.md`; the approved prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh, its
   `Prototype.dc.html` shows every screen and movement). Owner wants **one big version** with everything: calmer cards
   (Grid + Rows, Large cards go), tap = the wish's own page (empty fields hidden) with photo zoom, delete at once with
