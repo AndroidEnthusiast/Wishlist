@@ -4,6 +4,17 @@ The owner's rule (7 November 2026): the whole app looks and behaves the same eve
 is readable and accessible. Nothing is built that is known to look wrong (a cut-off button, text out of proportion). Every
 new screen, dialog and feature follows this guide; when a rule here doesn't fit, ask the owner and add the answer here.
 
+## The eight principles (owner, 3 December 2026; the design reset, `docs/decisions/look.md`, last section)
+Every screen must pass all eight; they come before every other rule here.
+1. **Wishes first:** the photos and names carry the screen; frames, circles behind icons and labels step back.
+2. **One obvious next step** per screen; everything else behind ⋮ (or a long press, never only there).
+3. **Do it, then offer Undo.** Ask "are you sure?" only when it affects other people (a shared list, a reserved wish).
+4. **Every tap answers at once;** saving happens in the background (Rule 3 everywhere).
+5. **Movement shows where things come from** and where they go back to (a card opens into its page and closes into it).
+6. **Notices only at the moment they matter,** small, never stacked.
+7. **The same thing looks and works the same everywhere** (one card, one sheet, one top bar).
+8. **A good default beats a setting.** Choice only where people really differ (currency, notifications, privacy, view).
+
 ## Use the app's own parts
 - Buttons, dialogs, switches, top bars and icons come from `StyledButtons.kt` / `StyledBars.kt` / `AppIcons.kt` (split from `Styled.kt` in 2.242) (`Button`, `OutlinedButton`, `TextButton`,
   `AlertDialog`, `Switch`, `TopAppBar`, `AppIcons`). Never import Material's own `Button`/`AlertDialog` in a screen:

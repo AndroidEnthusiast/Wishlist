@@ -5,9 +5,11 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **3 December 2026, read first: sleeker app** (`look.md`, last section). Owner chose: wish cards, then Home,
-  then colour; a mock-up first each time; Quiet first. Card mock-up: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
-  Ask the owner's verdict on it (and the open points listed there), then build the cards as one version. Sold out waits.
+- **3 December 2026, read first: the design reset** (`look.md`, last two sections; the eight principles at the top of
+  `docs/STYLE.md`). Next: a clickable prototype (Design canvas, real movement) of the four journeys: adding a wish,
+  browsing my wishes, sharing, a friend reserving, using the cut list's decisions and the card mock-up
+  https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh. Owner tries it on the phone; then build in a few versions
+  (interview on the order). Gen Z chaos paused. Sold out / back in stock waits until the reset is built.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -178,7 +180,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 ### 3 December 2026: why it doesn't feel sleek (notes and mock-up only)
 Owner: the app is good but not "sleek" like Giftful. Looked at screenshots, named six causes; interview: cards, Home,
 colour in that order, mock-up first, Quiet first, heart + ⋮ on cards, Delete into the ⋮ sheet, a one-time tip,
-Reserve unchanged. Mock-up on a Design canvas. Not checkable here: the real phone, real fonts and photos.
+Reserve unchanged. Then a design reset: eight principles, a cut list decided, Gen Z chaos paused. Mock-up on a
+Design canvas. Not checkable here: the real phone, real fonts and photos.
 
 ### 1 December 2026: bought and saved, one wish menu (notes only)
 Owner: the wish sheet feels different on Co-op and own lists; wants a "total saved". Interview: one sheet shape,

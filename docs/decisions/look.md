@@ -289,3 +289,31 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
 - Mock-up (Design canvas): https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh. Open in it, not decided by the owner
   yet: the shop and category line above the title dropped; "Love it" shown as a filled yellow heart instead of the
   chip with ✕; "−20%" as a small white chip on the photo; the top bar and numbers block unchanged (Home step).
+
+## The design reset (owner, 3 December 2026; replaces "cards, Home, colour" as separate steps)
+- Owner: "Is it fully up to design standards?" wants a wow: intuitive, frictionless, smooth like Apple's apps, and
+  felt that reacting to separate things didn't get there; "it's not always adding more features". Claude: no, not yet;
+  the cause is the patchwork (too many things, separate animations, "are you sure?" stops, frames around content).
+- Owner's choices: **a design reset** (the eight principles in `docs/STYLE.md`, then one clickable prototype of the
+  main journeys with real movement to try in the phone's browser, then building in a few versions); **a cut list**,
+  each item decided by the owner; **Gen Z chaos paused** (stays in the app as it is, new work only in Quiet);
+  journeys, all four: **adding a wish, browsing my wishes, sharing with someone, a friend reserving**. The calmer
+  cards (section above) become part of the reset.
+- Cut list, decided:
+  - Home: the big photo, name and numbers block go; one grey line "5 wishes · €385" under the title; your photo only
+    as the small circle top right. **Others still see the full profile** on your page (photo, name, About me,
+    birthday, lists): owner's condition.
+  - Value levels and the Iconic prize: **kept as now** (owner).
+  - "Keep your wishlists safe": a small one-line card only when there is something to lose (about 5 wishes, or a
+    shared list), still dismissable; always in Profile.
+  - Home's tabs (Personal, Co-op, Groups, Exchanges): **kept** (owner: swiping is friendly; the tab names are visible,
+    so nothing is hidden).
+  - Deleting a wish: at once, "Moved to bin · Undo"; no "Delete wish?" and no One-tap delete setting; still asks when
+    it affects others (a shared list, a reserved wish). Replaces the 27 November 2026 rule (2.297).
+  - A list's top: one grey line "5 wishes · €385.40" under the name (tap opens the price summary), no block.
+  - A list's top bar: Share + ⋮ (list settings in ⋮); search appears when pulling the list down; no circles.
+  - Views: Grid and Rows; Large cards go.
+  - App settings › Display: removed; good defaults instead. Owner: "isn't flexibility important? Otherwise the design
+    must be so good that everything is neatly by design and optimal" — that is the bar; choice stays only where people
+    really differ (principle 8). If testers miss a switch, it can come back.
+  - Bottom bar: My shops **kept**. Prices: the check interval choice goes (every 6 hours); currency stays.
