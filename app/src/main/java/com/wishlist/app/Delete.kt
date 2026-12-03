@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
  * Deleting a wish. Every Delete (the red row in a wish's ⋮ sheet, the bin of Gen Z chaos's cards, the selection bar)
  * calls [request] (one wish) or [requestMany] / [requestFrom] (several). The design reset (owner, 3 December 2026;
  * replaces "Delete wish?" of 27 November 2026 and the One-tap delete setting): the wish goes to the bin at once (Bin.kt,
- * 30 days) and "Wish moved to the bin · Undo" takes it out again. Only a delete that affects other people asks first:
+ * 30 days) and "Moved to the bin · Undo" takes it out again. Only a delete that affects other people asks first:
  * a wish on a shared wishlist (everyone on it sees it go, and it may be reserved). On your own lists you never see
  * reservations (surprise, Rule 4), so nothing there asks.
  */

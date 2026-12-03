@@ -30,7 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /**
- * "Wish moved to the bin · Undo" and, on a shared wishlist only, "Delete wish?" (DeleteFlow; design reset, owner
+ * "Moved to the bin · Undo" and, on a shared wishlist only, "Delete wish?" (DeleteFlow; design reset, owner
  * 3 December 2026). Placed once, in the main screen. The question: the wish's photo centred on top (several: up to
  * three fanned), the title, the wish's name, that it goes for everyone on the list, a red Delete and Cancel.
  */
@@ -44,7 +44,7 @@ fun DeleteHost(snack: SnackbarHostState) {
     LaunchedEffect(t) {
         if (t == null) return@LaunchedEffect
         snack.currentSnackbarData?.dismiss()
-        val r = snack.showToast(message = tr("Wish moved to the bin"), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
+        val r = snack.showToast(message = tr("Moved to the bin"), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
         if (r == SnackbarResult.ActionPerformed) DeleteFlow.undo(ctx) else DeleteFlow.finish(t)
     }
     val many = DeleteFlow.undoableMany
@@ -52,7 +52,7 @@ fun DeleteHost(snack: SnackbarHostState) {
         if (many == null) return@LaunchedEffect
         snack.currentSnackbarData?.dismiss()
         val r = snack.showToast(
-            message = (if (many.size == 1) tr("Wish moved to the bin") else tr("%d wishes moved to the bin", many.size)),
+            message = (if (many.size == 1) tr("Moved to the bin") else tr("%d wishes moved to the bin", many.size)),
             actionLabel = tr("Undo"),
             duration = SnackbarDuration.Short
         )

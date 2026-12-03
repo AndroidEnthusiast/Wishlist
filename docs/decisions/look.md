@@ -360,7 +360,7 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
   Reserve, statuses, reactions, the private eye and Historic low stay. Taps still open the photo / the shop until the
   wish's own page is built. Gen Z chaos keeps its card buttons (its bin now deletes at once too).
 - Built: Delete is a red row in its own group at the bottom of the ⋮ sheet (own lists, Co-op lists, All your wishes).
-  Deleting goes to the bin at once with "Wish moved to the bin · Undo"; **only a shared (Co-op) wishlist asks** ("It
+  Deleting goes to the bin at once with "Moved to the bin · Undo"; **only a shared (Co-op) wishlist asks** ("It
   goes for everyone on this list.", no tickbox). A reserved wish on your own list can't ask: you never see those
   reservations (surprise, Rule 4). One-tap delete removed from App settings (its saved value is ignored).
 - Built: Large cards removed; one button switches Grid ↔ Rows (its icon shows the view you switch to). A saved Large
@@ -369,3 +369,7 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
   wish, Quiet only; also done once any ⋮ sheet was opened. It comes before the heart's tip, never both at once.
 - Checks: `CalmCardsTest`, `DeleteQuestionTest`, `WishSheetTest` (Delete last). Not checkable here: how it looks and
   feels on the phone (the gold heart's contrast on white, the chip on dark photos).
+- **Matched to `docs/designs/reset/SPEC.md`** (written by another session the same day): the Undo bar says "Moved to the
+  bin" (the prototype's words). Left for the movement part (not in 2.313): a deleted wish fading out and shrinking, a
+  wish dropping in on Undo with the blue ring, the dark Undo bar, cards shrinking while pressed, the heart's pop; the
+  dark "Reserved by you" with the gold padlock on friends' lists (still open, to mention to the owner).

@@ -46,7 +46,7 @@ class CalmCardsTest : NavigationBase() {
     @Test fun rowsCarryOnlyTheHeartAndMore() = cardsCarryOnlyTheHeartAndMore("rows")
     @Test fun gridCarriesOnlyTheHeartAndMore() = cardsCarryOnlyTheHeartAndMore("grid")
 
-    /** ⋮ › Delete: gone at once, no question, "Wish moved to the bin" with Undo. */
+    /** ⋮ › Delete: gone at once, no question, "Moved to the bin" with Undo. */
     @Test fun deleteFromTheSheetIsAtOnceWithUndo() {
         openOwnList("rows")
         val before = Repo.wishes.count { it.bin == 0L }
@@ -57,7 +57,7 @@ class CalmCardsTest : NavigationBase() {
         assertNull("no question on your own list", DeleteFlow.asking)
         assertEquals("no question on screen", 0, count(hasText("Delete wish?")))
         assertEquals("one wish fewer", before - 1, Repo.wishes.count { it.bin == 0L })
-        shows("Wish moved to the bin")
+        shows("Moved to the bin")
         tap("Undo")
         compose.waitForIdle()
         assertEquals("Undo puts it back", before, Repo.wishes.count { it.bin == 0L })

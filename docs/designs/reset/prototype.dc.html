@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wishlist prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ph *{box-sizing:border-box}
+.ph button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.layer{position:absolute;left:0;top:0;width:390px;height:844px;background:#F1F3F6;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;transition:transform 340ms cubic-bezier(.2,.8,.2,1),filter 340ms}
+.layer::-webkit-scrollbar{display:none}
+.push{box-shadow:-10px 0 30px rgba(0,0,0,.10)}
+.push.pre,.push.out{transform:translateX(100%)}
+.push.in{transform:translateX(0)}
+.base.covered{transform:translateX(-24%);filter:brightness(.94)}
+.wishpage{position:absolute;left:0;top:0;width:390px;height:844px;background:#FFFFFF;overflow-y:auto;scrollbar-width:none;transition:clip-path 420ms cubic-bezier(.2,.8,.2,1),-webkit-clip-path 420ms cubic-bezier(.2,.8,.2,1),opacity 300ms}
+.wishpage::-webkit-scrollbar{display:none}
+.wishpage.pre,.wishpage.out{opacity:.5}
+.wishpage.in{opacity:1}
+.wishpage .wp-body{transition:transform 420ms cubic-bezier(.2,.8,.2,1)}
+.wishpage.pre .wp-body,.wishpage.out .wp-body{transform:translateY(24px)}
+.scrim{position:absolute;inset:0;background:rgba(20,22,28,.42);transition:opacity 320ms}
+.scrim.pre,.scrim.out{opacity:0}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:28px 28px 0 0;transition:transform 440ms cubic-bezier(.32,.72,0,1)}
+.sheet.pre,.sheet.out{transform:translateY(105%)}
+.viewer{transition:opacity 260ms}
+.viewer.pre,.viewer.out{opacity:0}
+.toast{position:absolute;left:16px;right:16px;transition:transform 360ms cubic-bezier(.32,.72,0,1),opacity 260ms}
+.toast.pre,.toast.out{transform:translateY(20px);opacity:0}
+.press{transition:transform 140ms ease,opacity 300ms ease,box-shadow 400ms}
+.press:active{transform:scale(.965)}
+.leaving{opacity:0 !important;transform:scale(.82) !important}
+.arriving{animation:drop 560ms cubic-bezier(.2,.9,.3,1.15),glow 1600ms ease-out}
+@keyframes drop{from{transform:translateY(-28px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(10,108,255,.0)}20%{box-shadow:0 0 0 4px rgba(10,108,255,.45)}100%{box-shadow:0 0 0 0 rgba(10,108,255,0)}}
+.fade{animation:fadein 240ms ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.shimmer{background:linear-gradient(90deg,#ECEEF2 25%,#F7F8FA 50%,#ECEEF2 75%);background-size:200% 100%;animation:sh 1.1s linear infinite}
+@keyframes sh{from{background-position:200% 0}to{background-position:0 0}}
+.pop{animation:pop 380ms cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.lockin{animation:lockin 520ms cubic-bezier(.2,.9,.3,1.3)}
+@keyframes lockin{0%{transform:translateY(-4px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.swiper{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.swiper::-webkit-scrollbar{display:none}
+.swiper > div{flex:0 0 390px;scroll-snap-align:start}
+.uline{transition:transform 260ms cubic-bezier(.2,.8,.2,1)}
+input:focus{outline:none}
+@media (prefers-reduced-motion: reduce){.ph *{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+<div class="ph" ref="{{ rootRef }}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F1F3F6; font-family: Roboto, system-ui, sans-serif; color: #1B1B1F">
+
+<div class="{{ baseCls }}">
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="padding-bottom: 110px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 0 16px">
+<div style="font-size: 28px; font-weight: 700; color: #0A6CFF; letter-spacing: -0.4px">Wishlist</div>
+<div style="display: flex; gap: 4px; align-items: center">
+<button aria-label="Notifications" onClick="{{ soon }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z M10 20a2 2 0 0 0 4 0"></path></svg></button>
+<button aria-label="Profile" onClick="{{ openAccount }}" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: #0A6CFF; color: #FFFFFF; font-weight: 600; font-size: 16px">S</button>
+</div>
+</div>
+<div style="padding: 2px 16px 0 16px; font-size: 14px; color: #5F6368">{{ homeLine }}</div>
+<div style="display: flex; gap: 24px; padding: 18px 16px 0 16px; position: relative">
+<button onClick="{{ goPersonal }}" style="border: none; background: transparent; padding: 8px 0; font-size: 16px; font-weight: 600; color: {{ tabCol0 }}">Personal</button>
+<button onClick="{{ goCoop }}" style="border: none; background: transparent; padding: 8px 0; font-size: 16px; font-weight: 600; color: {{ tabCol1 }}">Co-op</button>
+<div class="uline" style="position: absolute; left: 16px; bottom: 0; width: {{ ulineW }}; height: 3px; border-radius: 2px; background: #0A6CFF; transform: {{ ulineX }}"></div>
+</div>
+<div class="swiper" ref="{{ swiperRef }}" onScroll="{{ onSwipe }}" style="margin-top: 12px">
+<div style="min-height: 640px">
+<div style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{ personal }}" as="l" hint-placeholder-count="2">
+<button class="press" onClick="{{ l.open }}" style="border: none; background: transparent; padding: 0; text-align: left">
+<div style="height: 172px; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1fr 1fr; gap: 2px; background: #FFFFFF">
+<div style="grid-row: span 2; background: {{ l.c0.bg }}; display: flex; align-items: center; justify-content: center"><svg width="58" height="58" viewBox="0 0 48 48" fill="none" stroke="{{ l.c0.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ l.c0.d }}"></path></svg></div>
+<div style="background: {{ l.c1.bg }}; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="{{ l.c1.ink }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ l.c1.d }}"></path></svg></div>
+<div style="background: {{ l.c2.bg }}; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="{{ l.c2.ink }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ l.c2.d }}"></path></svg></div>
+</div>
+<div style="padding: 8px 4px 0 4px; font-size: 16px; font-weight: 600; color: #1B1B1F">{{ l.name }}</div>
+<div style="padding: 2px 4px 0 4px; font-size: 13px; color: #5F6368">{{ l.sub }}</div>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ showSafety }}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="margin: 22px 16px 0 16px; background: #FFFFFF; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 6px 4px 6px 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<button onClick="{{ soon }}" style="flex: 1; border: none; background: transparent; text-align: left; font-size: 14px; color: #1B1B1F; padding: 10px 0">Save your recovery key, so your lists survive a new phone. <span style="color: #0A6CFF; font-weight: 600">Save</span></button>
+<button aria-label="Not now" onClick="{{ hideSafety }}" style="width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ showSanta }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="margin: 22px 16px 0 16px; background: #FFFFFF; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 6px 4px 6px 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A31A2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v4H4z M6 13v7h12v-7 M12 9v11 M12 9c-2-4-6-3-4 0 M12 9c2-4 6-3 4 0"></path></svg>
+<button onClick="{{ soon }}" style="flex: 1; border: none; background: transparent; text-align: left; font-size: 14px; color: #1B1B1F; padding: 10px 0">Secret Santa this year? <span style="color: #A31A2A; font-weight: 600">Draw names</span></button>
+<button aria-label="Not now" onClick="{{ hideSanta }}" style="width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button>
+</div>
+</sc-if>
+</div>
+<div style="min-height: 640px">
+<div style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<button class="press" onClick="{{ coopSoon }}" style="border: none; background: transparent; padding: 0; text-align: left">
+<div style="height: 172px; border-radius: 20px; background: #FCE8EC; display: flex; align-items: center; justify-content: center; position: relative">
+<svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#9C2C4A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h32v6H8z M11 26v14h26V26 M24 20v20 M24 20c-4-8-12-6-8 0 M24 20c4-8 12-6 8 0"></path></svg>
+<div style="position: absolute; left: 10px; bottom: 10px; display: flex">
+<div style="width: 28px; height: 28px; border-radius: 14px; background: #7A3E8F; border: 2px solid #FCE8EC; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">A</div>
+<div style="width: 28px; height: 28px; border-radius: 14px; background: #2F6B43; border: 2px solid #FCE8EC; margin-left: -8px; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">N</div>
+<div style="width: 28px; height: 28px; border-radius: 14px; background: #0A6CFF; border: 2px solid #FCE8EC; margin-left: -8px; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">S</div>
+</div>
+</div>
+<div style="padding: 8px 4px 0 4px; font-size: 16px; font-weight: 600">Mum's 60th</div>
+<div style="padding: 2px 4px 0 4px; font-size: 13px; color: #5F6368">With Alex and Noor · 6 wishes</div>
+</button>
+</div>
+</div>
+</div>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ isFriends }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="padding: 14px 16px 110px 16px">
+<div style="font-size: 28px; font-weight: 700; padding: 6px 0 16px 0">Friends</div>
+<div style="background: #FFFFFF; border-radius: 20px; overflow: hidden">
+<sc-for list="{{ friends }}" as="f" hint-placeholder-count="3">
+<button class="press" onClick="{{ f.open }}" style="width: 100%; border: none; background: #FFFFFF; display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-align: left; border-bottom: {{ f.line }}">
+<div style="width: 48px; height: 48px; border-radius: 24px; background: {{ f.col }}; color: #FFFFFF; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ f.ini }}</div>
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 500">{{ f.name }}</div><div style="font-size: 13px; color: #5F6368; padding-top: 2px">{{ f.sub }}</div></div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMessages }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="padding: 14px 16px 110px 16px">
+<div style="font-size: 28px; font-weight: 700; padding: 6px 0 16px 0">Messages</div>
+<div style="background: #FFFFFF; border-radius: 20px; overflow: hidden">
+<button onClick="{{ soon }}" style="width: 100%; border: none; border-bottom: 1px solid #E6E8EC; background: #FFFFFF; display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-align: left">
+<div style="width: 48px; height: 48px; border-radius: 24px; background: #7A3E8F; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; justify-content: center">A</div>
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 600">Alex</div><div style="font-size: 14px; color: #1B1B1F; padding-top: 2px">Ooh, that lamp is lovely</div></div>
+<div style="font-size: 12px; color: #0A6CFF">12:04</div></button>
+<button onClick="{{ soon }}" style="width: 100%; border: none; background: #FFFFFF; display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-align: left">
+<div style="width: 48px; height: 48px; border-radius: 24px; background: #FCE8EC; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9C2C4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v4H4z M6 13v7h12v-7 M12 9v11 M12 9c-2-4-6-3-4 0 M12 9c2-4 6-3 4 0"></path></svg></div>
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 500">Mum's 60th</div><div style="font-size: 14px; color: #5F6368; padding-top: 2px">Noor: I'll get the scarf</div></div>
+<div style="font-size: 12px; color: #5F6368">Mon</div></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isShops }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="padding: 14px 16px 110px 16px">
+<div style="font-size: 28px; font-weight: 700; padding: 6px 0 14px 0">My shops</div>
+<button onClick="{{ soon }}" style="width: 100%; height: 48px; border-radius: 24px; border: none; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #5F6368; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20 20l-4-4"></path></svg>Search all your shops</button>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 16px">
+<sc-for list="{{ shops }}" as="s" hint-placeholder-count="6">
+<button class="press" onClick="{{ s.go }}" style="border: none; background: #FFFFFF; border-radius: 18px; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: {{ s.bg }}; color: {{ s.ink }}; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center">{{ s.ini }}</div>
+<div style="font-size: 13px; color: #1B1B1F">{{ s.name }}</div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ hasList }}" hint-placeholder-val="{{ false }}">
+<div class="{{ listCls }}" ref="{{ listRef }}" onScroll="{{ onListScroll }}" style="padding-bottom: 110px">
+<sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="position: sticky; top: 0; z-index: 2; background: #F1F3F6; display: flex; align-items: center; gap: 4px; padding: 8px 8px 0 4px; height: 60px">
+<button aria-label="Close search" onClick="{{ closeSearch }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5 M11 6l-6 6 6 6"></path></svg></button>
+<input ref="{{ searchRef }}" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search this list" aria-label="Search this list" style="flex: 1; height: 46px; border-radius: 23px; border: none; background: #E4E7EC; padding: 0 16px; font-size: 16px; font-family: inherit; color: #1B1B1F">
+</div>
+</sc-if>
+<sc-if value="{{ notSearching }}" hint-placeholder-val="{{ true }}">
+<div style="position: sticky; top: 0; z-index: 2; background: #F1F3F6; display: flex; align-items: center; justify-content: space-between; padding: 8px 4px 0 4px; height: 60px">
+<button aria-label="Back" onClick="{{ closeList }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5 M11 6l-6 6 6 6"></path></svg></button>
+<div style="font-size: 17px; font-weight: 600; opacity: {{ barTitleOp }}; transition: opacity 200ms">{{ listName }}</div>
+<div style="display: flex">
+<button aria-label="Search this list" onClick="{{ openSearch }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20 20l-4-4"></path></svg></button>
+<button aria-label="Share list" onClick="{{ openShare }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 8l5-5 5 5 M5 14v5h14v-5"></path></svg></button>
+<button aria-label="More" onClick="{{ openListMenu }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01 M12 12h.01 M12 19h.01"></path></svg></button>
+</div>
+</div>
+</sc-if>
+<div style="padding: 10px 16px 0 16px; font-size: 30px; font-weight: 700; letter-spacing: -0.3px">{{ listName }}</div>
+<div style="padding: 4px 16px 0 16px; font-size: 14px; color: #5F6368">{{ listLine }}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 6px 16px">
+<div style="display: flex; gap: 8px">
+<button onClick="{{ soon }}" style="height: 36px; border-radius: 18px; border: none; background: #FFFFFF; padding: 0 14px; font-size: 14px; color: #1B1B1F">All ▾</button>
+<button onClick="{{ soon }}" style="height: 36px; border-radius: 18px; border: none; background: #FFFFFF; padding: 0 14px; font-size: 14px; color: #1B1B1F">Newest ▾</button>
+</div>
+<button aria-label="Switch view" onClick="{{ toggleView }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v6H4z M13 6h7 M13 9h5 M4 14h6v6H4z M13 15h7 M13 18h5"></path></svg></sc-if>
+<sc-if value="{{ isRows }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"></path></svg></sc-if>
+</button>
+</div>
+<sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ wishes }}" as="w" hint-placeholder-count="4">
+<div class="{{ w.cls }}" style="position: relative; background: #FFFFFF; border-radius: 20px; overflow: hidden; cursor: pointer">
+<button aria-label="Open {{ w.t }}" onClick="{{ w.open }}" style="position: absolute; inset: 0; border: none; background: transparent; z-index: 0; padding: 0"></button>
+<div style="height: 165px; background: {{ w.bg }}; position: relative; display: flex; align-items: center; justify-content: center">
+<svg width="80" height="80" viewBox="0 0 48 48" fill="none" stroke="{{ w.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ w.d }}"></path></svg>
+<sc-if value="{{ w.pct }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 8px; left: 8px; background: #FFFFFF; color: #C62828; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 10px">{{ w.pct }}</div></sc-if>
+<button aria-label="Love it" onClick="{{ w.love }}" style="z-index: 1; position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 18px; border: none; background: {{ w.heartBg }}; display: flex; align-items: center; justify-content: center"><svg class="{{ w.heartCls }}" width="17" height="17" viewBox="0 0 24 24" fill="{{ w.heartFill }}" stroke="{{ w.heartStroke }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></button>
+</div>
+<div style="display: flex; padding: 10px 0 12px 12px">
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 15px; font-weight: 500; line-height: 20px; height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{ w.t }}</div>
+<div style="display: flex; align-items: baseline; gap: 6px; padding-top: 4px"><span style="font-size: 16px; font-weight: 700; color: {{ w.pcol }}">{{ w.p }}</span><span style="font-size: 12px; color: #5F6368; text-decoration: line-through">{{ w.o }}</span></div>
+</div>
+<button aria-label="More" onClick="{{ w.menu }}" style="position: relative; z-index: 1; width: 40px; height: 44px; border: none; background: transparent; display: flex; align-items: flex-start; justify-content: center; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01 M12 12h.01 M12 19h.01"></path></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ isRows }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ wishes }}" as="w" hint-placeholder-count="4">
+<div class="{{ w.cls }}" style="position: relative; background: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; height: 108px; cursor: pointer">
+<button aria-label="Open {{ w.t }}" onClick="{{ w.open }}" style="position: absolute; inset: 0; border: none; background: transparent; z-index: 0; padding: 0"></button>
+<div style="width: 108px; flex-shrink: 0; background: {{ w.bg }}; display: flex; align-items: center; justify-content: center"><svg width="60" height="60" viewBox="0 0 48 48" fill="none" stroke="{{ w.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ w.d }}"></path></svg></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 14px; gap: 4px">
+<div style="font-size: 16px; font-weight: 500; line-height: 21px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{ w.t }}</div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 16px; font-weight: 700; color: {{ w.pcol }}">{{ w.p }}</span><span style="font-size: 12px; color: #5F6368; text-decoration: line-through">{{ w.o }}</span><span style="font-size: 12px; font-weight: 600; color: #C62828">{{ w.pct }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: space-between; padding: 6px 0">
+<button aria-label="Love it" onClick="{{ w.love }}" style="z-index: 1; width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg class="{{ w.heartCls }}" width="18" height="18" viewBox="0 0 24 24" fill="{{ w.heartFill2 }}" stroke="{{ w.heartStroke2 }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></button>
+<button aria-label="More" onClick="{{ w.menu }}" style="position: relative; z-index: 1; width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01 M12 12h.01 M12 19h.01"></path></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ listEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 60px 32px; text-align: center; color: #5F6368; font-size: 15px">{{ emptyText }}</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasFriend }}" hint-placeholder-val="{{ false }}">
+<div class="{{ friendCls }}" style="padding-bottom: 110px">
+<div style="display: flex; align-items: center; padding: 8px 4px 0 4px; height: 60px">
+<button aria-label="Back" onClick="{{ closeFriend }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5 M11 6l-6 6 6 6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; padding: 4px 24px 0 24px; text-align: center">
+<div style="width: 96px; height: 96px; border-radius: 48px; background: #7A3E8F; color: #FFFFFF; font-size: 40px; font-weight: 600; display: flex; align-items: center; justify-content: center">A</div>
+<div style="font-size: 26px; font-weight: 700; padding-top: 12px">Alex</div>
+<div style="font-size: 14px; color: #5F6368; padding-top: 4px">Birthday · 24 December · in 3 weeks</div>
+<div style="font-size: 15px; color: #1B1B1F; padding-top: 10px; line-height: 21px">Into coffee, hiking and anything green. Size M.</div>
+</div>
+<div style="padding: 26px 16px 10px 16px; display: flex; align-items: baseline; justify-content: space-between">
+<div style="font-size: 20px; font-weight: 700">Alex's birthday</div>
+<div style="font-size: 13px; color: #5F6368">4 wishes</div>
+</div>
+<div style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ fwishes }}" as="w" hint-placeholder-count="4">
+<div class="press" style="position: relative; background: #FFFFFF; border-radius: 20px; overflow: hidden; cursor: pointer">
+<button aria-label="Open {{ w.t }}" onClick="{{ w.open }}" style="position: absolute; inset: 0; border: none; background: transparent; z-index: 0; padding: 0"></button>
+<div style="height: 150px; background: {{ w.bg }}; display: flex; align-items: center; justify-content: center"><svg width="74" height="74" viewBox="0 0 48 48" fill="none" stroke="{{ w.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ w.d }}"></path></svg></div>
+<div style="padding: 10px 12px 0 12px">
+<div style="font-size: 15px; font-weight: 500; line-height: 20px; height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{ w.t }}</div>
+<div style="font-size: 16px; font-weight: 700; padding-top: 4px">{{ w.p }}</div>
+</div>
+<div style="padding: 10px 10px 12px 10px">
+<sc-if value="{{ w.free }}" hint-placeholder-val="{{ true }}">
+<button class="press" onClick="{{ w.reserve }}" style="position: relative; z-index: 1; width: 100%; height: 46px; border-radius: 23px; border: none; background: #0A6CFF; color: #FFFFFF; font-size: 16px; font-weight: 600">Reserve</button>
+</sc-if>
+<sc-if value="{{ w.mine }}" hint-placeholder-val="{{ false }}">
+<button class="press" onClick="{{ w.reserve }}" style="position: relative; z-index: 1; width: 100%; height: 46px; border-radius: 23px; border: none; background: #1B1B1F; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><span class="lockin" style="display: flex"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#FFC93C" stroke-width="2.2" stroke-linecap="round"></path><rect x="5" y="11" width="14" height="10" rx="3" fill="#FFC93C"></rect></svg></span>Reserved by you</button>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; height: 64px; background: #FFFFFF; border-radius: 32px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: space-around">
+<button aria-label="Home" onClick="{{ tabHome }}" style="width: 56px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="25" height="25" viewBox="0 0 24 24" fill="{{ navHomeFill }}" stroke="{{ navHome }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg></button>
+<button aria-label="Messages" onClick="{{ tabMessages }}" style="width: 56px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="{{ navMsg }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"></path></svg></button>
+<button aria-label="Add" class="press" onClick="{{ openPlus }}" style="width: 56px; height: 56px; border-radius: 28px; border: none; background: #0A6CFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(10,108,255,0.35)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg></button>
+<button aria-label="My shops" onClick="{{ tabShops }}" style="width: 56px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="{{ navShops }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5 M5 9v11h14V9 M10 20v-5h4v5"></path></svg></button>
+<button aria-label="Friends" onClick="{{ tabFriends }}" style="width: 56px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="{{ navFriends }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8z M2 21c0-4 3-6 7-6s7 2 7 6 M16 4a4 4 0 0 1 0 7 M18 15c3 1 4 3 4 6"></path></svg></button>
+</div>
+
+<sc-if value="{{ hasWish }}" hint-placeholder-val="{{ false }}">
+<div class="{{ wishCls }}" style="clip-path: {{ wishClip }}; -webkit-clip-path: {{ wishClip }}">
+<div style="height: 390px; background: {{ ww.bg }}; position: relative; display: flex; align-items: center; justify-content: center">
+<button aria-label="See the photo full screen" onClick="{{ openPhoto }}" style="position: absolute; inset: 0; border: none; background: transparent; padding: 0; cursor: zoom-in"></button>
+<svg style="pointer-events: none" width="190" height="190" viewBox="0 0 48 48" fill="none" stroke="{{ ww.ink }}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ww.d }}"></path></svg>
+<button aria-label="Close" onClick="{{ closeWish }}" style="position: absolute; top: 12px; left: 12px; width: 44px; height: 44px; border-radius: 22px; border: none; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{ wwOwn }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 12px; right: 12px; display: flex; gap: 8px">
+<button aria-label="Love it" onClick="{{ ww.love }}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{ ww.heartBg }}; display: flex; align-items: center; justify-content: center"><svg class="{{ ww.heartCls }}" width="20" height="20" viewBox="0 0 24 24" fill="{{ ww.heartFill }}" stroke="{{ ww.heartStroke }}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></button>
+<button aria-label="More" onClick="{{ ww.menu }}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01 M12 12h.01 M12 19h.01"></path></svg></button>
+</div>
+</sc-if>
+</div>
+<div class="wp-body" style="padding: 20px 20px 130px 20px">
+<div style="font-size: 13px; color: #5F6368">{{ ww.shop }}</div>
+<div style="font-size: 24px; font-weight: 700; line-height: 30px; padding-top: 4px">{{ ww.t }}</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding-top: 10px"><span style="font-size: 24px; font-weight: 700; color: {{ ww.pcol }}">{{ ww.p }}</span><span style="font-size: 15px; color: #5F6368; text-decoration: line-through">{{ ww.o }}</span></div>
+<sc-if value="{{ ww.tag }}" hint-placeholder-val="{{ false }}"><div style="display: inline-block; margin-top: 8px; background: #FDECEC; color: #C62828; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 10px">{{ ww.tag }}</div></sc-if>
+<div style="margin-top: 22px; background: #F1F3F6; border-radius: 18px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #E3E5EA; font-size: 15px"><span style="color: #5F6368">Size</span><span>{{ ww.size }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px 16px; font-size: 15px"><span style="color: #5F6368">Note</span><span style="text-align: right; max-width: 220px">{{ ww.note }}</span></div>
+</div>
+<sc-if value="{{ wwOwn }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ soon }}" style="margin-top: 14px; width: 100%; border: none; background: #F1F3F6; border-radius: 18px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-size: 15px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"></path></svg><span style="flex: 1">Price history</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</sc-if>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px 16px; background: linear-gradient(rgba(255,255,255,0), #FFFFFF 30%); display: flex; gap: 10px">
+<sc-if value="{{ wwFriendFree }}" hint-placeholder-val="{{ false }}">
+<button class="press" onClick="{{ ww.reserve }}" style="flex: 1; height: 52px; border-radius: 26px; border: none; background: #0A6CFF; color: #FFFFFF; font-size: 16px; font-weight: 600">Reserve</button>
+</sc-if>
+<sc-if value="{{ wwFriendMine }}" hint-placeholder-val="{{ false }}">
+<button class="press" onClick="{{ ww.reserve }}" style="flex: 1; height: 52px; border-radius: 26px; border: none; background: #1B1B1F; color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><span class="lockin" style="display: flex"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#FFC93C" stroke-width="2.2" stroke-linecap="round"></path><rect x="5" y="11" width="14" height="10" rx="3" fill="#FFC93C"></rect></svg></span>Reserved by you</button>
+</sc-if>
+<button class="press" onClick="{{ openShop }}" style="flex: 1; height: 52px; border-radius: 26px; border: {{ shopBorder }}; background: {{ shopBg }}; color: {{ shopCol }}; font-size: 16px; font-weight: 600">Open in shop</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasPhotoView }}" hint-placeholder-val="{{ false }}">
+<div class="{{ viewerCls }}" style="position: absolute; inset: 0; background: #000000; overflow: hidden; touch-action: none" onTouchStart="{{ tStart }}" onTouchMove="{{ tMove }}" onTouchEnd="{{ tEnd }}" onDoubleClick="{{ dbl }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: {{ zoomT }}; transition: {{ zoomTr }}">
+<div style="width: 390px; height: 390px; background: {{ ww.bg }}; display: flex; align-items: center; justify-content: center"><svg width="200" height="200" viewBox="0 0 48 48" fill="none" stroke="{{ ww.ink }}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ww.d }}"></path></svg></div>
+</div>
+<button aria-label="Close photo" onClick="{{ closePhoto }}" style="position: absolute; top: 14px; left: 12px; width: 48px; height: 48px; border-radius: 24px; border: none; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button>
+<div style="position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.75); font-size: 13px">Pinch or double-tap to zoom</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasReceived }}" hint-placeholder-val="{{ false }}">
+<div class="{{ receivedCls }}" style="padding-bottom: 40px">
+<div style="display: flex; align-items: center; padding: 8px 4px 0 4px; height: 60px">
+<button aria-label="Back" onClick="{{ closeReceived }}" style="width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5 M11 6l-6 6 6 6"></path></svg></button>
+</div>
+<div style="padding: 6px 16px 0 16px; font-size: 30px; font-weight: 700">Bought &amp; received</div>
+<div style="padding: 4px 16px 14px 16px; font-size: 14px; color: #5F6368">2 gifts · you saved €4.00</div>
+<div style="margin: 0 16px; background: #FFFFFF; border-radius: 20px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-bottom: 1px solid #E6E8EC">
+<div style="width: 56px; height: 56px; border-radius: 14px; background: #F7ECE6; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#9A4F2C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14h16v26H16z M20 14V8h8v6 M24 20v4"></path></svg></div>
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 500">Scented candle</div><div style="font-size: 13px; color: #5F6368; padding-top: 2px">Received from Mum · 24 November</div></div></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 14px">
+<div style="width: 56px; height: 56px; border-radius: 14px; background: #E8EEF7; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#3B5B8C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8h8v22l12 4v6H16z"></path></svg></div>
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 500">Running socks</div><div style="font-size: 13px; color: #5F6368; padding-top: 2px">Bought for €8.00 · <span style="color: #C2185B; font-weight: 600">saved €4.00</span></div></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ false }}">
+<div class="{{ scrimCls }}" onClick="{{ closeSheet }}"></div>
+<div class="{{ sheetCls }}">
+<div style="display: flex; justify-content: center; padding-top: 8px"><div style="width: 36px; height: 4px; border-radius: 2px; background: #C9CCD3"></div></div>
+
+<sc-if value="{{ isPlus }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="padding: 10px 16px 22px 16px; display: flex; flex-direction: column; gap: 10px">
+<button onClick="{{ openAdd }}" style="width: 100%; border: none; background: #F1F3F6; border-radius: 18px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-align: left">
+<div style="width: 36px; height: 36px; border-radius: 10px; background: #E6F0FF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg></div>
+<span style="flex: 1"><span style="display: block; font-size: 16px">Add a wish</span><span style="display: block; font-size: 13px; color: #5F6368; padding-top: 2px">From a link, a photo or just a name.</span></span></button>
+<div style="background: #F1F3F6; border-radius: 18px; overflow: hidden">
+<sc-for list="{{ plusRows }}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.go }}" style="width: 100%; border: none; border-bottom: {{ r.line }}; background: transparent; display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-align: left">
+<div style="width: 36px; height: 36px; border-radius: 10px; background: #E6F0FF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ r.d }}"></path></svg></div>
+<span style="flex: 1"><span style="display: block; font-size: 16px">{{ r.t }}</span><span style="display: block; font-size: 13px; color: #5F6368; padding-top: 2px">{{ r.sub }}</span></span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="padding: 10px 16px 22px 16px; display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{ soon }}" style="width: 100%; border: none; background: #F1F3F6; border-radius: 18px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; text-align: left">
+<div style="width: 52px; height: 52px; border-radius: 26px; background: #0A6CFF; color: #FFFFFF; font-size: 22px; font-weight: 600; display: flex; align-items: center; justify-content: center">S</div>
+<span style="flex: 1"><span style="display: block; font-size: 18px; font-weight: 600">Sam</span><span style="display: block; font-size: 13px; color: #5F6368; padding-top: 2px">Your profile, as friends see it</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="press" onClick="{{ soon }}" style="border: none; background: #F1F3F6; border-radius: 18px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #1B1B1F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z M9 8a3 3 0 0 1 6 0"></path></svg>Gifts I reserved</button>
+<button class="press" onClick="{{ openReceived }}" style="border: none; background: #F1F3F6; border-radius: 18px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #1B1B1F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v4H4z M6 13v7h12v-7 M12 9v11 M12 9c-2-4-6-3-4 0 M12 9c2-4 6-3 4 0"></path></svg>Bought &amp; received</button>
+<button class="press" onClick="{{ soon }}" style="border: none; background: #F1F3F6; border-radius: 18px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #1B1B1F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14 M10 7V4h4v3 M7 7l1 13h8l1-13 M10 11v6 M14 11v6"></path></svg>Bin</button>
+</div>
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; background: #F1F3F6; border-radius: 18px; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"></path></svg><span style="flex: 1">App settings</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 16px 22px 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 0 12px 4px">
+<div style="display: flex; align-items: center; gap: 4px"><button aria-label="Back to the menu" onClick="{{ openPlus }}" style="width: 40px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5 M11 6l-6 6 6 6"></path></svg></button><div style="font-size: 20px; font-weight: 700">Add a wish</div></div>
+<button aria-label="Close" onClick="{{ closeSheet }}" style="width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; gap: 12px; align-items: stretch; margin-bottom: 14px">
+<button aria-label="Add a photo" onClick="{{ addPhoto }}" style="width: 112px; height: 112px; flex-shrink: 0; border-radius: 18px; border: {{ photoBorder }}; background: {{ photoBg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0; position: relative; overflow: hidden">
+<sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}"><span class="fade" style="display: flex"><svg width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="{{ preview.ink }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ preview.d }}"></path></svg></span><span style="position: absolute; bottom: 6px; background: rgba(255,255,255,0.92); border-radius: 10px; font-size: 12px; font-weight: 600; color: #1B1B1F; padding: 3px 8px">Change</span></sc-if>
+<sc-if value="{{ photoLoading }}" hint-placeholder-val="{{ false }}"><span class="shimmer" style="position: absolute; inset: 0"></span></sc-if>
+<sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"></path></svg><span style="font-size: 13px; color: #5F6368">Add a photo</span></sc-if>
+</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<div style="font-size: 17px; font-weight: 600; color: {{ nameCol }}; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{ nameShown }}</div>
+<div style="font-size: 16px; font-weight: 700; color: {{ priceCol }}">{{ priceShown }}</div>
+<div style="font-size: 13px; color: #5F6368">{{ shopShown }}</div>
+</div>
+</div>
+<label style="display: block">
+<span style="display: block; font-size: 13px; color: #5F6368; padding: 0 0 6px 4px">Link or name</span>
+<input value="{{ addText }}" onChange="{{ onType }}" placeholder="Paste a link, or type what you'd love" style="width: 100%; height: 52px; border-radius: 16px; border: 1.5px solid #D5D8DE; background: #FFFFFF; padding: 0 14px; font-size: 16px; font-family: inherit; color: #1B1B1F">
+</label>
+<sc-if value="{{ addSuggest }}" hint-placeholder-val="{{ true }}">
+<button class="press fade" onClick="{{ pasteLink }}" style="margin-top: 10px; width: 100%; border: none; background: #E6F0FF; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z M7 5H5v15h14V5h-2"></path></svg>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600; color: #0A6CFF">Paste the link you copied</span><span style="display: block; font-size: 13px; color: #3E4350; padding-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">example.com/paper-table-lamp</span></span>
+</button>
+</sc-if>
+<sc-if value="{{ addLoading }}" hint-placeholder-val="{{ false }}"><div class="fade" style="font-size: 13px; color: #5F6368; padding: 10px 4px 0 4px">Looking for the name, photo and price…</div></sc-if>
+<button onClick="{{ soon }}" style="margin-top: 12px; width: 100%; border: none; background: #F1F3F6; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg><span style="flex: 1">More details<span style="display: block; font-size: 13px; color: #5F6368; padding-top: 2px">Size, how many, a note, private</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button onClick="{{ cycleTarget }}" style="margin-top: 14px; height: 40px; border-radius: 20px; border: 1px solid #D5D8DE; background: #FFFFFF; padding: 0 14px; font-size: 14px; color: #1B1B1F">Save to: <b>{{ targetName }}</b> ▾</button>
+<button class="press" onClick="{{ saveWish }}" style="margin-top: 16px; width: 100%; height: 52px; border-radius: 26px; border: none; background: {{ saveBg }}; color: {{ saveCol }}; font-size: 16px; font-weight: 600">{{ saveLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isShare }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 16px 22px 16px">
+<div style="display: flex; gap: 14px; align-items: center; padding: 10px 4px 16px 4px">
+<div style="width: 64px; height: 64px; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 2px">
+<div style="background: #E8EEF7"></div><div style="background: #F3E9F6"></div><div style="background: #E7F2EA"></div><div style="background: #F7EEE4"></div>
+</div>
+<div><div style="font-size: 18px; font-weight: 700">Share {{ listName }}</div><div style="font-size: 13px; color: #5F6368; padding-top: 2px">{{ listLine }}</div></div>
+</div>
+<div style="font-size: 13px; color: #5F6368; padding: 0 4px 8px 4px">Send to a friend</div>
+<div style="display: flex; gap: 16px; padding: 0 4px">
+<sc-for list="{{ shareFriends }}" as="f" hint-placeholder-count="4">
+<button onClick="{{ f.pick }}" style="border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 60px">
+<div style="position: relative; width: 56px; height: 56px; border-radius: 28px; background: {{ f.col }}; color: #FFFFFF; font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: {{ f.ring }}; transition: box-shadow 200ms">{{ f.ini }}
+<sc-if value="{{ f.sel }}" hint-placeholder-val="{{ false }}"><div class="pop" style="position: absolute; right: -2px; bottom: -2px; width: 22px; height: 22px; border-radius: 11px; background: #0A6CFF; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div></sc-if>
+</div>
+<div style="font-size: 13px; color: #1B1B1F">{{ f.name }}</div>
+</button>
+</sc-for>
+</div>
+<button onClick="{{ soon }}" style="margin-top: 18px; width: 100%; border: none; background: #F1F3F6; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 14px; text-align: left; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"></path></svg><span style="flex: 1">Who can see it<span style="display: block; font-size: 13px; color: #5F6368; padding-top: 2px">Your friends and anyone with the link</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button class="press" onClick="{{ shareMain }}" style="margin-top: 16px; width: 100%; height: 52px; border-radius: 26px; border: none; background: {{ shareBg }}; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 250ms">
+<sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><span class="pop" style="display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>{{ shareLabel }}</button>
+<button onClick="{{ shareMore }}" style="margin-top: 6px; width: 100%; height: 48px; border: none; background: transparent; color: #0A6CFF; font-size: 15px; font-weight: 600">More ways to share</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMenu }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 6px 16px 22px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: center; padding: 6px 4px 10px 4px; border-bottom: 1px solid #E3E5EA">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: {{ mw.bg }}; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="{{ mw.ink }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ mw.d }}"></path></svg></div>
+<div style="min-width: 0"><div style="font-size: 16px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 280px">{{ mw.t }}</div><div style="font-size: 15px; font-weight: 700; color: {{ mw.pcol }}; padding-top: 2px">{{ mw.p }}</div></div>
+</div>
+<div style="background: #F1F3F6; border-radius: 18px; overflow: hidden">
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; border-bottom: 1px solid #E0E3E8; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z M9 8a3 3 0 0 1 6 0"></path></svg>Mark as bought</button>
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; border-bottom: 1px solid #E0E3E8; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Edit</button>
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; border-bottom: 1px solid #E0E3E8; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 8l5-5 5 5 M5 14v5h14v-5"></path></svg>Share</button>
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13 M15 5l3 3-3 3 M19 16H6 M9 13l-3 3 3 3"></path></svg>Move or copy…</button>
+</div>
+<div style="background: #F1F3F6; border-radius: 18px; overflow: hidden">
+<button onClick="{{ deleteWish }}" style="width: 100%; height: 52px; border: none; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left; color: #C62828"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14 M10 7V4h4v3 M7 7l1 13h8l1-13 M10 11v6 M14 11v6"></path></svg>Delete</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isListMenu }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px 16px 22px 16px">
+<div style="background: #F1F3F6; border-radius: 18px; overflow: hidden">
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; border-bottom: 1px solid #E0E3E8; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"></path></svg>List settings</button>
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; border-bottom: 1px solid #E0E3E8; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M8 12l3 3 5-6"></path></svg>Select wishes</button>
+<button onClick="{{ soon }}" style="width: 100%; height: 52px; border: none; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 16px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"></path></svg>Price changes</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div class="{{ toastCls }}" style="bottom: {{ toastBottom }}; background: #1B1B1F; color: #FFFFFF; border-radius: 16px; display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 16px; min-height: 52px; box-shadow: 0 6px 20px rgba(0,0,0,0.18)">
+<div style="flex: 1; font-size: 14px; line-height: 19px; padding: 8px 0">{{ toastText }}</div>
+<sc-if value="{{ toastAction }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toastDo }}" style="height: 44px; border: none; background: transparent; color: #8AB4FF; font-size: 15px; font-weight: 600; padding: 0 12px">{{ toastAction }}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const it = (id, t, p, o, shop, bg, ink, d, extra) => Object.assign({ id, t, p, o, shop, bg, ink, d, love: false, size: '—', note: '—', tag: '' }, extra || {});
+    const D = {
+      board: 'M10 18h28v20H10z M10 18l4-7h20l4 7 M19 28h10',
+      book: 'M14 8h20v32H14z M18 8v32 M22 16h8 M22 21h6',
+      jacket: 'M18 8l-8 6v26h28V14l-8-6 M18 8c2 4 10 4 12 0 M24 13v27 M14 30h5 M29 30h5',
+      teapot: 'M12 22h22v8a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9z M34 24c6 0 6 8 0 8 M12 25l-5-5 M20 22v-4h6v4',
+      phones: 'M10 30v-6a14 14 0 0 1 28 0v6 M8 30h6v10H8z M34 30h6v10h-6z',
+      mug: 'M12 16h20v18a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z M32 20h4a4 4 0 0 1 0 8h-4 M18 8v4 M24 6v6',
+      pan: 'M8 22h24v6a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z M32 25h10',
+      kettle: 'M14 18h20l3 20H11z M18 18c0-6 12-6 12 0 M34 24l6-4',
+      lamp: 'M16 10h16l6 14H10z M24 24v14 M16 40h16',
+      plant: 'M16 28h16l-2 12H18z M24 28V16 M24 20c-6 0-8-6-8-8 6 0 8 4 8 8z M24 18c6 0 8-6 8-8-6 0-8 4-8 8z',
+      boots: 'M14 8h10v20l14 4v8H14z M14 34h24',
+      gift: 'M8 20h32v6H8z M11 26v14h26V26 M24 20v20 M24 20c-4-8-12-6-8 0 M24 20c4-8 12-6 8 0'
+    };
+    this.D = D;
+    const items = {
+      board: it('board', 'Board game for four', 39.95, 49.95, 'example.com', '#E8EEF7', '#3B5B8C', D.board, { tag: 'Historic low', note: 'The family edition' }),
+      book: it('book', 'A very long book title that does not fit on one line at all', 22.5, 30, 'example.com', '#F3E9F6', '#7A3E8F', D.book, { love: true, tag: '−25% since added', note: 'Hardback, please' }),
+      jacket: it('jacket', 'Rain jacket', 89, null, 'example.com', '#E7F2EA', '#2F6B43', D.jacket, { size: 'M', note: 'Dark green' }),
+      teapot: it('teapot', 'Ceramic teapot', 34.95, null, 'example.com', '#F7EEE4', '#8A5A2B', D.teapot),
+      phones: it('phones', 'Wireless headphones', 89.99, null, 'example.com', '#ECEDF1', '#3E4350', D.phones),
+      mug: it('mug', 'Stoneware mug set', 28, null, 'example.com', '#EAF3F7', '#2E6A80', D.mug),
+      pan: it('pan', 'Cast iron pan', 45, 54, 'example.com', '#F1ECE8', '#5B4636', D.pan, { tag: '−17% since added' }),
+      kettle: it('kettle', 'Glass kettle', 39, null, 'example.com', '#EEF4EC', '#4E6B3B', D.kettle),
+      a1: it('a1', 'Terracotta plant pot', 24.95, null, 'example.com', '#F7ECE6', '#9A4F2C', D.plant, { note: 'The big one' }),
+      a2: it('a2', 'Hiking boots', 119, null, 'example.com', '#ECEDE6', '#4F5236', D.boots, { size: '42' }),
+      a3: it('a3', 'Enamel camping mug', 14.5, null, 'example.com', '#E6F0F7', '#2E5A80', D.mug, { note: 'Any colour but white' }),
+      a4: it('a4', 'Wireless headphones', 89.99, null, 'example.com', '#ECEDF1', '#3E4350', D.phones)
+    };
+    this.state = {
+      tab: 'home', homePage: 0, list: null, friend: null, wish: null, sheet: null, toast: null,
+      view: 'grid', barOp: 0, items,
+      lists: { mine: ['board', 'book', 'jacket', 'teapot', 'phones'], kitchen: ['mug', 'pan', 'kettle'] },
+      fwishes: ['a1', 'a2', 'a3', 'a4'],
+      gone: {}, leaving: {}, arriving: {}, reserved: {}, lovePop: null,
+      safety: true, santa: true, query: '', searching: false, photoView: null, zoom: { s: 1, x: 0, y: 0 }, touching: false, received: null, addText: '', addStep: 0, target: 'mine', shareSel: {}, copied: false, menuId: null
+    };
+    this.tok = {}; this.n = 0;
+    this.rootRef = (el) => { this.rootEl = el; };
+    this.swiperRef = (el) => { this.swiperEl = el; };
+    this.listRef = (el) => { this.listEl = el; };
+    this.searchRef = (el) => { if (el && el !== this.searchEl) { this.searchEl = el; setTimeout(() => el.focus(), 60); } else if (!el) this.searchEl = null; };
+  }
+  componentWillUnmount() { clearTimeout(this.toastTimer); }
+  money(n) { return '€' + n.toFixed(2); }
+  enter(key, val) {
+    const t = this.tok[key] = (this.tok[key] || 0) + 1;
+    this.setState({ [key]: Object.assign({}, val, { phase: 'pre' }) }, () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (this.tok[key] !== t) return;
+        this.setState((s) => ({ [key]: s[key] ? Object.assign({}, s[key], { phase: 'in' }) : null }));
+      }));
+    });
+  }
+  leave(key, after) {
+    const t = this.tok[key] = (this.tok[key] || 0) + 1;
+    this.setState((s) => ({ [key]: s[key] ? Object.assign({}, s[key], { phase: 'out' }) : null }));
+    setTimeout(() => {
+      if (this.tok[key] !== t) return;
+      this.setState({ [key]: null });
+      if (after) after();
+    }, 460);
+  }
+  say(text, action, fn) {
+    clearTimeout(this.toastTimer);
+    this.toastFn = fn;
+    this.enter('toast', { text, action: action || '' });
+    this.toastTimer = setTimeout(() => this.leave('toast'), action ? 4500 : 2600);
+  }
+  later(id, ms) { setTimeout(() => this.setState((s) => { const a = Object.assign({}, s.arriving); delete a[id]; return { arriving: a }; }), ms || 1700); }
+  rectOf(el) {
+    const r = el.getBoundingClientRect();
+    const root = this.rootEl.getBoundingClientRect();
+    const k = root.width / 390 || 1;
+    const t = (r.top - root.top) / k, l = (r.left - root.left) / k, h = r.height / k, w = r.width / k;
+    return { t: Math.max(0, t), l: Math.max(0, l), b: Math.max(0, 844 - t - h), r: Math.max(0, 390 - l - w) };
+  }
+  openList(id) {
+    if (this.state.list && this.state.list.id === id && this.state.list.phase !== 'out') return;
+    this.setState({ barOp: 0, query: '', searching: false });
+    this.enter('list', { id });
+  }
+  openWish(src, id, e) {
+    const card = e && e.currentTarget ? e.currentTarget.parentElement : null;
+    const rect = card && this.rootEl ? this.rectOf(card) : { t: 300, l: 100, b: 300, r: 100 };
+    this.enter('wish', { src, id, rect });
+  }
+  toggleLove(id, e) {
+    if (e) e.stopPropagation();
+    this.setState((s) => {
+      const items = Object.assign({}, s.items);
+      items[id] = Object.assign({}, items[id], { love: !items[id].love });
+      return { items, lovePop: null };
+    }, () => requestAnimationFrame(() => this.setState({ lovePop: id })));
+  }
+  toggleReserve(id) {
+    const was = !!this.state.reserved[id];
+    this.setState((s) => ({ reserved: Object.assign({}, s.reserved, { [id]: !was }) }));
+    if (!was) this.say("Reserved. Only you can see this, Alex can't.");
+    else this.say('No longer reserved', 'Undo', () => this.setState((s) => ({ reserved: Object.assign({}, s.reserved, { [id]: true }) })));
+  }
+  doDelete() {
+    const id = this.state.menuId;
+    const listId = this.state.list ? this.state.list.id : 'mine';
+    this.leave('sheet');
+    const go = () => {
+      this.setState((s) => ({ leaving: Object.assign({}, s.leaving, { [id]: true }) }));
+      setTimeout(() => this.setState((s) => {
+        const l = Object.assign({}, s.leaving); delete l[id];
+        return { leaving: l, gone: Object.assign({}, s.gone, { [id]: true }) };
+      }), 300);
+      this.say('Moved to the bin', 'Undo', () => {
+        this.setState((s) => ({ gone: Object.assign({}, s.gone, { [id]: false }), arriving: Object.assign({}, s.arriving, { [id]: true }) }));
+        this.later(id);
+      });
+    };
+    if (this.state.wish && this.state.wish.id === id) { this.leave('wish'); setTimeout(go, 380); } else go();
+  }
+  saveWish() {
+    const s = this.state;
+    if (s.addStep < 2) return;
+    const id = 'new' + (++this.n);
+    const D = this.D;
+    const item = s.addStep === 2
+      ? { id, t: 'Paper table lamp', p: 59, o: null, shop: 'example.com', bg: '#F6F1E4', ink: '#8A6D1F', d: D.lamp, love: false, size: '—', note: '—', tag: '' }
+      : { id, t: s.addText.trim(), p: null, o: null, shop: 'Typed by you', bg: '#ECEEF2', ink: '#5F6368', d: D.gift, love: false, size: '—', note: '—', tag: '' };
+    const target = s.target;
+    this.setState((st) => ({
+      items: Object.assign({}, st.items, { [id]: item }),
+      lists: Object.assign({}, st.lists, { [target]: [id].concat(st.lists[target]) }),
+      arriving: Object.assign({}, st.arriving, { [id]: true })
+    }));
+    this.later(id, 1900);
+    this.leave('sheet');
+    const name = target === 'mine' ? 'My wishlist' : 'Kitchen dreams';
+    if (s.list && s.list.id === target && s.list.phase !== 'out') {
+      if (this.listEl) this.listEl.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      this.say('Added to ' + name, 'View', () => { this.setState({ tab: 'home', friend: null }); this.openList(target); });
+    }
+  }
+  dist(t) { const dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy); }
+  k() { const r = this.rootEl ? this.rootEl.getBoundingClientRect() : null; return r && r.width ? r.width / 390 : 1; }
+  tStart(e) {
+    const t = e.touches; const z = this.state.zoom;
+    if (t.length === 2) { this.pinch = { d: this.dist(t), s: z.s }; this.pan = null; }
+    else if (t.length === 1 && z.s > 1) { this.pan = { x: t[0].clientX, y: t[0].clientY, ox: z.x, oy: z.y }; }
+    this.setState({ touching: true });
+  }
+  tMove(e) {
+    const t = e.touches; const z = this.state.zoom; const k = this.k();
+    if (t.length === 2 && this.pinch) {
+      const ns = Math.min(4, Math.max(0.8, this.pinch.s * this.dist(t) / this.pinch.d));
+      this.setState({ zoom: { s: ns, x: z.x, y: z.y } });
+    } else if (t.length === 1 && this.pan) {
+      const lim = 195 * (z.s - 1);
+      const nx = Math.max(-lim, Math.min(lim, this.pan.ox + (t[0].clientX - this.pan.x) / k));
+      const ny = Math.max(-lim - 120, Math.min(lim + 120, this.pan.oy + (t[0].clientY - this.pan.y) / k));
+      this.setState({ zoom: { s: z.s, x: nx, y: ny } });
+    }
+  }
+  tEnd(e) {
+    if (e.touches.length === 0) {
+      this.pinch = null; this.pan = null;
+      const z = this.state.zoom;
+      this.setState({ touching: false, zoom: z.s < 1.05 ? { s: 1, x: 0, y: 0 } : z });
+    }
+  }
+  renderVals() {
+    const s = this.state;
+    const money = (n) => this.money(n);
+    const items = s.items;
+    const live = (ids) => ids.filter((id) => !s.gone[id]);
+    const blank = { bg: '#ECEEF2', ink: '#9AA0A6', d: this.D.gift };
+    const sum = (ids) => ids.reduce((a, id) => a + (items[id].p || 0), 0);
+    const listName = (id) => (id === 'mine' ? 'My wishlist' : 'Kitchen dreams');
+    const pcol = (w) => (w.o ? '#C62828' : '#1B1B1F');
+    const pct = (w) => (w.o ? '−' + Math.round((1 - w.p / w.o) * 100) + '%' : '');
+    const heart = (w) => ({
+      heartCls: s.lovePop === w.id ? 'pop' : '',
+      heartBg: w.love ? '#FFC93C' : 'rgba(255,255,255,0.92)',
+      heartFill: w.love ? '#1B1B1F' : 'none',
+      heartStroke: w.love ? '#1B1B1F' : '#5F6368',
+      heartFill2: w.love ? '#F2B705' : 'none',
+      heartStroke2: w.love ? '#E0A800' : '#9AA0A6'
+    });
+    const allMine = live(s.lists.mine).concat(live(s.lists.kitchen));
+    const listId = s.list ? s.list.id : 'mine';
+    const allIds = live(s.lists[listId] || []);
+    const q = s.query.trim().toLowerCase();
+    const ids = q ? allIds.filter((id) => items[id].t.toLowerCase().indexOf(q) >= 0) : allIds;
+    const wishes = ids.map((id) => {
+      const w = items[id];
+      return Object.assign({}, w, heart(w), {
+        p: w.p == null ? 'No price yet' : money(w.p), o: w.o ? money(w.o) : '', pcol: pcol(w), pct: pct(w),
+        cls: 'press' + (s.leaving[id] ? ' leaving' : '') + (s.arriving[id] ? ' arriving' : ''),
+        open: (e) => this.openWish('own', id, e),
+        love: (e) => this.toggleLove(id, e),
+        menu: (e) => { if (e) e.stopPropagation(); this.setState({ menuId: id }); this.enter('sheet', { kind: 'menu' }); }
+      });
+    });
+    const cover = (ids2) => {
+      const l = live(ids2).map((id) => items[id]);
+      return { c0: l[0] || blank, c1: l[1] || blank, c2: l[2] || blank };
+    };
+    const personal = ['mine', 'kitchen'].map((id) => Object.assign({ name: listName(id), sub: live(s.lists[id]).length + ' wishes', open: () => this.openList(id) }, cover(s.lists[id])));
+    const fr = [
+      { name: 'Alex', ini: 'A', col: '#7A3E8F', sub: 'Birthday in 3 weeks', open: () => this.enter('friend', {}) },
+      { name: 'Noor', ini: 'N', col: '#2F6B43', sub: '2 wishlists', open: () => this.say('Only Alex is in this prototype') },
+      { name: 'Mum', ini: 'M', col: '#9C2C4A', sub: 'Birthday in March', open: () => this.say('Only Alex is in this prototype') }
+    ].map((f, i, a) => Object.assign(f, { line: i < a.length - 1 ? '1px solid #E6E8EC' : 'none' }));
+    const fwishes = s.fwishes.map((id) => {
+      const w = items[id];
+      return Object.assign({}, w, { p: money(w.p), free: !s.reserved[id], mine: !!s.reserved[id], open: (e) => this.openWish('friend', id, e), reserve: (e) => { if (e) e.stopPropagation(); this.toggleReserve(id); } });
+    });
+    const shopsList = [['Bookshop', 'B', '#F3E9F6', '#7A3E8F'], ['Home store', 'H', '#F7EEE4', '#8A5A2B'], ['Outdoor', 'O', '#E7F2EA', '#2F6B43'], ['Tech', 'T', '#ECEDF1', '#3E4350'], ['Fashion', 'F', '#FCE8EC', '#9C2C4A'], ['Toys', 'T', '#E8EEF7', '#3B5B8C']]
+      .map(([name, ini, bg, ink]) => ({ name, ini, bg, ink, go: () => this.say('Opens ' + name + ' inside the app') }));
+    // the open wish
+    const wsrc = s.wish ? items[s.wish.id] : null;
+    const wwBase = wsrc || items.board;
+    const wid = wwBase.id;
+    const isFriendW = s.wish && s.wish.src === 'friend';
+    const ww = Object.assign({}, wwBase, heart(wwBase), {
+      p: wwBase.p == null ? 'No price yet' : money(wwBase.p), o: wwBase.o ? money(wwBase.o) : '', pcol: pcol(wwBase),
+      love: (e) => this.toggleLove(wid, e),
+      menu: () => { this.setState({ menuId: wid }); this.enter('sheet', { kind: 'menu' }); },
+      reserve: () => this.toggleReserve(wid)
+    });
+    let wishClip = 'inset(0px 0px 0px 0px round 0px)';
+    if (s.wish && s.wish.phase !== 'in') { const r = s.wish.rect; wishClip = 'inset(' + r.t + 'px ' + r.r + 'px ' + r.b + 'px ' + r.l + 'px round 20px)'; }
+    const mwi = items[s.menuId] || items.board;
+    const mw = Object.assign({}, mwi, { p: mwi.p == null ? 'No price yet' : money(mwi.p), pcol: pcol(mwi) });
+    // add a wish
+    const step = s.addStep;
+    const preview = step === 2
+      ? { t: 'Paper table lamp', p: '€59.00', shop: 'example.com', bg: '#F6F1E4', ink: '#8A6D1F', d: this.D.lamp }
+      : { t: s.addText || ' ', p: 'No price yet', shop: 'You can add a link later', bg: '#ECEEF2', ink: '#5F6368', d: this.D.gift };
+    const ready = step >= 2 && (step === 2 || s.addText.trim().length > 0);
+    // share
+    const people = [['Alex', 'A', '#7A3E8F'], ['Noor', 'N', '#2F6B43'], ['Mum', 'M', '#9C2C4A'], ['Dad', 'D', '#3B5B8C']];
+    const selNames = people.filter((p) => s.shareSel[p[0]]).map((p) => p[0]);
+    const shareFriends = people.map(([name, ini, col]) => ({
+      name, ini, col, sel: !!s.shareSel[name],
+      ring: s.shareSel[name] ? '0 0 0 3px #FFFFFF, 0 0 0 5px #0A6CFF' : 'none',
+      pick: () => this.setState((st) => ({ shareSel: Object.assign({}, st.shareSel, { [name]: !st.shareSel[name] }), copied: false }))
+    }));
+    const navCol = (t) => (s.tab === t ? '#0A6CFF' : '#5F6368');
+    const covered = (s.list && s.list.phase === 'in') || (s.friend && s.friend.phase === 'in') || (s.received && s.received.phase === 'in');
+    const sheetKind = s.sheet ? s.sheet.kind : '';
+    return {
+      rootRef: this.rootRef, swiperRef: this.swiperRef, listRef: this.listRef,
+      baseCls: 'layer base' + (covered ? ' covered' : ''),
+      isHome: s.tab === 'home', isFriends: s.tab === 'friends', isMessages: s.tab === 'messages', isShops: s.tab === 'shops',
+      homeLine: allMine.length + ' wishes · ' + money(sum(allMine)),
+      tabCol0: s.homePage === 0 ? '#1B1B1F' : '#8A8F98', tabCol1: s.homePage === 1 ? '#1B1B1F' : '#8A8F98',
+      ulineX: s.homePage === 0 ? 'translateX(0px)' : 'translateX(96px)', ulineW: s.homePage === 0 ? '70px' : '50px',
+      onSwipe: (e) => { const p = Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth || 390)); if (p !== this.state.homePage) this.setState({ homePage: p }); },
+      goPersonal: () => { if (this.swiperEl) this.swiperEl.scrollTo({ left: 0, behavior: 'smooth' }); },
+      goCoop: () => { if (this.swiperEl) this.swiperEl.scrollTo({ left: this.swiperEl.clientWidth, behavior: 'smooth' }); },
+      personal, friends: fr, shops: shopsList,
+      showSafety: s.safety, showSanta: !s.safety && s.santa,
+      hideSafety: () => this.setState({ safety: false }), hideSanta: () => this.setState({ santa: false }),
+      coopSoon: () => this.say('Co-op lists come in a later step of the prototype'),
+      soon: () => this.say('Not part of this prototype yet'),
+      hasList: !!s.list, listCls: 'layer push ' + (s.list ? s.list.phase : ''),
+      listName: listName(listId), listLine: allIds.length + ' wishes · ' + money(sum(allIds)),
+      barTitleOp: s.barOp,
+      onListScroll: (e) => { const op = e.currentTarget.scrollTop > 130 ? 1 : 0; if (op !== this.state.barOp) this.setState({ barOp: op }); },
+      closeList: () => this.leave('list'),
+      openShare: () => { this.setState({ shareSel: {}, copied: false }); this.enter('sheet', { kind: 'share' }); },
+      openListMenu: () => this.enter('sheet', { kind: 'listmenu' }),
+      isGrid: s.view === 'grid', isRows: s.view === 'rows',
+      toggleView: () => this.setState({ view: s.view === 'grid' ? 'rows' : 'grid' }),
+      wishes, listEmpty: ids.length === 0,
+      emptyText: q ? 'Nothing on this list matches "' + s.query.trim() + '".' : "Nothing here yet. Tap + to add the first thing you'd love.",
+      searching: s.searching, notSearching: !s.searching, query: s.query, searchRef: this.searchRef,
+      openSearch: () => this.setState({ searching: true }),
+      closeSearch: () => this.setState({ searching: false, query: '' }),
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      hasFriend: !!s.friend, friendCls: 'layer push ' + (s.friend ? s.friend.phase : ''),
+      closeFriend: () => this.leave('friend'), fwishes,
+      tabHome: () => this.setState({ tab: 'home', list: null, friend: null, received: null }),
+      tabMessages: () => this.setState({ tab: 'messages', list: null, friend: null, received: null }),
+      tabShops: () => this.setState({ tab: 'shops', list: null, friend: null, received: null }),
+      tabFriends: () => this.setState({ tab: 'friends', list: null, friend: null, received: null }),
+      navHome: navCol('home'), navHomeFill: s.tab === 'home' ? 'rgba(10,108,255,0.14)' : 'none',
+      navMsg: navCol('messages'), navShops: navCol('shops'), navFriends: navCol('friends'),
+      openPlus: () => { if (s.sheet && s.sheet.phase === 'in') this.setState({ sheet: Object.assign({}, s.sheet, { kind: 'plus' }) }); else this.enter('sheet', { kind: 'plus' }); },
+      openAdd: () => {
+        const t = s.list && s.list.phase !== 'out' ? s.list.id : 'mine';
+        this.setState({ addText: '', addStep: 0, target: t });
+        if (s.sheet && s.sheet.phase === 'in') this.setState({ sheet: Object.assign({}, s.sheet, { kind: 'add' }) }); else this.enter('sheet', { kind: 'add' });
+      },
+      isPlus: sheetKind === 'plus', isAccount: sheetKind === 'account',
+      plusRows: [
+        ['New wishlist', 'Your own wishes, or a co-op wishlist with others.', 'M4 6h.01 M8 6h12 M4 12h.01 M8 12h12 M4 18h.01 M8 18h12'],
+        ['New wishlist group', 'Everyone you invite can see each other’s wishlists.', 'M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8z M2 21c0-4 3-6 7-6s7 2 7 6 M16 4a4 4 0 0 1 0 7 M18 15c3 1 4 3 4 6'],
+        ['New gift exchange', 'Draw names and surprise each other.', 'M4 9h16v4H4z M6 13v7h12v-7 M12 9v11 M12 9c-2-4-6-3-4 0 M12 9c2-4 6-3 4 0'],
+        ['Import a list', 'From another wishlist app, your notes and more.', 'M5 8h13 M15 5l3 3-3 3 M19 16H6 M9 13l-3 3 3 3']
+      ].map((r, i, a) => ({ t: r[0], sub: r[1], d: r[2], line: i < a.length - 1 ? '1px solid #E0E3E8' : 'none', go: () => this.say('Not part of this prototype yet') })),
+      openAccount: () => this.enter('sheet', { kind: 'account' }),
+      openReceived: () => { this.leave('sheet'); this.enter('received', {}); },
+      hasReceived: !!s.received, receivedCls: 'layer push ' + (s.received ? s.received.phase : ''),
+      closeReceived: () => this.leave('received'),
+      hasPhotoView: !!s.photoView, viewerCls: 'viewer ' + (s.photoView ? s.photoView.phase : ''),
+      openPhoto: () => { this.setState({ zoom: { s: 1, x: 0, y: 0 } }); this.enter('photoView', {}); },
+      closePhoto: () => this.leave('photoView'),
+      zoomT: 'translate(' + s.zoom.x + 'px, ' + s.zoom.y + 'px) scale(' + s.zoom.s + ')',
+      zoomTr: s.touching ? 'none' : 'transform 280ms cubic-bezier(.2,.8,.2,1)',
+      tStart: (e) => this.tStart(e), tMove: (e) => this.tMove(e), tEnd: (e) => this.tEnd(e),
+      dbl: () => this.setState({ zoom: s.zoom.s > 1 ? { s: 1, x: 0, y: 0 } : { s: 2.5, x: 0, y: 0 } }),
+      hasPhoto: step === 2, photoLoading: step === 1, noPhoto: step === 0 || step === 3,
+      photoBorder: step === 0 || step === 3 ? '1.5px dashed #C9CCD3' : 'none',
+      photoBg: step === 2 ? preview.bg : '#F7F8FA',
+      addPhoto: () => this.say(step === 2 ? 'Opens Take a photo / Choose a photo, to change it' : 'Opens Take a photo / Choose a photo'),
+      nameShown: step === 0 ? 'Paste a link and the name, photo and price fill in by themselves.' : step === 1 ? 'Reading the shop page…' : preview.t,
+      nameCol: step <= 1 ? '#5F6368' : '#1B1B1F',
+      priceShown: step === 2 ? '€59.00' : step === 3 ? 'No price yet' : '',
+      priceCol: step === 3 ? '#5F6368' : '#1B1B1F',
+      shopShown: step === 2 ? 'example.com' : step === 3 ? 'You can add a link later' : '',
+      hasWish: !!s.wish, wishCls: 'wishpage ' + (s.wish ? s.wish.phase : ''), wishClip, ww,
+      wwOwn: !isFriendW, wwFriendFree: isFriendW && !s.reserved[wid], wwFriendMine: isFriendW && !!s.reserved[wid],
+      closeWish: () => this.leave('wish'),
+      openShop: () => this.say('Opens the shop inside the app, with Add to wishlist'),
+      shopBorder: isFriendW ? '1.5px solid #C9CCD3' : 'none', shopBg: isFriendW ? '#FFFFFF' : '#0A6CFF', shopCol: isFriendW ? '#1B1B1F' : '#FFFFFF',
+      hasSheet: !!s.sheet, scrimCls: 'scrim ' + (s.sheet ? s.sheet.phase : ''), sheetCls: 'sheet ' + (s.sheet ? s.sheet.phase : ''),
+      closeSheet: () => this.leave('sheet'),
+      isAdd: sheetKind === 'add', isShare: sheetKind === 'share', isMenu: sheetKind === 'menu', isListMenu: sheetKind === 'listmenu',
+      addText: s.addText,
+      onType: (e) => {
+        const v = e.target.value;
+        if (/^https?:\/\//.test(v.trim())) { this.setState({ addText: v, addStep: 1 }); setTimeout(() => { if (this.state.addStep === 1) this.setState({ addStep: 2 }); }, 1400); }
+        else this.setState({ addText: v, addStep: v.trim() ? 3 : 0 });
+      },
+      addSuggest: step === 0, addLoading: step === 1, addFound: step >= 2, preview,
+      pasteLink: () => { this.setState({ addText: 'https://example.com/paper-table-lamp', addStep: 1 }); setTimeout(() => { if (this.state.addStep === 1) this.setState({ addStep: 2 }); }, 1400); },
+      targetName: listName(s.target),
+      cycleTarget: () => this.setState({ target: s.target === 'mine' ? 'kitchen' : 'mine' }),
+      saveWish: () => this.saveWish(),
+      saveBg: ready ? '#0A6CFF' : '#DADDE3', saveCol: ready ? '#FFFFFF' : '#5F6368',
+      saveLabel: step === 1 ? 'Getting the price…' : 'Add to ' + listName(s.target),
+      shareFriends,
+      shareLabel: s.copied ? 'Link copied' : selNames.length === 0 ? 'Copy link' : selNames.length === 1 ? 'Send to ' + selNames[0] : 'Send to ' + selNames.length + ' friends',
+      shareBg: s.copied ? '#1E8E3E' : '#0A6CFF', copied: s.copied,
+      shareMain: () => {
+        if (selNames.length) { this.leave('sheet'); this.say('Sent to ' + selNames.join(' and ') + ' in Messages'); return; }
+        this.setState({ copied: true });
+        setTimeout(() => { this.leave('sheet'); this.say('Link copied. Paste it anywhere.'); }, 750);
+      },
+      shareMore: () => this.say("Opens your phone's share menu"),
+      mw, deleteWish: () => this.doDelete(),
+      hasToast: !!s.toast, toastCls: 'toast ' + (s.toast ? s.toast.phase : ''),
+      toastText: s.toast ? s.toast.text : '', toastAction: s.toast ? s.toast.action : '',
+      toastBottom: s.wish && s.wish.phase !== 'out' ? '96px' : '92px',
+      toastDo: () => { const f = this.toastFn; clearTimeout(this.toastTimer); this.leave('toast'); if (f) f(); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -6,7 +6,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Next session
 - **START HERE (3 December 2026, after 2.313): the design reset goes on, one part per version** (owner changed
-  "one big version" to "one by one"; `look.md`, "The design reset, part 1"). Part 1 is built (2.313: calmer cards,
+  "one big version" to "one by one"; `look.md`, "The design reset, part 1"; build exactly as
+  `docs/designs/reset/SPEC.md` and the prototype's source next to it, owner). Part 1 is built (2.313: calmer cards,
   Delete in ⋮, delete at once with Undo, Grid ↔ Rows, the tip). Ask how it feels (TODO "Try 2.313"), then **ask which
   part next** (pop-up): the list's top + settings cuts, a wish's own page with zoom, Home, movement and gestures (the
   phone's back swipe follows the finger; owner's choice). The approved prototype:

@@ -6,6 +6,8 @@ phone, real notifications, colours on a real screen; the web pages still show th
 
 ### Next-session plan of 3 December 2026, replaced by "one part per version" (2.313; moved here)
 - **START HERE (3 December 2026): build the design reset** (`look.md`, the last four sections; the eight principles
+  (a later wording also said: "build the design reset exactly as the prototype", `docs/designs/reset/SPEC.md`
+  first, with the prototype's source next to it)
   at the top of `docs/STYLE.md`; the approved prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh, its
   `Prototype.dc.html` shows every screen and movement). Owner wants **one big version** with everything: calmer cards
   (Grid + Rows, Large cards go), tap = the wish's own page (empty fields hidden) with photo zoom, delete at once with
