@@ -332,3 +332,16 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
   Keep Android's own parts (bottom sheets, Undo bars, the back gesture, search in the top bar).
 - Bought & received, Gifts I reserved and the Bin stay in the panel under your photo (top right of Home).
 - Prototype fix: swiping Home between Personal and Co-op works anywhere below the tab names.
+
+## The prototype, second round: build it (owner, 3 December 2026)
+- Owner: "Feels right". The aim is neither Android nor iOS: sleek, intuitive, little to think about, a good feeling
+  with every interaction (the iOS-style slide was picked because it feels good).
+- Claude's critical points, accepted: **movements follow the finger everywhere** (drag a screen back to the right to
+  go back, pull a sheet or a wish's page down to close it, change your mind halfway); **the first minute for a new
+  person** is its own step after this build, prototype first; empty fields never show on a wish's page; waiting shows
+  grey shapes, never a blank; the friend's first look is the web page (on hold, noted); dark mode, large text and a
+  wish reserved by someone else get the same care while building (existing rules, e.g. the darkened "Reserved").
+- **Gen Z chaos keeps today's screens** until it gets the new layout in its own style.
+- **One big version** with everything (owner's choice over one version per step; told that a problem is then harder
+  to trace): cards, the wish's page with zoom, delete with Undo, the list's top, Home, settings cuts, movement and
+  gestures. Pushed once, at the end.
