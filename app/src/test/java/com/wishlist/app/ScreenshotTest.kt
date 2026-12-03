@@ -208,6 +208,8 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
     }
     // A dialog (2.210: Quiet's own centred dialog with stacked buttons): Move to… from selecting.
     @Test fun dialog() {
+        // The ⋮ tip (2.313) would push the teapot below the screen.
+        compose.runOnUiThread { MoreTip.finish(compose.activity) }
         tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
         compose.onAllNodes(hasText("Ceramic teapot", substring = true)).onFirst().performTouchInput { longClick() }
         compose.mainClock.advanceTimeBy(500)
