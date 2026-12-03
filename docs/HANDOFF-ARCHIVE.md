@@ -1,3 +1,9 @@
+### 30 November 2026 (evening): 2.308–2.310 built
+To-do fixes (kr/zł, Amazon codes, price notes lost while closed: background jobs now wait for their saves, summaries
+open Notifications, Open in Chrome icon, link with several pictures, chaos text, S2.5 comparing start, pages v4),
+Historic low (2.309), Co-op wish focus on first tap (2.310, from the owner's recording). A new check was flaky on
+GitHub (leftover database); fixed. Not checkable here: the real phone, real notifications, real shop pages.
+
 ### 29–30 November 2026: repository public again, web pages on hold (notes only)
 The owner made the repository private (fear of idea theft); told what breaks (Pages, APK download, minutes) and it
 is public again. Web pages on hold: app only, web touched only to stop breakage, skipped parts listed in `TODO.md`.

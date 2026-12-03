@@ -5,6 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **3 December 2026, read first: sleeker app** (`look.md`, last section). Owner chose: wish cards, then Home,
+  then colour; a mock-up first each time; Quiet first. Card mock-up: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+  Ask the owner's verdict on it (and the open points listed there), then build the cards as one version. Sold out waits.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -172,6 +175,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 3 December 2026: why it doesn't feel sleek (notes and mock-up only)
+Owner: the app is good but not "sleek" like Giftful. Looked at screenshots, named six causes; interview: cards, Home,
+colour in that order, mock-up first, Quiet first, heart + ⋮ on cards, Delete into the ⋮ sheet, a one-time tip,
+Reserve unchanged. Mock-up on a Design canvas. Not checkable here: the real phone, real fonts and photos.
+
 ### 1 December 2026: bought and saved, one wish menu (notes only)
 Owner: the wish sheet feels different on Co-op and own lists; wants a "total saved". Interview: one sheet shape,
 "Mark as bought" / "Mark as received", "What did you pay?", a pink piggy bank, saved total on Home only, "Bought &
@@ -183,8 +191,3 @@ price on own and Co-op lists, drops red like a sale, rises grey and never notifi
 start told (`prices.md`, "Since added"). Checks: `PriceStartTest`, `PriceCheckTest`. Not checkable here: the real
 phone, real notifications, colours on a real screen; the web pages still show the old colours (TODO).
 
-### 30 November 2026 (evening): 2.308–2.310 built
-To-do fixes (kr/zł, Amazon codes, price notes lost while closed: background jobs now wait for their saves, summaries
-open Notifications, Open in Chrome icon, link with several pictures, chaos text, S2.5 comparing start, pages v4),
-Historic low (2.309), Co-op wish focus on first tap (2.310, from the owner's recording). A new check was flaky on
-GitHub (leftover database); fixed. Not checkable here: the real phone, real notifications, real shop pages.
