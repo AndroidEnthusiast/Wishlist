@@ -206,6 +206,7 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
 - `tests/`: automated checks for everything under `web/` and the helper (see below); `tests/shared/same-answers.json` is answered by both the app and the web pages. `app/src/test/`: the app's own checks (JUnit).
 
 ## The notes themselves
+- `docs/SCREENS.md`: every screen and sheet and how far it matches the design reset (ROADMAP Stage D).
 - "Put back the notes from before the tidy-up": MAP "Undoing the notes tidy-up" (commit `ef02546`).
   (Moved here from CLAUDE.md on 18 November 2026 for its size limit.)
 - Moved from CLAUDE.md "Which doc for which task" (14 November 2026, to make room for the challenge rule):

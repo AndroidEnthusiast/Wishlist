@@ -69,3 +69,29 @@ sections after it). This file continues with the parts after 2.314 (look.md reac
   grey); on the page the wishes load with the list's usual spinner and its offline message under the person; the list's
   cover photo isn't on the page (only in the whole list); the "Unreserve?" pop-up stays only as a fallback where no
   message bar exists (never in the app's own screens); Undo after unreserving a wish wanted 2× asks how many again.
+
+## Every screen matches: no patchwork app (owner, 4 December 2026, after 2.317)
+The owner's words: "Every screen must match the design reset. No patchwork app." Planned as Stage D in
+`docs/ROADMAP.md` (it comes after the prototype's own parts) and kept at the top of `docs/HANDOFF.md`; no later session
+may skip it. The seven points:
+1. **Shared building blocks.** The new design becomes parts every screen uses: the screen top (big title, one grey line,
+   the bar's icons with no circles, search inside the bar); tabs with the gliding underline; the one-line notice with ✕;
+   the calm cards; the dark "Reserved by you" button; sheets, the Undo bar, empty pages and the grey loading shapes. A
+   screen built from them looks right on its own, and a change to a part reaches every screen.
+2. **A list of every screen.** Every screen and sheet in the app, not only the prototype's, each marked done (new
+   design), partly done or old: `docs/SCREENS.md`, kept up to date in the same commit as each change.
+3. **A matching round after the prototype parts.** Every screen still old or partly done moves onto the shared parts,
+   a few per version, among them Messages and a chat, the Friends tab, My shops, gift exchanges, wishlist groups, App
+   settings and its pages, Price changes, Notifications, the Bin, Gifts I reserved, Bought & received, the welcome
+   steps and every pop-up. A picture before and after each screen.
+4. **The same movement everywhere.** Once the movement part is built, every screen and sheet moves the same way:
+   screens slide in from the right, sheets rise, back follows the finger, buttons and cards give a little when pressed.
+   No screen keeps the old movement.
+5. **A check that guards it.** An automatic check fails when any screen uses an old part (an old top bar, the old
+   tabs, a big banner card, circled icons, a spinner instead of grey shapes), so a later session can't add an
+   old-style screen by mistake.
+6. **A picture sweep at the end.** Every screen in Quiet light, Quiet dark, big text and Gen Z chaos, compared side by
+   side; fix whatever sticks out; then one polish pass through the owner's four journeys: adding a wish, browsing my
+   wishes, sharing, and a friend reserving.
+7. **Gen Z chaos gets the same layouts** in its own look on every screen. The web pages stay on hold; "match the new
+   design" is on the web catch-up list in `docs/TODO.md`.

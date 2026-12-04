@@ -5,6 +5,11 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **NO PATCHWORK APP (owner, 4 December 2026): every screen must match the design reset.** Stage D in
+  `docs/ROADMAP.md` (shared parts, a guard check, the matching round, the same movement everywhere, a picture sweep, a
+  journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
+  starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
+  its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **START HERE (4 December 2026, after 2.317): the design reset goes on, one part per version** (owner;
   `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
   prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home, 2.317 a

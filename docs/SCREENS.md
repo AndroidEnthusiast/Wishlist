@@ -1,0 +1,86 @@
+# Every screen and sheet, and how far it matches the design reset
+
+The owner's rule "Every screen must match the design reset. No patchwork app." (4 December 2026,
+`docs/decisions/design-reset.md`, last section; Stage D in `docs/ROADMAP.md`). Every screen, sheet and pop-up of the app
+is listed here, not only the prototype's. **Update this file in the same commit as any change to a screen.**
+
+- **done**: built from the new design (`docs/designs/reset/SPEC.md` + the prototype).
+- **partly**: some of it is new, the rest is old (what is missing is said).
+- **old**: not touched by the design reset yet.
+
+First written 4 December 2026 (after 2.317) from reading the code. The pictures weren't compared yet, so check each
+status with a picture when the matching round reaches that screen. Gen Z chaos follows the Quiet status unless a line
+says otherwise. The shared parts don't exist as one set yet (Stage D step D1), so even "done" screens still have to
+move onto them.
+
+## Home and your own lists
+| Screen or sheet | Code | Status |
+|---|---|---|
+| Home (top line, tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316) |
+| A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | old |
+| The + menu (Add a wish, New wishlist, Import…) | `BottomBar.kt`, `Home.kt` | old (prototype part still to build) |
+| New wishlist sheet | `NewWishlist.kt` | old |
+| Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
+| A list's tools (category chips, sort, view) | `ListScreen.kt`, `Categories.kt` | partly: chips and sort sheet still old |
+| A list's settings | `ListSettings.kt`, `ListSharing.kt` | old |
+| Share a list / share card | `HomeShare.kt`, `ShareCard.kt`, `InvitePeople.kt` | old (prototype part still to build) |
+| A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |
+| A wish's page | `WishPage.kt`, `WishPageBody.kt`, `SharedDetails.kt` | done (2.314) |
+| A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt` | partly: Delete row new (2.313), sheet itself old |
+| Add / edit a wish (form) | `WishForm.kt`, `WishFormParts.kt`, `FetchPage.kt` | old (prototype part still to build) |
+| Move or copy to…, pickers | `Move.kt`, `PickSheet.kt` | old |
+| How many (quantity), occasion and date pickers | `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | old |
+| Delete wish? (shared lists only), Undo bar | `DeleteUi.kt` | partly: Undo bar new, pop-up old |
+| Import sheet | `ImportUi.kt` | old |
+| Screenshot to wish | `ShotsFlow.kt` | old |
+| Collab (shared) wishlist screens: manage, people, chat about a wish | `SharedUi.kt`, `SharedManage.kt`, `ChatPeople.kt` | old |
+
+## Prices, money and the bin
+| Screen or sheet | Code | Status |
+|---|---|---|
+| Price changes | `Prices.kt` | old |
+| Price history sheet | `PriceHistory.kt` | old |
+| Mark as bought, piggy bank | `Bought.kt`, `Piggy.kt` | old |
+| Bought & received | `Reminders.kt` | old (still the old segmented tabs) |
+| The Bin | `BinUi.kt` | old |
+| Value levels page, "You're Iconic" pop-up | `LevelsScreen.kt`, `IconicViews.kt` | old |
+| My shops | `ShopsScreen.kt` | old |
+
+## Friends, chat, groups and gift exchanges
+| Screen or sheet | Code | Status |
+|---|---|---|
+| The Friends tab | `FriendsTab.kt`, `FriendsRows.kt` | old |
+| Add a friend | `AddFriend.kt` | old |
+| A friend's page | `FriendPage.kt`, `PeopleParts.kt` | done (2.317) |
+| A friend's list | `Friend.kt`, `FriendTop.kt`, `FriendCards.kt` | done (2.317) |
+| "Reserved by you" button, unreserve with Undo | `WishCardParts.kt` | done (2.317) |
+| Gifts I reserved | `Reserved.kt` | old |
+| Stuck reservations asks | `Asks.kt` | old |
+| Messages | `MessagesList.kt` | old |
+| A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatParts.kt`, `ReactionViews.kt` | old |
+| Block and report | `Safety.kt` | old |
+| Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | old |
+| Gift exchanges: list, one exchange, new, settings, dialogs, its chat | `ExchangesList.kt`, `ExchangeScreen.kt`, `ExchangeNew.kt`, `ExchangeSettings.kt`, `ExchangeDialogs.kt`, `ExchangeRows.kt`, `ExchangeChat.kt` | old |
+| A gift exchange invite | `GiftInviteViews.kt` | old |
+| Home's gift exchange cards | `HomeCards.kt` | old |
+
+## You, settings and the app
+| Screen or sheet | Code | Status |
+|---|---|---|
+| The account panel (you and your settings) | `Account.kt` | partly: "Saved" on the Bought & received tile (2.316), rest old |
+| Profile and its small sheets | `Profile.kt`, `ProfileEdit.kt` | old |
+| App settings and its pages (Notifications, Prices, New wishlists, Iconic, About) | `Settings.kt`, `SettingsPages.kt` | partly: cuts done (2.315), look old |
+| Licences, app info, calls per day | `Licences.kt`, `AppInfo.kt`, `Calls.kt` | old |
+| Notifications | `NotificationsScreen.kt` | old |
+| Recovery key, restore, backup file | `RecoveryKey.kt`, `Restore.kt`, `Backup.kt` | old |
+| Delete my profile and data | `DeleteMe.kt` | old |
+| Theme and style pickers | `Themed.kt`, `Themer.kt`, `ThemedSheets.kt`, `ThemedControls.kt` | old |
+| Background price checks (battery) | `Background.kt` | old |
+| Welcome steps | `Welcome.kt` | old |
+| Name gate | `NameGate.kt` | old |
+| Rescue (database can't be opened) | `Rescue.kt` | old |
+
+## Movement (Stage D step D4)
+| What | Status |
+|---|---|
+| Screens slide in from the right, sheets rise, back follows the finger, press give on buttons and cards | old everywhere: the movement part is still to build (prototype part) |

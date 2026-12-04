@@ -7,6 +7,8 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Stage D, no patchwork app (owner, 4 December 2026):** after the prototype's parts (movement, the + sheet,
+  Share), every screen onto the shared parts: `docs/ROADMAP.md` Stage D, `docs/SCREENS.md`.
 - **Try 2.317 (a friend's page):** a friend with one list (wishes on the page, the heading opens the whole list) and
   one with more, the birthday line, the private note under Message, a friend's list top and ⋮, and "Reserved by you"
   (dark, gold padlock): tap it, then Undo.
@@ -85,6 +87,8 @@ One line per app feature whose web part was skipped.
 - **Delete with Undo (2.313, `docs/decisions/look.md`, "The design reset, part 1"):** the browser editor (`edit.js`)
   still asks "Delete wish?" with its One-tap delete tickbox; it should delete at once with Undo on own lists (a
   shared wishlist keeps asking), and the cards on the web pages should get the calmer look.
+- **Match the new design (owner, 4 December 2026, `docs/decisions/design-reset.md`, last section):** every web page
+  (`web/index.html`, `web/edit.js` and the others) gets the design reset's look, as the app does in Stage D.
 - **Since added (2.311, `docs/decisions/prices.md`):** `web/index.html` and `web/edit.js` (`isDrop`/`isRise`) should
   show only a drop below the old price (now the price when added), in red, and no rises.
 

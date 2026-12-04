@@ -9,6 +9,7 @@ decided something. Every decision was moved word for word, nothing was dropped.
 - `docs/decisions/screens.md`: Screens, wishes and prices (Private wishes; Top wish; Wishes on screen and the wish form; Prices — these four now in `docs/decisions/screens-ARCHIVE.md`; App review; Owner's list of 3 November 2026; Settings review; Home tiles, Collab wishlists, moving wishes, notifications and web search).
 - `docs/decisions/look.md`: Look and feel, the app's identity and screen movement (Look and feel; Screen transitions).
 - `docs/decisions/design-reset.md`: The design reset's later parts (part 3 on: a list's top, settings cuts).
+  Also "Every screen matches" (owner, 4 December 2026): shared parts, `docs/SCREENS.md`, Stage D in the roadmap.
 - `docs/decisions/sharing.md`: Lists, sharing, security and the server (Lists and sharing; Security; Backend).
 - `docs/decisions/people.md`: Friends, chat, groups and gift exchanges (Friends and Groups; Messages; Wishlist groups; Side menu, Gifts I reserved and Gift exchange).
 - `docs/decisions/roadmap.md`: The roadmap: a real app, Stages 0–4 and the reviews (A real app; Roadmap decisions D1–D5; Second review; Stage R; Stage 4; Stage 4, second part).

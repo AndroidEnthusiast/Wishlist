@@ -219,6 +219,32 @@ Small steps; each one protects against something that can't be undone later.
   connections, function calls; look them up on Supabase's pricing page, they change) and which limit is reached
   first at 100, 1,000 and 10,000 users.
 
+## Stage D — Every screen matches the design reset (owner, 4 December 2026; no session may skip it)
+The owner's words: "Every screen must match the design reset. No patchwork app." Decision: `docs/decisions/design-reset.md`,
+last section. The list of every screen and its status: `docs/SCREENS.md` (update it with every screen change). Order:
+the prototype's own parts first (movement and gestures, the + / Add a wish sheet, Share), one per version; then D1–D6.
+Each step is its own version, with pictures before and after each screen (`-Pwl.screens`).
+- [ ] **D1. Shared building blocks.** One set of parts every screen uses: the screen top (big title, one grey line,
+  bar icons without circles, search inside the bar), tabs with the gliding underline, the one-line notice with ✕, the
+  calm cards, the dark "Reserved by you" button, sheets, the Undo bar, empty pages, the grey loading shapes. Built from
+  what 2.313–2.317 made (`ListTop.kt` `NameBlock`, `HomeTop.kt` `UnderlineTabs`, `HomeNotices.kt`, `FriendTop.kt`,
+  `WishCardParts.kt`); a screen built from them looks right on its own; a change to a part reaches every screen.
+- [ ] **D2. The guard check.** A check fails when any screen uses an old part (an old top bar, the old segmented tabs, a
+  big banner card, circled icons, a spinner instead of grey shapes). Screens still marked old in `SCREENS.md` are
+  listed in the check as known exceptions; the list may only shrink, so no new old-style screen can be added.
+- [ ] **D3. The matching round.** Every screen still old or partly done moves onto the shared parts, a few per version
+  (Messages and a chat, the Friends tab, My shops, gift exchanges, wishlist groups, App settings and its pages, Price
+  changes, Notifications, the Bin, Gifts I reserved, Bought & received, the welcome steps, every pop-up and sheet).
+  Gen Z chaos gets the same layout in its own look. Mark each one done in `SCREENS.md` and take it off D2's exceptions.
+- [ ] **D4. The same movement everywhere** (once the movement part is built): screens slide in from the right, sheets
+  rise, back follows the finger, buttons and cards give a little when pressed. No screen keeps the old movement; the
+  guard check covers it too.
+- [ ] **D5. The picture sweep.** Every screen in Quiet light, Quiet dark, big text and Gen Z chaos, side by side; fix
+  whatever sticks out.
+- [ ] **D6. A polish pass through the owner's four journeys:** adding a wish, browsing my wishes, sharing, a friend
+  reserving.
+The web pages stay on hold; "match the new design" is on `docs/TODO.md` "Web pages to catch up".
+
 ## Stage 6 — Google Play (when the owner says so)
 Decide first, build second; several of these can't be changed afterwards.
 - [ ] S6.1 **Three permanent names** (P18): the app's name (the owner already planned a naming session), the
