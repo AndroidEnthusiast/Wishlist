@@ -28,7 +28,8 @@ class ProfileHomeTest : NavigationBase() {
 
     @Test fun homeShowsTheBlocksAndTabsOnlyForKindsYouHave() {
         tabOn("Home")
-        shows("Wishes"); shows("Wishlist"); shows("Total value")
+        // One grey line since 2.316 (owner, 4 December 2026): no Wishes / Wishlist / Total value blocks.
+        compose.onAllNodes(androidx.compose.ui.test.hasText("Total value")).assertCountEquals(0)
         // Only Personal wishlists: no tab bar (owner, 21 November 2026).
         compose.onAllNodes(androidx.compose.ui.test.hasText("Personal")).assertCountEquals(0)
         compose.onAllNodes(androidx.compose.ui.test.hasText("Shared")).assertCountEquals(0)
@@ -58,8 +59,6 @@ class ProfileHomeTest : NavigationBase() {
         val st = src("Settings.kt") + src("SettingsPages.kt")
         assertFalse(st.contains("Show[\"home_summary\"]") || st.contains("Show[\"home_swipe\"]"))
         assertFalse(st.contains("tr(\"Backup\")"))
-        assertTrue((File("src/main/java/com/wishlist/app").listFiles()!!.filter { it.name.startsWith("Home") && it.name.endsWith(".kt") || it.name == "NewWishlist.kt" }.sortedBy { it.name }.joinToString("\n") { it.readText() }).contains("if (!Show[\"home_summary\"])"))
-        // The three numbers sit on a card in every style (owner, 18 November 2026: "it looks too flat").
-        assertTrue((File("src/main/java/com/wishlist/app").listFiles()!!.filter { it.name.startsWith("Home") && it.name.endsWith(".kt") || it.name == "NewWishlist.kt" }.sortedBy { it.name }.joinToString("\n") { it.readText() }).contains(".padding(start = 12.dp).lookCard(look, 5L, look.cardShape(5L, small = true))"))
+        // Home's summary is one grey line since 2.316 (owner, 4 December 2026; HomeTopTest): no numbers card.
     }
 }

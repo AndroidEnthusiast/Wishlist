@@ -43,12 +43,11 @@ class FontRulesTest {
     }
 
     /**
-     * A person's big name (Home, Profile, the top of a friend's page) is in the title font, like a wishlist's name
+     * A person's big name (Profile, the top of a friend's page) is in the title font, like a wishlist's name
      * (owner, 21 November 2026): it must not be switched to the text font (`look.display`) again.
      */
     @Test fun bigNamesUseTheTitleFont() {
         val places = mapOf(
-            "HomeHero.kt" to "name, style = MaterialTheme.typography.titleLarge",
             "Profile.kt" to "Shared.lastName.ifBlank { tr(\"Add your name\") }, style = MaterialTheme.typography.headlineSmall",
             "PeopleParts.kt" to "name, style = MaterialTheme.typography.headlineSmall"
         )

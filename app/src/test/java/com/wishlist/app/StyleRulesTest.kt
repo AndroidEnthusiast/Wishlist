@@ -42,7 +42,7 @@ class StyleRulesTest {
     }
 
     @Test fun everyEmptyPageHasIconLineAndButton() {
-        for (f in listOf("ListScreen.kt", "Friend.kt", "GroupScreen.kt", "ExchangeScreen.kt", "OverviewScreen.kt", "Reserved.kt",
+        for (f in listOf("ListScreen.kt", "Friend.kt", "GroupScreen.kt", "ExchangeScreen.kt", "Reserved.kt",
             "NotificationsScreen.kt", "Prices.kt", "ExchangesList.kt", "Reminders.kt")) {
             assertTrue("$f uses EmptyState", src(f).contains("EmptyState("))
         }

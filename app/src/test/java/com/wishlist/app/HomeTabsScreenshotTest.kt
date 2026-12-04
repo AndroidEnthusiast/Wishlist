@@ -28,9 +28,11 @@ class HomeTabsScreenshotTest : NavigationBase() {
                         androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, 1.3f)
                     ) {
                         Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            for (n in listOf(4, 3, 2)) Column(Modifier.width(360.dp)) {
+                            // Words with a gliding underline since 2.316; four tabs at 1.3× text scroll sideways, and the
+                            // last one chosen is scrolled into sight (owner, 4 December 2026).
+                            for ((n, sel) in listOf(4 to 0, 4 to 3, 3 to 1, 2 to 0)) Column(Modifier.width(360.dp)) {
                                 val tabs = homeTabs(coop = n >= 2, groups = n >= 3, exchanges = n >= 4)
-                                SegmentedTabs(tabs.map { homeTabLabel(it) }, 0, {}, Modifier.padding(horizontal = 16.dp))
+                                UnderlineTabs(tabs.map { homeTabLabel(it) }, sel, {})
                             }
                         }
                     }

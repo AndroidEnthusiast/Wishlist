@@ -129,6 +129,11 @@ object RecoveryKey {
         return cardShown && Config.enabled && !saved(c) && p.getInt("rk_later_n", 0) < 3 && now >= p.getLong("rk_later_until", 0L)
     }
     /**
+     * Only when there is something to lose (owner, 4 December 2026): 5 or more wishes in total, or on a Co-op list.
+     */
+    fun worthIt(wishes: Int, coop: Boolean): Boolean = wishes >= 5 || coop
+
+    /**
      * ✕ on the Home card: gone for good (owner, 16 November 2026: it stayed on Home; until then "Later" hid it for a
      * week, three times). The key stays on Profile > Keep your lists safe.
      */
@@ -240,59 +245,4 @@ fun RecoveryKeyDialog(onClose: () -> Unit) {
     )
 }
 
-/** The card on Home for people who haven't saved their key yet (owner: existing users after the update). */
-@Composable
-fun RecoveryCard() {
-    val ctx = LocalContext.current
-    val cs = MaterialTheme.colorScheme
-    var open by remember { mutableStateOf(false) }
-    if (!RecoveryKey.showCard(ctx)) return
-    val look = LocalLook.current
-    if (look.design == "quiet") {
-        // Quiet (2.207): a calm white card, a lock in a soft circle of your colour, one tonal button and Later as text.
-        Row(
-            Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).fillMaxWidth()
-                .lookCard(look, 1L, look.cardShape(1L, small = true)).padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 10.dp)
-        ) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(cs.primaryContainer), contentAlignment = Alignment.Center) {
-                Icon(AppIcons.Lock, null, tint = cs.onPrimaryContainer, modifier = Modifier.size(20.dp))
-            }
-            Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(tr("Keep your wishlists safe on a new phone"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(
-                    tr("Save your recovery key once. With it, everything comes back on a new phone."),
-                    style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp)
-                )
-                Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    FilledTonalButton(onClick = { open = true }) { Text(tr("Save your key")) }
-                }
-            }
-            // ✕: never again on Home (owner, 16 November 2026).
-            IconButton(onClick = { RecoveryKey.later(ctx) }, modifier = Modifier.size(48.dp)) {
-                Icon(AppIcons.Close, tr("Close"), tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
-            }
-        }
-        if (open) RecoveryKeyDialog { open = false }
-        return
-    }
-    Column(
-        Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).fillMaxWidth()
-            .lookSurface(LocalLook.current, MaterialTheme.shapes.medium, cs.secondaryContainer, depth = 4.dp).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)
-    ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Text(tr("Keep your wishlists safe on a new phone"), style = MaterialTheme.typography.titleSmall, color = cs.onSecondaryContainer, modifier = Modifier.weight(1f).padding(top = 8.dp))
-            // ✕: never again on Home (owner, 16 November 2026).
-            IconButton(onClick = { RecoveryKey.later(ctx) }, modifier = Modifier.size(48.dp)) {
-                Icon(AppIcons.Close, tr("Close"), tint = cs.onSecondaryContainer, modifier = Modifier.size(20.dp))
-            }
-        }
-        Text(
-            tr("Save your recovery key once. With it, everything comes back on a new phone."),
-            style = MaterialTheme.typography.bodyMedium, color = cs.onSecondaryContainer, modifier = Modifier.padding(top = 4.dp)
-        )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { open = true }) { Text(tr("Save your key")) }
-        }
-    }
-    if (open) RecoveryKeyDialog { open = false }
-}
+// The card on Home is a one-line notice under the lists since 2.316 (HomeNotices.kt).

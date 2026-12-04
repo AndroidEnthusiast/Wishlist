@@ -121,7 +121,7 @@ class ReserveAndNewsTest {
 
     @Test fun listPickersShowTheKind() {
         assertTrue(src("FormParts.kt").contains("if (coop) AppIcons.Group else AppIcons.Person"))
-        for (f in listOf("MoveChoose.kt", "OverviewScreen.kt", "AddToMine.kt", "Reminders.kt")) {
+        for (f in listOf("MoveChoose.kt", "AddToMine.kt", "Reminders.kt")) {
             assertTrue("$f: list rows use listKindIcon", src(f).contains("listKindIcon("))
             assertTrue("$f: no plain list icon on a wishlist row", !Regex("Icon\\(AppIcons.ListIcon[^)]*\\) \\}, Repo.mineName").containsMatchIn(src(f)))
         }

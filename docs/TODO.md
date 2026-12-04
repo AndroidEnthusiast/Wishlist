@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.316 (Home):** the grey line with your level (tap it), the tabs' gliding underline and sideways scroll with
+  big text, the one-line notices (✕ the safety one, then Santa shows), "Saved" on the Bought & received tile, and
+  Home in Gen Z chaos.
 - **Try 2.315 (a list's top):** the big name and grey line (tap it), the name fading into the bar as you scroll,
   Search in the bar, ⋮ › Select wishes, the "All ▾" "Newest ▾" pills, top bars without circles everywhere, and App
   settings without Display. Check a list with a cover photo and a Co-op list with an occasion.

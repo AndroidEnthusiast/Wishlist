@@ -26,3 +26,24 @@ sections after it). This file continues with the parts after 2.314 (look.md reac
   ticked; the chips are pills on your own and Co-op lists only (a friend's list changes with its own part); the
   filters row still stays pinned under the bar while scrolling (owner, 2.111). Found while testing: the "You're Iconic"
   pop-up was cut off at big text on a small phone; its words now scroll.
+
+## Part 4: Home (owner, 4 December 2026; built in 2.316)
+- 2.315 feels good; Home is next (owner's pick over movement, a friend's page, the + sheet).
+- **The level goes at the end of the grey line**: "8 wishes · €388.39 · ✦ Gold" (the small level tag); tapping the line
+  opens the levels page, as Total value did. The big photo, your name and the three numbers go (cut list).
+- **A list's cover keeps a small ⋮** next to its name (rename, share, delete, leave: nothing lost; the prototype has none).
+- **Tabs: plain words with a blue underline that glides**; when four don't fit (small phone, big text) the row
+  **scrolls sideways**, keeping the chosen tab in sight; the words never shrink.
+- **One notice at a time under the lists: only the safety card and Secret Santa**, each one line with ✕ (safety
+  first). "A new version is ready", group invitations and gift exchange cards stay as they are.
+- **Gen Z chaos gets the same new Home** in its own colours and fonts (one Home to keep up).
+- **Safety card rule:** shown once you have 5 or more wishes in total or are on a Co-op list, and the key isn't saved
+  yet; ✕ hides it as today. Always in Profile.
+- **All your wishes / Top wishes page: dropped** (owner, over Claude's two-taps idea): the lists are on Home anyway.
+- **The page of all your lists (behind "1 Wishlist"): dropped**: Home's tabs show them all.
+- **"Saved €65.00" with the piggy moves to the Bought & received tile** in your photo's panel.
+- **Built in 2.316.** Claude's small choices (tell the owner; change on request): a soft fade at the tab row's edge
+  when more tabs are behind it; in Gen Z chaos the underline is the style's ink line; the underline moves to a tab as
+  soon as a swipe heads there; the notices' ✕ reads "Not now" for screen readers; "Draw names" opens New gift exchange
+  (as "Start a gift exchange" did); the line counts the same wishes as the old Total value (not received, not in the
+  bin).

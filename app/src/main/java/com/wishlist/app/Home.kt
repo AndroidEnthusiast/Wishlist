@@ -115,25 +115,8 @@ fun HubScreen(
         if (homeIsEmpty(mine, Shared.lists)) Box(Modifier.padding(top = 12.dp)) { ImportHomeCard { go(Deep.Import("")) } }
     }
 
-    // All your lists, on the page behind Home's Wishlists number: yours, your groups, then the shared ones.
-    @Composable
-    fun ListsSection() {
-        HubTitle(tr("Your wishlists"), onMore = null)
-        HubBlocks(byRecent(mineItems), false, ::actionsOf, onAddTo, tr("Create list"), null, dots = true)
-        GroupsHomeSection(false, onOpenWishGroup, {})
-        if (groupItems.isNotEmpty()) {
-            HubTitle(tr("Co-op wishlists"), onMore = null)
-            HubBlocks(byRecent(groupItems), false, ::actionsOf, onAddTo, tr("New wishlist"), null, dots = true)
-        }
-    }
-
-    val page = places.homePage
-    // Home's pages (your lists, all your wishes) slide in over Home and back (Motion.kt); "All wishes" and "Top
-    // wishes" inside the page switch as before (the same page). The page that leaves keeps its last name.
-    var lastPage by remember { mutableStateOf(page ?: "lists") }
-    if (page != null) lastPage = page
-    Moving(page != null, depth = { if (it) 1 else 0 }) { onPage ->
-        if (onPage) OverviewScreen(places.homePage ?: lastPage, snack, { ListsSection() }, onOpenMine) else Scaffold(
+    // The pages of all your wishes and all your lists went in 2.316 (owner, 4 December 2026): Home shows every list.
+    Scaffold(
             containerColor = cs.background,
             topBar = {
                 TopAppBar(
@@ -157,18 +140,13 @@ fun HubScreen(
             ) {
                 // "A new version is ready" (owner, 10 November 2026; AppInfo.kt): only when there is one.
                 UpdateBar()
-                // "Keep your wishlists safe on a new phone" until the recovery key is saved (RecoveryKey.kt, 2.187).
-                RecoveryCard()
-                // Home is your profile (owner, 16 November 2026, after Giftful): you as friends see you (PersonHero), then
-                // all your lists in one grid, yours first; no numbers card, no headings, no "Create list" tiles (the
-                // bottom bar's + makes new lists).
-                Spacer(Modifier.height(16.dp))
-                HomeHero(onProfile)
+                // One grey line "8 wishes · €388.39" with the level's tag (design reset part 4, owner 4 December 2026;
+                // HomeTop.kt): the photo, name and numbers block went; your photo is the small circle top right.
+                HomeLine(Modifier.padding(horizontal = 12.dp))
                 GroupInvites()
                 val groupsOfMine = wishGroupItems(onOpenWishGroup)
                 val acts: (HubItem) -> List<Triple<String, Boolean, () -> Unit>> = { item -> if (item.key.startsWith("g:")) emptyList() else actionsOf(item) }
-                // A divider between you and your wishlists (owner, 18 November 2026); only what is below it swipes.
-                HorizontalDivider(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 12.dp))
+                Spacer(Modifier.height(10.dp))
                 // Everything under the divider: with the swipe on, a swipe anywhere here (down to the bottom of the screen,
                 // also under the shorter side) switches the tabs (owner, 20 November 2026).
                 // A tab per kind of list (owner, 21 November 2026): Personal | Co-op | Groups | Exchanges, each only while
@@ -186,10 +164,10 @@ fun HubScreen(
                 ) {
                 if (swipe) {
                     androidx.compose.runtime.LaunchedEffect(pager.currentPage) { tab = pager.currentPage }
-                    SegmentedTabs(
-                        tabs.map { homeTabLabel(it) }, pager.currentPage.coerceIn(0, tabs.size - 1),
-                        { i -> scope.launch { pager.animateScrollToPage(i) } },
-                        Modifier.padding(horizontal = 16.dp)
+                    // Words with an underline that glides; the row scrolls sideways when they don't fit (HomeTop.kt).
+                    UnderlineTabs(
+                        tabs.map { homeTabLabel(it) }, pager.targetPage.coerceIn(0, tabs.size - 1),
+                        { i -> scope.launch { pager.animateScrollToPage(i) } }
                     )
                     androidx.compose.foundation.pager.HorizontalPager(pager, verticalAlignment = Alignment.Top, modifier = Modifier.padding(top = 12.dp)) { p ->
                         when (tabs.getOrNull(p)) {
@@ -203,23 +181,20 @@ fun HubScreen(
                         }
                     }
                 } else {
-                    // No tabs (only one kind, or App settings > Display > Tabs on Home off): everything under each other.
+                    // No tabs (only one kind of list): everything under each other.
                     BlockGrid(byRecent(mineItems) + byRecent(groupItems) + byRecent(groupsOfMine), true, acts, onAddTo, dots = true)
                     emptyImport()
                     if (hasExchanges) ExchangesSection(onNewExchange, withNew = false)
                 }
 
-                // Gift exchange in its season (owner, 7 November 2026): 1 November to 20 December, until you have or are
-                // invited to one, or close it; back the next year by itself.
-                SeasonCard(onNewExchange)
+                // One notice at a time under the lists (owner, 4 December 2026): the recovery key, then Secret Santa.
+                HomeNotices(remember(mine) { homeWishes(mine).size }, onNewExchange)
     
                 // No "Price changes" here any more (owner, 2.95): price news is on Price watch and in Notifications.
                 }
             }
             }
         }
-    }
-
 
     HomeListDialogs(model, snack)
 }

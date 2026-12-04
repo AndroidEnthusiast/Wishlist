@@ -85,7 +85,7 @@ fun GroupsHomeSection(onHome: Boolean, onOpen: (String) -> Unit, onNew: () -> Un
     val ctx = LocalContext.current
     Groups.load(ctx)
     if (Groups.groups.isEmpty() && (!onHome || Groups.invites.isEmpty())) return
-    HubTitle(tr("Wishlist groups"), onMore = if (onHome && Groups.groups.isNotEmpty()) ({ places.homePage = "lists" }) else null)
+    HubTitle(tr("Wishlist groups"), onMore = null)
     if (onHome) Groups.invites.forEach { InviteCard(it) }
     if (Groups.groups.isEmpty()) return
     val items = Groups.groups.map { g ->

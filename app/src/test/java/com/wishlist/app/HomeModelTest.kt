@@ -29,7 +29,7 @@ class HomeModelTest {
     @Test fun homeIsSmallFiles() {
         val dir = File("src/main/java/com/wishlist/app")
         assertFalse("Hub.kt was split", File(dir, "Hub.kt").exists())
-        for (f in listOf("Home.kt", "HomeModel.kt", "HomeHero.kt", "HomeBlocks.kt", "HomeMenus.kt", "HomeCards.kt", "NewWishlist.kt"))
+        for (f in listOf("Home.kt", "HomeModel.kt", "HomeHero.kt", "HomeTop.kt", "HomeNotices.kt", "HomeBlocks.kt", "HomeMenus.kt", "HomeCards.kt", "NewWishlist.kt"))
             assertTrue("$f under 400 lines", File(dir, f).readLines().size < 400)
         // The screen only lays out: the list's actions and dialogs' state are in HomeModel.
         val home = File(dir, "Home.kt").readText()

@@ -249,8 +249,7 @@ class PersonFirstTest {
         val items = Cloud.listItems(emptyList(), "Hello")
         assertFalse(items.getJSONObject(0).has("sz"))
         val hub = File("src/main/java/com/wishlist/app").listFiles()!!.filter { it.name.startsWith("Home") && it.name.endsWith(".kt") || it.name == "NewWishlist.kt" }.sortedBy { it.name }.joinToString("\n") { it.readText() }
-        val home = hub.substring(hub.indexOf("internal fun HomeHero("))
-        assertFalse("no chips on Home", home.substring(0, home.indexOf("\n}\n")).contains("AboutChip"))
+        assertFalse("no chips on Home", hub.contains("AboutChip("))
     }
 
     /** No number tiles, the name once, lists as collages, the note as a row with a sheet, Message as a button. */
@@ -298,10 +297,10 @@ class HomeAsProfileTest {
     @Test fun homeIsYourProfile() {
         val screen = File("src/main/java/com/wishlist/app/Home.kt").readText()
         assertFalse("no numbers card", screen.contains("ProfileSummary("))
-        assertTrue(screen.contains("HomeHero(onProfile)"))
+        // You at the top went in 2.316 (owner, 4 December 2026): one grey line; your photo top right.
+        assertTrue(screen.contains("HomeLine(") && !screen.contains("HomeHero("))
         assertTrue("one grid, yours first", screen.contains("byRecent(mineItems) + byRecent(groupItems) + byRecent(groupsOfMine)"))
         assertTrue("no New gift exchange block", screen.contains("ExchangesSection(onNewExchange, withNew = false)"))
-        assertTrue("same hero as a friend's page", hub.contains("PersonHero("))
     }
 
     @Test fun plusMenuOffersEveryNewThing() {

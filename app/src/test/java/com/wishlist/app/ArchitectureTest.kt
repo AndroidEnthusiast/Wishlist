@@ -37,7 +37,7 @@ class ArchitectureTest {
 
         /** Screens rebuilt to "layout + state holder": they only draw. Every newly rebuilt screen joins this list. */
         val REBUILT = listOf(
-            "Home.kt", "HomeHero.kt", "HomeBlocks.kt", "HomeMenus.kt", "HomeCards.kt", "NewWishlist.kt",
+            "Home.kt", "HomeHero.kt", "HomeTop.kt", "HomeNotices.kt", "HomeBlocks.kt", "HomeMenus.kt", "HomeCards.kt", "NewWishlist.kt",
             // Friends and Profile (19 November 2026): their state holder is PeopleModel.kt.
             "PeopleParts.kt", "FriendsTab.kt", "FriendsRows.kt", "FriendPage.kt", "AddFriend.kt", "Profile.kt", "ProfileEdit.kt", "DayMonthPicker.kt",
             // The open list (19 November 2026): its state holder is ListModel.kt.
@@ -71,8 +71,6 @@ class ArchitectureTest {
             "SharedUi.kt", "SharedManage.kt",
             // Reactions on wishes (19 November 2026): the row's state holder is ReactionModel.kt.
             "ReactionViews.kt",
-            // The pages behind Home's numbers (19 November 2026): their state holder is OverviewModel.kt.
-            "OverviewScreen.kt",
             // Screenshot to wish (20 November 2026): its state holder is ShotsModel.kt; the editor's mini cards.
             "ShotsFlow.kt", "HeroEditorPreview.kt"
         )

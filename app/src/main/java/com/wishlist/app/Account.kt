@@ -82,7 +82,7 @@ fun AccountSheet(
                     val code = Friends.state?.code.orEmpty()
                     if (Config.enabled && code.isNotEmpty()) TextButton(onClick = { Friends.shareCode(ctx, code) }) { Text(tr("Share")) }
                 }
-                @Composable fun Tile(icon: ImageVector, label: String, onClick: () -> Unit, m: Modifier) {
+                @Composable fun Tile(icon: ImageVector, label: String, onClick: () -> Unit, m: Modifier, saved: String? = null) {
                     Column(
                         m.heightIn(min = 104.dp).clip(shape).background(tile).clickable(onClick = onClick).padding(16.dp),
                         verticalArrangement = Arrangement.SpaceBetween
@@ -90,11 +90,17 @@ fun AccountSheet(
                         Icon(icon, null, tint = cs.primary, modifier = Modifier.size(26.dp))
                         Text(label, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(top = 16.dp))
+                        // "Saved €65.00" with the pink piggy (owner, 4 December 2026: moved here from Home's Total value).
+                        if (saved != null) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            PiggyIcon(16.dp)
+                            Text(tr("Saved %s", saved), style = MaterialTheme.typography.labelMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                                color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
+                        }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Tile(AppIcons.Bag, tr("Gifts I reserved"), onReserved, Modifier.weight(1f))
-                    Tile(AppIcons.Gift, tr("Bought & received"), onReceived, Modifier.weight(1f))
+                    Tile(AppIcons.Gift, tr("Bought & received"), onReceived, Modifier.weight(1f), savedTotal(Repo.myBin))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Tile(AppIcons.Notifications, tr("Notifications"), onNotes, Modifier.weight(1f))

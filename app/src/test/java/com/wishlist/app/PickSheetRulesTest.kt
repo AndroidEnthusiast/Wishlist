@@ -15,7 +15,6 @@ class PickSheetRulesTest {
     /** File → the picker titles in it. */
     private val pickers = mapOf(
         "MoveChoose.kt" to listOf("Move or copy?", "Copy to…", "Move to…"),
-        "OverviewScreen.kt" to listOf("Move from which list?", "Delete from which list?"),
         "AddToMine.kt" to listOf("Add to my wishlist"),
         "Reminders.kt" to listOf("What did you get?", "Which wishlist?"),
         "ChatParts.kt" to listOf("Send a wish", "Send a wishlist"),

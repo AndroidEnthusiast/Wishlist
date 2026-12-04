@@ -45,6 +45,7 @@ class Places {
     var settingsPage by mutableStateOf<String?>(null)
 
     /** Which page of Home is open: null (Home itself), "lists", "wishes" or "top". */
+    // Unused since 2.316 (the pages of all your wishes and lists went); kept so saved places still read the same.
     var homePage by mutableStateOf<String?>(null)
 
     /** What "Bought & received" shows: "all", "bought" (Home's "Saved", 1 December 2026) or "received". */

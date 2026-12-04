@@ -30,7 +30,6 @@ class UiSweepTest : NavigationBase() {
 
     /** Large phone text: Home's numbers card labels and shop names shrink a little to fit, never cut or broken. */
     @Test fun largeTextShrinksToFit() {
-        assertTrue(src("HomeHero.kt").contains("FitText(label, MaterialTheme.typography.bodySmall, look.cardMuted(5L))"))
         assertTrue(src("ShopsScreen.kt").contains("FitText(s.name, MaterialTheme.typography.labelMedium"))
     }
 
