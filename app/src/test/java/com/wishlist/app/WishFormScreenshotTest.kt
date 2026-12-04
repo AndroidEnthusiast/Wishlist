@@ -5,6 +5,10 @@ import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Test
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextInput
 
 /**
  * Pictures of the Add / Edit wish form (added for the rebuild, 19 November 2026, so the before/after comparison covers
@@ -31,16 +35,15 @@ class WishFormScreenshotTest : NavigationBase() {
 
     @Test fun editDetailedDark() { show("dark", detailed); shot("edit_details_dark") }
 
-    // Screenshot to wish (20 November 2026): "Wish 2 of 5" with Skip and "Save and next"; Save without a name asks
-    // for one, also with only a photo.
+    // Screenshot to wish (20 November 2026): "Wish 2 of 5" with Skip and "Save and next"; without a name the button
+    // waits (2.319, the prototype's grey button), also with only a photo.
     @Test fun severalScreenshots() {
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { compose.activity.setContent {
             LookTheme(lookFor("chaos", "berry", "light")) { WishDialog(null, "", step = 2 to 5, onSkip = {}, onCancelAsk = {}) {} }
         } }
         settle(); shot("steps_chaos")
-        compose.onNodeWithText("Save and next").performClick()
-        shot("steps_no_name")
+        compose.onNodeWithText("Save and next").assertIsNotEnabled()
     }
 
     @Test fun severalScreenshotsQuiet() {
@@ -50,4 +53,29 @@ class WishFormScreenshotTest : NavigationBase() {
         } }
         settle(); shot("steps_quiet_last")
     }
+
+    // Add a wish (design reset part 7, 2.319): empty, then with a name typed ("No price yet", "You can add a link later").
+    private fun add(design: String, mode: String) {
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { compose.activity.setContent { LookTheme(lookFor(design, "berry", mode)) { WishDialog(null, "", chooseList = true) {} } } }
+        settle()
+    }
+
+    @Test fun addEmpty() {
+        add("quiet", "light"); shot("add_empty")
+        compose.onNodeWithText("Add to My wishlist").assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextInput("Desk lamp")
+        shot("add_named")
+        compose.onNodeWithText("No price yet").assertExists()
+        compose.onNodeWithText("Add to My wishlist").assertIsEnabled()
+        // Tap the preview: the name and price become fields there (owner, 4 December 2026).
+        compose.onNodeWithText("No price yet").performClick()
+        settle()
+        org.junit.Assert.assertEquals("Link or name, name and price", 3, compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+        shot("add_preview_open")
+    }
+
+    @Test fun addDark() { add("quiet", "dark"); shot("add_empty_dark") }
+
+    @Test fun addChaos() { add("chaos", "light"); shot("add_chaos") }
 }

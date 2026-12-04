@@ -165,7 +165,8 @@ fun CompactCard(
                         reserve = reserve, onEdit = if (readOnly) null else onEdit, onMove = onMove,
                         own = reserve == null && !readOnly, onHistory = onHistory,
                         shareAsIdea = readOnly || reserve != null, chatAbout = chatAbout,
-                        onDelete = if (readOnly) null else ({ DeleteFlow.request(ctx, w) })
+                        onDelete = if (readOnly) null else ({ DeleteFlow.request(ctx, w) }),
+                        category = !readOnly && onEdit != null
                     )
                 ) { menu = false }
             }

@@ -7,6 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.319 (the + sheet and Add a wish):** tap + on Home (the menu), then Add a wish and ← back; paste a shop link
+  (or copy one first and tap "Paste the link you copied"); type just a name; tap the name or price to change them; a
+  link that can't be read; More details (size, how many, note, private); "Save to"; Edit a wish; a wish's ⋮ →
+  Category; add a wish with a category filter on; Screenshot to wish; all again in Gen Z chaos.
 - **Try 2.318 (movement):** open a list, a friend, Profile and a chat (slide in, the screen behind moves back and
   dims, the bar stays still); swipe back slowly from the edge and change your mind halfway; press cards and buttons;
   delete a wish and tap Undo (it drops back in with a blue ring); love a wish (the heart pops); reserve (the padlock);

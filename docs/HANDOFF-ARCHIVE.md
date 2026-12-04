@@ -1,3 +1,16 @@
+### Next-session plan of 4 December 2026 (after 2.318), replaced after 2.319 (moved here)
+- **START HERE (4 December 2026, after 2.318): the design reset goes on, one part per version** (owner;
+  `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
+  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home, 2.317 a
+  friend's page, 2.318 movement. Ask how 2.318 feels (TODO "Try 2.318"), then **ask which part next** (pop-up): the
+  + / Add a wish sheet, Share. After those: Stage D. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+
+### 4 December 2026 (evening): the design reset, part 4, 2.316
+Owner: 2.315 "Good, go on"; next Home. Interview: level tag at the end of the grey line, keep the list ⋮, tabs scroll
+sideways, one notice (safety, then Santa), chaos gets it too, safety only from 5 wishes or a Co-op list, the All wishes
+and all-lists pages dropped, Saved on the Bought tile. Built: `HomeTop.kt`, `HomeNotices.kt`. Checks: `HomeTopTest`.
+Not checkable here: the real phone, the underline's glide while swiping.
+
 ### Next-session plan of 4 December 2026 (after 2.317), replaced after 2.318 (moved here)
 - **START HERE (4 December 2026, after 2.317): the design reset goes on, one part per version** (owner;
   `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the

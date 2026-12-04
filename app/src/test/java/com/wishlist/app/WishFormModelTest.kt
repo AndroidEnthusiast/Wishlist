@@ -55,8 +55,9 @@ class WishFormModelTest {
         val f = form()
         f.useMeta(Meta("Board game", "", "https://x/p.jpg", 39.95, "EUR"))
         assertEquals("Board game", f.title); assertEquals("39.95", f.price); assertEquals("https://x/p.jpg", f.image)
+        // A page that can't be read: the preview says so and you type the name and price (owner, 4 December 2026).
         f.useMeta(null)
-        assertEquals("Couldn’t read that page. Fill in the details yourself.", f.err)
+        assertTrue(f.cantRead); assertEquals("", f.err)
     }
 
     @Test fun anotherListStartsWithoutACategory() {

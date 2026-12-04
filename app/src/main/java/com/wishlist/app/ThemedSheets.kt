@@ -229,8 +229,10 @@ fun FormSheetHost(
     menu: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    var allowed by androidx.compose.runtime.remember { mutableStateOf(menu) }
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true, confirmValueChange = { formSheetMayHide(it, allowed) })
+    var allowed by androidx.compose.runtime.remember { mutableStateOf(false) }
+    // [menu] can change while the sheet is open (the + sheet: its menu, then Add a wish inside it, 2.319).
+    val menuNow by androidx.compose.runtime.rememberUpdatedState(menu)
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true, confirmValueChange = { formSheetMayHide(it, allowed || menuNow) })
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val latest = androidx.compose.runtime.rememberUpdatedState(onClose)
     val host = androidx.compose.runtime.remember {
@@ -240,7 +242,7 @@ fun FormSheetHost(
     val look = LocalLook.current
     val density = androidx.compose.ui.platform.LocalDensity.current
     ModalBottomSheet(
-        onDismissRequest = { if (allowed) latest.value() },
+        onDismissRequest = { if (allowed || menuNow) latest.value() },
         sheetState = state,
         // The pull tab closes it: pulled down past PULL_TO_CLOSE (it takes the drag, so the sheet itself never moves).
         dragHandle = {

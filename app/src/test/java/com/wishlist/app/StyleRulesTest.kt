@@ -31,7 +31,9 @@ class StyleRulesTest {
     @Test fun formsHaveTheirCloseOnTheRight() {
         val bad = all().filter { it.readText().contains("Alignment.CenterStart).offset(x = (-12).dp)) {\n                    Icon(AppIcons.Close") }
         assertTrue("a ✕ on the left: ${bad.map { it.name }}", bad.isEmpty())
-        assertTrue(src("WishForm.kt").contains("modifier = Modifier.align(Alignment.CenterEnd).offset(x = 12.dp)"))
+        // Add a wish (2.319): ← and the title on the left, ✕ last in the row.
+        val add = src("AddWish.kt")
+        assertTrue(add.indexOf("Icon(AppIcons.ArrowBack") < add.indexOf("Icon(AppIcons.Close, tr(\"Close\"))"))
         // Menus have no ✕: the profile sheet closes like a menu.
         assertTrue(src("Account.kt").contains("FormSheetHost(onClose, menu = true)"))
     }

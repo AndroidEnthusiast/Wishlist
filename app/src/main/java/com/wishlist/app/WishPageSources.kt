@@ -12,11 +12,11 @@ internal fun listWishActions(ctx: Context, w: Wish, inShared: Boolean, model: Li
     if (inShared) WishActions(
         reserve = listReserving(w, model),
         onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, shareAsIdea = true,
-        chatAbout = chatOnShared(w), onDelete = { DeleteFlow.request(ctx, w) }
+        chatAbout = chatOnShared(w), onDelete = { DeleteFlow.request(ctx, w) }, category = true
     ) else WishActions(
         onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, own = true,
         onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id }),
-        onDelete = { DeleteFlow.request(ctx, w) }
+        onDelete = { DeleteFlow.request(ctx, w) }, category = true
     )
 
 /** Reserving a wish on the open Co-op list. */

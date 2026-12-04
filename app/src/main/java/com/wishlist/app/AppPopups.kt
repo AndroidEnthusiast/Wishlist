@@ -19,15 +19,8 @@ import kotlinx.coroutines.launch
 internal fun AppPopups(a: AppState, snack: SnackbarHostState, goStable: (Deep) -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    if (a.adding) key(a.prefill) {
-        // Every new wish can choose its wishlist (owner, 7 November 2026): inside a list that list is picked; a link
-        // shared into the app starts on the list used last.
-        val here = if (a.prefill.isEmpty() && !a.fromShop) (Shared.active ?: MyLists.saveKey(Repo.openMine, false)) else null
-        WishDialog(null, a.prefill, chooseList = true, startTarget = a.addTarget ?: here, initialMeta = a.prefillMeta, fromShop = a.fromShop) {
-            a.prefillMeta = null; a.fromShop = false
-            a.adding = false; a.addTarget = null
-        }
-    }
+    // The + menu and Add a wish, one sheet (PlusSheet.kt, 2.319).
+    if (a.plusMenu || a.adding) PlusSheet(a)
     // Joining asks for your name first when it's missing (owner, 2.135).
     val needName = (a.joinDlg != null || a.joinGroupLink != null || a.joinGroupId != null || a.joinExchangeLink != null || a.joinExchangeId != null) && !NameGate.hasName()
     LaunchedEffect(needName) { if (needName) NameGate.ensure {} }
@@ -43,12 +36,6 @@ internal fun AppPopups(a: AppState, snack: SnackbarHostState, goStable: (Deep) -
         onSettings = { a.account = false; a.nav.openOnTop(Route.SETTINGS) },
         onNotes = { a.account = false; a.nav.openOnTop(Route.NOTES) },
         onTheme = { a.account = false; a.nav.openOnTop(Route.THEME) }
-    )
-    if (a.plusMenu) PlusMenuSheet(
-        onWish = { a.plusMenu = false; a.addWish(Repo.lastSaveTo) },
-        onNew = { kind -> a.plusMenu = false; if (kind == "exchange") a.newExchange = true else a.plusNew = kind },
-        onClose = { a.plusMenu = false },
-        onImport = { a.plusMenu = false; a.importing = "" }
     )
     a.importing?.let { start -> key(start) { ImportSheet(start, onOpen = { a.openMine(it) }, onClose = { a.importing = null }) } }
     // Screenshot to wish: at the end one message, with "Open the list" when the wishes went to one list.

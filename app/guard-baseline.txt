@@ -138,7 +138,6 @@ catch Totals.kt 1
 catch Welcome.kt 1
 catch Wish.kt 1
 catch WishCards.kt 1
-catch WishForm.kt 3
 
 # Objects keeping changing data app-wide (24 November 2026). A new one only if it is a data service that saves
 # its own data, with a comment saying so; screen state goes in the screen's state holder.

@@ -55,8 +55,8 @@ class ArchitectureTest {
             "ShopsScreen.kt", "ShopBrowser.kt",
             // The app's frame (19 November 2026): its state holder is AppModel.kt.
             "AppScreen.kt", "AppPopups.kt",
-            // The Add / Edit wish form (19 November 2026): its state holder is WishFormModel.kt.
-            "WishForm.kt", "WishFormParts.kt",
+            // The Add / Edit wish form (19 November 2026; the design reset's sheet since 2.319): its state holder is WishFormModel.kt.
+            "AddWish.kt", "AddWishParts.kt", "WishFormParts.kt", "PlusSheet.kt",
             // A friend's list (19 November 2026): its state holder is FriendListModel.kt.
             "Friend.kt",
             // App settings (19 November 2026): its state holder is SettingsModel.kt.

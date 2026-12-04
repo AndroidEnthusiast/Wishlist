@@ -18,7 +18,7 @@ move onto them.
 |---|---|---|
 | Home (top line, tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316) |
 | A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | old |
-| The + menu (Add a wish, New wishlist, Import…) | `BottomBar.kt`, `Home.kt` | old (prototype part still to build) |
+| The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt` | done (2.319) |
 | New wishlist sheet | `NewWishlist.kt` | old |
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
 | A list's tools (category chips, sort, view) | `ListScreen.kt`, `Categories.kt` | partly: chips and sort sheet still old |
@@ -26,13 +26,13 @@ move onto them.
 | Share a list / share card | `HomeShare.kt`, `ShareCard.kt`, `InvitePeople.kt` | old (prototype part still to build) |
 | A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |
 | A wish's page | `WishPage.kt`, `WishPageBody.kt`, `SharedDetails.kt` | done (2.314) |
-| A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt` | partly: Delete row new (2.313), sheet itself old |
-| Add / edit a wish (form) | `WishForm.kt`, `WishFormParts.kt`, `FetchPage.kt` | old (prototype part still to build) |
+| A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | partly: Delete row new (2.313), Category row (2.319), sheet itself old |
+| Add / edit a wish (form), also Screenshot to wish's form | `AddWish.kt`, `AddWishParts.kt`, `WishFormModel.kt` | done (2.319); its photo sheet, crop and Save to picker old |
 | Move or copy to…, pickers | `Move.kt`, `PickSheet.kt` | old |
 | How many (quantity), occasion and date pickers | `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | old |
 | Delete wish? (shared lists only), Undo bar | `DeleteUi.kt`, `ThemedSheets.kt` | partly: Undo bar new (2.318), pop-up old |
 | Import sheet | `ImportUi.kt` | old |
-| Screenshot to wish | `ShotsFlow.kt` | old |
+| Screenshot to wish | `ShotsFlow.kt` | partly: its form is Add a wish (2.319), choosing screenshots old |
 | Collab (shared) wishlist screens: manage, people, chat about a wish | `SharedUi.kt`, `SharedManage.kt`, `ChatPeople.kt` | old |
 
 ## Prices, money and the bin

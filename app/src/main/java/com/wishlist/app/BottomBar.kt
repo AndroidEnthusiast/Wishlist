@@ -156,26 +156,24 @@ private fun BarLabel(text: String) {
 /**
  * The bottom bar's + outside a list (owner, 16 November 2026: Home has no "Create list" tiles any more): Add a wish
  * first, then a new wishlist, collab wishlist, wishlist group or gift exchange, each with one line that says what it is.
+ * The menu page of the + sheet (PlusSheet.kt, 2.319): Add a wish opens inside the same sheet.
  */
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun PlusMenuSheet(onWish: () -> Unit, onNew: (String) -> Unit, onClose: () -> Unit, onImport: () -> Unit = {}) {
+fun PlusMenuPage(onWish: () -> Unit, onNew: (String) -> Unit, onImport: () -> Unit = {}) {
     val cs = MaterialTheme.colorScheme
-    ModalBottomSheet(onDismissRequest = onClose, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
-            SheetGroup(listOf {
-                SheetRow({ Icon(AppIcons.Add, null, tint = cs.onSurfaceVariant) }, tr("Add a wish"), onWish, detail = tr("From a link, a photo or just a name."))
-            })
-            val more = mutableListOf<@Composable () -> Unit>(
-                { SheetRow({ Icon(AppIcons.ListIcon, null, tint = cs.onSurfaceVariant) }, tr("New wishlist"), { onNew("mine") }, detail = tr("Your own wishes, or a co-op wishlist with others.")) }
-            )
-            if (Config.enabled) {
-                more += { SheetRow({ Icon(AppIcons.Group, null, tint = cs.onSurfaceVariant) }, tr("New wishlist group"), { onNew("group") }, detail = tr("Everyone you invite can see each other’s wishlists.")) }
-                more += { SheetRow({ Icon(AppIcons.Exchange, null, tint = cs.onSurfaceVariant) }, tr("New gift exchange"), { onNew("exchange") }, detail = tr("Link your wishlist, draw names and surprise each other with a thoughtful gift.")) }
-            }
-            // Import last, under gift exchange (owner, 18 November 2026): a list from another app or your notes.
-            more += { SheetRow({ Icon(AppIcons.Swap, null, tint = cs.onSurfaceVariant) }, tr("Import a list"), onImport, detail = tr("From GoWish, Giftful, Amazon, your notes and more.")) }
-            SheetGroup(more)
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
+        SheetGroup(listOf {
+            SheetRow({ Icon(AppIcons.Add, null, tint = cs.onSurfaceVariant) }, tr("Add a wish"), onWish, detail = tr("From a link, a photo or just a name."))
+        })
+        val more = mutableListOf<@Composable () -> Unit>(
+            { SheetRow({ Icon(AppIcons.ListIcon, null, tint = cs.onSurfaceVariant) }, tr("New wishlist"), { onNew("mine") }, detail = tr("Your own wishes, or a co-op wishlist with others.")) }
+        )
+        if (Config.enabled) {
+            more += { SheetRow({ Icon(AppIcons.Group, null, tint = cs.onSurfaceVariant) }, tr("New wishlist group"), { onNew("group") }, detail = tr("Everyone you invite can see each other’s wishlists.")) }
+            more += { SheetRow({ Icon(AppIcons.Exchange, null, tint = cs.onSurfaceVariant) }, tr("New gift exchange"), { onNew("exchange") }, detail = tr("Draw names and surprise each other.")) }
         }
+        // Import last, under gift exchange (owner, 18 November 2026): a list from another app or your notes.
+        more += { SheetRow({ Icon(AppIcons.Swap, null, tint = cs.onSurfaceVariant) }, tr("Import a list"), onImport, detail = tr("From another wishlist app, your notes and more.")) }
+        SheetGroup(more)
     }
 }

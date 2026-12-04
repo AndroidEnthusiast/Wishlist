@@ -250,7 +250,10 @@ class NavigationTest : NavigationBase() {
         org.junit.Assert.assertTrue(block.contains("if (onAList) {") && block.contains("a.addWish(Shared.active"))
         // addWish opens the form (AppModel.kt).
         val model = java.io.File("src/main/java/com/wishlist/app/AppModel.kt").readText()
-        org.junit.Assert.assertTrue(model.contains("fun addWish(target: String?, url: String = \"\") { addTarget = target; prefill = url; adding = true }"))
+        org.junit.Assert.assertTrue(model.contains("addFromMenu = fromMenu; adding = true }"))
+        // Opened straight from a list: Add a wish without ← (only ✕); from the menu: ← back to it (2.319, PlusSheet.kt).
+        val sheet = java.io.File("src/main/java/com/wishlist/app/PlusSheet.kt").readText()
+        org.junit.Assert.assertTrue(sheet.contains("onBack = if (a.addFromMenu)") && sheet.contains("a.addWish(Repo.lastSaveTo, fromMenu = true)"))
     }
 
     @Test fun friendsListFromALinkBackHome() {
@@ -426,24 +429,17 @@ class WishlistSheetTest : NavigationBase() {
     }
 
     /**
-     * The form's order (owner, 16 November 2026; read from the code, as the open form's blinking cursor never lets this
-     * pretend phone settle): adding starts with the link, editing with the photo; then the Love it and Private chips,
-     * the name and price, and the details folded under "More details". No headings, no Exactly this / Similar is fine.
+     * The form's order (design reset part 7, owner 4 December 2026; before, 16 November 2026: link, photo, chips, name and
+     * price): the photo box with name, price and shop next to it, the one "Link or name" field, the paste chip, More
+     * details, Save to and the button. No Love it (only the heart), no Category (the wish's ⋮), no Exactly this.
      */
     @Test fun formOrderLinkFirstWhenAdding() {
-        val src = java.io.File("src/main/java/com/wishlist/app/WishForm.kt").readText()
-        val body = src.substring(src.indexOf("Column(Modifier.verticalScroll(rememberScrollState())"))
-        val linkAdd = body.indexOf("if (edit == null) linkField()")
-        val photo = body.indexOf("photo()")
-        val chips = body.indexOf("label = { Text(tr(\"Love it\")) }")
-        val linkEdit = body.indexOf("if (edit != null) linkField()")
-        val name = body.indexOf("tr(\"Name*\")")
-        val more = body.indexOf("MoreDetails(")
-        org.junit.Assert.assertTrue("link (add), photo, chips, link (edit), name, more details",
-            linkAdd in 0 until photo && photo < chips && chips < linkEdit && linkEdit < name && name < more)
-        org.junit.Assert.assertFalse(src.contains("FormHeading("))
-        org.junit.Assert.assertFalse(src.contains("Exactly this"))
-        org.junit.Assert.assertFalse(src.contains("ExactField("))
+        val src = java.io.File("src/main/java/com/wishlist/app/AddWish.kt").readText()
+        val order = listOf("AddPhotoBox(", "WishPreview(", "tr(\"Link or name\")", "PasteLinkChip(", "AddMoreDetails(", "SaveToChip(", "onClick = { saveNow() }")
+        val at = order.map { src.indexOf(it) }
+        org.junit.Assert.assertTrue("in the prototype's order: $at", at.all { it >= 0 } && at == at.sorted())
+        for (gone in listOf("Love it", "CategoryField(", "Exactly this", "FormHeading(", "Product link"))
+            org.junit.Assert.assertFalse(gone, src.contains(gone))
     }
 }
 

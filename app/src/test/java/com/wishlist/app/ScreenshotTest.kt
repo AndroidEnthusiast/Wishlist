@@ -143,6 +143,8 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
         tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
         compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performTouchInput { click() }
         shot("sheet")
+        // Category, from the ⋮ (owner, 4 December 2026): the sheet turns into the list's categories.
+        tap("Category"); shot("sheet_category")
     }
     @Test fun selecting() {
         tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
@@ -246,7 +248,7 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
     }
 
     // The + menu outside a list, and a list's small ⋮ menu (16 November 2026).
-    @Test fun plusMenu() { tap("Add wish"); shot("plusmenu") }
+    @Test fun plusMenu() { tap("Add wish"); shot("plusmenu"); tap("Add a wish"); shot("plusmenu_add") }
     @Test fun listMenu() { tap("More for My wishlist"); shot("listmenu_pop") }
 
     @Test fun settings() {

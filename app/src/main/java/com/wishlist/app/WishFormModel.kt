@@ -12,8 +12,8 @@ import java.util.Locale
 
 /*
  * The Add / Edit wish form's state holder (the rebuild, owner 19 November 2026; MAP "How a screen is built"): what is
- * typed and chosen, reading a product link, the photo, the list it is saved to, and saving. The form (WishDialog in
- * WishForm.kt) only draws. [edit]: the wish being edited, or null for a new one.
+ * typed and chosen, reading a product link, the photo, the list it is saved to, and saving. The form (WishFormPage in
+ * AddWish.kt, its parts in AddWishParts.kt) only draws. [edit]: the wish being edited, or null for a new one.
  */
 @Stable
 internal class WishFormState(
@@ -53,6 +53,11 @@ internal class WishFormState(
     var nameErr by mutableStateOf(false)
     var newCatDlg by mutableStateOf(false)
     var editCats by mutableStateOf(false)
+    // The one field "Link or name" (design reset part 7, owner 4 December 2026): a link reads the page, anything else
+    // is the wish's name. Editing: the link, or the name when there is no link.
+    var field by mutableStateOf(edit?.url?.takeIf { it.isNotBlank() } ?: edit?.title ?: initialUrl)
+    // The page of the link couldn't be read (offline, a shop that blocks it): the preview says so (owner, 4 December 2026).
+    var cantRead by mutableStateOf(false)
     // A picture picked in this dialog but not saved yet. It is deleted again if you cancel or replace it.
     var picked by mutableStateOf("")
     // "+ New wishlist" from the Save to menu: the usual form, then this wish goes there (owner, 7 November 2026).
@@ -104,10 +109,9 @@ internal class WishFormState(
             if (m.price == null && price.isBlank()) err = tr("No price found on that page. Add it to track price drops.")
             return
         }
-        if (m == null) {
-            err = tr("Couldn’t read that page. Fill in the details yourself.")
-        } else if (m.blocked) {
-            err = tr("Couldn’t read this shop’s page. Fill in the name and price yourself.")
+        if (m == null || m.blocked) {
+            // Said in the preview, where the name and price can be typed (AddWish.kt).
+            cantRead = true
         } else {
             // The shop's sales text no longer fills Description (owner, 2.137): it stays free for your own words.
             title = m.title; cur = m.currency
@@ -122,7 +126,7 @@ internal class WishFormState(
     fun go(raw: String) {
         val u = cleanUrl(raw)
         if (u == null) { err = tr("Enter a full product link"); return }
-        url = u; busy = true; err = ""; lookingForPrice = false
+        url = u; busy = true; err = ""; lookingForPrice = false; cantRead = false
         reading?.cancel()
         reading = scope.launch {
             var shown: Meta? = null
@@ -131,6 +135,40 @@ internal class WishFormState(
             busy = false
         }
     }
+
+    /**
+     * Typed into "Link or name": a whole link pasted reads its page at once ([go]); a link typed by hand waits for the
+     * keyboard's Done; anything else is the wish's name, and then there is no link.
+     */
+    fun typed(v: String) {
+        val before = field
+        field = v
+        val t = v.trim()
+        if (looksLikeLink(t)) {
+            url = t
+            if (v.length - before.length > 3) go(t)
+        } else {
+            reading?.cancel(); busy = false; lookingForPrice = false; cantRead = false
+            url = ""
+            if (edit == null || edit.url.isBlank()) { title = v; if (v.isNotBlank()) nameErr = false }
+        }
+    }
+
+    /** The name and price are being changed in the preview (tap the preview, owner 4 December 2026). */
+    var editingPreview by mutableStateOf(false)
+
+    /** The name changed in the preview: with no link, "Link or name" holds the name, so it follows. */
+    fun nameTyped(v: String) {
+        title = v
+        if (v.isNotBlank()) nameErr = false
+        if (!looksLikeLink(field.trim())) field = v
+    }
+
+    /** Something was typed or chosen that would be lost: Back asks first (FormSheetHost). */
+    val unsaved: Boolean get() =
+        if (edit == null) this.field.isNotBlank() || title.isNotBlank() || image.isNotBlank() || desc.isNotBlank()
+        else title != edit.title || price != (edit.price?.let { "%.2f".format(Locale.US, it) } ?: "") || desc != edit.desc ||
+            image != edit.image || url != edit.url || sizeSel != edit.size || qty != edit.qty || priv != edit.priv
 
     // A wish shared in from the browser goes where the last one went (My wishlist, private, or a shared list).
     fun pickTarget(key: String) {
@@ -148,6 +186,8 @@ internal class WishFormState(
     /** When the form opens: the list to save to, and the page of a shared link read (or what was read already). */
     fun start(startTarget: String?, initialUrl: String, initialMeta: Meta?) {
         if (chooseList && edit == null) pickTarget(startTarget ?: Repo.lastSaveTo)
+        // Added while a category filter is on: the wish gets that category (owner, 4 December 2026).
+        if (edit == null) places.listCat.takeIf { it.isNotEmpty() && it in Repo.cats && (Shared.active ?: Repo.openMine) == places.listCatOf }?.let { cat = it }
         if (edit == null && initialUrl.isNotEmpty()) {
             if (initialMeta != null) { url = initialUrl; useMeta(initialMeta) } else go(initialUrl)
         }
@@ -221,3 +261,6 @@ internal class WishFormState(
  */
 internal fun keepTyped(current: String, shown: String, found: String): String =
     if ((current == shown || current.isBlank()) && found.isNotBlank()) found else current
+
+/** "https://…" with a dot after it: a link, not a name (the "Link or name" field). */
+internal fun looksLikeLink(t: String): Boolean = Regex("^https?://\\S+\\.\\S+").containsMatchIn(t)

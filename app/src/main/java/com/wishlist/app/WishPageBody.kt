@@ -58,14 +58,16 @@ fun wishPageTag(w: Wish, historicLow: Boolean): String? {
 }
 
 /**
- * The details shown, in order, only when filled in (owner, 4 December 2026): Description, Size, How many, Note, and
- * Added by on a Co-op list ([coop]). Not the category or the date.
+ * The details shown, in order, only when filled in (owner, 4 December 2026): Note, Size, How many, Note for givers, and
+ * Added by on a Co-op list ([coop]). Not the category or the date. "Note" is the description, renamed in the design
+ * reset's Add a wish (owner, 4 December 2026); "Note for givers" is the old note field, kept on wishes written before
+ * 2.137 (no form writes it any more).
  */
 fun wishPageDetails(w: Wish, coop: Boolean): List<Pair<String, String>> = buildList {
-    if (w.desc.isNotBlank()) add(tr("Description") to w.desc.trim())
+    if (w.desc.isNotBlank()) add(tr("Note") to w.desc.trim())
     if (w.size.isNotBlank()) add(tr("Size") to w.size.trim())
     if (w.qty > 1) add(tr("How many") to w.qty.toString())
-    if (w.note.isNotBlank()) add(tr("Note") to w.note.trim())
+    if (w.note.isNotBlank()) add(tr("Note for givers") to w.note.trim())
     if (coop && w.by.isNotBlank()) add(tr("Added by") to w.by.trim())
 }
 
@@ -76,7 +78,7 @@ fun shopLink(w: Wish): String? = w.url.trim().takeIf { it.startsWith("https://",
 private fun quietly(a: WishActions, model: WishPageModel) = WishActions(
     reserve = a.reserve, onEdit = a.onEdit, onMove = a.onMove?.let { f -> { model.ownAction(); f() } }, own = a.own,
     onHistory = a.onHistory, shareAsIdea = a.shareAsIdea, everywhere = a.everywhere, chatAbout = a.chatAbout,
-    onDelete = a.onDelete?.let { f -> { model.ownAction(); f() } }
+    onDelete = a.onDelete?.let { f -> { model.ownAction(); f() } }, category = a.category
 )
 
 @Composable

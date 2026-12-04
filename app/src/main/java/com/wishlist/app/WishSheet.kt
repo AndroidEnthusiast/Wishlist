@@ -65,7 +65,12 @@ class WishActions(
     /** Someone else's wish whose owner is your friend: "Chat about this wish" (owner, 20 November 2026). */
     val chatAbout: (() -> Unit)? = null,
     /** Delete (the red row at the bottom; design reset, owner 3 December 2026): lists you can delete from. */
-    val onDelete: (() -> Unit)? = null
+    val onDelete: (() -> Unit)? = null,
+    /**
+     * "Category" (owner, 4 December 2026: it left the Add a wish form): on the list that is open, which you can edit.
+     * The sheet turns into the list's categories; one tap sets it.
+     */
+    val category: Boolean = false
 )
 
 /** What the sheet does to every copy of a wish (All your wishes). */
@@ -84,6 +89,7 @@ fun wishSheetRows(w: Wish, a: WishActions): List<String> = buildList {
     if (a.onEdit != null) add("edit")
     add("share")
     if (a.onMove != null) add("move")
+    if (a.category && a.onEdit != null) add("category")
     if (a.own) add("private")
     if (a.own && a.onHistory != null) add("history")
     // Someone else's wish (a friend's, a group member's, a gift exchange's or a collab wishlist's): copy it into one of
@@ -113,7 +119,7 @@ fun sheetGroups(rows: List<String>): List<List<String>> {
  * off), so you see them flip (owner, 15 November 2026). Everything else opens something else and closes it.
  */
 fun sheetRowCloses(row: String, w: Wish): Boolean = when (row) {
-    "private" -> false
+    "private", "category" -> false
     "have" -> !w.got
     else -> true
 }
@@ -130,6 +136,10 @@ fun WishSheet(w: Wish, a: WishActions, onClose: () -> Unit) {
     fun keep(row: String, f: () -> Unit): () -> Unit = if (sheetRowCloses(row, w)) then(f) else f
     // Found the ⋮: its one-time tip is done (MoreTip.kt).
     androidx.compose.runtime.LaunchedEffect(Unit) { MoreTip.finish(ctx) }
+    // Category (owner, 4 December 2026): the sheet shows the list's categories in place of its rows.
+    var picking by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    var newCat by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var editCats by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     ModalBottomSheet(
         onDismissRequest = onClose,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -198,11 +208,19 @@ fun WishSheet(w: Wish, a: WishActions, onClose: () -> Unit) {
                 "history" -> SheetRow({ HistoryIcon(cs.onSurfaceVariant) }, tr("Price history"), then { a.onHistory?.invoke() })
                 // Straight to the bin with Undo; only a shared wishlist asks first (DeleteFlow).
                 "delete" -> SheetRow({ Icon(AppIcons.CardDelete, null, tint = cs.error) }, tr("Delete"), then { a.onDelete?.invoke() }, danger = true)
+                "category" -> SheetRow({ Icon(AppIcons.ListIcon, null, tint = cs.onSurfaceVariant) }, tr("Category"), keep("category") { picking = true }, detail = categoryDetail(w.category))
                 else -> {}
             }
-            for (g in sheetGroups(wishSheetRows(w, a))) SheetGroup(g.map { r -> { rowContent(r) } })
+            if (picking) CategoryPicker(
+                w.category, onBack = { picking = false }, onPick = { setWishCategory(ctx, w, it); onClose() },
+                onNew = { newCat = true }, onEdit = { editCats = true }
+            )
+            else for (g in sheetGroups(wishSheetRows(w, a))) SheetGroup(g.map { r -> { rowContent(r) } })
         }
     }
+    // A category made here is the wish's at once.
+    if (newCat) CategoryDialog(onAdded = { setWishCategory(ctx, w, it); onClose() }) { newCat = false }
+    if (editCats) EditCategoriesScreen { editCats = false }
 }
 
 /** One row of a sheet (the profile sheet and the wish sheet): an icon, a label, perhaps a tick box. 52 dp tall. */

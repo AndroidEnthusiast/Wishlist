@@ -165,6 +165,8 @@ fun HomeScreen(
     val source = if (inShared) Repo.wishes.map { it.copy(star = false, got = false) } else Repo.wishes
 
     val sel = shownCategory(model.cat, Repo.cats)
+    // A wish added while a category is chosen gets it (design reset part 7; WishFormState.start).
+    androidx.compose.runtime.SideEffect { places.listCat = if (sel == "All") "" else sel; places.listCatOf = Shared.active ?: Repo.openMine }
     val query = model.query
     val sorted = shownWishes(source, sel, query, sortMode, ListOrder.order(ctx, listKey))
     // While dragging, the order on screen; wishes that arrive meanwhile go after it.

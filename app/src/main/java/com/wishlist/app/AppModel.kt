@@ -89,7 +89,10 @@ internal class AppState(
     fun goHome() { places.homePage = null; closeAll() }
 
     /** The add form: for list [target] (null: the list on screen or used last), with a link to read first. */
-    fun addWish(target: String?, url: String = "") { addTarget = target; prefill = url; adding = true }
+    fun addWish(target: String?, url: String = "", fromMenu: Boolean = false) { addTarget = target; prefill = url; addFromMenu = fromMenu; adding = true }
+
+    /** Add a wish was opened from the + menu: its ← goes back to the menu (2.319, PlusSheet.kt). */
+    var addFromMenu by mutableStateOf(false)
 
     /** Opens one of your own wishlists. */
     fun openMine(id: String) {

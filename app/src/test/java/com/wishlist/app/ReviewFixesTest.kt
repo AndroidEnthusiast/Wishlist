@@ -201,8 +201,9 @@ class DragOrderTest : NavigationBase() {
 @org.robolectric.annotation.Config(sdk = [34])
 class WishFormTrimTest {
     @Test fun detailsSummarySaysWhatIsSet() {
-        assertEquals("", detailsSummary("", 1, "", ""))
-        assertEquals("Size M · 2× · Description", detailsSummary("", 2, "M", "Black"))
+        // The design reset's More details (2.319): size, how many, a note, private.
+        assertEquals("", moreDetailsSummary("", 1, "", false))
+        assertEquals("Size M · 2× · Note · Private", moreDetailsSummary("M", 2, "Black", true))
     }
 
     /** Exactly this / Similar is fine is never shown any more; the saved value stays in the data. */
@@ -285,7 +286,7 @@ class PersonFirstTest {
         BrokenPhotos.clear("https://x.example/a.jpg")
         assertFalse(BrokenPhotos.isBroken("https://x.example/a.jpg"))
         assertTrue(File("src/main/java/com/wishlist/app/StyledPhotos.kt").readText().contains("if (BrokenPhotos.isBroken(url)) {"))
-        assertTrue(File("src/main/java/com/wishlist/app/WishFormParts.kt").readText().contains("tr(\"The shop’s picture couldn’t load\")"))
+        assertTrue(File("src/main/java/com/wishlist/app/AddWishParts.kt").readText().contains("tr(\"The shop’s picture couldn’t load\")"))
     }
 }
 
@@ -306,7 +307,7 @@ class HomeAsProfileTest {
 
     @Test fun plusMenuOffersEveryNewThing() {
         val bar = File("src/main/java/com/wishlist/app/BottomBar.kt").readText()
-        val menu = bar.substring(bar.indexOf("fun PlusMenuSheet("))
+        val menu = bar.substring(bar.indexOf("fun PlusMenuPage("))
         // "New collab wishlist" folded into "New wishlist" (owner, 17 November 2026).
         for (t in listOf("Add a wish", "New wishlist", "New wishlist group", "New gift exchange"))
             assertTrue(t, menu.contains("tr(\"$t\")"))

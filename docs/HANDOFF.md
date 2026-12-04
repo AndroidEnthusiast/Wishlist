@@ -10,11 +10,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (4 December 2026, after 2.318): the design reset goes on, one part per version** (owner;
+- **START HERE (4 December 2026, after 2.319): the design reset goes on, one part per version** (owner;
   `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
   prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home, 2.317 a
-  friend's page, 2.318 movement. Ask how 2.318 feels (TODO "Try 2.318"), then **ask which part next** (pop-up): the
-  + / Add a wish sheet, Share. After those: Stage D. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+  friend's page, 2.318 movement, 2.319 the + sheet and Add a wish. Ask how 2.319 feels (TODO "Try 2.319"), then the last
+  prototype part: **Share** (interview first). After it: Stage D. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -182,6 +182,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 4 December 2026 (late night, later): the design reset, part 7, 2.319
+Owner: 2.318 "Good, go on"; next the + / Add a wish sheet. Interview: tap the preview to change name and price, More
+details exactly the prototype, Description becomes Note, Category in the ⋮ (and from the filter), Edit the same, + in a
+list straight to Add, can't-read said in the preview, chaos and screenshots the same. Built: `AddWish.kt`,
+`AddWishParts.kt`, `PlusSheet.kt`, `WishCategory.kt`. Checks: `AddWishSheetTest`. Not checkable here: the real phone, pasting.
+
 ### 4 December 2026 (late night): no patchwork app (notes), then movement, 2.318
 Owner: every screen must match the design reset: Stage D in the roadmap, `docs/SCREENS.md`. Then 2.317 "Good, go on";
 movement in one big version; older phones play the slide; chaos the same; the bar stays still (Claude first described
@@ -193,9 +199,3 @@ Owner: 2.316 "Good, go on"; next a friend's page. Interview: one list inline (co
 only on a friend's list, Message stays, ⋮ for Remove, chaos the same, unreserve at once with Undo, note under Message.
 Built: `FriendTop.kt`, `FriendCards.kt`, `FriendScreen` draws the one-list page. Found and fixed: the Undo was cancelled
 as the button changed. Checks: `FriendPageTest`. Not checkable here: the real phone, real photos.
-
-### 4 December 2026 (evening): the design reset, part 4, 2.316
-Owner: 2.315 "Good, go on"; next Home. Interview: level tag at the end of the grey line, keep the list ⋮, tabs scroll
-sideways, one notice (safety, then Santa), chaos gets it too, safety only from 5 wishes or a Co-op list, the All wishes
-and all-lists pages dropped, Saved on the Bought tile. Built: `HomeTop.kt`, `HomeNotices.kt`. Checks: `HomeTopTest`.
-Not checkable here: the real phone, the underline's glide while swiping.

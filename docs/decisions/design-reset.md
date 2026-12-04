@@ -117,3 +117,30 @@ may skip it. The seven points:
   page, Friends, Messages, a chat, Gift exchanges and the Bin (small spinners inside busy buttons and pop-ups stay
   until the matching round, Stage D). Not done: the list scrolling to the top when a new wish arrives, and the + menu ⇄
   Add a wish swap (comes with the + sheet part).
+
+## Part 7: the + sheet and Add a wish (owner, 4 December 2026; built in 2.319)
+- 2.318 feels good; the + / Add a wish sheet is next (owner's pick over Share). Build as SPEC "+ (sheet)" and the
+  prototype: + opens the menu, Add a wish swaps in inside the same sheet (← back to the menu, ✕).
+- **Name and price: tap the preview to change** (the name, price and shop next to the photo box; a tap turns the name or
+  price into a small field). One field "Link or name".
+- **More details: exactly the prototype** (size, how many, note, private). Love it is only the heart (card, wish's page);
+  Category leaves the form. **Description becomes "Note"** (the same field).
+- **Category: a "Category" row in the wish's ⋮**, and a wish added while a category filter is on gets that category.
+- **Edit uses the same new layout** (More details open when something in it is filled in).
+- **+ inside a list goes straight to Add a wish** for that list (16 November 2026 kept): only ✕, "Save to" shows that
+  list. From Home + opens the menu first.
+- **A page that can't be read** (offline, a shop that blocks it): the preview says so and the name and price can be
+  typed; the link is kept and the price is fetched later as today.
+- **Gen Z chaos and the screenshot flow** get the same layout ("Wish 2 of 5", Skip, "Save and next" stay).
+- **Built in 2.319.** Claude's small choices (tell the owner; change on request): the main button is grey and waits
+  until there is a name (the prototype's), says "Getting the price…" while the page is read and, tapped then, saves as
+  soon as the price is in (21 November 2026 kept); the "Paste the link you copied" chip (one of the prototype's "still
+  open" items) shows when a link is on the clipboard and the field is empty; tapping the preview opens Name and Price
+  fields in its place (the keyboard's Done folds them); the photo box has no ✕, "Remove photo" is in the photo sheet;
+  the menu's lines are the prototype's ("Draw names and surprise each other.", "From another wishlist app, your notes
+  and more."); the menu and Add a wish swap with a 6 dp fade-up; Back on Add a wish opened from the menu goes back to
+  the menu when nothing is typed (with something typed it asks "Discard what you typed?" and closes the sheet);
+  More details opens in place (its › turns down); on a wish's page the old givers' note (from before 2.137) is called
+  "Note for givers" so it isn't mixed up with "Note"; the ⋮'s Category row is on your own and Co-op lists and turns the
+  sheet into the list's categories (No category, each category, New category, Edit categories); Love it set before is
+  kept when editing.
