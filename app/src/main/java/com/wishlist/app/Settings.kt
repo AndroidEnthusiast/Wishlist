@@ -129,9 +129,9 @@ private fun SettingsMain(snack: SnackbarHostState, onOpen: (String) -> Unit) {
             ListVisibility.loadDefault(ctx)
             SettingsGroup("") {
                 ValueRow(icon = { Icon(AppIcons.Notifications, null) }, label = tr("Notifications"), value = if (blocked.isNotEmpty()) tr("Blocked") else null, warn = blocked.isNotEmpty()) { onOpen("notes") }
-                ValueRow(icon = { Icon(AppIcons.Bag, null) }, label = tr("Prices"), value = intervalLabel(Repo.intervalHours) + " · " + currencySymbol(CurrencyChoice.chosen.ifEmpty { countryCurrency() })) { onOpen("prices") }
+                ValueRow(icon = { Icon(AppIcons.Bag, null) }, label = tr("Prices"), value = currencySymbol(CurrencyChoice.chosen.ifEmpty { countryCurrency() })) { onOpen("prices") }
                 if (Config.enabled) ValueRow(icon = { Icon(AppIcons.Lock, null) }, label = tr("New wishlists"), value = whoLabel(ListVisibility.newDefault)) { onOpen("lists") }
-                ValueRow(icon = { Icon(AppIcons.ListIcon, null) }, label = tr("Display"), value = null) { onOpen("display") }
+                // Display went (design reset part 3, owner 4 December 2026): good defaults instead (Show.FIXED).
                 // The Iconic prize's switches, once you're Iconic (owner, 27 November 2026).
                 if (Iconic.reached) ValueRow(icon = { IconicCrown(24.dp) }, label = tr("Iconic"), value = null) { onOpen("iconic") }
                 ValueRow(icon = { Icon(AppIcons.Gift, null) }, label = tr("About"), value = appVersion(ctx)) { onOpen("about") }
@@ -141,8 +141,6 @@ private fun SettingsMain(snack: SnackbarHostState, onOpen: (String) -> Unit) {
     }
 }
 
-/** "Every 3 hours", "Every hour". */
-internal fun intervalLabel(h: Int): String = if (h == 1) tr("Every hour") else tr("Every %d hours", h)
 
 private fun whoLabel(w: Who): String = when (w) {
     Who.ME -> tr("Only me"); Who.FRIENDS -> tr("My friends"); Who.LINK -> tr("Friends + link")
@@ -160,7 +158,7 @@ private fun SettingsPage(page: String, snack: SnackbarHostState, onBack: () -> U
     androidx.activity.compose.BackHandler(onBack = onBack)
     val title = when (page) {
         "notes" -> tr("Notifications"); "prices" -> tr("Prices"); "lists" -> tr("New wishlists")
-        "display" -> tr("Display"); "iconic" -> tr("Iconic"); else -> tr("About")
+        "iconic" -> tr("Iconic"); else -> tr("About")
     }
     Scaffold(
         containerColor = cs.background,
@@ -181,16 +179,6 @@ private fun SettingsPage(page: String, snack: SnackbarHostState, onBack: () -> U
                 "notes" -> NotificationsPage()
                 "prices" -> PricesPage()
                 "lists" -> SettingsGroup("") { NewListVisibilitySetting() }
-                "display" -> SettingsGroup("") {
-                    // The only "What you see" switch left (owner, 18 November 2026): price labels on photos and the
-                    // descriptions on the large cards are always shown now.
-                    SettingSwitch(tr("List summary"), tr("Wishes and total value at the top of a list."), Show["show_summary"]) { model.setShown("show_summary", it) }
-                    // Home (owner, 18 November 2026): the three blocks next to your photo, and the tabs (Personal | Co-op | Groups | Exchanges since 21 November 2026).
-                    SettingSwitch(tr("Home summary"), tr("Wishes, wishlists and total value next to your photo."), Show["home_summary"]) { model.setShown("home_summary", it) }
-                    SettingSwitch(tr("Tabs on Home"), tr("Personal, Co-op, Groups and Exchanges: swipe between them."), Show["home_swipe"]) { model.setShown("home_swipe", it) }
-                    // Value levels (owner, 27 November 2026): only on your own Total value; on at first.
-                    SettingSwitch(tr("Value levels"), tr("A sticker on Total value as your wishes add up."), Show[ValueLevels.SHOW]) { model.setShown(ValueLevels.SHOW, it) }
-                }
                 "iconic" -> IconicSettingsPage()
                 else -> AboutPage(snack)
             }

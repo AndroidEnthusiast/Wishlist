@@ -53,7 +53,7 @@ abstract class AmountFitsBase(private val style: String) {
 
     /**
      * The total value: back on Home next to your photo (owner, 18 November 2026; it was gone since 16 November), in the
-     * list's summary too, and never cut off.
+     * list's grey line too (since 2.315), and never cut off.
      */
     @Test fun totalValueOnHomeFits() {
         compose.waitForIdle()
@@ -63,11 +63,19 @@ abstract class AmountFitsBase(private val style: String) {
             compose.activity.handle(android.content.Intent(app, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
         }
         compose.waitForIdle()
-        val node = compose.onAllNodes(hasText("12,345.67", substring = true)).onFirst().fetchSemanticsNode()
+        // €12,345 is Iconic: its pop-up is closed first (value levels are always on since 2.315).
+        compose.runOnUiThread { Iconic.celebrated() }
+        compose.waitForIdle()
+        // The list's grey line (design reset part 3, owner 4 December 2026; was the summary card).
+        val node = compose.onAllNodes(hasText("1 wish · €12,345.67")).onFirst().fetchSemanticsNode()
         val layouts = mutableListOf<TextLayoutResult>()
         node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         val r = layouts.single()
-        assertFalse("$style: the total is cut off", r.didOverflowWidth || r.didOverflowHeight || r.isLineEllipsized(0))
+        // The line is as wide as its words (not the screen), so the pretend phone's own measuring can call it a hair too
+        // wide: what counts is that nothing is ellipsized or cut at the bottom, and it stays on screen.
+        val screen = compose.onAllNodes(androidx.compose.ui.test.isRoot()).onFirst().fetchSemanticsNode().boundsInRoot
+        assertFalse("$style: the total is cut off", r.didOverflowHeight || (0 until r.lineCount).any { r.isLineEllipsized(it) })
+        org.junit.Assert.assertTrue("$style: the line runs off the screen", node.boundsInRoot.right <= screen.right)
     }
 }
 

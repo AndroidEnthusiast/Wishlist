@@ -5,12 +5,12 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE (4 December 2026, after 2.314): the design reset goes on, one part per version** (owner; `look.md`,
-  "The design reset", parts 1 and 2; build exactly as `docs/designs/reset/SPEC.md` and the prototype's source next to
-  it). Built: part 1 (2.313, calmer cards, delete with Undo) and part 2 (2.314, a wish's own page). Ask how 2.314 feels
-  (TODO "Try 2.314") and tell the owner Claude's small choices (`look.md`, "Built in 2.314"), then **ask which part
-  next** (pop-up): the list's top + settings cuts, Home, movement and gestures (back swipe and pulling the page down
-  follow the finger). Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh. Gen Z chaos keeps its look.
+- **START HERE (4 December 2026, after 2.315): the design reset goes on, one part per version** (owner;
+  `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
+  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top + settings cuts. Ask how
+  2.315 feels (TODO "Try 2.315"), tell Claude's small choices (`design-reset.md`, "Built in 2.315"), then **ask which
+  part next** (pop-up): Home, or movement and gestures; then the friend's page (its list top waits for it).
+  Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh. Gen Z chaos keeps its look.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -178,6 +178,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 4 December 2026 (later): the design reset, part 3, 2.315
+Owner: 2.314 "Good, go on"; next the list's top. Interview: no level on the grey line, friend's list later, "No wishes
+yet", cover above the name, occasion on its own line, Co-op gets the line, tap opens Price changes, no circles in any
+top bar, Display page removed now. Built: `ListTop.kt`, settings cuts, prices every 6 hours. Checks: `ListTopTest`.
+Not checkable here: the real phone, the name fading into the bar while scrolling.
+
 ### 4 December 2026: the design reset, part 2, 2.314
 Owner: 2.313 "Good, go on"; next a wish's page. Interview: details shown when filled, reactions under the price, Gen Z
 opens it too, grow + shrink now, no-link and Co-op rules, notifications and chat cards open it, shimmer and offline.
@@ -189,9 +195,3 @@ Owner chose one part per version (not one big version), cards + delete first, th
 gestures, removals in Gen Z chaos too. Built: Quiet cards with only photo, name, price, heart, ⋮; Delete as the red last
 row in ⋮; delete at once with Undo (a shared list asks); Large cards and One-tap delete gone; the ⋮ tip. Checks:
 `CalmCardsTest`. Not checkable here: the real phone, how the cards look and feel.
-
-### 3 December 2026: why it doesn't feel sleek (notes and mock-up only)
-Owner: the app is good but not "sleek" like Giftful. Looked at screenshots, named six causes; interview: cards, Home,
-colour in that order, mock-up first, Quiet first, heart + ⋮ on cards, Delete into the ⋮ sheet, a one-time tip,
-Reserve unchanged. Then a design reset: eight principles, a cut list decided, Gen Z chaos paused. Mock-up on a
-Design canvas, then a clickable prototype. Not checkable here: the real phone, real fonts and photos.

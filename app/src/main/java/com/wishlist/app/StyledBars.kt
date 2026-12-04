@@ -142,23 +142,18 @@ fun TopAppBar(
 }
 
 /**
- * An icon button: Material's (48 dp to tap) with the app's tap feel (it sinks a little, Feel.kt). In Quiet's top bars the
- * icon sits in a soft round button (2.210), like the app's own controls rather than Android's bare icons.
+ * An icon button: Material's (48 dp to tap) with the app's tap feel (it sinks a little, Feel.kt). Bare icons in every
+ * top bar since the design reset's part 3 (Quiet's round top-bar buttons of 2.210 went).
  */
 @Composable
 fun IconButton(
     onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, round: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val look = LocalLook.current
-    val round = round && LocalInTopBar.current && look.design == "quiet"
-    androidx.compose.material3.IconButton(onClick, modifier.pressScale(), enabled) {
-        if (round) Box(
-            Modifier.size(40.dp).clip(CircleShape).background(if (look.dark) look.raised else Color.White),
-            contentAlignment = Alignment.Center
-        ) { Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) { content() } }
-        else content()
-    }
+    // No white circles in the top bars any more (design reset part 3, owner 4 December 2026: bare icons on every
+    // screen, as in the prototype; they came with 2.210). [round] is kept for the callers but no longer draws.
+    @Suppress("UNUSED_VARIABLE") val unused = round
+    androidx.compose.material3.IconButton(onClick, modifier.pressScale(), enabled) { content() }
 }
 
 /** The name of a list in its top bar, the same in every theme. ([count] is no longer shown: the owner removed

@@ -46,6 +46,8 @@ object Repo {
     val view: String get() = AppPrefs.view
     val sort: String get() = AppPrefs.sort
     val intervalHours: Int get() = AppPrefs.intervalHours
+    /** Another check interval was saved before 2.315, so the 6-hourly check is planned again once. */
+    val intervalMoved: Boolean get() = AppPrefs.intervalMoved
     val lastCheck: Long get() = AppPrefs.lastCheck
     val lastSaveTo: String get() = AppPrefs.lastSaveTo
     val recent: Map<String, Long> get() = AppPrefs.recent

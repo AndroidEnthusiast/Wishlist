@@ -50,11 +50,13 @@ class ProfileHomeTest : NavigationBase() {
         assertEquals(listOf("Personal", "Co-op", "Groups", "Exchanges"), homeTabs(true, true, true).map { homeTabLabel(it) })
     }
 
-    @Test fun bothHomePartsHaveASwitchAndAreOnByDefault() {
+    @Test fun bothHomePartsAreAlwaysOn() {
+        // Their switches went with the Display page (2.315, owner 4 December 2026): always on, whatever was saved.
         val show = src("Show.kt")
         assertTrue(show.contains("\"home_summary\" to true") && show.contains("\"home_swipe\" to true"))
+        assertTrue(Show.FIXED.containsAll(listOf("home_summary", "home_swipe")))
         val st = src("Settings.kt") + src("SettingsPages.kt")
-        assertTrue(st.contains("Show[\"home_summary\"]") && st.contains("Show[\"home_swipe\"]"))
+        assertFalse(st.contains("Show[\"home_summary\"]") || st.contains("Show[\"home_swipe\"]"))
         assertFalse(st.contains("tr(\"Backup\")"))
         assertTrue((File("src/main/java/com/wishlist/app").listFiles()!!.filter { it.name.startsWith("Home") && it.name.endsWith(".kt") || it.name == "NewWishlist.kt" }.sortedBy { it.name }.joinToString("\n") { it.readText() }).contains("if (!Show[\"home_summary\"])"))
         // The three numbers sit on a card in every style (owner, 18 November 2026: "it looks too flat").

@@ -67,15 +67,13 @@ internal fun NotificationsPage() {
     }
 }
 
-/** How often prices are checked (one row and a small list, owner: the chips took too much room) and the currency. */
+/** The currency (prices are checked every 6 hours since the design reset's part 3, no choice), and the last check. */
 @Composable
 internal fun PricesPage() {
     val ctx = LocalContext.current
     val model = rememberSettings()
     val cs = MaterialTheme.colorScheme
-    var picking by remember { mutableStateOf(false) }
     SettingsGroup("") {
-        ValueRow(minHeight = 48.dp, label = tr("Check prices"), value = intervalLabel(Repo.intervalHours)) { picking = true }
         CurrencySetting()
     }
     Text(
@@ -101,12 +99,7 @@ internal fun PricesPage() {
             TextButton(onClick = { Background.request(ctx) }) { Text(tr("Allow")) }
         }
     }
-    // A pick-one list is a sheet with a tick (owner, 21 November 2026; was a dialog with Close).
-    DropdownMenu(expanded = picking, onDismissRequest = { picking = false }) {
-        listOf(1, 3, 6, 12, 24).forEach { h ->
-            DropdownMenuItem(text = { Text(intervalLabel(h)) }, selected = Repo.intervalHours == h, onClick = { model.setInterval(h); picking = false })
-        }
-    }
+    // The interval choice went (design reset part 3, owner 4 December 2026): every 6 hours for everyone.
 }
 
 /**

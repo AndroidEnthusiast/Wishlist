@@ -29,10 +29,19 @@ internal class ListModel(private val ctx: Context) {
     var askBought by mutableStateOf<Wish?>(null)
     var reserveNow by mutableStateOf<Wish?>(null)
     /** Selecting several wishes (owner, 7 and 12 November 2026): the ticked ones. */
-    var picked by mutableStateOf(setOf<Long>())
-    val selecting: Boolean get() = picked.isNotEmpty()
+    private var ticked by mutableStateOf(setOf<Long>())
+    /** Started from ⋮ › Select wishes (design reset part 3): selecting with nothing ticked yet, until ✕ or Back. */
+    var selectMode by mutableStateOf(false)
+        private set
+    /** Setting it to nothing (✕, Back, done) ends selecting. */
+    var picked: Set<Long>
+        get() = ticked
+        set(v) { ticked = v; if (v.isEmpty()) selectMode = false }
+    val selecting: Boolean get() = ticked.isNotEmpty() || selectMode
 
-    fun toggle(w: Wish) { picked = if (w.id in picked) picked - w.id else picked + w.id }
+    /** Ticks or unticks a wish; after ⋮ › Select wishes unticking the last one keeps selecting on. */
+    fun toggle(w: Wish) { ticked = if (w.id in ticked) ticked - w.id else ticked + w.id }
+    fun startSelecting() { stopSearch(); selectMode = true }
     fun stopSearch() { searching = false; query = "" }
 
     // ---- what a tap changes ----

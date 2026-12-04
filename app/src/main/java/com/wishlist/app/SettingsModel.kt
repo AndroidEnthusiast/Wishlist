@@ -17,7 +17,6 @@ internal class SettingsModel(private val ctx: Context) {
     fun setShown(key: String, on: Boolean) = Show.set(ctx, key, on)
     fun setPriceDrops(on: Boolean) = Repo.setNotifyDrops(ctx, on)
     /** How often prices are checked: the background check is planned again at once. */
-    fun setInterval(hours: Int) { Repo.setInterval(ctx, hours); Alerts.schedule(ctx, hours, true) }
     /** The currency for new wishes ("" = automatic). */
     fun setCurrency(cur: String) = CurrencyChoice.set(ctx, cur)
 }

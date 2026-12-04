@@ -7,6 +7,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.graphics.graphicsLayer
@@ -178,7 +179,14 @@ fun HomeScreen(
     // the filter or a search) and let it glow (owner, 2.91).
     val gridState = rememberLazyGridState()
     // The item that holds the summary card and the filters: 1 with a cover photo above it, else 0 (see stickyTop).
-    val stickyIndex = if (remember(ListCovers.version, Shared.active, Repo.openMine) { ListCovers.get(ctx, ListCovers.openKey()) != null }) 1 else 0
+    // The top (cover, big name, grey line) is item 0 since the design reset's part 3; the filters item 1.
+    val stickyIndex = 1
+    // The name shows in the bar once the big name has gone under it (ListTop.kt).
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
+    val header: @Composable () -> Unit = {
+        ListHeader(Repo.wishes, snack, Occasions.line(Occasions.ofOpen(ctx)), barBottom, { go(Deep.Prices) }) { nameGone = it }
+    }
     val pinned by remember(stickyIndex) {
         derivedStateOf {
             gridState.firstVisibleItemIndex > stickyIndex ||
@@ -223,9 +231,9 @@ fun HomeScreen(
 
     Scaffold(
         containerColor = cs.background,
-        topBar = {
+        topBar = { Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
             if (selecting) TopAppBar(
-                title = { ScreenTitle(if (model.picked.size == 1) tr("1 selected") else tr("%d selected", model.picked.size)) }, large = false,
+                title = { ScreenTitle(if (model.picked.isEmpty()) tr("Select wishes") else if (model.picked.size == 1) tr("1 selected") else tr("%d selected", model.picked.size)) }, large = false,
                 navigationIcon = { IconButton(onClick = { model.picked = emptySet() }) { Icon(AppIcons.Close, tr("Stop selecting")) } },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background),
                 actions = {
@@ -234,30 +242,15 @@ fun HomeScreen(
                     val all = list.map { it.id }.toSet()
                     if (!model.picked.containsAll(all)) TextButton(onClick = { model.picked = all }) { Text(tr("Select all")) }
                 }
-            ) else TopAppBar(
-                title = {
-                    // No "Owned by you" any more (owner, 2.135): friends see "Owned by Jorai", and a list is never
-                    // called "My wishlist" when shared (NameGate).
-                    ListTitle(Repo.listName, Repo.wishes.size)
-                },
-                // Back to Home (2.110, owner): the menu button gives way to this arrow on an open list.
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back to Home")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background),
-                actions = {
-                    IconButton(onClick = { if (model.searching) model.stopSearch() else model.searching = true }) {
-                        Icon(AppIcons.Search, if (model.searching) tr("Close search") else tr("Search"))
-                    }
-                    // The settings of this list. Refreshing is pulling down on the list.
-                    IconButton(onClick = onListSettings) { Icon(AppIcons.Settings, tr("Wishlist settings")) }
-                    IconButton(onClick = { if (inShared) NameGate.ensure(onInvite) else NameGate.ensureListName { go(Deep.ShareCard(Repo.openMine)) } }) {
-                        Icon(AppIcons.Share, if (inShared) tr("Invite or share") else tr("Share wishlist"))
-                    }
-                }
+            ) else ListTopBar(
+                model, inShared, if (gridState.firstVisibleItemIndex > 0 || nameGone) 1f else 0f, onBack,
+                onShare = { if (inShared) NameGate.ensure(onInvite) else NameGate.ensureListName { go(Deep.ShareCard(Repo.openMine)) } },
+                onSettings = onListSettings, onPrices = { go(Deep.Prices) }
             )
-        },
+        } },
         // No floating "Add wish" button any more (owner, 2.112): the + in the bottom bar does the same.
         bottomBar = {
-            if (selecting) SelectionBar(
+            if (selecting && model.picked.isNotEmpty()) SelectionBar(
                 onMove = { MoveFlow.ask(model.picked); model.picked = emptySet() },
                 onDelete = {
                     // "Delete 3 wishes?" first; the selection stays if you cancel (owner, 27 November 2026).
@@ -270,7 +263,6 @@ fun HomeScreen(
         // Behind the list: the blobs, glows or dots of the design (nothing in Material 3).
         Column(Modifier.padding(pad)) {
             if (inShared && Shared.gone) SharedGoneNotice()
-            if (model.searching) SearchField(query, { model.query = it }) { model.stopSearch() }
             // The category and sort choices and the view buttons. Since 2.89 they scroll with the list, under the
             // cover photo (when chosen) and the summary card.
             // [live]: this copy may open the category menu (the list's own copy is hidden under the pinned one while
@@ -283,7 +275,7 @@ fun HomeScreen(
                     sortMode, !inShared, { model.setSort(listKey, it) },
                     view, { model.setView(it) },
                     onNewCategory = { model.catDlg = true },
-                    withMine = true
+                    withMine = true, pills = true
                 )
             }
             // The top that stays in sight while scrolling (owner, 2.111): the summary card (your own lists) and the
@@ -316,27 +308,21 @@ fun HomeScreen(
             model.reserveNow?.let { w -> ReserveNowDialog(w, onReserve = { model.reserve(w, true) }, onClose = { model.reserveNow = null }) }
             val stickyTop: @Composable (Boolean) -> Unit = { live ->
                 // More room between the summary and the choices (owner, 2.130: calmer, without making things smaller).
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    // The occasion shows in the summary card (owner, 2.124); on a gift list, or with the summary
-                    // switched off, the card shows only the occasion.
-                    val occ = Occasions.line(Occasions.ofOpen(ctx))
-                    val counts = !inShared && Show["show_summary"]
-                    if (counts || occ != null) ListSummaryCard(Repo.wishes, occasion = occ, counts = counts, levels = Show[ValueLevels.SHOW])
-                    filters(live)
-                }
+                // The summary card became the grey line under the big name (design reset part 3, ListTop.kt).
+                filters(live)
             }
             // Pull down on the list to refresh it: the shops are asked for their prices now (and a shared list is
             // fetched again), so price changes show. This took the place of the refresh button in the top bar.
             Box(Modifier.fillMaxSize().clipToBounds().pullToRefresh(isRefreshing = refreshing, state = pull, onRefresh = { refreshing = true })) {
             if (list.isEmpty()) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    ListHeader(Repo.wishes, snack)
-                    if (hasCover) Spacer(Modifier.height(10.dp))
+                    header()
+                    Spacer(Modifier.height(10.dp))
                     stickyTop(true)
                     // Icon, line, one button (owner, 21 November 2026; EmptyState.kt).
                     if (query.isNotBlank()) EmptyState(
                         AppIcons.Search,
-                        if (sel != "All") tr("No wishes match “%1\$s” in %2\$s.", query.trim(), catLabel(sel)) else tr("No wishes match “%s”.", query.trim()),
+                        if (sel != "All") tr("No wishes match “%1\$s” in %2\$s.", query.trim(), catLabel(sel)) else tr("Nothing on this list matches “%s”.", query.trim()),
                         tr("Clear search"), { model.stopSearch() }
                     ) else EmptyState(
                         AppIcons.Gift, tr("Nothing here yet. Tap +, or share something you love from any shop to Wishlist."),
@@ -369,7 +355,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(gap),
                     verticalArrangement = Arrangement.spacedBy(gap)
                 ) {
-                    if (hasCover) item(key = "header", span = { GridItemSpan(maxLineSpan) }) { ListHeader(Repo.wishes, snack) }
+                    item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header() }
                     item(key = "filters", span = { GridItemSpan(maxLineSpan) }) { stickyTop(!pinned) }
                     // The one-time tips, one at a time (MoreTip.kt, LoveTip.kt).
                     listTips(ctx, Repo.wishes, look.design, own = !inShared)

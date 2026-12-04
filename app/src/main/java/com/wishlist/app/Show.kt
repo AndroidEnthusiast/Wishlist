@@ -34,6 +34,12 @@ object Show {
         "ic_glow" to true        // App settings > Iconic: your reactions glow
     )
 
+    /**
+     * App settings › Display went in the design reset's part 3 (owner, 4 December 2026: good defaults instead): these
+     * are always their default now, whatever was saved before.
+     */
+    val FIXED = setOf("show_summary", "home_summary", "home_swipe", "value_levels")
+
     private val state = HashMap<String, androidx.compose.runtime.MutableState<Boolean>>()
     private var loaded = false
 
@@ -43,7 +49,7 @@ object Show {
         if (loaded) return
         loaded = true
         val p = prefs(c)
-        DEFAULTS.forEach { (k, d) -> state.getOrPut(k) { mutableStateOf(d) }.value = p.getBoolean(k, d) }
+        DEFAULTS.forEach { (k, d) -> state.getOrPut(k) { mutableStateOf(d) }.value = if (k in FIXED) d else p.getBoolean(k, d) }
     }
 
     /** For screens (follows changes). Call [load] first; before that, the default. */
@@ -56,7 +62,7 @@ object Show {
     }
 
     /** For the background checks and alerts. */
-    fun on(c: Context, key: String): Boolean = prefs(c).getBoolean(key, DEFAULTS[key] ?: true)
+    fun on(c: Context, key: String): Boolean = if (key in FIXED) DEFAULTS[key] ?: true else prefs(c).getBoolean(key, DEFAULTS[key] ?: true)
 
     /** Which notification switch covers a kind on the Notifications page (null: none, always shown). */
     fun keyFor(kind: String): String? = when (kind) {

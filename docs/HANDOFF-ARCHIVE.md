@@ -64,3 +64,17 @@ received" page, paid price on the phone only; built as 2.312 (database 4). Not c
   phone's back swipe follows the finger; owner's choice). The approved prototype:
   https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh (`Prototype.dc.html`). Gen Z chaos keeps its look; removals apply
   to it too (owner). Then the first start for new people: prototype first.
+
+### 3 December 2026: why it doesn't feel sleek (notes and mock-up only)
+Owner: the app is good but not "sleek" like Giftful. Looked at screenshots, named six causes; interview: cards, Home,
+colour in that order, mock-up first, Quiet first, heart + ⋮ on cards, Delete into the ⋮ sheet, a one-time tip,
+Reserve unchanged. Then a design reset: eight principles, a cut list decided, Gen Z chaos paused. Mock-up on a
+Design canvas, then a clickable prototype. Not checkable here: the real phone, real fonts and photos.
+
+### Next session plan of 4 December 2026 (after 2.314; replaced after 2.315)
+- **START HERE (4 December 2026, after 2.314): the design reset goes on, one part per version** (owner; `look.md`,
+  "The design reset", parts 1 and 2; build exactly as `docs/designs/reset/SPEC.md` and the prototype's source next to
+  it). Built: part 1 (2.313, calmer cards, delete with Undo) and part 2 (2.314, a wish's own page). Ask how 2.314 feels
+  (TODO "Try 2.314") and tell the owner Claude's small choices (`look.md`, "Built in 2.314"), then **ask which part
+  next** (pop-up): the list's top + settings cuts, Home, movement and gestures (back swipe and pulling the page down
+  follow the finger). Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh. Gen Z chaos keeps its look.

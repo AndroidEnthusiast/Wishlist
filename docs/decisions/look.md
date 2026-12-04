@@ -391,3 +391,4 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
 - **Built in 2.314.** Claude's own small choices while building (tell the owner; change on request): a Co-op wish's
   page has ⋮ (Edit is there) but no heart; a friend's page shows their gold heart when loved but no ⋮ (the prototype);
   no price line when a wish has no price; Gen Z chaos draws the page in its own colours with its framed details box.
+- **Part 3 and later** (a list's top, the settings cuts, …): `docs/decisions/design-reset.md`.

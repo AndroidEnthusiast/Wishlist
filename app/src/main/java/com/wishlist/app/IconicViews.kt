@@ -3,6 +3,7 @@ package com.wishlist.app
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -114,7 +115,11 @@ fun IconicDialog(onClose: () -> Unit, onChoose: () -> Unit) {
         icon = { IconicCrown(72.dp) },
         title = { Text(tr("You’re Iconic")) },
         text = {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // Scrolls with big text on a small phone: its last line was cut off under the buttons (found 4 December 2026).
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 val cur = Iconic.currency.ifBlank { localCurrency() }
                 Text(tr("Your wishlist just hit %s. Legendary taste deserves a little shine:", wholeMoney(ValueLevel.ICONIC.from * (ValueLevels.perEuro(cur) ?: 1.0), cur)))
                 prizes().forEach { PrizeRow(it) }

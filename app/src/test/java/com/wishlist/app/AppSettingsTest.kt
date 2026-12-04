@@ -15,17 +15,18 @@ import java.io.File
 class AppSettingsTest : NavigationBase() {
     @Test fun shortListOfRowsOpeningPages() {
         fromSheet("App settings")
-        for (row in listOf("Notifications", "Prices", "Display", "About")) shows(row)
+        for (row in listOf("Notifications", "Prices", "About")) shows(row)
         compose.onAllNodes(hasText("Backup")).assertCountEquals(0)
         compose.onAllNodes(hasText("Change theme")).assertCountEquals(0)
         compose.onAllNodes(hasText("Price change on pictures")).assertCountEquals(0)
+        // Display (2.315) and the check interval went: prices are checked every 6 hours for everyone.
+        compose.onAllNodes(hasText("Display")).assertCountEquals(0)
         tap("Prices")
-        shows("Check prices"); shows("Currency")
-        tap("Check prices")
-        tap("Every 12 hours")
-        assertEquals(12, Repo.intervalHours)
+        shows("Currency")
+        compose.onAllNodes(hasText("Check prices")).assertCountEquals(0)
+        assertEquals(6, Repo.intervalHours)
         phoneBack()
-        shows("Display")
+        shows("About")
     }
 
     @Test fun priceAlertsAreWithTheNotifications() {
@@ -33,7 +34,7 @@ class AppSettingsTest : NavigationBase() {
         tap("Notifications")
         for (s in listOf("Friend requests", "New messages", "Price drops")) shows(s)
         phoneBack()
-        shows("Display")
+        shows("About")
         phoneBack()
         tabOn("Home")
     }

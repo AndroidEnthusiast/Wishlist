@@ -39,7 +39,6 @@ class ValueLevelScreenshotTest : NavigationBase() {
                                     FitText(wholeMoney(p, "EUR"), MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), MaterialTheme.colorScheme.onSurface, Modifier.levelLine(level, 64.dp))
                                     Text("Total value", style = MaterialTheme.typography.bodySmall)
                                 }
-                                ListSummaryCard(listOf(wish(p)), Modifier.weight(1f), levels = true)
                             }
                         }
                     }

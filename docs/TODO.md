@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.315 (a list's top):** the big name and grey line (tap it), the name fading into the bar as you scroll,
+  Search in the bar, ⋮ › Select wishes, the "All ▾" "Newest ▾" pills, top bars without circles everywhere, and App
+  settings without Display. Check a list with a cover photo and a Co-op list with an occasion.
 - **Try 2.314 (a wish's own page):** tap a card: does it grow out of the card smoothly and shrink back with ⌄ or Back?
   Tap the photo (zoom), Open in shop (also offline), Reserve on a friend's list, a price notification, a chat wish card.
 - **Try 2.313 (the design reset, part 1):** in Quiet the cards show only photo, name, price, the heart and ⋮; ⋮ › Delete
@@ -14,8 +17,7 @@ Details of each item are in the doc named after it.
   shows once. Does the gold heart read well, and the white "−20%" chip on dark photos?
 - **Gen Z chaos, Rows on a narrow phone with large text:** a friend's wish "Reserved by you" pushes the share and ⋮
   off the card (seen in the 2.313 screenshots; was so before). Quiet was fixed in 2.313 (Reserve takes the room left).
-- **Design reset, next parts** (owner: one part per version; ask the order): the list's top + settings cuts (Display
-  page, price interval), Home, movement and gestures (also pulling a wish's page down) (the phone's back swipe
+- **Design reset, next parts** (owner: one part per version; ask the order): Home, movement and gestures (also pulling a wish's page down) (the phone's back swipe
   follows the finger). `docs/decisions/look.md`, the last sections.
 - **Try 2.312:** the ⋮ of a wish looks the same on your own and Co-op lists (main action on top); "Mark as bought" asks
   what you paid and shows the pink piggy bank when it was cheaper than when added (does it feel fun, not slow?); Home

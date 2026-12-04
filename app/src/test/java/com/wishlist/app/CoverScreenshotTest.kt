@@ -51,13 +51,13 @@ class CoverScreenshotTest : NavigationBase() {
 
     @Test fun headerWithCover() {
         withCover()
-        show { ListHeader(Repo.wishes, SnackbarHostState()); ListSummaryCard(Repo.wishes, occasion = "Birthday · in 3 weeks") }
+        show { ListHeader(Repo.wishes, SnackbarHostState(), "Birthday · in 3 weeks", 0f, {}) {} }
         shot("header")
     }
 
     @Test fun headerDark() {
         withCover()
-        show("dark") { ListHeader(Repo.wishes, SnackbarHostState()); ListSummaryCard(Repo.wishes, occasion = "Birthday · in 3 weeks") }
+        show("dark") { ListHeader(Repo.wishes, SnackbarHostState(), "Birthday · in 3 weeks", 0f, {}) {} }
         shot("header_dark")
     }
 

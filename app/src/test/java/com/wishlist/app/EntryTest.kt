@@ -129,7 +129,7 @@ class EntryTest : NavigationBase() {
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         org.junit.Assert.assertEquals(first, Repo.openMine)
-        compose.onAllNodes(hasContentDescription("Wishlist settings") and hasClickAction()).onFirst().assertExists()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
         // A list that is no longer on this phone isn't opened.
         org.junit.Assert.assertFalse(openListOf(app, "s:NOTHERE1"))
         org.junit.Assert.assertFalse(openListOf(app, "m:not-here"))
@@ -157,7 +157,9 @@ class EntryTest : NavigationBase() {
     @Test fun aListsSettingsComeBackForThatList() {
         val second = Repo.createMine(app, "Second list", "")
         send(open(MainActivity.OPEN_NOTE, "m:$second"))
-        compose.onAllNodes(hasContentDescription("Wishlist settings") and hasClickAction()).onFirst().performClick()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().performClick()
+        compose.waitForIdle()
+        compose.onAllNodes(hasText("List settings") and hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
         // In the app's memory another list is open again (as after Android closed it); only the settings are rebuilt.
         androidClosesTheApp { Repo.openMine(app, Repo.mineIds.first()) }

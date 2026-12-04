@@ -67,7 +67,8 @@ class MainActivity : ComponentActivity() {
         handle(intent)
         addOnNewIntentListener { handle(it) }
         Alerts.ensureChannel(this)
-        Alerts.schedule(this, Repo.intervalHours, false)
+        // A check planned at another interval before the choice went (design reset part 3): planned again at 6 hours.
+        Alerts.schedule(this, Repo.intervalHours, Repo.intervalMoved)
         Alerts.scheduleBin(this)
         // Whatever didn't reach the server yet (a save made offline) goes online now; nothing waiting: no call.
         Sync.catchUpLater(this)

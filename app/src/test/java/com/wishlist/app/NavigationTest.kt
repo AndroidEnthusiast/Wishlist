@@ -114,7 +114,7 @@ class NavigationTest : NavigationBase() {
     @Test fun appSettingsBackToHome() {
         tabOn("Home")
         fromSheet("App settings")
-        shows("App settings"); shows("Display"); noBar()
+        shows("App settings"); shows("Notifications"); noBar()
         phoneBack()
         tabOn("Home")
     }
@@ -175,7 +175,7 @@ class NavigationTest : NavigationBase() {
         val id = Repo.mineIds.first()
         send(open(MainActivity.OPEN_NOTE, "m:$id"))
         compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("Wishlist settings") and hasClickAction()).onFirst().assertExists()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
         tap("Messages")
         tabOn("Messages")
         tap("My shops")
@@ -222,7 +222,7 @@ class NavigationTest : NavigationBase() {
         val id = Repo.mineIds.first()
         send(open(MainActivity.OPEN_NOTE, "m:$id"))
         compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("Wishlist settings") and hasClickAction()).onFirst().assertExists()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
         compose.onAllNodes(hasContentDescription("Messages") and hasClickAction()).onFirst().assertExists()
         compose.onAllNodes(hasContentDescription("Home") and isSelected()).assertCountEquals(0)
         phoneBack()
@@ -295,14 +295,14 @@ class ListNavigationTest : NavigationBase() {
         // A notification about a wish on your own list opens that list; its ⚙ opens the list's settings.
         val id = Repo.mineIds.first()
         send(open(MainActivity.OPEN_NOTE, "m:$id"))
-        tap("Wishlist settings")
+        tap("More options"); tap("List settings")
         // A sheet over the list since 17 November 2026 (owner); its X closes it (on a phone Back does too: the sheet's
         // own window gets it, which this pretend phone can't send).
         shows("About this list")
         compose.onAllNodes(hasContentDescription("Close") and hasClickAction()).onFirst().performClick()
-        // The list again: its ⚙ is back, and Back from there goes Home.
+        // The list again: its ⋮ is back, and Back from there goes Home.
         compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("Wishlist settings") and hasClickAction()).onFirst().assertExists()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
         phoneBack()
         tabOn("Home")
     }
@@ -328,7 +328,7 @@ class ScrollTest : NavigationBase() {
     @Test fun listSettingsScrolls() {
         val id = Repo.mineIds.first()
         send(open(MainActivity.OPEN_NOTE, "m:$id"))
-        tap("Wishlist settings")
+        tap("More options"); tap("List settings")
         shows("Wishlist settings")
         swipeUpMoves("About this list")
     }

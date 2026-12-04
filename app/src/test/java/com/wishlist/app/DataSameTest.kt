@@ -138,7 +138,7 @@ class DataSameTest {
         tick(); Repo.touchRecent(c, "m:$b"); tick(); Repo.touchRecent(c, "s:SHARED11"); Repo.forgetRecent(c, "m:L2")
         Repo.setLook(c, "chaos", "light", "teal"); Repo.setFont(c, "google_sans"); Repo.setInstantDelete(c, false)
         Repo.setNotifyDrops(c, false); Repo.setView(c, "grid"); Repo.setSort(c, "az")
-        Repo.setInterval(c, 12); Repo.setLastCheck(c, 777L); Repo.setLastSaveTo(c, "mine")
+        Repo.setLastCheck(c, 777L); Repo.setLastSaveTo(c, "mine")
         Repo.addFriend(c, Friend("FRIENDBB", "Alex")); Repo.renameFriend(c, "FRIENDAA", "Sammy"); Repo.removeFriend(c, "FRIENDBB")
         note("settings and friends")
         tick(); Repo.deleteMine(c, MAIN_LIST); note("the original list deleted: the next takes its place")

@@ -42,8 +42,13 @@ internal object AppPrefs {
     var sort by mutableStateOf("new")
         internal set
 
-    /** How often the background price check should run, in hours. */
-    var intervalHours by mutableStateOf(6)
+    /**
+     * How often the background price check runs, in hours: every 6 hours for everyone since the design reset's part 3
+     * (owner, 4 December 2026: the choice went). [intervalMoved]: another choice was saved, so the check is planned again.
+     */
+    var intervalHours by mutableStateOf(PRICE_CHECK_HOURS)
+        internal set
+    var intervalMoved = false
         internal set
     /** When the last background price check finished (0 = never). */
     var lastCheck by mutableStateOf(0L)
@@ -120,7 +125,8 @@ internal object AppPrefs {
         // closest to it (big photos); only Grid and Rows are left.
         view = p.getString("view", null)?.let { v -> viewOrGrid(v) } ?: "rows"
         sort = p.getString("sort", "new")?.takeIf { s -> SORT_OPTIONS.any { it.first == s } } ?: "new"
-        intervalHours = p.getInt("interval", 6).let { if (it in listOf(1, 3, 6, 12, 24)) it else 6 }
+        intervalMoved = p.getInt("interval", PRICE_CHECK_HOURS) != PRICE_CHECK_HOURS
+        intervalHours = PRICE_CHECK_HOURS
         lastCheck = p.getLong("lastCheck", 0L)
         lastSaveTo = p.getString("last_save_to", "mine") ?: "mine"
         recent = try {
@@ -194,7 +200,8 @@ fun viewOrGrid(v: String): String = if (v == "rows") "rows" else "grid"
 
 fun Repo.setSort(c: Context, s: String): Unit = synchronized(this) { AppPrefs.sort = s; persist(c) }
 
-fun Repo.setInterval(c: Context, hours: Int): Unit = synchronized(this) { AppPrefs.intervalHours = hours; persist(c) }
+/** Every 6 hours, the same for everyone (design reset part 3, owner 4 December 2026; was a choice of 1–24). */
+const val PRICE_CHECK_HOURS = 6
 
 fun Repo.setLastCheck(c: Context, t: Long): Unit = synchronized(this) { AppPrefs.lastCheck = t; persist(c) }
 

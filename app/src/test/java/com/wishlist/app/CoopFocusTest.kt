@@ -23,7 +23,12 @@ class CoopFocusTest : NavigationBase() {
         assertEquals("waits for the list", 42L, WishFocus.target)
         // The server's answer: now the wish is there.
         compose.runOnUiThread { Shared.content = SharedContent("Clothing", wishes = listOf(w(1, "Blazer"), w(42, "Polo shirt"))) }
-        settle()
-        assertEquals("it glows", 42L, WishFocus.glowing?.first)
+        // Watched while waiting: the glow lasts 1.8 s, so with the wish already in sight it can be over by the end.
+        var glowed = false
+        repeat(12) {
+            Thread.sleep(20); compose.mainClock.advanceTimeBy(250); org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            if (WishFocus.glowing?.first == 42L) glowed = true
+        }
+        org.junit.Assert.assertTrue("it glows", glowed)
     }
 }

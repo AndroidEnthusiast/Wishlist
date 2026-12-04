@@ -45,9 +45,10 @@ class ValueLevelsTest {
     @Test fun onlyOnYourOwnTotalValueAndOffInSettings() {
         val dir = File("src/main/java/com/wishlist/app")
         val users = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name != "ValueLevelViews.kt" && it.readText().contains("ValueLevelTag(") }.map { it.name }.sorted()
-        assertEquals("only Home's summary and your own list's summary", listOf("CoverViews.kt", "HomeHero.kt"), users)
-        assertTrue(File(dir, "ListScreen.kt").readText().contains("val counts = !inShared && Show[\"show_summary\"]"))
-        assertTrue(File(dir, "Settings.kt").readText().contains("SettingSwitch(tr(\"Value levels\")"))
+        // Home only since the design reset's part 3 (owner, 4 December 2026: not on a list's grey line); the switch
+        // went with App settings › Display (always on).
+        assertEquals("only Home's summary", listOf("HomeHero.kt"), users)
+        assertTrue(Show.FIXED.contains(ValueLevels.SHOW))
         assertTrue("the web never shows them", File("../web").walk().filter { it.isFile }.none { it.readText().contains("Big wish energy") })
     }
 }

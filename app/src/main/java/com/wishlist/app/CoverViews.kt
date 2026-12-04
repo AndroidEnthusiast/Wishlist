@@ -62,72 +62,11 @@ fun ListCoverPicture(cover: ListCover, modifier: Modifier = Modifier) {
 }
 
 /**
- * The narrow card at the top of a list: how many wishes and their total value (the total moved here from Home, 2.89).
- * Since 2.111 (owner) the number takes less room than the total, both centred in their part, and the number pulses
- * when it goes up or down. [occasion] ("Birthday · in 3 weeks", owner, 2.124) shows as a line below them; with
- * [counts] false (gift lists, or the summary switched off) the card shows only that line.
+ * The top of a list, above its filters: the cover photo (only when chosen, with its ⋮ menu), then the big name and
+ * the grey lines (design reset part 3; the summary card with its value level went, owner 4 December 2026).
  */
 @Composable
-fun ListSummaryCard(wishes: List<Wish>, modifier: Modifier = Modifier, occasion: String? = null, counts: Boolean = true, levels: Boolean = false) {
-    val look = LocalLook.current
-    val id = 11L
-    val total = totalValue(wishes)
-    // The level of your own list's total ([levels]: your own list, and App settings > Display > Value levels on).
-    val level = if (levels && counts) ValueLevels.ofList(wishes) else null
-    val count = wishes.size
-    val pulse = remember { Animatable(1f) }
-    var last by remember { mutableIntStateOf(count) }
-    LaunchedEffect(count) {
-        if (count == last) return@LaunchedEffect
-        last = count
-        pulse.snapTo(1f)
-        pulse.animateTo(1.35f, tween(140, easing = FastOutSlowInEasing))
-        pulse.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow))
-    }
-    if (!counts && occasion == null) return
-    Column(
-        modifier.fillMaxWidth().lookCard(look, id, look.cardShape(id, small = true))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        if (counts) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(0.38f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    count.toString(), style = MaterialTheme.typography.titleLarge.number(look), fontWeight = FontWeight.Bold, color = look.cardInk(id),
-                    modifier = Modifier.graphicsLayer { scaleX = pulse.value; scaleY = pulse.value }
-                )
-                Text(if (count == 1) tr("Wish") else tr("Wishes"), style = MaterialTheme.typography.bodySmall, color = look.cardMuted(id))
-            }
-            Box(Modifier.width(1.dp).height(32.dp).background(look.cardMuted(id).copy(alpha = 0.3f)))
-            val go = LocalGo.current
-            Column(
-                // A tap opens the levels page, also before the first level (owner: serendipity, no hint); [levels] is off
-                // on other lists and with Value levels switched off.
-                Modifier.weight(0.62f).then(if (levels && counts) Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = tr("Value levels")) { go(Deep.Levels) } else Modifier),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                if (level != null) ValueLevelTag(level, small = false, modifier = Modifier.padding(bottom = 2.dp))
-                // Never cut off (2.209): a little smaller instead.
-                FitText(total ?: "–", MaterialTheme.typography.titleLarge.number(look).copy(fontWeight = FontWeight.Bold), look.cardInk(id), Modifier.fillMaxWidth().levelLine(level, 96.dp))
-                Text(tr("Total value"), style = MaterialTheme.typography.bodySmall, color = look.cardMuted(id))
-            }
-        }
-        if (occasion != null) {
-            if (counts) Box(Modifier.padding(vertical = 8.dp).fillMaxWidth().height(1.dp).background(look.cardMuted(id).copy(alpha = 0.3f)))
-            Text(
-                occasion, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = look.cardInk(id),
-                maxLines = 1, overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
-
-/**
- * The top of a list, above its filters: the cover photo (only when chosen, with its ⋮ menu) and, on your own lists,
- * the summary card.
- */
-@Composable
-fun ListHeader(wishes: List<Wish>, snack: SnackbarHostState) {
+fun ListHeader(wishes: List<Wish>, snack: SnackbarHostState, occasion: String?, barBottom: Float, onPrices: () -> Unit, onNameGone: (Boolean) -> Unit) {
     val ctx = LocalContext.current
     val cover = remember(ListCovers.version, Shared.active, Repo.openMine) { ListCovers.get(ctx, ListCovers.openKey()) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -135,7 +74,8 @@ fun ListHeader(wishes: List<Wish>, snack: SnackbarHostState) {
             ListCoverPicture(cover)
             CoverMenu(cover, snack, Modifier.align(Alignment.BottomEnd).padding(6.dp))
         }
-        // The summary card moved to the part that stays at the top while scrolling (MainActivity, 2.111).
+        // Under the cover: the big name and the grey lines (design reset part 3, owner 4 December 2026; ListTop.kt).
+        ListNameBlock(wishes, occasion, barBottom, onPrices, onNameGone)
     }
 }
 
@@ -261,7 +201,9 @@ fun CoverPreview(img: String, edit: HeroEdit, onClose: () -> Unit) {
                 // The photo exactly as in the frame now (worked out from the edit, as on the list).
                 HeroPicture(img, edit, Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(24.dp)))
                 val occ = remember(Occasions.version) { Occasions.line(Occasions.ofOpen(ctx)) }
-                ListSummaryCard(wishes, occasion = occ, counts = Shared.active == null, levels = Shared.active == null && Show[ValueLevels.SHOW])
+                // The grey lines, as on the list (design reset part 3).
+                Text(listLine(wishes), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                if (occ != null) Text(occ, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
                 wishes.take(4).forEach { w ->
                     val id = w.id
                     Row(

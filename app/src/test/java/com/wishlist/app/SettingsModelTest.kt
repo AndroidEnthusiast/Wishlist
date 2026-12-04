@@ -20,13 +20,14 @@ class SettingsModelTest {
     }
 
     @Test fun switchesAreKept() {
-        m.setShown("home_swipe", false); assertFalse(Show["home_swipe"])
-        m.setShown("home_swipe", true); assertTrue(Show["home_swipe"])
+        m.setShown("nt_msg", false); assertFalse(Show["nt_msg"])
+        m.setShown("nt_msg", true); assertTrue(Show["nt_msg"])
         m.setPriceDrops(false); assertFalse(Repo.notifyDrops)
     }
 
     @Test fun intervalAndCurrency() {
-        m.setInterval(12); assertEquals(12, Repo.intervalHours)
+        // The interval choice went (design reset part 3, owner 4 December 2026): every 6 hours.
+        assertEquals(6, Repo.intervalHours)
         m.setCurrency("GBP"); assertEquals("GBP", CurrencyChoice.chosen)
         m.setCurrency(""); assertEquals("", CurrencyChoice.chosen)
     }

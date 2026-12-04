@@ -59,7 +59,7 @@ private fun SortIcon(tint: Color) {
  * Opens the list of orders. When a sort is active it is highlighted and says which one.
  */
 @Composable
-fun SortButton(mode: String, withStar: Boolean = true, quiet: Boolean = false, withMine: Boolean = false, onPick: (String) -> Unit) {
+fun SortButton(mode: String, withStar: Boolean = true, quiet: Boolean = false, withMine: Boolean = false, pill: Boolean = false, onPick: (String) -> Unit) {
     val look = LocalLook.current
     var open by remember { mutableStateOf(false) }
     // Always shows its order, also "Newest" (owner, 2.127: the default showed nothing while the others did), in the
@@ -70,16 +70,17 @@ fun SortButton(mode: String, withStar: Boolean = true, quiet: Boolean = false, w
             Modifier.height(40.dp).then(if (quiet) Modifier.clip(RoundedCornerShape(20.dp)) else Modifier.lookChip(look))
                 .semantics { contentDescription = tr("Sort: %s", tr(sortShortName(mode))) }
                 .clickable { open = true }
-                .padding(start = 10.dp, end = 12.dp),
+                .padding(start = if (pill) 14.dp else 10.dp, end = if (pill) 8.dp else 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            SortIcon(if (quiet) MaterialTheme.colorScheme.onSurface else look.chipContent(false))
-            Spacer(Modifier.width(6.dp))
+            // A pill: "Newest ▾" (design reset part 3), the order's name and the arrow, no sort icon.
+            if (!pill) { SortIcon(if (quiet) MaterialTheme.colorScheme.onSurface else look.chipContent(false)); Spacer(Modifier.width(6.dp)) }
             Text(
                 tr(sortShortName(mode)), style = MaterialTheme.typography.labelLarge,
                 color = if (quiet) MaterialTheme.colorScheme.onSurface else look.chipContent(false), maxLines = 1, softWrap = false
             )
+            if (pill) Icon(AppIcons.ArrowDropDown, null, tint = look.chipContent(false))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             // A shared list has no "most wanted", so it can't be sorted by it either.

@@ -98,4 +98,11 @@ class IconicTest {
         val settings = File("src/main/java/com/wishlist/app/Settings.kt").readText()
         assertTrue("App settings › Iconic only once reached", settings.contains("if (Iconic.reached) ValueRow"))
     }
+
+    @Test fun thePopUpScrollsWithBigText() {
+        // Its last line was cut off under the buttons at 1.3× text on a small phone (4 December 2026).
+        val v = java.io.File("src/main/java/com/wishlist/app/IconicViews.kt").readText()
+        val dialog = v.substringAfter("fun IconicDialog(").substringBefore("confirmButton")
+        assertTrue(dialog.contains(".verticalScroll("))
+    }
 }

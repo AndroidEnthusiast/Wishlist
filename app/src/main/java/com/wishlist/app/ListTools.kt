@@ -1,5 +1,7 @@
 package com.wishlist.app
 
+import androidx.compose.foundation.layout.height
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -34,7 +36,9 @@ fun ListTools(
     sortMode: String, withStar: Boolean, onSort: (String) -> Unit,
     view: String, onView: (String) -> Unit,
     onNewCategory: (() -> Unit)? = null,
-    withMine: Boolean = false
+    withMine: Boolean = false,
+    // "All ▾" "Newest ▾" as pills (design reset part 3, owner 4 December 2026; your own and Co-op lists for now).
+    pills: Boolean = false
 ) {
     Row(
         Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 2.dp),
@@ -45,12 +49,13 @@ fun ListTools(
             Box(Modifier.weight(1f, fill = false)) {
                 // Plain text, no filled chip (owner, 2.130: a calmer top).
                 Row(
-                    Modifier.clip(RoundedCornerShape(20.dp)).clickable { onMenu(true) }
-                        .padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                    (if (pills) Modifier.height(40.dp).lookChip(LocalLook.current).clickable { onMenu(true) }.padding(start = 14.dp, end = 8.dp)
+                    else Modifier.clip(RoundedCornerShape(20.dp)).clickable { onMenu(true) }
+                        .padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 8.dp)),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        catLabel(sel), style = MaterialTheme.typography.titleMedium,
+                        catLabel(sel), style = if (pills) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false).widthIn(max = 200.dp)
                     )
@@ -73,7 +78,7 @@ fun ListTools(
             }
             // Room between the category and the sort button (owner, 2.127: they touched).
             Spacer(Modifier.width(8.dp))
-            SortButton(sortMode, withStar = withStar, quiet = true, withMine = withMine, onPick = onSort)
+            SortButton(sortMode, withStar = withStar, quiet = !pills, withMine = withMine, pill = pills, onPick = onSort)
             Spacer(Modifier.width(8.dp))
         }
         // One icon that switches between Grid and Rows (design reset, owner 3 December 2026; Large cards went).
