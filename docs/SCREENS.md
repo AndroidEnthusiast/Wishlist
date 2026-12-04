@@ -30,7 +30,7 @@ move onto them.
 | Add / edit a wish (form) | `WishForm.kt`, `WishFormParts.kt`, `FetchPage.kt` | old (prototype part still to build) |
 | Move or copy to…, pickers | `Move.kt`, `PickSheet.kt` | old |
 | How many (quantity), occasion and date pickers | `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | old |
-| Delete wish? (shared lists only), Undo bar | `DeleteUi.kt` | partly: Undo bar new, pop-up old |
+| Delete wish? (shared lists only), Undo bar | `DeleteUi.kt`, `ThemedSheets.kt` | partly: Undo bar new (2.318), pop-up old |
 | Import sheet | `ImportUi.kt` | old |
 | Screenshot to wish | `ShotsFlow.kt` | old |
 | Collab (shared) wishlist screens: manage, people, chat about a wish | `SharedUi.kt`, `SharedManage.kt`, `ChatPeople.kt` | old |
@@ -83,4 +83,9 @@ move onto them.
 ## Movement (Stage D step D4)
 | What | Status |
 |---|---|
-| Screens slide in from the right, sheets rise, back follows the finger, press give on buttons and cards | old everywhere: the movement part is still to build (prototype part) |
+| Screens slide in from the right, the screen behind moves back and dims, back follows the finger (routes and places inside a tab) | done (2.318) |
+| The bottom bar stays still; screens without it slide over it | done (2.318) |
+| Press give on cards and main buttons | done (2.318) for wish cards, list blocks, friends' covers and rows, the main buttons; other tappable cards in the matching round |
+| Sheets: the prototype's dim; rising and pulling down are Android's own | done (2.318) |
+| Undo bar, a wish leaving / arriving, heart pop, padlock drop, pulling a wish's page down | done (2.318) |
+| Grey shapes while waiting | partly (2.318): a friend's list and page, Friends, Messages, a chat, Gift exchanges, the Bin; small spinners in busy buttons and pop-ups still old |

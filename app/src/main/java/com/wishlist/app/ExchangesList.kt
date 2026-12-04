@@ -89,7 +89,10 @@ import java.time.LocalDate
 fun ExchangesScreen(snack: SnackbarHostState, onOpenMine: (String) -> Unit, onNew: () -> Unit) {
     val places = LocalPlaces.current
     // One exchange slides in over the list and back (Motion.kt).
-    Moving(places.exchange, depth = { if (it != null) 1 else 0 }) { open ->
+    Moving(
+        places.exchange, depth = { if (it != null) 1 else 0 },
+        back = if (places.exchange != null) Back<String?>(null) { places.exchange = null } else null
+    ) { open ->
         if (open != null) key(open) { ExchangeScreen(open, snack, onBack = { places.exchange = null }, onOpenMine = onOpenMine) }
         else ExchangesList(snack, onOpenMine, onNew)
     }
@@ -129,7 +132,7 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
             when (state) {
-                "loading" -> Box(Modifier.fillMaxWidth().padding(48.dp), Alignment.Center) { CircularProgressIndicator() }
+                "loading" -> WaitingRows()
                 "missing" -> Text(
                     tr("Gift exchange needs an update in Supabase first."), color = cs.onSurfaceVariant, modifier = Modifier.padding(24.dp)
                 )
@@ -154,7 +157,7 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
                     Exchanges.list.forEach { x ->
                         Row(
                             Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()
-                                .lookCard(look, x.id.hashCode().toLong(), look.cardShape(x.id.hashCode().toLong(), small = true))
+                                .pressScale().lookCard(look, x.id.hashCode().toLong(), look.cardShape(x.id.hashCode().toLong(), small = true))
                                 .clickable { go(Deep.ExchangePage(x.id)) }.padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {

@@ -286,8 +286,8 @@ internal fun FriendWishesPage(f: Person, page: String, snack: SnackbarHostState)
             }
             // Still loading: a spinner, never "No wishes" (owner, 7 November 2026).
             if (shown.isEmpty() && FriendCache.loadedFor != f.id && f.lists.isNotEmpty()) item {
-                Box(Modifier.fillMaxWidth().padding(top = 32.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
+                Box(Modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.Center) {
+                    WaitingCards()
                 }
             } else if (shown.isEmpty()) item {
                 Text(
@@ -298,7 +298,7 @@ internal fun FriendWishesPage(f: Person, page: String, snack: SnackbarHostState)
             items(shown, key = { it.first.id }) { (w, l) ->
                 val id = w.id
                 Row(
-                    Modifier.fillMaxWidth().lookCard(look, id, look.cardShape(id, small = true))
+                    Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true))
                         .clickable { WishFocus.target = w.id; places.friendList = l }
                         .padding(10.dp),
                     verticalAlignment = Alignment.CenterVertically

@@ -5,7 +5,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.navigation.compose.composable
 
 /**
  * The app's screens as routes (ROADMAP Stage 1, Navigation Compose). A route is a screen with its own place in the back
@@ -130,4 +136,28 @@ fun openListOf(c: android.content.Context, key: String): Boolean {
         }
         else -> false
     }
+}
+
+/** The room the bottom bar takes at the bottom of the screen (0 while it is gone: typing, picking wishes). */
+val LocalBarSpace = androidx.compose.runtime.compositionLocalOf { 0.dp }
+
+/**
+ * A screen with the bottom bar (Home, a list, the tabs, a group, Gift exchanges): it leaves room for the bar, which
+ * lies still under every screen (design reset part 6), so it slides in above a bar that doesn't move.
+ */
+@Composable
+fun WithBar(content: @Composable () -> Unit) {
+    val space = LocalBarSpace.current
+    Box(
+        Modifier.fillMaxSize().padding(bottom = space)
+            .then(if (space > 0.dp) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)
+    ) { content() }
+}
+
+/** One route: moving as the design reset says ([MovingLayer]), with room for the bar when it has one ([bar]). */
+fun androidx.navigation.NavGraphBuilder.screen(
+    route: String, kind: androidx.compose.runtime.State<Motion.Kind>, bar: Boolean,
+    content: @Composable androidx.compose.animation.AnimatedContentScope.(androidx.navigation.NavBackStackEntry) -> Unit
+) = composable(route) { entry ->
+    MovingLayer(kind.value) { if (bar) WithBar { content(entry) } else content(entry) }
 }

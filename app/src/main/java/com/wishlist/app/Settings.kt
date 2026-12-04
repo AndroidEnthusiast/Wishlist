@@ -99,7 +99,7 @@ fun SettingsScreen(snack: SnackbarHostState) {
     // Opened on a page ("Choose what's on" in the "You're Iconic" pop-up).
     val places = LocalPlaces.current
     androidx.compose.runtime.LaunchedEffect(places.settingsPage) { places.settingsPage?.let { page = it; places.settingsPage = null } }
-    Moving(page, depth = { if (it.isEmpty()) 0 else 1 }) { p ->
+    Moving(page, depth = { if (it.isEmpty()) 0 else 1 }, back = if (page.isNotEmpty()) Back("") { page = "" } else null) { p ->
         if (p.isEmpty()) SettingsMain(snack) { page = it }
         else SettingsPage(p, snack) { page = "" }
     }
@@ -155,7 +155,7 @@ internal fun appVersion(c: android.content.Context): String =
 private fun SettingsPage(page: String, snack: SnackbarHostState, onBack: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val model = rememberSettings()
-    androidx.activity.compose.BackHandler(onBack = onBack)
+    // The phone's Back: Moving in SettingsScreen.
     val title = when (page) {
         "notes" -> tr("Notifications"); "prices" -> tr("Prices"); "lists" -> tr("New wishlists")
         "iconic" -> tr("Iconic"); else -> tr("About")

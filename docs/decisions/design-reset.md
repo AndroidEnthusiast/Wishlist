@@ -95,3 +95,25 @@ may skip it. The seven points:
    wishes, sharing, and a friend reserving.
 7. **Gen Z chaos gets the same layouts** in its own look on every screen. The web pages stay on hold; "match the new
    design" is on the web catch-up list in `docs/TODO.md`.
+
+## Part 6: movement and gestures (owner, 4 December 2026; built in 2.318)
+- 2.317 feels good; movement is next (owner's pick over the + sheet and Share). Build as `docs/designs/reset/SPEC.md`
+  "Movement" and the prototype's `<style>`.
+- **One big version** (owner's choice over two, told a problem is harder to trace): screens sliding, back following
+  the finger, tabs, press, sheets, the dark Undo bar, a wish leaving / arriving, heart and padlock, grey loading shapes,
+  pulling a wish's page down.
+- **Phones before Android 14** (no finger-following back there): the same slide, played at once on Back.
+- **Gen Z chaos gets the same movement** (one way of moving in the whole app), in its own colours and fonts.
+- **The bottom bar stays still** (owner, after Claude corrected a wrong description of the prototype): on a list, a
+  friend and the tabs the bar stays put while the screen slides in underneath it, as in the prototype; a screen
+  without the bar (a chat, Profile, App settings, the Bin…) slides in over everything, bar included, so the bar never
+  moves on its own (replaces the bar sliding away by itself, 12 November 2026).
+- **Built in 2.318.** Claude's small choices (tell the owner; change on request): sheets keep Android's own rise and
+  pull-down (the owner's rule "keep Android's own parts"), only their dim is the prototype's; the screen behind dims
+  together with the bar under it; the padlock keeps its shackle swinging shut while it drops in, and the heart keeps
+  its sparkles; a wish's page shrinks halfway towards its card as you pull a third of the screen down and closes past
+  halfway of that or with a flick; a friend's page opened from a chat goes back to the chat without the drag; open
+  search or a selection on a list still closes first with Back; grey shapes replace the spinner on a friend's list and
+  page, Friends, Messages, a chat, Gift exchanges and the Bin (small spinners inside busy buttons and pop-ups stay
+  until the matching round, Stage D). Not done: the list scrolling to the top when a new wish arrives, and the + menu ⇄
+  Add a wish swap (comes with the + sheet part).

@@ -1,3 +1,16 @@
+### Next-session plan of 4 December 2026 (after 2.317), replaced after 2.318 (moved here)
+- **START HERE (4 December 2026, after 2.317): the design reset goes on, one part per version** (owner;
+  `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
+  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home, 2.317 a
+  friend's page. Ask how 2.317 feels (TODO "Try 2.317"), then **ask which part next** (pop-up): movement and gestures,
+  the + / Add a wish sheet, Share. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+
+### 4 December 2026 (later): the design reset, part 3, 2.315
+Owner: 2.314 "Good, go on"; next the list's top. Interview: no level on the grey line, friend's list later, "No wishes
+yet", cover above the name, occasion on its own line, Co-op gets the line, tap opens Price changes, no circles in any
+top bar, Display page removed now. Built: `ListTop.kt`, settings cuts, prices every 6 hours. Checks: `ListTopTest`.
+Not checkable here: the real phone, the name fading into the bar while scrolling.
+
 ### 30 November 2026 (night): Since added, 2.311
 Owner's question (discount from the price when added?) became an interview: the old price is now the starting
 price on own and Co-op lists, drops red like a sale, rises grey and never notified (switch gone), every drop below the

@@ -264,7 +264,7 @@ fun FriendScreen(
                 st.state == "offline" -> around {
                     EmptyState(AppIcons.Refresh, tr("Couldn’t load the list. Check your connection."), tr("Try again"), { st.tick++ })
                 }
-                else -> around { CircularProgressIndicator() }
+                else -> around { WaitingCards() }
             }
         }
     }

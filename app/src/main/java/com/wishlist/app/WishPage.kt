@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
@@ -101,11 +102,25 @@ fun WishPageHost(model: WishPageModel, snack: SnackbarHostState) {
     SideEffect { if (live != null) model.last = live }
     LaunchedEffect(o, live == null) { if (live == null) model.wishGone() }
     val w = live ?: model.last ?: return
-    BackHandler(enabled = !model.closing) { model.close() }
+    // Back follows the finger (design reset part 6): the back swipe shrinks the page towards its card; let go far
+    // enough and it closes, otherwise it grows back. Older phones: Back closes it with the whole movement.
+    androidx.activity.compose.PredictiveBackHandler(enabled = !model.closing) { progress ->
+        rect = model.target() ?: rect
+        try {
+            progress.collect { e -> if (!off) t.snapTo(1f - 0.5f * e.progress.coerceIn(0f, 1f)) }
+            model.close()
+        } catch (c: kotlinx.coroutines.CancellationException) {
+            scope.launch { t.animateTo(1f, tween(WISH_PAGE_MS / 2, easing = Grow)) }
+            throw c
+        }
+    }
+    // Pulling the page down (when it is scrolled to the top) shrinks it towards its card the same way.
+    var height by remember { mutableStateOf(1f) }
+    val pull = remember(o) { WishPagePull(scope, t, { height }, off) { rect = model.target() ?: rect; model.close() } }
     val corner = with(androidx.compose.ui.platform.LocalDensity.current) { 20.dp.toPx() }
     Box(
         Modifier.fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInRoot() }
+            .onGloballyPositioned { origin = it.positionInRoot(); height = it.size.height.toFloat().coerceAtLeast(1f) }
             .graphicsLayer {
                 clip = true
                 shape = GrowShape(rect?.translate(-origin), t.value, corner)
@@ -113,6 +128,7 @@ fun WishPageHost(model: WishPageModel, snack: SnackbarHostState) {
             }
             // Taps never reach the screen underneath, also while it grows or shrinks.
             .pointerInput(Unit) { detectTapGestures { } }
+            .nestedScroll(pull)
             .testTag(WISH_PAGE_TAG)
     ) {
         androidx.compose.runtime.CompositionLocalProvider(
@@ -210,5 +226,51 @@ fun Modifier.shimmer(): Modifier = composed {
             listOf(Color.Transparent, Color.White.copy(alpha = 0.45f), Color.Transparent),
             start = Offset(at - band, 0f), end = Offset(at, 0f)
         ))
+    }
+}
+
+/**
+ * Pulling a wish's page down from its top (design reset part 6): it shrinks towards its card while the finger pulls;
+ * let go past halfway (a third of the screen down) or with a flick down and it closes ([close]), otherwise it grows
+ * back. Only what the page's own scrolling leaves over is used, so scrolling the page works as before.
+ */
+internal class WishPagePull(
+    private val scope: kotlinx.coroutines.CoroutineScope,
+    private val t: Animatable<Float, androidx.compose.animation.core.AnimationVector1D>,
+    private val height: () -> Float,
+    private val off: Boolean,
+    private val close: () -> Unit
+) : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+    private var pulled = 0f
+
+    /** How far towards the card: 0 untouched, 1 a third of the screen down (it then closes when let go). */
+    private fun progress() = (pulled / (height() / 3f)).coerceIn(0f, 1f)
+
+    private fun follow() { if (!off) scope.launch { t.snapTo(1f - 0.5f * progress()) } }
+
+    override fun onPreScroll(available: Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): Offset {
+        // Pushing back up while pulled: the page grows back first.
+        if (pulled > 0f && available.y < 0f) {
+            val used = maxOf(available.y, -pulled)
+            pulled += used
+            follow()
+            return Offset(0f, used)
+        }
+        return Offset.Zero
+    }
+
+    override fun onPostScroll(consumed: Offset, available: Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): Offset {
+        if (source != androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput || available.y <= 0f) return Offset.Zero
+        pulled += available.y
+        follow()
+        return Offset(0f, available.y)
+    }
+
+    override suspend fun onPreFling(available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+        if (pulled <= 0f) return androidx.compose.ui.unit.Velocity.Zero
+        val done = progress() >= 0.5f || available.y > 2000f
+        pulled = 0f
+        if (done) close() else if (!off) t.animateTo(1f, tween(WISH_PAGE_MS / 2, easing = Grow))
+        return available
     }
 }

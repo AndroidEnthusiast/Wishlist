@@ -83,7 +83,7 @@ fun CompactCard(
         Modifier.fillMaxWidth().alpha(dimmed(w.got || reserveButton(w, reserve) == "taken")).then(
             if (onOpen != null || onLongPress == null) Modifier
             else Modifier.pointerInput(w.id) { detectTapGestures(onLongPress = { onLongPress() }) }
-        ).lookCard(look, w.id, look.cardShape(w.id, small = true)).openOnTap(onOpen, onLongPress, look.cardShape(w.id, small = true))
+        ).pressScale().lookCard(look, w.id, look.cardShape(w.id, small = true)).openOnTap(onOpen, onLongPress, look.cardShape(w.id, small = true))
     ) {
         CompositionLocalProvider(LocalContentColor provides ink) {
         Box(

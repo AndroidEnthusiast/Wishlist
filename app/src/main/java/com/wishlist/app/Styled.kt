@@ -62,17 +62,27 @@ suspend fun SnackbarHostState.showToast(
     if (actionLabel == null && ServerNotice.covers(message)) SnackbarResult.Dismissed
     else showSnackbar(message, actionLabel, withDismissAction, SnackbarDuration.Indefinite)
 
-/** The place where messages show: each one for 5 seconds, and swipe it left or right to dismiss it. */
+/**
+ * The place where messages show (the Undo bar; design reset part 6, the prototype): it rises 20 dp and fades in
+ * (360 ms), stays 2.6 s, or 4.5 s when it has a button (Undo, View); swipe it left or right to dismiss it.
+ */
 @Composable
 fun AppSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
     SnackbarHost(state, modifier) { data ->
         LaunchedEffect(data) {
-            delay(5000)
+            delay(undoBarStays(data.visuals.actionLabel != null))
             data.dismiss()
         }
-        SwipeAway(data, onGone = { data.dismiss() }) { ThemedSnackbar(data) }
+        val rise = remember(data) { androidx.compose.animation.core.Animatable(0f) }
+        LaunchedEffect(data) { rise.animateTo(1f, androidx.compose.animation.core.tween(360, easing = Motion.rise)) }
+        Box(Modifier.graphicsLayer { translationY = 20.dp.toPx() * (1f - rise.value); alpha = rise.value.coerceIn(0f, 1f) }) {
+            SwipeAway(data, onGone = { data.dismiss() }) { ThemedSnackbar(data) }
+        }
     }
 }
+
+/** How long the Undo bar stays, in ms: 2.6 s, or 4.5 s with a button (the prototype). */
+fun undoBarStays(withButton: Boolean): Long = if (withButton) 4500L else 2600L
 
 /**
  * Swipe it left or right (far enough) and it slides away; not far enough and it springs back. [trash]: while sliding,

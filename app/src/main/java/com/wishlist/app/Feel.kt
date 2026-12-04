@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
  * The app's own tap feel (owner, 15 November 2026, docs/styles/identity.md: "soft and springy", no Android ripple).
  * Two parts:
  * - [SoftPress]: every tappable thing gets a soft, quick shade while pressed instead of the ripple wave.
- * - [pressScale]: cards and buttons sink a little (to 97 %) while pressed and spring back with a slight bounce.
+ * - [pressScale]: cards and buttons sink a little (to 96.5 %, 140 ms; design reset part 6) while pressed and spring back with a slight bounce.
  * "Remove animations" on the phone turns the sinking off (the shade stays: it is feedback, not movement).
  */
 
@@ -98,7 +98,7 @@ private class PressScaleNode : Modifier.Node(), PointerInputModifierNode, Layout
         if (off || on == down) return
         down = on
         coroutineScope.launch {
-            if (on) scale.animateTo(0.97f, tween(90))
+            if (on) scale.animateTo(0.965f, tween(140))
             // Back with a slight bounce.
             else scale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow))
         }

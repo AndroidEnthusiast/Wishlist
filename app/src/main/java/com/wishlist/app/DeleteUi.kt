@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun DeleteHost(snack: SnackbarHostState) {
     val ctx = LocalContext.current
+    val motion = LocalCardMotion.current
     val ask = DeleteFlow.asking
     if (ask != null) DeleteQuestion(ask, onDelete = { DeleteFlow.confirm(ctx) }) { DeleteFlow.cancel() }
 
@@ -45,7 +46,8 @@ fun DeleteHost(snack: SnackbarHostState) {
         if (t == null) return@LaunchedEffect
         snack.currentSnackbarData?.dismiss()
         val r = snack.showToast(message = tr("Moved to the bin"), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
-        if (r == SnackbarResult.ActionPerformed) DeleteFlow.undo(ctx) else DeleteFlow.finish(t)
+        // Undo: the wish drops back in with the blue ring (CardMotion).
+        if (r == SnackbarResult.ActionPerformed) { motion?.arriveAgain(listOf(t.wish.id)); DeleteFlow.undo(ctx) } else DeleteFlow.finish(t)
     }
     val many = DeleteFlow.undoableMany
     LaunchedEffect(many) {
@@ -56,7 +58,7 @@ fun DeleteHost(snack: SnackbarHostState) {
             actionLabel = tr("Undo"),
             duration = SnackbarDuration.Short
         )
-        if (r == SnackbarResult.ActionPerformed) DeleteFlow.undoMany(ctx) else DeleteFlow.finishMany(many)
+        if (r == SnackbarResult.ActionPerformed) { motion?.arriveAgain(many.map { it.wish.id }); DeleteFlow.undoMany(ctx) } else DeleteFlow.finishMany(many)
     }
 }
 

@@ -91,7 +91,7 @@ import kotlinx.coroutines.launch
 fun ProfileScreen(snack: SnackbarHostState) {
     // Profile like App settings (owner, 18 November 2026): one short page; "Keep your lists safe" opens its own page.
     var page by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
-    Moving(page, depth = { if (it.isEmpty()) 0 else 1 }) { p ->
+    Moving(page, depth = { if (it.isEmpty()) 0 else 1 }, back = if (page.isNotEmpty()) Back("") { page = "" } else null) { p ->
         if (p.isEmpty()) ProfileMain(snack) { page = "safe" } else KeepSafePage(snack) { page = "" }
     }
 }

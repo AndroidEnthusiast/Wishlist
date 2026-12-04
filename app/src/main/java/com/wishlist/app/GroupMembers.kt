@@ -56,7 +56,7 @@ internal fun MemberBlock(g: Group, m: GroupMember, isMe: Boolean, modifier: Modi
                 )
             }
             Box(
-                Modifier.fillMaxWidth().aspectRatio(1f).lookCard(look, id, look.cardShape(id, small = true))
+                Modifier.fillMaxWidth().aspectRatio(1f).pressScale().lookCard(look, id, look.cardShape(id, small = true))
                     .combinedClickable(onClick = onOpen, onLongClick = if (onRemove == null) null else ({ menu = true }))
             ) {
                 val pic = m.list?.image?.takeIf { it.isNotBlank() }

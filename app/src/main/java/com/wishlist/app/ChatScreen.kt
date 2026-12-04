@@ -182,7 +182,7 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
         if (chat.blocking) BlockDialog(peer, name, snack, onDone = { chat.blocking = false; places.chat = null }, onClose = { chat.blocking = false })
         Column(Modifier.padding(pad).fillMaxSize().imePadding()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                if (chat.loading && chat.msgs.isEmpty()) CircularProgressIndicator(Modifier.align(Alignment.Center))
+                if (chat.loading && chat.msgs.isEmpty()) WaitingRows(Modifier.align(Alignment.TopCenter))
                 else if (chat.msgs.isEmpty()) Text(
                     tr("The beginning of your conversation with %s", name),
                     color = cs.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.Center).padding(32.dp)

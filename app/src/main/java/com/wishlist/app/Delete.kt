@@ -35,8 +35,14 @@ object DeleteFlow {
     /** Asks first on a shared wishlist; everywhere else [run] deletes at once. */
     private fun ask(c: Context, wishes: List<Wish>, shared: Boolean, run: (Context) -> Unit) {
         if (wishes.isEmpty()) return
-        if (shared) asking = Ask(wishes, run) else run(c)
+        // The cards fade out and shrink first (design reset part 6; CardMotion.leave), then they go.
+        val ids = wishes.map { it.id }
+        val go: (Context) -> Unit = { ctx -> leave(ids) { run(ctx) } }
+        if (shared) asking = Ask(wishes, go) else go(c)
     }
+
+    /** Set by the app's frame: the cards fade out and shrink, then [then] (CardMotion.leave). Instant when unset. */
+    var leave: (Collection<Long>, () -> Unit) -> Unit = { _, then -> then() }
 
     /** Several wishes of the open list ([done]: after the delete, e.g. the selection ends; not on Cancel). */
     fun requestMany(c: Context, ws: List<Wish>, done: () -> Unit = {}) = ask(c, ws, asksFirst()) { ctx ->

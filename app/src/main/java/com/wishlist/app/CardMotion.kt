@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -56,8 +57,9 @@ import kotlinx.coroutines.launch
  * A card is drawn into its own layer ([motionCard]), so the flight shows a real picture of it, drawn above the
  * screen ([FlightLayer]) while the list underneath has already changed. Kept in the app frame's state holder
  * ([LocalCardMotion], AppScreen.kt), not in a global object. "Remove animations": nothing flies, it just happens.
- * Deleting has no animation (owner, 27 November 2026: "I don't like the animation of binning wishes. Remove it
- * entirely"): "Delete wish?" asks first (DeleteUi.kt) and the card is simply gone.
+ * Deleting (design reset part 6, the prototype; replaces "no animation" of 27 November 2026): the card fades out and
+ * shrinks to 82 % in 300 ms where it is, then the others close the gap ([leave]); Undo drops it back in like a new
+ * wish, with the blue ring ([arriveAgain]).
  */
 
 /** One card in flight to the Home icon. [peel]: a copy lifts first. */
@@ -121,6 +123,31 @@ class CardMotion(private val scope: CoroutineScope, private val off: () -> Boole
         }
     }
 
+    /** Cards fading out and shrinking where they are (deleted), with how far they are (0 to 1). */
+    internal val leaving = androidx.compose.runtime.mutableStateMapOf<Long, Animatable<Float, androidx.compose.animation.core.AnimationVector1D>>()
+    /** Cards that drop in again (Undo), even though they aren't new. */
+    private val again = HashSet<Long>()
+
+    /** The cards [ids] fade out and shrink to 82 % (300 ms), then [then] takes them away and the others close up. */
+    fun leave(ids: Collection<Long>, then: () -> Unit) {
+        val here = ids.filter { it in layers }
+        if (off() || here.isEmpty()) { then(); return }
+        val t = Animatable(0f)
+        here.forEach { leaving[it] = t }
+        scope.launch {
+            try { t.animateTo(1f, tween(300, easing = FastOutSlowInEasing)) } finally {
+                then()
+                here.forEach { if (leaving[it] === t) leaving.remove(it) }
+            }
+        }
+    }
+
+    /** The cards [ids] drop into their places again when they show (Undo). */
+    fun arriveAgain(ids: Collection<Long>) {
+        if (off()) return
+        again.addAll(ids)
+    }
+
     /**
      * Whether card [id] is new and should drop into its place, and after how long. A wish's id is the moment it was
      * made, so one made in the last minute is new wherever it was made (the form, an import, a screenshot, Add
@@ -128,6 +155,7 @@ class CardMotion(private val scope: CoroutineScope, private val off: () -> Boole
      * apart (an import), at most about a second in all. Null: not new, or already seen.
      */
     internal fun claimArrival(id: Long, now: Long = System.currentTimeMillis()): Int? {
+        if (again.remove(id)) return 0
         if (!seen.add(id) || off()) return null
         if (now - id !in 0L..60_000L) return null
         if (now - batchAt > 250L) { batchAt = now; batchN = 0 }
@@ -163,23 +191,43 @@ fun Modifier.motionCard(id: Long): Modifier = composed {
         m.layers[id] = snapper
         onDispose { if (m.layers[id] === snapper) { m.layers.remove(id); m.bounds.remove(id) } }
     }
-    // Arriving: from a little above, a little bigger and see-through, it settles in its place.
+    // Arriving (design reset part 6, the prototype): it drops in from 28 dp above at 90 %, 560 ms with a little
+    // overshoot, and a blue ring pulses round it once (1.6 s).
     val wait = remember(id) { m.claimArrival(id) }
     val t = remember(id) { Animatable(if (wait != null) 0f else 1f) }
+    val ring = remember(id) { Animatable(if (wait != null) 0f else 1f) }
     if (wait != null) LaunchedEffect(id) {
         if (wait > 0) delay(wait.toLong())
-        t.animateTo(1f, spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessLow))
+        launch { ring.animateTo(1f, tween(1600, easing = androidx.compose.animation.core.LinearEasing)) }
+        t.animateTo(1f, tween(560, easing = ArriveEase))
     }
     val gone = id in m.hidden
+    val leave = m.leaving[id]
     this.onGloballyPositioned { m.bounds[id] = it.boundsInRoot() }
         .graphicsLayer {
             val p = t.value
-            alpha = if (gone) 0f else p.coerceIn(0f, 1f)
-            translationY = (1f - p) * -40f * density
-            val s = 1f + (1f - p) * 0.08f
+            val l = leave?.value ?: 0f
+            alpha = if (gone) 0f else p.coerceIn(0f, 1f) * (1f - l)
+            translationY = (1f - p) * -28f * density
+            val s = (0.9f + 0.1f * p) * (1f - 0.18f * l)
             scaleX = s; scaleY = s
         }
-        .drawWithContent { snapper.draw(this) }
+        .drawWithContent {
+            snapper.draw(this)
+            // The ring: 4 dp of blue (#0A6CFF at 45 %) at a fifth of the way, fading to nothing.
+            val r = ring.value
+            if (r < 1f) {
+                val k = if (r < 0.2f) r / 0.2f else (1f - r) / 0.8f
+                if (k > 0f) {
+                    val w = 4.dp.toPx() * k
+                    drawRoundRect(
+                        Color(0xFF0A6CFF).copy(alpha = 0.45f * k), topLeft = Offset(-w / 2f, -w / 2f),
+                        size = androidx.compose.ui.geometry.Size(size.width + w, size.height + w),
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(20.dp.toPx() + w / 2f), style = Stroke(w)
+                    )
+                }
+            }
+        }
 }
 
 /**
@@ -222,6 +270,9 @@ internal class Snapper {
         want = false
     }
 }
+
+/** The prototype's cubic-bezier(.2,.9,.3,1.15): a little overshoot as it lands. */
+internal val ArriveEase = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.15f)
 
 /** Where the Home icon of the bottom bar is (moved and copied wishes fly to it). */
 fun Modifier.motionHome(): Modifier = composed {

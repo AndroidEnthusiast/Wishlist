@@ -148,7 +148,7 @@ fun BinScreen(snack: SnackbarHostState) {
     ) { pad ->
         Box(Modifier.padding(pad).fillMaxSize()) {
             if (entries.isEmpty() && Bin.loading && Shared.lists.isNotEmpty()) {
-                CircularProgressIndicator(Modifier.align(Alignment.Center))
+                WaitingCards(Modifier.align(Alignment.TopCenter))
             } else {
                 LazyColumn(
                     state = listState,

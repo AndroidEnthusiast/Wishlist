@@ -6,6 +6,8 @@ import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.heightIn
@@ -113,9 +115,13 @@ fun rememberStarFx(): StarFx {
                 fx.burst.snapTo(0.001f)
                 fx.burst.animateTo(1f, tween(650, easing = LinearOutSlowInEasing))
             }
-            fx.scale.snapTo(1f)
-            fx.scale.animateTo(1.25f, tween(110, easing = FastOutSlowInEasing))
-            fx.scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium))
+            // The heart pops (design reset part 6, the prototype): 60 % → 118 % → 100 % in 380 ms.
+            fx.scale.snapTo(0.6f)
+            fx.scale.animateTo(1f, keyframes {
+                durationMillis = 380
+                1.18f at 228 using CubicBezierEasing(0.2f, 0.9f, 0.3f, 1f)
+                1f at 380 using FastOutSlowInEasing
+            })
         }
     }
     return fx

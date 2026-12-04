@@ -13,7 +13,8 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="Wishlist"
-        android:theme="@style/Theme.Wishlist">
+        android:theme="@style/Theme.Wishlist"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

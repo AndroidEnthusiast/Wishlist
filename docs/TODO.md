@@ -7,6 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.318 (movement):** open a list, a friend, Profile and a chat (slide in, the screen behind moves back and
+  dims, the bar stays still); swipe back slowly from the edge and change your mind halfway; press cards and buttons;
+  delete a wish and tap Undo (it drops back in with a blue ring); love a wish (the heart pops); reserve (the padlock);
+  pull a wish's page down; all again in Gen Z chaos and with Remove animations on (nothing moves).
 - **Stage D, no patchwork app (owner, 4 December 2026):** after the prototype's parts (movement, the + sheet,
   Share), every screen onto the shared parts: `docs/ROADMAP.md` Stage D, `docs/SCREENS.md`.
 - **Try 2.317 (a friend's page):** a friend with one list (wishes on the page, the heading opens the whole list) and

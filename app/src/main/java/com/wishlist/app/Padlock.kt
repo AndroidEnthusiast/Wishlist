@@ -1,5 +1,8 @@
 package com.wishlist.app
 
+import androidx.compose.animation.core.CubicBezierEasing
+import kotlinx.coroutines.launch
+import androidx.compose.ui.unit.dp
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -106,15 +109,22 @@ fun ClosingPadlock(play: Boolean, modifier: Modifier = Modifier, grey: Boolean =
     val ctx = LocalContext.current
     val go = play && !animationsOff(ctx)
     val t = remember { Animatable(if (go) 1f else 0f) }
-    val grow = remember { Animatable(if (go) 1.6f else 1f) }
+    // It drops in (design reset part 6, the prototype): from 4 dp above at 70 %, 520 ms with a little overshoot, while
+    // its shackle swings shut.
+    val drop = remember { Animatable(if (go) 0f else 1f) }
     LaunchedEffect(play) {
         if (!play) return@LaunchedEffect
         if (go) {
-            t.snapTo(1f); grow.snapTo(1.6f)
+            t.snapTo(1f); drop.snapTo(0f)
+            launch { drop.animateTo(1f, tween(520, easing = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.3f))) }
             t.animateTo(0f, tween(420, easing = FastOutSlowInEasing))
-            grow.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow))
         }
         onDone()
     }
-    Padlock(t.value, modifier.graphicsLayer { scaleX = grow.value; scaleY = grow.value }, grey)
+    Padlock(t.value, modifier.graphicsLayer {
+        val k = drop.value
+        scaleX = 0.7f + 0.3f * k; scaleY = 0.7f + 0.3f * k
+        translationY = -4.dp.toPx() * (1f - k)
+        alpha = k.coerceIn(0f, 1f)
+    }, grey)
 }

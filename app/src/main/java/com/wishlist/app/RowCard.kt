@@ -66,7 +66,7 @@ fun RowCard(
     val card = Modifier.fillMaxWidth().alpha(dimmed(dim)).then(
         if (onOpen != null || onLongPress == null) Modifier
         else Modifier.pointerInput(w.id) { detectTapGestures(onLongPress = { onLongPress() }) }
-    ).lookCard(look, w.id, look.cardShape(w.id, small = true)).openOnTap(onOpen, onLongPress, look.cardShape(w.id, small = true))
+    ).pressScale().lookCard(look, w.id, look.cardShape(w.id, small = true)).openOnTap(onOpen, onLongPress, look.cardShape(w.id, small = true))
     // The picture, in [box]: the photo surface with the star, the status and the private eye.
     val picture: @Composable (Modifier) -> Unit = { box ->
             Box(

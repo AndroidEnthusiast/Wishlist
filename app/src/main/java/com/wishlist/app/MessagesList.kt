@@ -99,11 +99,10 @@ internal fun dayLabel(t: Long): String {
 fun MessagesScreen(snack: SnackbarHostState, onProfile: () -> Unit) {
     val places = LocalPlaces.current
     val peer = places.chat
-    // Back from the chat (outside the movement, so only the chat on screen answers it).
-    if (peer != null) BackHandler { places.chat = null }
     // The chat slides in over the list and back (Motion.kt); another chat straight from a notification fades through.
-    Moving(peer, depth = { if (it != null) 1 else 0 }) { p ->
-        if (p != null) ChatScreen(p, snack) else ConversationList(snack, onProfile)
+    // Back (the phone's, its swipe dragging the chat along) goes to the list.
+    Moving(peer, depth = { if (it != null) 1 else 0 }, back = if (peer != null) Back<String?>(null) { places.chat = null } else null) { p ->
+        if (p != null) ChatScreen(p, snack) else WithBar { ConversationList(snack, onProfile) }
     }
 }
 
@@ -157,7 +156,7 @@ private fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
                     ) {
                         EmptyAction(tr("Add friends")) { go(Deep.FriendsAsLeft) }
                     }
-                    list.isEmpty() && !loaded -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    list.isEmpty() && !loaded -> WaitingRows(Modifier.align(Alignment.TopCenter))
                     list.isEmpty() && problem -> Empty(tr("Couldn’t reach the server. Check your connection."))
                     // No conversations yet: a "Start a chat" chip that shows your friends (it goes once there is a chat).
                     list.isEmpty() -> Empty(tr("No chats yet. Say hello to a friend.")) {
@@ -276,7 +275,7 @@ private fun ConversationRow(cv: Conversation, onOpen: () -> Unit) {
     val id = cv.id.hashCode().toLong()
     val unread = cv.unread > 0
     Row(
-        Modifier.fillMaxWidth().lookCard(look, id, look.cardShape(id, small = true)).clickable(onClick = onOpen).padding(12.dp),
+        Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true)).clickable(onClick = onOpen).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Avatar(Friends.photos[cv.id], cv.name, 50.dp, ring = Iconic.ringFor(cv.id))

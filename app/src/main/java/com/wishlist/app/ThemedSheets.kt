@@ -77,6 +77,8 @@ fun ModalBottomSheet(
         contentColor = sheetContent(look, container),
         tonalElevation = 0.dp,
         dragHandle = dragHandle ?: { SheetHandle(look) },
+        // The dim behind: 42 % of #14161C (design reset part 6, the prototype). Rising and pulling down are Android's own.
+        scrimColor = SheetScrim,
         properties = properties,
         content = content
     )
@@ -131,7 +133,7 @@ internal fun SheetHandle(look: Look, modifier: Modifier = Modifier) {
 fun ThemedSnackbar(data: SnackbarData) {
     val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
-    if (look.design == "quiet") { M3Snackbar(data); return }
+    if (look.design == "quiet") { UndoBar(data, look); return }
     // Gen Z chaos (2.209): one box in the style, as tall as Android's (48 dp for one line). Android's own message box
     // inside it kept its blurry shadow, so a big white box held a grey one (owner's screenshot, 15 November 2026).
     val shape = MaterialTheme.shapes.small
@@ -153,6 +155,35 @@ fun ThemedSnackbar(data: SnackbarData) {
         }
     }
 }
+
+/**
+ * Quiet's Undo bar (design reset part 6, the prototype): dark (#1B1B1F; a lifted grey in dark mode so it stands out),
+ * rounded 16 dp, 16 dp from the sides, white words, its button in light blue (#8AB4FF).
+ */
+@Composable
+private fun UndoBar(data: SnackbarData, look: Look) {
+    Row(
+        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
+            .shadow(6.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
+            .background(if (look.dark) Color(0xFF3B3B42) else UndoBarInk)
+            .heightIn(min = 48.dp).padding(start = 16.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            data.visuals.message, style = MaterialTheme.typography.bodyMedium, color = Color.White,
+            modifier = Modifier.weight(1f).padding(vertical = 10.dp)
+        )
+        data.visuals.actionLabel?.let { label ->
+            androidx.compose.material3.TextButton(onClick = { data.performAction() }, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(label, color = UndoBarAction, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
+internal val SheetScrim = Color(0xFF14161C).copy(alpha = 0.42f)
+internal val UndoBarInk = Color(0xFF1B1B1F)
+internal val UndoBarAction = Color(0xFF8AB4FF)
 
 // ---------- the form sheet (owner, 17 November 2026; docs/designs/plan-2026-11-17.md, step 3) ----------
 

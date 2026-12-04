@@ -107,7 +107,8 @@ class WishPageTest : NavigationBase() {
         assertTrue("Added by on a Co-op list", count("Added by") > 0)
         // Someone else deleted it.
         compose.runOnUiThread { Shared.content = SharedContent("Clothing", wishes = emptyList()) }
-        settle()
+        // Not the whole settle: the message stays 2.6 s (design reset part 6).
+        repeat(6) { Thread.sleep(20); compose.mainClock.advanceTimeBy(250); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
         assertFalse("it closed", pageShown())
         assertTrue(count("This wish was removed") > 0)
         compose.runOnUiThread { Shared.active = null; Shared.lists = emptyList(); Shared.content = SharedContent() }

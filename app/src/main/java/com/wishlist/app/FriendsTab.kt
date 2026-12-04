@@ -110,14 +110,17 @@ fun FriendsScreen(snack: SnackbarHostState, onProfile: () -> Unit, onOpenLink: (
     }
     // Back goes one step up: from a list or their wishes to their page, from their page to Friends (or the chat it
     // came from). Outside the movement, so only the screen on screen answers it.
-    when {
-        person != null && list != null -> BackHandler { places.friendList = null }
-        person != null && places.friendPage != null -> BackHandler { places.friendPage = null }
-        person != null -> BackHandler { places.leavePerson(go) }
-    }
     // Each step slides in from the right and back (Motion.kt). The screen that leaves is drawn from where it was.
     val at = FriendsAt(person, if (person != null) list else null, if (person != null) places.friendPage else null)
-    Moving(at, depth = { it.depth }, key = { listOf(it.person?.id, it.list?.code, it.page) }) { a ->
+    // Back drags the screen along with the back swipe (Moving), except back to a chat (another tab: it just goes).
+    val back = when {
+        person != null && list != null -> Back(at.copy(list = null)) { places.friendList = null }
+        person != null && places.friendPage != null -> Back(at.copy(page = null)) { places.friendPage = null }
+        person != null && places.fromChat == null -> Back(FriendsAt(null, null, null)) { places.leavePerson(go) }
+        else -> null
+    }
+    if (person != null && back == null) BackHandler { places.leavePerson(go) }
+    Moving(at, depth = { it.depth }, key = { listOf(it.person?.id, it.list?.code, it.page) }, back = back) { a ->
         val p = a.person
         when {
             p != null && a.list != null -> {
@@ -270,7 +273,7 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
                     )
                 }
             } else if (!problem) item {
-                Box(Modifier.fillMaxWidth().padding(32.dp), Alignment.Center) { CircularProgressIndicator() }
+                WaitingRows()
             }
             // Lists you opened from a friends' link (before Friends existed, or from people without a profile).
             if (Repo.friends.isNotEmpty()) {
@@ -279,7 +282,7 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
                     val look = LocalLook.current
                     val id = l.code.hashCode().toLong()
                     Row(
-                        Modifier.fillMaxWidth().lookCard(look, id, look.cardShape(id, small = true))
+                        Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true))
                             .clickable { onOpenLink(l.code) }.padding(14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {

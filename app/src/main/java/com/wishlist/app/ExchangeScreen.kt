@@ -96,7 +96,7 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
     val x = Exchanges.get(gid)
     // What is open on this screen (ExchangeModel.kt), so its dialogs can live in ExchangeDialogs.kt.
     val st = remember { ExchangeScreenState() }
-    BackHandler { onBack() }
+    // The phone's Back: Moving in ExchangesScreen (its back swipe drags this screen along).
 
     LaunchedEffect(gid) {
         while (true) {

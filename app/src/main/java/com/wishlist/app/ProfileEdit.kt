@@ -173,7 +173,7 @@ internal fun EditBioSheet(onClose: () -> Unit) {
 @Composable
 internal fun KeepSafePage(snack: SnackbarHostState, onBack: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    androidx.activity.compose.BackHandler(onBack = onBack)
+    // The phone's Back: Moving in ProfileScreen.
     var showKey by remember { mutableStateOf(false) }
     if (showKey) RecoveryKeyDialog { showKey = false }
     var restoring by remember { mutableStateOf(false) }
