@@ -70,10 +70,11 @@ suspend fun SnackbarHostState.showToast(
 fun AppSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
     SnackbarHost(state, modifier) { data ->
         LaunchedEffect(data) {
-            delay(undoBarStays(data.visuals.actionLabel != null))
+            // Gen Z chaos: 5 seconds, as 2.312 (Chaos.kt).
+            delay(if (chaosApp) 5000L else undoBarStays(data.visuals.actionLabel != null))
             data.dismiss()
         }
-        val rise = remember(data) { androidx.compose.animation.core.Animatable(0f) }
+        val rise = remember(data) { androidx.compose.animation.core.Animatable(if (chaosApp) 1f else 0f) }
         LaunchedEffect(data) { rise.animateTo(1f, androidx.compose.animation.core.tween(360, easing = Motion.rise)) }
         Box(Modifier.graphicsLayer { translationY = 20.dp.toPx() * (1f - rise.value); alpha = rise.value.coerceIn(0f, 1f) }) {
             SwipeAway(data, onGone = { data.dismiss() }) { ThemedSnackbar(data) }

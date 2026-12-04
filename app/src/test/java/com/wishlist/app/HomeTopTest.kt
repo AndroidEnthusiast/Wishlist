@@ -54,7 +54,8 @@ class HomeTopTest : NavigationBase() {
     @Test fun whatWentAndWhatMoved() {
         val dir = File("src/main/java/com/wishlist/app")
         assertFalse("All your wishes went", File(dir, "OverviewScreen.kt").exists())
-        assertFalse(dir.listFiles()!!.any { it.readText().contains("homePage = \"wishes\"") || it.readText().contains("homePage = \"lists\"") })
+        // Only Gen Z chaos (the 2.312 app, Chaos.kt) still opens them, from its own old screens.
+        assertFalse(dir.listFiles()!!.filter { it.isFile }.any { f -> f.readLines().any { l -> (l.contains("homePage = \"wishes\"") || l.contains("homePage = \"lists\"")) && !l.contains("chaosApp") } })
         val home = File(dir, "Home.kt").readText()
         assertFalse("no divider, no big you", home.contains("HorizontalDivider(") || home.contains("HomeHero("))
         assertTrue("the safety card is a notice under the lists", home.contains("HomeNotices(") && !home.contains("RecoveryCard()"))

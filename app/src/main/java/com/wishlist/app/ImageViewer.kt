@@ -58,7 +58,8 @@ fun ImageViewer(w: Wish, bare: Boolean = false, onClose: () -> Unit) {
     val ui = LocalUriHandler.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val shown = remember { androidx.compose.animation.core.Animatable(if (animationsOff(ctx)) 1f else 0f) }
+    // Gen Z chaos: no fade in, as 2.312 (Chaos.kt).
+    val shown = remember { androidx.compose.animation.core.Animatable(if (animationsOff(ctx) || chaosApp) 1f else 0f) }
     androidx.compose.runtime.LaunchedEffect(Unit) { shown.animateTo(1f, androidx.compose.animation.core.tween(260)) }
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
@@ -66,6 +67,7 @@ fun ImageViewer(w: Wish, bare: Boolean = false, onClose: () -> Unit) {
 
     // Let go just above (or below) 1×: back to 1× with a spring.
     fun settle() {
+        if (chaosApp) return
         if (scale >= ImageZoom.SETTLE || scale == 1f) return
         val s0 = scale; val o0 = offset
         scope.launch {
@@ -104,7 +106,7 @@ fun ImageViewer(w: Wish, bare: Boolean = false, onClose: () -> Unit) {
                     }
                     .pointerInput(Unit) {
                         detectTransformGestures { _, pan, zoom, _ ->
-                            scale = (scale * zoom).coerceIn(ImageZoom.MIN, ImageZoom.MAX)
+                            scale = (scale * zoom).coerceIn(if (chaosApp) 1f else ImageZoom.MIN, if (chaosApp) 5f else ImageZoom.MAX)
                             offset = if (scale <= 1f) Offset.Zero else clamp(offset + pan, scale)
                         }
                     }

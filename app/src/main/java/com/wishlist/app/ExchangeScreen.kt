@@ -115,7 +115,11 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
         if (code == null) {
             LaunchedEffect(Unit) { st.showList = false; snack.showToast(tr("%s has no wishlist right now.", giftee.name)) }
         } else {
-            FriendScreen(
+            if (chaosApp) com.wishlist.app.old.FriendScreen(
+                Friend(code, giftee.list?.name.orEmpty()), snack, onRemoved = {},
+                fetch = { Exchanges.gifteeList(ctx, gid) }, onBack = { st.showList = false }, ownerName = giftee.name,
+                overBudget = { w -> Exchanges.overBudget(x, w) }, reactions = false
+            ) else FriendScreen(
                 Friend(code, giftee.list?.name.orEmpty()), snack, onRemoved = {},
                 fetch = { Exchanges.gifteeList(ctx, gid) }, onBack = { st.showList = false }, ownerName = giftee.name,
                 overBudget = { w -> Exchanges.overBudget(x, w) }, reactions = false

@@ -66,13 +66,13 @@ object Motion {
     /** Sheets and the Undo bar: cubic-bezier(.32,.72,0,1). */
     val rise = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
 
-    fun enter(k: Kind): EnterTransition = when (k) {
+    fun enter(k: Kind): EnterTransition = if (chaosApp) Old.enter(k) else when (k) {
         Kind.DEEPER -> slideInHorizontally(tween(MS, easing = ease)) { it }
         Kind.BACK -> slideInHorizontally(tween(MS, easing = ease)) { -(it * BEHIND).toInt() }
         Kind.THROUGH -> fadeIn(tween(TAB_MS)) + slideInVertically(tween(TAB_MS, easing = ease)) { lift }
     }
 
-    fun exit(k: Kind): ExitTransition = when (k) {
+    fun exit(k: Kind): ExitTransition = if (chaosApp) Old.exit(k) else when (k) {
         Kind.DEEPER -> slideOutHorizontally(tween(MS, easing = ease)) { -(it * BEHIND).toInt() }
         Kind.BACK -> slideOutHorizontally(tween(MS, easing = ease)) { it }
         // The old tab goes at once (the prototype swaps it); a very short fade so it never flashes.
@@ -85,4 +85,22 @@ object Motion {
     // No size animation (sizeTransform = null, owner 16 November 2026: going back from a chat "bounced" Messages): the screen
     // always has the room it is given. With one, it kept its old, taller size for a moment while the bottom bar came
     // back, so it was drawn centred, too high, and then slid down.
+
+    /** Gen Z chaos moves as 2.312 did ("like Signal", owner 12 November 2026; Chaos.kt). */
+    private object Old {
+        const val MS = 250
+        const val OUT_MS = 90
+        private val ease = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+        fun enter(k: Kind): EnterTransition = when (k) {
+            Kind.DEEPER -> slideInHorizontally(tween(MS, easing = ease)) { it / 4 } + fadeIn(tween(MS, easing = ease))
+            Kind.BACK -> slideInHorizontally(tween(MS, easing = ease)) { -it / 10 } + fadeIn(tween(MS, easing = ease))
+            Kind.THROUGH -> fadeIn(tween(MS - OUT_MS, delayMillis = OUT_MS, easing = ease)) +
+                androidx.compose.animation.scaleIn(tween(MS - OUT_MS, delayMillis = OUT_MS, easing = ease), initialScale = 0.92f)
+        }
+        fun exit(k: Kind): ExitTransition = when (k) {
+            Kind.DEEPER -> slideOutHorizontally(tween(MS, easing = ease)) { -it / 10 } + fadeOut(tween(MS / 2))
+            Kind.BACK -> slideOutHorizontally(tween(MS, easing = ease)) { it / 4 } + fadeOut(tween(MS / 2))
+            Kind.THROUGH -> fadeOut(tween(OUT_MS))
+        }
+    }
 }

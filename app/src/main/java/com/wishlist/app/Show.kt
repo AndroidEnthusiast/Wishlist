@@ -49,11 +49,15 @@ object Show {
         if (loaded) return
         loaded = true
         val p = prefs(c)
-        DEFAULTS.forEach { (k, d) -> state.getOrPut(k) { mutableStateOf(d) }.value = if (k in FIXED) d else p.getBoolean(k, d) }
+        DEFAULTS.forEach { (k, d) -> state.getOrPut(k) { mutableStateOf(d) }.value = p.getBoolean(k, d) }
     }
 
-    /** For screens (follows changes). Call [load] first; before that, the default. */
-    operator fun get(key: String): Boolean = state.getOrPut(key) { mutableStateOf(DEFAULTS[key] ?: true) }.value
+    /**
+     * For screens (follows changes). Call [load] first; before that, the default. Gen Z chaos keeps App settings ›
+     * Display (2.312, Chaos.kt), so only there the saved [FIXED] switches count.
+     */
+    operator fun get(key: String): Boolean =
+        if (key in FIXED && !chaosApp) DEFAULTS[key] ?: true else state.getOrPut(key) { mutableStateOf(DEFAULTS[key] ?: true) }.value
 
     fun set(c: Context, key: String, on: Boolean) {
         load(c)
@@ -62,7 +66,7 @@ object Show {
     }
 
     /** For the background checks and alerts. */
-    fun on(c: Context, key: String): Boolean = if (key in FIXED) DEFAULTS[key] ?: true else prefs(c).getBoolean(key, DEFAULTS[key] ?: true)
+    fun on(c: Context, key: String): Boolean = if (key in FIXED && !chaosApp) DEFAULTS[key] ?: true else prefs(c).getBoolean(key, DEFAULTS[key] ?: true)
 
     /** Which notification switch covers a kind on the Notifications page (null: none, always shown). */
     fun keyFor(kind: String): String? = when (kind) {

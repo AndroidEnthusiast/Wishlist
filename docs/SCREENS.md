@@ -8,6 +8,9 @@ is listed here, not only the prototype's. **Update this file in the same commit 
 - **partly**: some of it is new, the rest is old (what is missing is said).
 - **old**: not touched by the design reset yet.
 
+**Gen Z chaos is the 2.312 app** (owner, 4 December 2026; `design-reset.md` last section): the statuses below are for
+Quiet. In chaos, the screens 2.313–2.320 changed are their 2.312 code in `app/.../old/` (`Chaos.kt` says how).
+
 First written 4 December 2026 (after 2.317) from reading the code. The pictures weren't compared yet, so check each
 status with a picture when the matching round reaches that screen. Gen Z chaos follows the Quiet status unless a line
 says otherwise. The shared parts don't exist as one set yet (Stage D step D1), so even "done" screens still have to

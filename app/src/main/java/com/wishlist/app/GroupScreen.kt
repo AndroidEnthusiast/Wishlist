@@ -82,7 +82,13 @@ fun GroupScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, onOpe
     if (m != null && g != null) {
         BackHandler { st.member = null }
         val code = m.list?.code ?: ""
-        FriendScreen(
+        if (chaosApp) com.wishlist.app.old.FriendScreen(
+            Friend(code, m.list?.name ?: ""), snack, onRemoved = {},
+            fetch = { Groups.fetchList(ctx, gid, code) }, onBack = { st.member = null }, ownerName = m.name,
+            // "Chat about this wish" only with a member who is your friend (owner, 20 November 2026).
+            chatWith = if (m.friend && !m.web) m.id else null,
+            extraAction = if (!m.friend && !m.web && m.code.isNotEmpty()) ({ AddFriendButton(m, snack) }) else null
+        ) else FriendScreen(
             Friend(code, m.list?.name ?: ""), snack, onRemoved = {},
             fetch = { Groups.fetchList(ctx, gid, code) }, onBack = { st.member = null }, ownerName = m.name,
             // "Chat about this wish" only with a member who is your friend (owner, 20 November 2026).

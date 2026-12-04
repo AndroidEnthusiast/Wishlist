@@ -5,16 +5,18 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **GEN Z CHAOS IS THE 2.312 APP (owner, 4 December 2026; `design-reset.md` last section).** Quiet keeps the design
+  reset; chaos looks and works as 2.312 on every screen 2.313–2.320 changed. A feature touching those screens: ask the
+  owner each time, chaos too or Quiet only? Stage D is for Quiet only.
 - **NO PATCHWORK APP (owner, 4 December 2026): every screen must match the design reset.** Stage D in
   `docs/ROADMAP.md` (shared parts, a guard check, the matching round, the same movement everywhere, a picture sweep, a
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (4 December 2026, after 2.320): every prototype part is built; now Stage D** (`docs/ROADMAP.md`,
-  "no patchwork app"; `design-reset.md` last sections; `docs/SCREENS.md`). Built: 2.313 cards, 2.314 a wish's page,
-  2.315 a list's top, 2.316 Home, 2.317 a friend's page, 2.318 movement, 2.319 the + sheet and Add a wish, 2.320 Share.
-  Ask how 2.320 feels (TODO "Try 2.320"; above all whether "Let them see it?" shows on top of the sheet: the test
-  picture stacks the windows the wrong way round). Then Stage D step by step, interview first.
+- **START HERE (4 December 2026, after 2.321): every prototype part is built (Quiet); Gen Z chaos is 2.312 again.**
+  Ask how 2.320 Share and 2.321 feel (TODO "Try 2.321": chaos as before, leaving a wish's page). Then Stage D for
+  Quiet (`docs/ROADMAP.md`, "no patchwork app"; `docs/SCREENS.md`) step by step, interview first: the owner hasn't yet
+  answered how to start it (D1+D2 with first screens?, which screens first?, pictures before building?): ask again.
   Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
@@ -183,6 +185,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 4 December 2026 (night, last): Gen Z chaos back as 2.312, leaving a wish's page, 2.321
+Owner regretted changing Gen Z chaos: exactly as 2.312, behaviour too, one version, Display back in chaos, later
+features ask each time (Claude warned: two apps). Built: the 2.312 files in `old/`, `Chaos.kt`, `chaosApp` guards.
+Owner's recording: leaving a wish's page left a faded ghost; now 300 ms, fading as it lands. Checks: `ChaosIsOldTest`,
+`WishPageCloseTest`. Not checkable here: the real phone, how closing feels.
+
 ### 4 December 2026 (late night, last): the design reset, part 8, Share, 2.320
 Owner: 2.319 "Good, go on"; Share is the last prototype part. Interview: Send to a friend is a chat message (row only
 with friends, recent chats first), ask before letting friends or a link see a list, sending waits and says so, Co-op
@@ -194,9 +202,3 @@ Owner: 2.318 "Good, go on"; next the + / Add a wish sheet. Interview: tap the pr
 details exactly the prototype, Description becomes Note, Category in the ⋮ (and from the filter), Edit the same, + in a
 list straight to Add, can't-read said in the preview, chaos and screenshots the same. Built: `AddWish.kt`,
 `AddWishParts.kt`, `PlusSheet.kt`, `WishCategory.kt`. Checks: `AddWishSheetTest`. Not checkable here: the real phone, pasting.
-
-### 4 December 2026 (late night): no patchwork app (notes), then movement, 2.318
-Owner: every screen must match the design reset: Stage D in the roadmap, `docs/SCREENS.md`. Then 2.317 "Good, go on";
-movement in one big version; older phones play the slide; chaos the same; the bar stays still (Claude first described
-the prototype wrongly and corrected it). Built: `Moving.kt`, `Waiting.kt`, bar under every screen. Checks:
-`MovementTest`. Not checkable here: how it feels on the phone, the back swipe's drag (Android 14+ only).

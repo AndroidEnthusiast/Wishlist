@@ -31,7 +31,7 @@ class MovementTest {
         assertEquals("94 % brightness", 0.06f, Motion.DIM, 0.0001f)
         assertEquals(2600L, undoBarStays(false))
         assertEquals(4500L, undoBarStays(true))
-        assertTrue("press to 96.5 % in 140 ms", src("Feel.kt").contains("scale.animateTo(0.965f, tween(140))"))
+        assertTrue("press to 96.5 % in 140 ms", src("Feel.kt").contains("scale.animateTo(if (chaosApp) 0.97f else 0.965f, tween(if (chaosApp) 90 else 140))"))
         assertTrue("the heart pops from 60 % to 118 %", src("MostWanted.kt").contains("fx.scale.snapTo(0.6f)") && src("MostWanted.kt").contains("1.18f at 228"))
         assertTrue("the padlock drops in from 4 dp above at 70 %", src("Padlock.kt").contains("0.7f + 0.3f * k") && src("Padlock.kt").contains("-4.dp.toPx()"))
         assertTrue("sheets dim 42 % of #14161C", src("ThemedSheets.kt").contains("Color(0xFF14161C).copy(alpha = 0.42f)"))

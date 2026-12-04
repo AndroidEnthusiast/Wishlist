@@ -175,7 +175,7 @@ fun ListSettingsScreen(snack: SnackbarHostState, onDeleted: (() -> Unit)? = null
                 SectionTitle(tr("Invite people"))
                 // One button to the same share sheet as everywhere (owner, 26 November 2026: neat, no naked link).
                 Button(onClick = { invitingHere = true }) { Text(tr("Invite people")) }
-                if (invitingHere) SharedShareDialog(snack = snack) { invitingHere = false }
+                if (invitingHere) { if (chaosApp) com.wishlist.app.old.SharedShareDialog { invitingHere = false } else SharedShareDialog(snack = snack) { invitingHere = false } }
                 if (shared.owner.isNotEmpty()) {
                     TextButton(onClick = { manage = "reset" }) { Text(tr("Make a new invite link")) }
                 }

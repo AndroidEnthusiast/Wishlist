@@ -1,5 +1,6 @@
 package com.wishlist.app
 
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -156,7 +157,7 @@ private fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
                     ) {
                         EmptyAction(tr("Add friends")) { go(Deep.FriendsAsLeft) }
                     }
-                    list.isEmpty() && !loaded -> WaitingRows(Modifier.align(Alignment.TopCenter))
+                    list.isEmpty() && !loaded -> if (chaosApp) CircularProgressIndicator(Modifier.align(Alignment.Center)) else WaitingRows(Modifier.align(Alignment.TopCenter))
                     list.isEmpty() && problem -> Empty(tr("Couldn’t reach the server. Check your connection."))
                     // No conversations yet: a "Start a chat" chip that shows your friends (it goes once there is a chat).
                     list.isEmpty() -> Empty(tr("No chats yet. Say hello to a friend.")) {
@@ -275,7 +276,7 @@ private fun ConversationRow(cv: Conversation, onOpen: () -> Unit) {
     val id = cv.id.hashCode().toLong()
     val unread = cv.unread > 0
     Row(
-        Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true)).clickable(onClick = onOpen).padding(12.dp),
+        Modifier.fillMaxWidth().cardPress().lookCard(look, id, look.cardShape(id, small = true)).clickable(onClick = onOpen).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Avatar(Friends.photos[cv.id], cv.name, 50.dp, ring = Iconic.ringFor(cv.id))

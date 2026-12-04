@@ -94,7 +94,7 @@ fun PricesScreen(snack: SnackbarHostState, onBack: () -> Unit) {
                 items(rows, key = { it.w.id }) { r ->
                     val id = r.w.id
                     Row(
-                        Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true))
+                        Modifier.fillMaxWidth().cardPress().lookCard(look, id, look.cardShape(id, small = true))
                             .clickable { open = r.w }.padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {

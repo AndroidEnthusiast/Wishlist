@@ -1,5 +1,6 @@
 package com.wishlist.app
 
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -148,7 +149,8 @@ fun BinScreen(snack: SnackbarHostState) {
     ) { pad ->
         Box(Modifier.padding(pad).fillMaxSize()) {
             if (entries.isEmpty() && Bin.loading && Shared.lists.isNotEmpty()) {
-                WaitingCards(Modifier.align(Alignment.TopCenter))
+                // Gen Z chaos: the 2.312 spinner (Chaos.kt).
+                if (chaosApp) CircularProgressIndicator(Modifier.align(Alignment.Center)) else WaitingCards(Modifier.align(Alignment.TopCenter))
             } else {
                 LazyColumn(
                     state = listState,

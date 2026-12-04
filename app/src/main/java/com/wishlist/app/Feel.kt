@@ -98,7 +98,8 @@ private class PressScaleNode : Modifier.Node(), PointerInputModifierNode, Layout
         if (off || on == down) return
         down = on
         coroutineScope.launch {
-            if (on) scale.animateTo(0.965f, tween(140))
+            // Gen Z chaos sinks as 2.312 did (97 %, 90 ms; Chaos.kt).
+            if (on) scale.animateTo(if (chaosApp) 0.97f else 0.965f, tween(if (chaosApp) 90 else 140))
             // Back with a slight bounce.
             else scale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow))
         }

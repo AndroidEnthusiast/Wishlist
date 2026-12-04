@@ -54,6 +54,17 @@ fun <S> Moving(
     back: Back<S>? = null,
     content: @Composable (S) -> Unit
 ) {
+    // Gen Z chaos moves as 2.312 did (Chaos.kt): no back swipe dragging the screen, no dim or edge shadow.
+    if (LocalLook.current.design == "chaos") {
+        if (back != null) androidx.activity.compose.BackHandler { back.go() }
+        androidx.compose.animation.AnimatedContent(
+            target, modifier,
+            transitionSpec = { Motion.transform(Motion.kind(depth(initialState), depth(targetState))) },
+            contentKey = key,
+            label = "moving"
+        ) { content(it) }
+        return
+    }
     val seek = remember { SeekableTransitionState(target) }
     val transition = rememberTransition(seek, label = "moving")
     val latest = rememberUpdatedState(target)
@@ -100,6 +111,7 @@ fun <S> Moving(
  */
 @Composable
 fun AnimatedVisibilityScope.MovingLayer(kind: Motion.Kind, content: @Composable () -> Unit) {
+    if (LocalLook.current.design == "chaos") { content(); return }
     val k = rememberUpdatedState(kind)
     val dim by transition.animateFloat(transitionSpec = { tween(Motion.MS, easing = Motion.ease) }, label = "dim") { st ->
         when {

@@ -69,7 +69,8 @@ object WishFocus {
      */
     private var page: Pair<Long, Long>? = null
 
-    fun openPage(id: Long, now: Long = System.currentTimeMillis()) { page = id to now }
+    // Gen Z chaos has no wish pages (the 2.312 app, Chaos.kt).
+    fun openPage(id: Long, now: Long = System.currentTimeMillis()) { if (!chaosApp) page = id to now }
 
     /** True once for [id] when its page was asked for in the last 20 seconds. */
     fun takePage(id: Long, now: Long = System.currentTimeMillis()): Boolean {

@@ -74,6 +74,19 @@ import kotlinx.coroutines.launch
 
 private val Grow = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
 internal const val WISH_PAGE_MS = 420
+/**
+ * Closing (owner, 4 December 2026, after a screen recording: it shrank fast, then crawled the last bit into the card
+ * half see-through, which looked like a delay): 300 ms at an even pace, fading out over its last part so the real
+ * card simply shows ("smooth and seamless"). Opening is unchanged.
+ */
+internal const val WISH_PAGE_CLOSE_MS = 300
+private val Shrink = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)
+
+/** How see-through the page is at [t] (1 open, 0 in its card): opening 50 % → 100 %; closing it fades out below 40 %. */
+internal fun wishPageAlpha(t: Float, closing: Boolean): Float {
+    val open = 0.5f + 0.5f * t
+    return if (closing) open * (t / 0.4f).coerceIn(0f, 1f) else open
+}
 /** The page on screen, for the checks (WishPageTest). */
 const val WISH_PAGE_TAG = "wish_page"
 
@@ -93,7 +106,7 @@ fun WishPageHost(model: WishPageModel, snack: SnackbarHostState) {
         if (!model.closing) return@LaunchedEffect
         // Back into the card where it is now (it may have moved a little), else where it was.
         rect = model.target() ?: rect
-        if (!off) t.animateTo(0f, tween(WISH_PAGE_MS, easing = Grow))
+        if (!off) t.animateTo(0f, tween((WISH_PAGE_CLOSE_MS * t.value).toInt().coerceAtLeast(120), easing = Shrink))
         val say = model.closed()
         if (say != null) scope.launch { snack.showToast(say) }
     }
@@ -124,7 +137,7 @@ fun WishPageHost(model: WishPageModel, snack: SnackbarHostState) {
             .graphicsLayer {
                 clip = true
                 shape = GrowShape(rect?.translate(-origin), t.value, corner)
-                alpha = 0.5f + 0.5f * t.value
+                alpha = wishPageAlpha(t.value, model.closing)
             }
             // Taps never reach the screen underneath, also while it grows or shrinks.
             .pointerInput(Unit) { detectTapGestures { } }

@@ -1,5 +1,6 @@
 package com.wishlist.app
 
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -182,7 +183,7 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
         if (chat.blocking) BlockDialog(peer, name, snack, onDone = { chat.blocking = false; places.chat = null }, onClose = { chat.blocking = false })
         Column(Modifier.padding(pad).fillMaxSize().imePadding()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                if (chat.loading && chat.msgs.isEmpty()) WaitingRows(Modifier.align(Alignment.TopCenter))
+                if (chat.loading && chat.msgs.isEmpty()) (if (chaosApp) CircularProgressIndicator(Modifier.align(Alignment.Center)) else WaitingRows(Modifier.align(Alignment.TopCenter)))
                 else if (chat.msgs.isEmpty()) Text(
                     tr("The beginning of your conversation with %s", name),
                     color = cs.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.Center).padding(32.dp)

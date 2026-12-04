@@ -1,5 +1,6 @@
 package com.wishlist.app
 
+import androidx.compose.material3.CircularProgressIndicator
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -132,7 +133,7 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
             when (state) {
-                "loading" -> WaitingRows()
+                "loading" -> if (chaosApp) Box(Modifier.fillMaxWidth().padding(48.dp), Alignment.Center) { CircularProgressIndicator() } else WaitingRows()
                 "missing" -> Text(
                     tr("Gift exchange needs an update in Supabase first."), color = cs.onSurfaceVariant, modifier = Modifier.padding(24.dp)
                 )
@@ -157,7 +158,7 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
                     Exchanges.list.forEach { x ->
                         Row(
                             Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()
-                                .pressScale().lookCard(look, x.id.hashCode().toLong(), look.cardShape(x.id.hashCode().toLong(), small = true))
+                                .cardPress().lookCard(look, x.id.hashCode().toLong(), look.cardShape(x.id.hashCode().toLong(), small = true))
                                 .clickable { go(Deep.ExchangePage(x.id)) }.padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {

@@ -171,3 +171,23 @@ may skip it. The seven points:
   never offers the person it is for; "+ Add friends" left (the friend row and More replace it); the old share card
   (`HomeShare.kt`) and the old Co-op share dialog are gone, `GiftInviteFriendsDialog` stays only for its pictures;
   below Android 13 "Link copied. Paste it anywhere." (newer phones say it themselves).
+
+## Gen Z chaos back as 2.312 (owner, 4 December 2026; built in 2.321)
+- The owner regrets changing Gen Z chaos: **chaos goes back to exactly how it looked and worked in 2.312**, everything
+  2.313–2.320 changed (Home, a list's top, cards, a wish's page, a friend's page, the + sheet and Add a wish, Share,
+  movement), **behaviour too** (Delete asks first, Category in the form, the All wishes and all-lists pages, the old
+  share card). Quiet keeps all of the design reset. Claude warned it means two apps; the owner chose it.
+- **How:** the 2.312 code comes back word for word as chaos-only copies next to the new screens (not redrawn).
+  **One version, all at once.** App settings > Display returns in chaos only (its switches as in 2.312).
+- **Later features on these screens: ask the owner each time** whether chaos gets it too or only Quiet.
+- Stage D (`docs/ROADMAP.md`) is now for Quiet only; chaos stays the 2.312 app on these screens.
+- **Built in 2.321** (`Chaos.kt`; the 2.312 files in `app/src/main/java/com/wishlist/app/old/`, word for word but
+  their package line; checks `ChaosIsOldTest`): MainActivity draws `old.App` in chaos; the shared parts that changed
+  ask `chaosApp` (screens sliding, cards sinking and arriving, the Undo bar's 5 s, the padlock and heart, spinners
+  instead of grey shapes, the photo viewer, the sheet's dim, "Delete wish?" with One-tap delete, Large cards, the
+  Display switches, the price check interval, no wish pages, no "Saved" on the Bought tile, the groups' "all lists"
+  page); the theme picker's preview and the photo editor show chaos's 2.312 cards. Kept in both: the Iconic pop-up's
+  scrolling (a cut-off fix). Switching styles switches apps at once; nothing saved is lost either way.
+- **Leaving a wish's page (Quiet; owner, 4 December 2026, from a screen recording):** it shrank fast, then crawled
+  into the card half see-through, which looked like a delay. Now 300 ms at an even pace, fading out over its last part
+  so the real card simply shows ("smooth and seamless"). Opening stays as it is for now (owner: fix closing first).

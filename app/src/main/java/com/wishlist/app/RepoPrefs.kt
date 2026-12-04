@@ -50,6 +50,9 @@ internal object AppPrefs {
         internal set
     var intervalMoved = false
         internal set
+    /** Gen Z chaos keeps the 2.312 choice of 1, 3, 6, 12 or 24 hours (Chaos.kt); Quiet always checks every 6 hours. */
+    var chosenInterval by mutableStateOf(PRICE_CHECK_HOURS)
+        internal set
     /** When the last background price check finished (0 = never). */
     var lastCheck by mutableStateOf(0L)
         internal set
@@ -123,10 +126,12 @@ internal object AppPrefs {
         // changes by surprise).
         // Large cards ("list") went in the design reset (owner, 3 December 2026): it becomes the grid, the view
         // closest to it (big photos); only Grid and Rows are left.
-        view = p.getString("view", null)?.let { v -> viewOrGrid(v) } ?: "rows"
+        // Gen Z chaos keeps Large cards (2.312, Chaos.kt): the saved view stays as it is, Quiet reads it as Grid ([Repo.view]).
+        view = p.getString("view", null)?.let { v -> if (v == "list" || v == "rows") v else "grid" } ?: "rows"
         sort = p.getString("sort", "new")?.takeIf { s -> SORT_OPTIONS.any { it.first == s } } ?: "new"
         intervalMoved = p.getInt("interval", PRICE_CHECK_HOURS) != PRICE_CHECK_HOURS
         intervalHours = PRICE_CHECK_HOURS
+        chosenInterval = p.getInt("interval", PRICE_CHECK_HOURS).let { if (it in listOf(1, 3, 6, 12, 24)) it else PRICE_CHECK_HOURS }
         lastCheck = p.getLong("lastCheck", 0L)
         lastSaveTo = p.getString("last_save_to", "mine") ?: "mine"
         recent = try {
@@ -155,7 +160,7 @@ internal object AppPrefs {
             .putString("font", font)
             .putString("view", view)
             .putString("sort", sort)
-            .putInt("interval", intervalHours)
+            .putInt("interval", chosenInterval)
             .putBoolean("instant_delete", instantDelete)
             .putBoolean("notify_drops", notifyDrops)
             .remove("notify_rises")
@@ -193,12 +198,15 @@ fun Repo.setFont(c: Context, f: String) { AppPrefs.font = f; persist(c) }
 fun Repo.setInstantDelete(c: Context, on: Boolean): Unit = synchronized(this) { AppPrefs.instantDelete = on; persist(c) }
 fun Repo.setNotifyDrops(c: Context, on: Boolean) { AppPrefs.notifyDrops = on; persist(c) }
 
-fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = viewOrGrid(v); persist(c) }
+fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = if (chaosApp) v else viewOrGrid(v); persist(c) }
 
 /** The two views (design reset, owner 3 December 2026): "rows" stays, anything else (Large cards, old views) is the grid. */
 fun viewOrGrid(v: String): String = if (v == "rows") "rows" else "grid"
 
 fun Repo.setSort(c: Context, s: String): Unit = synchronized(this) { AppPrefs.sort = s; persist(c) }
+
+/** Gen Z chaos's choice of how often prices are checked (2.312; Chaos.kt). */
+fun Repo.setInterval(c: Context, hours: Int): Unit = synchronized(this) { AppPrefs.chosenInterval = hours; persist(c) }
 
 /** Every 6 hours, the same for everyone (design reset part 3, owner 4 December 2026; was a choice of 1–24). */
 const val PRICE_CHECK_HOURS = 6

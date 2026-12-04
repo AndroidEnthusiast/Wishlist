@@ -115,6 +115,13 @@ fun rememberStarFx(): StarFx {
                 fx.burst.snapTo(0.001f)
                 fx.burst.animateTo(1f, tween(650, easing = LinearOutSlowInEasing))
             }
+            // Gen Z chaos pops as 2.312 did (Chaos.kt).
+            if (chaosApp) {
+                fx.scale.snapTo(1f)
+                fx.scale.animateTo(1.25f, tween(110, easing = FastOutSlowInEasing))
+                fx.scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium))
+                return@LaunchedEffect
+            }
             // The heart pops (design reset part 6, the prototype): 60 % → 118 % → 100 % in 380 ms.
             fx.scale.snapTo(0.6f)
             fx.scale.animateTo(1f, keyframes {

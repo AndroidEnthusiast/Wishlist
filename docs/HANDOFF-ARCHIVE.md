@@ -1,3 +1,17 @@
+### Next-session plan of 4 December 2026 (after 2.320), replaced after 2.321 (moved here)
+- **START HERE (4 December 2026, after 2.320): every prototype part is built; now Stage D** (`docs/ROADMAP.md`,
+  "no patchwork app"; `design-reset.md` last sections; `docs/SCREENS.md`). Built: 2.313 cards, 2.314 a wish's page,
+  2.315 a list's top, 2.316 Home, 2.317 a friend's page, 2.318 movement, 2.319 the + sheet and Add a wish, 2.320 Share.
+  Ask how 2.320 feels (TODO "Try 2.320"; above all whether "Let them see it?" shows on top of the sheet: the test
+  picture stacks the windows the wrong way round). Then Stage D step by step, interview first.
+  Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+
+### 4 December 2026 (late night): no patchwork app (notes), then movement, 2.318
+Owner: every screen must match the design reset: Stage D in the roadmap, `docs/SCREENS.md`. Then 2.317 "Good, go on";
+movement in one big version; older phones play the slide; chaos the same; the bar stays still (Claude first described
+the prototype wrongly and corrected it). Built: `Moving.kt`, `Waiting.kt`, bar under every screen. Checks:
+`MovementTest`. Not checkable here: how it feels on the phone, the back swipe's drag (Android 14+ only).
+
 ### Next-session plan of 4 December 2026 (after 2.319), replaced after 2.320 (moved here)
 - **START HERE (4 December 2026, after 2.319): the design reset goes on, one part per version** (owner;
   `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the

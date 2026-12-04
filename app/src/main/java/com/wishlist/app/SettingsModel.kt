@@ -16,7 +16,10 @@ internal class SettingsModel(private val ctx: Context) {
     /** A switch kept by Show: "show_summary", "home_summary", "home_swipe", "nt_req", "nt_bday", "nt_msg", "nt_react". */
     fun setShown(key: String, on: Boolean) = Show.set(ctx, key, on)
     fun setPriceDrops(on: Boolean) = Repo.setNotifyDrops(ctx, on)
-    /** How often prices are checked: the background check is planned again at once. */
+    /** One-tap delete (Gen Z chaos, 2.312): wishes are deleted without "Delete wish?" first (owner, 27 November 2026). */
+    fun setOneTap(on: Boolean) = DeleteFlow.setOneTap(ctx, on)
+    /** How often prices are checked (Gen Z chaos, 2.312): the background check is planned again at once. */
+    fun setInterval(hours: Int) { Repo.setInterval(ctx, hours); Alerts.schedule(ctx, hours, true) }
     /** The currency for new wishes ("" = automatic). */
     fun setCurrency(cur: String) = CurrencyChoice.set(ctx, cur)
 }

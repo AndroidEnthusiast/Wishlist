@@ -7,6 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.321 (Gen Z chaos as 2.312):** switch to Gen Z chaos (App settings › Theme): Home, a list, a wish card
+  (tap the photo, the name), Large cards, + (the old menu and form), Share, a friend's list, delete a wish ("Delete
+  wish?"), App settings › Display and the price interval; then back to Quiet. In Quiet: open a wish and leave it
+  (⌄, Back, the back swipe, pulling it down): no ghost or delay?
 - **Try 2.320 (Share):** a list's Share: tap a friend (blue ring, tick) and "Send to Alex", check the chat; Copy link
   (green, "Link copied"); "More ways to share"; a list only you see (it asks first; also offline); "Who can see it";
   a Co-op list's Share (invite a friend, the people on it); all again in Gen Z chaos. Does the question show on top?

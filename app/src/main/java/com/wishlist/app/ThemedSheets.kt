@@ -78,7 +78,7 @@ fun ModalBottomSheet(
         tonalElevation = 0.dp,
         dragHandle = dragHandle ?: { SheetHandle(look) },
         // The dim behind: 42 % of #14161C (design reset part 6, the prototype). Rising and pulling down are Android's own.
-        scrimColor = SheetScrim,
+        scrimColor = if (look.design == "chaos") androidx.compose.material3.BottomSheetDefaults.ScrimColor else SheetScrim,
         properties = properties,
         content = content
     )

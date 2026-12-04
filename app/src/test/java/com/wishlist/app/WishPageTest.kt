@@ -54,7 +54,12 @@ class WishPageTest : NavigationBase() {
 
     @Test fun aTapOnAGridCardOpensItsPage() = pageOpen("quiet", "grid")
     @Test fun aTapOnARowOpensItsPage() = pageOpen("quiet", "rows")
-    @Test fun genZChaosOpensThePageToo() = pageOpen("chaos", "grid")
+    // Gen Z chaos is the 2.312 app (owner, 4 December 2026; Chaos.kt): no wish pages, a tap shows the photo or the shop.
+    @Test fun genZChaosHasNoWishPage() {
+        openOwnList("grid", "chaos")
+        tap("Linen shirt")
+        assertFalse(pageShown())
+    }
 
     @Test fun noLinkMeansNoButtonOnYourOwnWish() {
         openOwnList("rows")

@@ -43,11 +43,11 @@ object Repo {
     val font: String get() = AppPrefs.font
     val instantDelete: Boolean get() = AppPrefs.instantDelete
     val notifyDrops: Boolean get() = AppPrefs.notifyDrops
-    val view: String get() = AppPrefs.view
+    val view: String get() = if (chaosApp) AppPrefs.view else viewOrGrid(AppPrefs.view)
     val sort: String get() = AppPrefs.sort
-    val intervalHours: Int get() = AppPrefs.intervalHours
+    val intervalHours: Int get() = if (chaosApp) AppPrefs.chosenInterval else AppPrefs.intervalHours
     /** Another check interval was saved before 2.315, so the 6-hourly check is planned again once. */
-    val intervalMoved: Boolean get() = AppPrefs.intervalMoved
+    val intervalMoved: Boolean get() = AppPrefs.intervalMoved || chaosApp
     val lastCheck: Long get() = AppPrefs.lastCheck
     val lastSaveTo: String get() = AppPrefs.lastSaveTo
     val recent: Map<String, Long> get() = AppPrefs.recent

@@ -82,7 +82,11 @@ internal fun WishPhotoPreviews(painter: Painter, cut: LiveCut?, onDark: Color) {
         Text(tr("How it looks in your list"), style = MaterialTheme.typography.labelLarge, color = onDark.copy(alpha = 0.8f))
         // Widths in proportion to the cards' shapes, so the three are about the same height.
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
-            Mini(tr("Grid"), 170.dp, 214.dp, Modifier.weight(1f), onDark) { PreviewCard(painter, cut, small = true) }
+            // Gen Z chaos: 2.312's three, with Large cards (Chaos.kt).
+            if (LocalLook.current.design == "chaos") {
+                Mini(tr("Two per row"), 170.dp, 214.dp, Modifier.weight(1f), onDark) { PreviewCard(painter, cut, small = true) }
+                Mini(tr("Large cards"), 340.dp, 299.dp, Modifier.weight(1.4f), onDark) { PreviewCard(painter, cut, small = false) }
+            } else Mini(tr("Grid"), 170.dp, 214.dp, Modifier.weight(1f), onDark) { PreviewCard(painter, cut, small = true) }
             Mini(tr("Rows"), 340.dp, 124.dp, Modifier.weight(1.9f), onDark) { PreviewRow(painter, cut) }
         }
     }

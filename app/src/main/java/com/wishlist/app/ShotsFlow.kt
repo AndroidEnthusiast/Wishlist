@@ -82,7 +82,16 @@ internal fun ShotsFlow(d: Deep.Shots, onDone: (String?, String?) -> Unit) {
             }
         }
         ShotStep.FORM -> key(s.index) {
-            WishDialog(
+            if (chaosApp) com.wishlist.app.old.WishDialog(
+                null, s.formLink, chooseList = true, startTarget = s.target,
+                initialImage = s.cut.orEmpty(),
+                step = if (s.several) (s.index + 1) to s.queue.size else null,
+                onSkip = if (s.several) ({ s.skip() }) else null,
+                onCancelAsk = if (s.several) ({ s.askStop = true }) else null,
+                onSaved = { name -> s.savedHere(name) },
+                // Only one screenshot, cancelled: nothing is added (its photo goes).
+                onClose = { if (s.step == ShotStep.FORM) s.stop() }
+            ) else WishDialog(
                 null, s.formLink, chooseList = true, startTarget = s.target,
                 initialImage = s.cut.orEmpty(),
                 step = if (s.several) (s.index + 1) to s.queue.size else null,

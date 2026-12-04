@@ -85,7 +85,8 @@ fun GroupsHomeSection(onHome: Boolean, onOpen: (String) -> Unit, onNew: () -> Un
     val ctx = LocalContext.current
     Groups.load(ctx)
     if (Groups.groups.isEmpty() && (!onHome || Groups.invites.isEmpty())) return
-    HubTitle(tr("Wishlist groups"), onMore = null)
+    // Gen Z chaos keeps the page of all your lists (2.312, Chaos.kt).
+    HubTitle(tr("Wishlist groups"), onMore = if (chaosApp && onHome && Groups.groups.isNotEmpty()) ({ places.homePage = "lists" }) else null)
     if (onHome) Groups.invites.forEach { InviteCard(it) }
     if (Groups.groups.isEmpty()) return
     val items = Groups.groups.map { g ->

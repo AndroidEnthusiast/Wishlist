@@ -195,9 +195,12 @@ fun Modifier.motionCard(id: Long): Modifier = composed {
     // overshoot, and a blue ring pulses round it once (1.6 s).
     val wait = remember(id) { m.claimArrival(id) }
     val t = remember(id) { Animatable(if (wait != null) 0f else 1f) }
-    val ring = remember(id) { Animatable(if (wait != null) 0f else 1f) }
+    // Gen Z chaos arrives as 2.312 did (Chaos.kt): from a little above, a little bigger, settling with a spring; no ring.
+    val old = LocalLook.current.design == "chaos"
+    val ring = remember(id) { Animatable(if (wait != null && !old) 0f else 1f) }
     if (wait != null) LaunchedEffect(id) {
         if (wait > 0) delay(wait.toLong())
+        if (old) { t.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.62f, stiffness = androidx.compose.animation.core.Spring.StiffnessLow)); return@LaunchedEffect }
         launch { ring.animateTo(1f, tween(1600, easing = androidx.compose.animation.core.LinearEasing)) }
         t.animateTo(1f, tween(560, easing = ArriveEase))
     }
@@ -208,8 +211,8 @@ fun Modifier.motionCard(id: Long): Modifier = composed {
             val p = t.value
             val l = leave?.value ?: 0f
             alpha = if (gone) 0f else p.coerceIn(0f, 1f) * (1f - l)
-            translationY = (1f - p) * -28f * density
-            val s = (0.9f + 0.1f * p) * (1f - 0.18f * l)
+            translationY = (1f - p) * (if (old) -40f else -28f) * density
+            val s = if (old) 1f + (1f - p) * 0.08f else (0.9f + 0.1f * p) * (1f - 0.18f * l)
             scaleX = s; scaleY = s
         }
         .drawWithContent {

@@ -276,6 +276,7 @@ private fun ThemeSample(look: Look) {
 @Composable
 private fun ThemePreview(modifier: Modifier) {
     val look = LocalLook.current
+    val old = look.design == "chaos"
     val cs = MaterialTheme.colorScheme
     var grid by remember { mutableStateOf(true) }
     val frame = RoundedCornerShape(28.dp)
@@ -308,10 +309,17 @@ private fun ThemePreview(modifier: Modifier) {
                         Icon(AppIcons.ArrowDropDown, null, tint = cs.onSurface)
                     }
                     Spacer(Modifier.weight(1f))
-                    // Grid and Rows (Large cards went in the design reset, owner 3 December 2026).
-                    ViewButton("rows", tr("Rows"), !grid) { grid = false }
-                    Spacer(Modifier.width(6.dp))
-                    ViewButton("grid", tr("Grid"), grid) { grid = true }
+                    // Grid and Rows (Large cards went in the design reset, owner 3 December 2026); Gen Z chaos shows
+                    // 2.312's Large cards and Two per row (Chaos.kt).
+                    if (old) {
+                        com.wishlist.app.old.ViewButton("list", tr("Large cards"), !grid) { grid = false }
+                        Spacer(Modifier.width(6.dp))
+                        com.wishlist.app.old.ViewButton("grid", tr("Two per row"), grid) { grid = true }
+                    } else {
+                        ViewButton("rows", tr("Rows"), !grid) { grid = false }
+                        Spacer(Modifier.width(6.dp))
+                        ViewButton("grid", tr("Grid"), grid) { grid = true }
+                    }
                 }
             }
             // The wishes scroll underneath.
@@ -324,13 +332,21 @@ private fun ThemePreview(modifier: Modifier) {
                     sample.chunked(2).forEachIndexed { r, pair ->
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             pair.forEachIndexed { i, w ->
-                                Box(Modifier.weight(1f)) { CompactCard(w, emoji = emojis[r * 2 + i], inert = true) {} }
+                                Box(Modifier.weight(1f)) {
+                                    if (old) com.wishlist.app.old.CompactCard(w, emoji = emojis[r * 2 + i], inert = true) {}
+                                    else CompactCard(w, emoji = emojis[r * 2 + i], inert = true) {}
+                                }
                             }
                             if (pair.size == 1) Spacer(Modifier.weight(1f))
                         }
                     }
                 } else {
-                    sample.forEachIndexed { i, w ->
+                    if (old) sample.forEachIndexed { i, w ->
+                        com.wishlist.app.old.WishCard(w, emoji = emojis[i]) {
+                            Icon(AppIcons.Edit, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(12.dp))
+                            Icon(AppIcons.Check, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(12.dp))
+                        }
+                    } else sample.forEachIndexed { i, w ->
                         RowCard(w) {
                             Icon(AppIcons.MoreVert, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(12.dp))
                         }

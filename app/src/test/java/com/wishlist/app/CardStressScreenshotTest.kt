@@ -51,7 +51,9 @@ open class CardStressScreenshotTest : NavigationBase() {
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { compose.activity.setContent {
             LookTheme(lookFor(style, "blue", mode)) {
-                FriendScreen(Friend("FRIENDCODE1", "Magdalena’s wishlist"), SnackbarHostState(), onRemoved = {}, fetch = { list }, onBack = {}, ownerName = "Magdalena", chatWith = "p2")
+                // Gen Z chaos is the 2.312 app (Chaos.kt): its friend's list.
+                if (style == "chaos") com.wishlist.app.old.FriendScreen(Friend("FRIENDCODE1", "Magdalena’s wishlist"), SnackbarHostState(), onRemoved = {}, fetch = { list }, onBack = {}, ownerName = "Magdalena", chatWith = "p2")
+                else FriendScreen(Friend("FRIENDCODE1", "Magdalena’s wishlist"), SnackbarHostState(), onRemoved = {}, fetch = { list }, onBack = {}, ownerName = "Magdalena", chatWith = "p2")
             }
         } }
         settle(); settle()

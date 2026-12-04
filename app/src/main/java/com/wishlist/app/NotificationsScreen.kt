@@ -129,7 +129,7 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                     }
                 }) {
                 Row(
-                    Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true))
+                    Modifier.fillMaxWidth().cardPress().lookCard(look, id, look.cardShape(id, small = true))
                         // A reached target opens the wish's price history; a price change opens its list on that wish.
                         .clickable {
                             // Still there? (owner, 20 November 2026: no dead ends.) Gone says so, in the bin offers Restore.

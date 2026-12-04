@@ -63,6 +63,15 @@ abstract class AmountFitsBase(private val style: String) {
             compose.activity.handle(android.content.Intent(app, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
         }
         compose.waitForIdle()
+        // Gen Z chaos is the 2.312 app (Chaos.kt): its list's summary card, as 2.312's check had it.
+        if (style == "chaos") {
+            val n = compose.onAllNodes(hasText("12,345.67", substring = true)).onFirst().fetchSemanticsNode()
+            val ls = mutableListOf<TextLayoutResult>()
+            n.config[SemanticsActions.GetTextLayoutResult].action?.invoke(ls)
+            val r0 = ls.single()
+            assertFalse("$style: the total is cut off", r0.didOverflowWidth || r0.didOverflowHeight || r0.isLineEllipsized(0))
+            return
+        }
         // €12,345 is Iconic: its pop-up is closed first (value levels are always on since 2.315).
         compose.runOnUiThread { Iconic.celebrated() }
         compose.waitForIdle()

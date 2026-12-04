@@ -106,6 +106,12 @@ fun OpeningPadlock(modifier: Modifier = Modifier) {
  */
 @Composable
 fun ClosingPadlock(play: Boolean, modifier: Modifier = Modifier, grey: Boolean = false, onDone: () -> Unit = {}) {
+    // Gen Z chaos closes it as 2.312 did (Chaos.kt).
+    if (LocalLook.current.design == "chaos") OldClosingPadlock(play, modifier, grey, onDone) else NewClosingPadlock(play, modifier, grey, onDone)
+}
+
+@Composable
+private fun NewClosingPadlock(play: Boolean, modifier: Modifier, grey: Boolean, onDone: () -> Unit) {
     val ctx = LocalContext.current
     val go = play && !animationsOff(ctx)
     val t = remember { Animatable(if (go) 1f else 0f) }
@@ -127,4 +133,23 @@ fun ClosingPadlock(play: Boolean, modifier: Modifier = Modifier, grey: Boolean =
         translationY = -4.dp.toPx() * (1f - k)
         alpha = k.coerceIn(0f, 1f)
     }, grey)
+}
+
+/** 2.312's: it grows from 160 % and settles with a bounce while the shackle swings shut (Gen Z chaos, Chaos.kt). */
+@Composable
+private fun OldClosingPadlock(play: Boolean, modifier: Modifier, grey: Boolean, onDone: () -> Unit) {
+    val ctx = LocalContext.current
+    val go = play && !animationsOff(ctx)
+    val t = remember { Animatable(if (go) 1f else 0f) }
+    val grow = remember { Animatable(if (go) 1.6f else 1f) }
+    LaunchedEffect(play) {
+        if (!play) return@LaunchedEffect
+        if (go) {
+            t.snapTo(1f); grow.snapTo(1.6f)
+            t.animateTo(0f, tween(420, easing = FastOutSlowInEasing))
+            grow.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.45f, stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow))
+        }
+        onDone()
+    }
+    Padlock(t.value, modifier.graphicsLayer { scaleX = grow.value; scaleY = grow.value }, grey)
 }

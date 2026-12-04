@@ -23,7 +23,10 @@ class DeleteQuestionTest : NavigationBase() {
     private val pan = Wish(1_700_000_000_003, "https://example.com/p", "Pan", "", "", 25.0, null, "EUR", "")
 
     private fun show(ask: DeleteFlow.Ask, design: String, mode: String, onDelete: () -> Unit = {}, onCancel: () -> Unit = {}) =
-        compose.runOnUiThread { compose.activity.setContent { LookTheme(lookFor(design, "blue", mode)) { DeleteQuestion(ask, onDelete, onCancel) } } }
+        compose.runOnUiThread { compose.activity.setContent { LookTheme(lookFor(design, "blue", mode)) {
+            // Gen Z chaos is the 2.312 app (Chaos.kt): its question with "Turn on one-tap delete".
+            if (design == "chaos") com.wishlist.app.old.DeleteQuestion(ask, { onDelete() }, onCancel) else DeleteQuestion(ask, onDelete, onCancel)
+        } } }
 
     private fun <T> onShared(f: () -> T): T {
         val before = Shared.active
@@ -48,6 +51,7 @@ class DeleteQuestionTest : NavigationBase() {
         show(DeleteFlow.Ask(listOf(teapot, mug, pan)) {}, "chaos", "light")
         compose.onNodeWithText("Delete 3 wishes?").assertExists()
         compose.onNodeWithText("Blue teapot, Mug and 1 more").assertExists()
+        compose.onNodeWithText("Turn on one-tap delete").assertExists()
         captureScreenRoboImage("build/outputs/roborazzi/delete_question_chaos_light.png")
         assertEquals("Blue teapot and Mug", deleteNames(listOf(teapot, mug)))
     }

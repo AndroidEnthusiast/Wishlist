@@ -218,7 +218,7 @@ internal fun FriendRow(f: Person, onOpen: () -> Unit, onUnfriend: () -> Unit, on
     var menu by remember { mutableStateOf(false) }
     Box {
         Row(
-            Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true))
+            Modifier.fillMaxWidth().cardPress().lookCard(look, id, look.cardShape(id, small = true))
                 .combinedClickable(onClick = onOpen, onLongClick = { menu = true })
                 .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically

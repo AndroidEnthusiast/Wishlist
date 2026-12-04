@@ -40,9 +40,14 @@ class WishFormScreenshotTest : NavigationBase() {
     @Test fun severalScreenshots() {
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { compose.activity.setContent {
-            LookTheme(lookFor("chaos", "berry", "light")) { WishDialog(null, "", step = 2 to 5, onSkip = {}, onCancelAsk = {}) {} }
+            // Gen Z chaos is the 2.312 app (Chaos.kt): its old form, as in 2.312's picture.
+            LookTheme(lookFor("chaos", "berry", "light")) { com.wishlist.app.old.WishDialog(null, "", step = 2 to 5, onSkip = {}, onCancelAsk = {}) {} }
         } }
         settle(); shot("steps_chaos")
+        compose.runOnUiThread { compose.activity.setContent {
+            LookTheme(lookFor("quiet", "berry", "light")) { WishDialog(null, "", step = 2 to 5, onSkip = {}, onCancelAsk = {}) {} }
+        } }
+        settle()
         compose.onNodeWithText("Save and next").assertIsNotEnabled()
     }
 

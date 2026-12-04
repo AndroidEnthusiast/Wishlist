@@ -209,7 +209,7 @@ internal fun NewBlock(label: String, onClick: () -> Unit, modifier: Modifier) {
         val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
         Column(modifier.clickable(press, null, onClickLabel = label, onClick = onClick)) {
             Box(
-                Modifier.fillMaxWidth().aspectRatio(1f).pressScale().lookCard(look, 9L, look.cardShape(9L, small = true))
+                Modifier.fillMaxWidth().aspectRatio(1f).cardPress().lookCard(look, 9L, look.cardShape(9L, small = true))
                     .clip(look.cardShape(9L, small = true)).indication(press, androidx.compose.material3.ripple()),
                 contentAlignment = Alignment.Center
             ) {
@@ -276,7 +276,7 @@ internal fun ListBlock(
     Column(modifier) {
         val shape = look.cardShape(id, small = true)
         Box(
-            Modifier.fillMaxWidth().aspectRatio(1f).pressScale().lookCard(look, id, shape)
+            Modifier.fillMaxWidth().aspectRatio(1f).cardPress().lookCard(look, id, shape)
                 // No long press (owner, 15 November 2026: a wishlist can't be moved, so there is nothing to select);
                 // everything is in the ⋮.
                 .clickable(onClick = item.open)

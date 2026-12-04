@@ -35,6 +35,8 @@ object DeleteFlow {
     /** Asks first on a shared wishlist; everywhere else [run] deletes at once. */
     private fun ask(c: Context, wishes: List<Wish>, shared: Boolean, run: (Context) -> Unit) {
         if (wishes.isEmpty()) return
+        // Gen Z chaos works as 2.312 (Chaos.kt): "Delete wish?" first everywhere, unless One-tap delete is on.
+        if (chaosApp) { if (oneTap(c)) { justTurnedOn = false; run(c) } else asking = Ask(wishes, run); return }
         // The cards fade out and shrink first (design reset part 6; CardMotion.leave), then they go.
         val ids = wishes.map { it.id }
         val go: (Context) -> Unit = { ctx -> leave(ids) { run(ctx) } }
@@ -84,12 +86,31 @@ object DeleteFlow {
         asking = null
     }
 
-    /** Delete in the question. */
-    fun confirm(c: Context) {
+    /** Delete in the question; [oneTapFromNowOn]: Gen Z chaos's tickbox "Turn on one-tap delete" was ticked. */
+    fun confirm(c: Context, oneTapFromNowOn: Boolean = false) {
         val a = asking ?: return
         asking = null
+        if (oneTapFromNowOn) setOneTap(c, true)
+        justTurnedOn = oneTapFromNowOn
         a.run(c)
     }
+
+    // Gen Z chaos's One-tap delete (2.312, owner 27 November 2026; Chaos.kt): App settings and the question's tickbox.
+    /** True for the delete that just turned One-tap delete on: its message says where to switch it off. */
+    var justTurnedOn by mutableStateOf(false)
+        private set
+
+    /** One-tap delete (App settings, Gen Z chaos): no question first. */
+    fun oneTap(c: Context): Boolean { Show.load(c); return Show[ONE_TAP] }
+
+    /** Turns One-tap delete on or off (App settings, and the question's tickbox). */
+    fun setOneTap(c: Context, on: Boolean) = Show.set(c, ONE_TAP, on)
+
+    /** The message about One-tap delete has been shown (once). */
+    fun toldOneTap() { justTurnedOn = false }
+
+    /** Show's key for One-tap delete (off by default; the older "instant_delete" isn't read, so the question returns). */
+    const val ONE_TAP = "one_tap_delete"
 
     private fun delete(c: Context, w: Wish) {
         // Only the latest delete can be undone from the message; earlier ones can still be restored from the bin.

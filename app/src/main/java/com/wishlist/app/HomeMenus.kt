@@ -155,7 +155,7 @@ internal fun VisibilitySheet(item: HubItem, snack: SnackbarHostState, onClose: (
 internal fun HomeListDialogs(model: HomeModel, snack: SnackbarHostState) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    model.sharingCollab?.let { l -> androidx.compose.runtime.key(l.code) { SharedShareDialog(l, snack = snack) { model.sharingCollab = null } } }
+    model.sharingCollab?.let { l -> androidx.compose.runtime.key(l.code) { if (chaosApp) com.wishlist.app.old.SharedShareDialog(l) { model.sharingCollab = null } else SharedShareDialog(l, snack = snack) { model.sharingCollab = null } } }
     // "Visibility" (2.105 as "Visible to"; a sheet since 2.212, owner 15 November 2026): the three choices as rows,
     // a tap chooses and closes.
     model.visibleOf?.let { item -> VisibilitySheet(item, snack) { model.visibleOf = null } }
