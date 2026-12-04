@@ -62,7 +62,7 @@ class AddWishSheetTest : NavigationBase() {
         val f = form()
         f.useMeta(Meta("", "", "", null, "EUR", blocked = true))
         assertTrue(f.cantRead)
-        assertEquals("Couldn’t read this page. Tap to add the name and price.", previewHint(false, f.cantRead))
+        assertEquals("Couldn’t read this page. Tap to add the name and price, or share a screenshot.", previewHint(false, f.cantRead))
     }
 
     @Test fun somethingTypedMakesBackAsk() {

@@ -7,6 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.322 (after the competitor reviews):** open a list, search or pick a category, tick two wishes, then turn the
+  phone (and switch dark mode): is everything still there? Start typing a wish, turn the phone: still typed? Paste a
+  link that can't be read: does the preview mention a screenshot (also in Gen Z chaos)? App settings › Notifications:
+  is Friends' birthdays on?
 - **Try 2.321 (Gen Z chaos as 2.312):** switch to Gen Z chaos (App settings › Theme): Home, a list, a wish card
   (tap the photo, the name), Large cards, + (the old menu and form), Share, a friend's list, delete a wish ("Delete
   wish?"), App settings › Display and the price interval; then back to Quiet. In Quiet: open a wish and leave it
@@ -23,7 +27,9 @@ Details of each item are in the doc named after it.
   delete a wish and tap Undo (it drops back in with a blue ring); love a wish (the heart pops); reserve (the padlock);
   pull a wish's page down; all again in Gen Z chaos and with Remove animations on (nothing moves).
 - **Stage D, no patchwork app (owner, 4 December 2026):** after the prototype's parts (movement, the + sheet,
-  Share), every screen onto the shared parts: `docs/ROADMAP.md` Stage D, `docs/SCREENS.md`.
+  Share), every screen onto the shared parts: `docs/ROADMAP.md` Stage D, `docs/SCREENS.md`. Owner (4 December 2026):
+  D1 + D2 first, then the screens of the four journeys (`decisions/roadmap.md`, last section).
+
 - **Try 2.317 (a friend's page):** a friend with one list (wishes on the page, the heading opens the whole list) and
   one with more, the birthday line, the private note under Message, a friend's list top and ⋮, and "Reserved by you"
   (dark, gold padlock): tap it, then Undo.

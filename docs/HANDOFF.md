@@ -13,11 +13,10 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (4 December 2026, after 2.321): every prototype part is built (Quiet); Gen Z chaos is 2.312 again.**
-  Ask how 2.320 Share and 2.321 feel (TODO "Try 2.321": chaos as before, leaving a wish's page). Then Stage D for
-  Quiet (`docs/ROADMAP.md`, "no patchwork app"; `docs/SCREENS.md`) step by step, interview first: the owner hasn't yet
-  answered how to start it (D1+D2 with first screens?, which screens first?, pictures before building?): ask again.
-  Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+- **START HERE (4 December 2026, after 2.322): Stage D, D1 then D2** (owner answered: `decisions/roadmap.md`, last
+  section): D1 the shared parts and D2 the guard check, no visible change; then the old screens of the four journeys.
+  Interview on D1's details first (which parts, names). Ask how 2.320–2.322 feel (TODO "Try …"). Shop-link checks were
+  skipped by the owner (`decisions/reviews.md`): don't build them.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -185,6 +184,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 4 December 2026 (night, very last): the competitor reviews, 2.322
+Owner sent 5,486 reviews of GoWish, Giftful, Listful: grouped all, read ~1,950 in full (`decisions/reviews.md`). Chosen:
+friends' birthdays on by default, the screenshot hint when a page can't be read (both styles), turning the phone keeps
+the screen (`android:configChanges`). Shop-link checks skipped. Stage D answered: D1+D2, then the four journeys.
+Checks: `TurnPhoneTest` (fails without the fix), `SettingsModelTest`, `AddWishSheetTest`. Not checkable here: a real phone turning.
+
 ### 4 December 2026 (night, last): Gen Z chaos back as 2.312, leaving a wish's page, 2.321
 Owner regretted changing Gen Z chaos: exactly as 2.312, behaviour too, one version, Display back in chaos, later
 features ask each time (Claude warned: two apps). Built: the 2.312 files in `old/`, `Chaos.kt`, `chaosApp` guards.
@@ -196,9 +201,3 @@ Owner: 2.319 "Good, go on"; Share is the last prototype part. Interview: Send to
 with friends, recent chats first), ask before letting friends or a link see a list, sending waits and says so, Co-op
 the same sheet with in-app invites, pictures kept with More ways. Built: `ShareSheet.kt`, `ShareModel.kt`; old share
 card gone. Checks: `ShareSheetTest`. Not checkable here: the real phone, real sending, the question's window order.
-
-### 4 December 2026 (late night, later): the design reset, part 7, 2.319
-Owner: 2.318 "Good, go on"; next the + / Add a wish sheet. Interview: tap the preview to change name and price, More
-details exactly the prototype, Description becomes Note, Category in the ⋮ (and from the filter), Edit the same, + in a
-list straight to Add, can't-read said in the preview, chaos and screenshots the same. Built: `AddWish.kt`,
-`AddWishParts.kt`, `PlusSheet.kt`, `WishCategory.kt`. Checks: `AddWishSheetTest`. Not checkable here: the real phone, pasting.

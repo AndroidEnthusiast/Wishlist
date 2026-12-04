@@ -113,7 +113,8 @@ fun AddPhotoBox(image: String, reading: Boolean, onPick: () -> Unit) {
 /** What the preview says on its first line when there is no name yet. */
 internal fun previewHint(reading: Boolean, cantRead: Boolean): String = when {
     reading -> tr("Reading the shop page…")
-    cantRead -> tr("Couldn’t read this page. Tap to add the name and price.")
+    // The screenshot hint (owner, 4 December 2026, after the competitor reviews): Screenshot to wish gives the photo.
+    cantRead -> tr("Couldn’t read this page. Tap to add the name and price, or share a screenshot.")
     else -> tr("Paste a link and the name, photo and price fill in by themselves.")
 }
 
@@ -159,7 +160,7 @@ internal fun WishPreview(st: WishFormState, modifier: Modifier = Modifier) {
         Text(
             if (named) st.title else previewHint(st.busy, st.cantRead),
             fontSize = 17.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp,
-            color = if (named) cs.onSurface else cs.onSurfaceVariant, maxLines = if (named) 2 else 3, overflow = TextOverflow.Ellipsis
+            color = if (named) cs.onSurface else cs.onSurfaceVariant, maxLines = if (named) 2 else 4, overflow = TextOverflow.Ellipsis
         )
         when {
             p != null -> Text(money(p, st.cur), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = cs.onSurface)

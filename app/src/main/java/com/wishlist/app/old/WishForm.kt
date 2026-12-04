@@ -162,6 +162,11 @@ fun WishDialog(
                 if (st.err.isNotEmpty()) {
                     Text(st.err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 }
+                // A page that can't be read said nothing here before (owner, 4 December 2026: the hint in both styles).
+                if (st.cantRead && !st.busy) Text(
+                    tr("Couldn’t read this page. Add the name and price below, or share a screenshot."),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall
+                )
                 dupOf?.let { Text(tr("This item is already on “%s”", it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
             }
             val photo: @Composable () -> Unit = {

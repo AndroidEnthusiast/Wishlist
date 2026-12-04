@@ -28,3 +28,4 @@ Earlier notification decisions stay where they were (`docs/decisions/ideas.md` "
 - **A Co-op list's wish, first tap (owner, 30 November 2026, a screen recording, 2.310):** a notification opened the
   list at the top when it wasn't open yet (its wish arrives from the server a moment later); now the list waits up to
   10 seconds for the wish, then says "This wish is no longer on the list". Check: `CoopFocusTest`.
+- **Friends' birthdays on by default (owner, 4 December 2026, 2.322):** a switch turned off before stays off. Details: `reviews.md`.

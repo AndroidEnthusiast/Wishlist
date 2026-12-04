@@ -14,7 +14,7 @@ import androidx.compose.runtime.setValue
  * app's screens have loaded them.
  */
 object Show {
-    /** Key, default. Everything to see is on by default; birthdays are off (owner). */
+    /** Key, default. Everything is on by default (birthdays too since 2.322, owner 4 December 2026). */
     private val DEFAULTS = mapOf(
         "show_summary" to true,  // the Wishes / Total value tiles at the top of a list
         "home_summary" to true,  // Home: your photo on the left with Wishes, Wishlists and Total value (18 November 2026)
@@ -23,7 +23,7 @@ object Show {
         "nt_gone" to true,       // a gift you reserved was taken off a list
         "nt_req" to true,        // friend requests
         "nt_ok" to true,         // your friend request was accepted
-        "nt_bday" to false,      // friends' birthdays
+        "nt_bday" to true,       // friends' birthdays: on since 2.322 (owner); a switch turned off before stays off
         "nt_msg" to true,        // new messages
         "nt_group" to true,      // wishlist groups (2.108): invites, "No thanks", removed from a group
         "nt_react" to true,      // reactions on your wishes (2.142): one summary a day at most, in the evening

@@ -31,4 +31,13 @@ class SettingsModelTest {
         m.setCurrency("GBP"); assertEquals("GBP", CurrencyChoice.chosen)
         m.setCurrency(""); assertEquals("", CurrencyChoice.chosen)
     }
+
+    /** Friends' birthdays are on by default since 2.322 (owner, 4 December 2026); a switch turned off stays off. */
+    @Test fun birthdaysOnByDefault() {
+        val p = ctx.getSharedPreferences("wishlist", android.content.Context.MODE_PRIVATE)
+        p.edit().remove("nt_bday").commit()
+        assertTrue(Show.on(ctx, "nt_bday"))
+        m.setShown("nt_bday", false)
+        assertFalse(Show.on(ctx, "nt_bday"))
+    }
 }

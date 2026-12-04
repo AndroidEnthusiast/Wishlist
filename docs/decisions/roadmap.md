@@ -323,3 +323,7 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   with the settings store (2.167–2.171) is removed; the settings store's old copy stays as the safety net when the
   database can't be read ("Get my lists back", Import still move it in). Removing all of it would lose private wishes
   after a damaged database (Claude pushed back). Check: `ListStoreTest.aDatabaseInUseIsTheOnlySource`.
+- **How Stage D starts (owner, 4 December 2026, answered at last):** after the three review fixes (`reviews.md`), D1
+  (the shared parts) and D2 (the guard check) first, with no visible change; then the old screens of the owner's four
+  journeys first (adding a wish, browsing your wishes, sharing, a friend reserving: the wish's ⋮ sheet, a list's tools,
+  pickers, a list's settings, Gifts I reserved). Pictures before building were not chosen.

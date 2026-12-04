@@ -1,3 +1,16 @@
+### Next-session plan of 4 December 2026 (after 2.321), replaced after 2.322 (moved here)
+- **START HERE (4 December 2026, after 2.321): every prototype part is built (Quiet); Gen Z chaos is 2.312 again.**
+  Ask how 2.320 Share and 2.321 feel (TODO "Try 2.321": chaos as before, leaving a wish's page). Then Stage D for
+  Quiet (`docs/ROADMAP.md`, "no patchwork app"; `docs/SCREENS.md`) step by step, interview first: the owner hasn't yet
+  answered how to start it (D1+D2 with first screens?, which screens first?, pictures before building?): ask again.
+  Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+
+### 4 December 2026 (late night, later): the design reset, part 7, 2.319
+Owner: 2.318 "Good, go on"; next the + / Add a wish sheet. Interview: tap the preview to change name and price, More
+details exactly the prototype, Description becomes Note, Category in the ⋮ (and from the filter), Edit the same, + in a
+list straight to Add, can't-read said in the preview, chaos and screenshots the same. Built: `AddWish.kt`,
+`AddWishParts.kt`, `PlusSheet.kt`, `WishCategory.kt`. Checks: `AddWishSheetTest`. Not checkable here: the real phone, pasting.
+
 ### Next-session plan of 4 December 2026 (after 2.320), replaced after 2.321 (moved here)
 - **START HERE (4 December 2026, after 2.320): every prototype part is built; now Stage D** (`docs/ROADMAP.md`,
   "no patchwork app"; `design-reset.md` last sections; `docs/SCREENS.md`). Built: 2.313 cards, 2.314 a wish's page,
