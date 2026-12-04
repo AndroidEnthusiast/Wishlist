@@ -47,3 +47,25 @@ sections after it). This file continues with the parts after 2.314 (look.md reac
   soon as a swipe heads there; the notices' ✕ reads "Not now" for screen readers; "Draw names" opens New gift exchange
   (as "Start a gift exchange" did); the line counts the same wishes as the old Total value (not received, not in the
   bin).
+
+## Part 5: a friend's page (owner, 4 December 2026; built in 2.317)
+- 2.316 feels good; a friend's page is next (owner's pick over movement, the + sheet, Share).
+- **One list: its wishes right on the page** under a heading "Birthday · 4 wishes" (just the wishes; a › on the heading
+  opens the full list with search and sorting). **Two or more lists: covers as today**; a tap opens the list.
+- **Birthday always, when they shared it**: "Birthday · 24 December", plus "· in 3 weeks" / "· tomorrow" / "· today"
+  within 2 months (was: only in the 2 weeks before).
+- **A friend's list gets the new top; its grey line is the count only** ("4 wishes"): a friend's total isn't useful to
+  a giver and can feel like judging them.
+- **Message stays as the pill under About me.**
+- **A friend's list bar: ← … Search, ⋮**; ⋮ holds "Remove this list" (only when it can be removed); no loose bin icon.
+- **Gen Z chaos gets the same layout** in its own look.
+- "Reserved by you" as a dark button with the gold padlock (prototype; one of its "still open" points): built as in the
+  prototype, told to the owner.
+- **Unreserving: at once, with Undo** (owner, 4 December 2026; replaces the "Unreserve?" pop-up of 23 November 2026):
+  tapping the dark "Reserved by you" button unreserves, and an Undo bar (about 4 s) reserves it again.
+- **The private note goes under the Message pill** when a friend's one list is on their page.
+- **Built in 2.317.** Claude's small choices (tell the owner; change on request): the photo is 96 dp as in the
+  prototype; "in 3 weeks" from 14 days, "in 5 days" below that, nothing past about two months; About me in ink (it was
+  grey); on the page the wishes load with the list's usual spinner and its offline message under the person; the list's
+  cover photo isn't on the page (only in the whole list); the "Unreserve?" pop-up stays only as a fallback where no
+  message bar exists (never in the app's own screens); Undo after unreserving a wish wanted 2× asks how many again.

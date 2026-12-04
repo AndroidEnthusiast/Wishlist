@@ -5,11 +5,11 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE (4 December 2026, after 2.316): the design reset goes on, one part per version** (owner;
+- **START HERE (4 December 2026, after 2.317): the design reset goes on, one part per version** (owner;
   `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
-  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home. Ask how
-  2.316 feels (TODO "Try 2.316"), then **ask which part next** (pop-up): movement and gestures, the friend's page (its
-  list top waits for it), the + / Add a wish sheet, Share. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home, 2.317 a
+  friend's page. Ask how 2.317 feels (TODO "Try 2.317"), then **ask which part next** (pop-up): movement and gestures,
+  the + / Add a wish sheet, Share. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -177,6 +177,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 4 December 2026 (night): the design reset, part 5, 2.317
+Owner: 2.316 "Good, go on"; next a friend's page. Interview: one list inline (covers for more), birthday always, count
+only on a friend's list, Message stays, ⋮ for Remove, chaos the same, unreserve at once with Undo, note under Message.
+Built: `FriendTop.kt`, `FriendCards.kt`, `FriendScreen` draws the one-list page. Found and fixed: the Undo was cancelled
+as the button changed. Checks: `FriendPageTest`. Not checkable here: the real phone, real photos.
+
 ### 4 December 2026 (evening): the design reset, part 4, 2.316
 Owner: 2.315 "Good, go on"; next Home. Interview: level tag at the end of the grey line, keep the list ⋮, tabs scroll
 sideways, one notice (safety, then Santa), chaos gets it too, safety only from 5 wishes or a Co-op list, the All wishes
@@ -188,9 +194,3 @@ Owner: 2.314 "Good, go on"; next the list's top. Interview: no level on the grey
 yet", cover above the name, occasion on its own line, Co-op gets the line, tap opens Price changes, no circles in any
 top bar, Display page removed now. Built: `ListTop.kt`, settings cuts, prices every 6 hours. Checks: `ListTopTest`.
 Not checkable here: the real phone, the name fading into the bar while scrolling.
-
-### 4 December 2026: the design reset, part 2, 2.314
-Owner: 2.313 "Good, go on"; next a wish's page. Interview: details shown when filled, reactions under the price, Gen Z
-opens it too, grow + shrink now, no-link and Co-op rules, notifications and chat cards open it, shimmer and offline.
-Built: `WishPage*.kt`, photo zoom per the spec; found and fixed a message cancelled as the page closed. Checks:
-`WishPageTest`, `WishPageScreenshotTest`. Not checkable here: the real phone, the movement's feel, real photos.

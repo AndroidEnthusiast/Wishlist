@@ -259,7 +259,7 @@ class NavigationTest : NavigationBase() {
         compose.runOnUiThread { Repo.addFriend(app, Friend("TESTCODE1", "Robin’s wishlist")) }
         send(open(MainActivity.OPEN_NOTE, "c:TESTCODE1"))
         compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("Remove this list") and hasClickAction()).onFirst().assertExists()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists() // "Remove this list" is in ⋮ (2.317)
         noBar()
         phoneBack()
         tabOn("Home")

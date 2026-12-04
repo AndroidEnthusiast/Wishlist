@@ -60,7 +60,7 @@ class ReserveAndNewsTest {
     }
 
     @Test fun everyCardUsesTheOneButton() {
-        for (f in listOf("Friend.kt", "ListWishItem.kt", "CompactCard.kt")) {
+        for (f in listOf("FriendCards.kt", "ListWishItem.kt", "CompactCard.kt")) {
             val s = src(f)
             assertTrue("$f: ReserveButton", s.contains("ReserveButton("))
             assertTrue("$f: no Unreserve button any more", !s.contains("Text(tr(\"Unreserve\")"))
@@ -69,7 +69,7 @@ class ReserveAndNewsTest {
         // One tap opens the "Unreserve?" pop-up with the opening padlock (owner, 23 November 2026).
         assertTrue(parts.contains("tr(\"Unreserve?\")") && parts.contains("OpeningPadlock(") && parts.contains("tr(\"Yes, unreserve\")") && parts.contains("tr(\"No, keep it\")"))
         // Someone else's darkens the card in every view, and sinks on a friend's list.
-        assertTrue(src("Friend.kt").contains("dim = w.got || rs == \"taken\"") && src("Friend.kt").contains("reservedLast("))
+        assertTrue(src("FriendCards.kt").contains("dim = w.got || rs == \"taken\"") && src("Friend.kt").contains("reservedLast("))
         assertTrue(src("CompactCard.kt").contains("reserveButton(w, reserve) == \"taken\""))
     }
 
@@ -114,7 +114,7 @@ class ReserveAndNewsTest {
         assertTrue(src("FriendPage.kt").contains("fresh = fresh"))
         assertTrue(src("HomeBlocks.kt").contains("NewCountBadge(item.fresh"))
         assertTrue("no red dot on the friend's row", !src("FriendsRows.kt").contains("RedDot()"))
-        assertTrue(src("Friend.kt").contains("if (w.id in st.fresh) NewRibbon("))
+        assertTrue(src("FriendCards.kt").contains("if (w.id in st.fresh) NewRibbon("))
         // The ribbon and the count on the list are one colour (owner, 23 November 2026: red).
         assertEquals(NewDot, NewRibbonColour)
     }

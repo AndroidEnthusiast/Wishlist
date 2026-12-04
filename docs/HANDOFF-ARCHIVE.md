@@ -92,3 +92,16 @@ The plan before 2.316 (moved from the handoff's Next session):
   2.315 feels (TODO "Try 2.315"), tell Claude's small choices (`design-reset.md`, "Built in 2.315"), then **ask which
   part next** (pop-up): Home, or movement and gestures; then the friend's page (its list top waits for it).
   Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh. Gen Z chaos keeps its look.
+
+### 4 December 2026: the design reset, part 2, 2.314
+Owner: 2.313 "Good, go on"; next a wish's page. Interview: details shown when filled, reactions under the price, Gen Z
+opens it too, grow + shrink now, no-link and Co-op rules, notifications and chat cards open it, shimmer and offline.
+Built: `WishPage*.kt`, photo zoom per the spec; found and fixed a message cancelled as the page closed. Checks:
+`WishPageTest`, `WishPageScreenshotTest`. Not checkable here: the real phone, the movement's feel, real photos.
+
+The plan before 2.317 (moved from the handoff's Next session):
+- **START HERE (4 December 2026, after 2.316): the design reset goes on, one part per version** (owner;
+  `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
+  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home. Ask how
+  2.316 feels (TODO "Try 2.316"), then **ask which part next** (pop-up): movement and gestures, the friend's page (its
+  list top waits for it), the + / Add a wish sheet, Share. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.

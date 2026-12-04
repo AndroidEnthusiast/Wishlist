@@ -241,9 +241,10 @@ class PersonFirstTest {
     @Test fun aboutMeInsteadOfChips() {
         // Friends and Profile were split out of FriendsUi.kt in the rebuild (19 November 2026).
         val f = listOf("PeopleParts.kt", "FriendsTab.kt", "FriendsRows.kt", "FriendPage.kt", "AddFriend.kt", "Profile.kt", "ProfileEdit.kt", "DayMonthPicker.kt").joinToString("\n") { src(it) }
-        val hero = f.substring(f.indexOf("internal fun PersonHero("), f.indexOf("internal fun AboutChip("))
+        val hero = f.substring(f.indexOf("internal fun PersonHero("), f.indexOf("fun birthdayLine("))
         assertFalse(hero.contains("FlowRow") || hero.contains("likesOf") || hero.contains("sizes"))
-        assertTrue(hero.contains("if (birthdaySoon && days != null && days <= 14)"))
+        // The birthday whenever they shared it since 2.317 (owner, 4 December 2026; FriendPageTest).
+        assertTrue(hero.contains("birthdayLine(birthday, Friends.daysUntil(birthday))"))
         assertTrue(f.contains("tr(\"About me\")") && !f.contains("tr(\"My sizes\")") && !f.contains("tr(\"I like…\")"))
         assertEquals(100, Friends.BIO_MAX)
         val items = Cloud.listItems(emptyList(), "Hello")

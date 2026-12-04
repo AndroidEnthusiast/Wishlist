@@ -134,21 +134,20 @@ fun ProfileButton(onProfile: () -> Unit) {
 }
 
 /**
- * A person at the top of their page, the same on your Home and a friend's page (owner, 16 November 2026: "what you see
- * is what friends see"): the photo and name centred, then their "About me" as one short line of text (owner,
- * 17 November 2026: the chips for sizes, likes, counts and loved wishes felt messy and are gone). [birthdaySoon]: the
- * birthday shows only on a friend's page, and only in the 2 weeks before it. [below] under it (a button, a line).
+ * A friend at the top of their page (design reset part 5, owner 4 December 2026; the prototype): the photo and name
+ * centred, then "Birthday · 24 December · in 3 weeks" whenever they shared it, then their "About me". [below] under it
+ * (the Message pill, the private note). Your own Home no longer shows you this way (2.316).
  */
 @Composable
 internal fun PersonHero(
-    photo: String?, name: String, birthday: String, bio: String, birthdaySoon: Boolean = false,
+    photo: String?, name: String, birthday: String, bio: String,
     onPhoto: (() -> Unit)? = null, ring: Boolean = false, below: @Composable () -> Unit = {}
 ) {
     val cs = MaterialTheme.colorScheme
     val look = LocalLook.current
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.clip(CircleShape).then(if (onPhoto != null) Modifier.clickable(onClickLabel = tr("Profile"), onClick = onPhoto) else Modifier)) {
-            Avatar(photo, name, 112.dp, ring = ring)
+            Avatar(photo, name, 96.dp, ring = ring)
         }
         // A person's big name in the title font, like a wishlist's name (owner, 21 November 2026).
         Text(
@@ -157,28 +156,34 @@ internal fun PersonHero(
             modifier = Modifier.padding(top = 12.dp).clip(RoundedCornerShape(8.dp))
                 .then(if (onPhoto != null) Modifier.clickable(onClick = onPhoto) else Modifier).padding(horizontal = 4.dp)
         )
+        birthdayLine(birthday, Friends.daysUntil(birthday))?.let { line ->
+            Text(
+                line, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
         if (bio.isNotBlank()) Text(
-            bio.trim(), style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, textAlign = TextAlign.Center,
-            maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp).widthIn(max = 340.dp)
-        )
-        val days = Friends.daysUntil(birthday)
-        if (birthdaySoon && days != null && days <= 14) AboutChip(
-            "🎂 " + birthdayText(birthday) + " · " + (if (days == 0) tr("today") else tr("in %d days", days)),
-            on = true, modifier = Modifier.padding(top = 12.dp)
+            bio.trim(), style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, textAlign = TextAlign.Center,
+            maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 10.dp).widthIn(max = 340.dp)
         )
         below()
     }
 }
 
-/** A small chip of facts on a friend's page; [on] in your colour; with [onClick] it can be tapped. */
-@Composable
-internal fun AboutChip(text: String, on: Boolean = false, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
-    val look = LocalLook.current
-    Text(
-        text, style = MaterialTheme.typography.labelLarge, color = look.chipContent(on), maxLines = 1, overflow = TextOverflow.Ellipsis,
-        modifier = modifier.lookChip(look, on).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-    )
+/**
+ * "Birthday · 24 December", with "· today", "· tomorrow", "· in 5 days" or "· in 3 weeks" when it is within about two
+ * months (owner, 4 December 2026: always when they shared it); null without a birthday.
+ */
+fun birthdayLine(b: String, days: Int?): String? {
+    val date = birthdayText(b).ifBlank { return null }
+    val whenText = when {
+        days == null || days > 60 -> null
+        days == 0 -> tr("today")
+        days == 1 -> tr("tomorrow")
+        days < 14 -> tr("in %d days", days)
+        else -> tr("in %d weeks", Math.round(days / 7.0).toInt())
+    }
+    return listOfNotNull(tr("Birthday"), date, whenText).joinToString(" · ")
 }
 
 /** "14 July" from "07-14", in the app's language. */

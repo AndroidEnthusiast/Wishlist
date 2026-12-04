@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.317 (a friend's page):** a friend with one list (wishes on the page, the heading opens the whole list) and
+  one with more, the birthday line, the private note under Message, a friend's list top and ⋮, and "Reserved by you"
+  (dark, gold padlock): tap it, then Undo.
 - **Try 2.316 (Home):** the grey line with your level (tap it), the tabs' gliding underline and sideways scroll with
   big text, the one-line notices (✕ the safety one, then Santa shows), "Saved" on the Bought & received tile, and
   Home in Gen Z chaos.

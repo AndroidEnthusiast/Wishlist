@@ -93,6 +93,9 @@ class WishPageModel(private val bounds: (Long) -> Rect?) {
 
 val LocalWishPage = staticCompositionLocalOf<WishPageModel?> { null }
 
+/** The app's own message bar, for an Undo from deep inside a card (unreserving, design reset part 5). */
+val LocalAppSnack = staticCompositionLocalOf<androidx.compose.material3.SnackbarHostState?> { null }
+
 /**
  * What a card's tap does: open its page ([src] says where it comes from). Also opens it by itself when a
  * notification or a chat's wish card asked for this wish (WishFocus.page), once its list has glowed it into sight.

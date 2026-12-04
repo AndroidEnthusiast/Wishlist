@@ -90,7 +90,7 @@ internal fun ListTopBar(
 
 /** The search field in the bar, with the keyboard up at once; its ✕ clears the words. */
 @Composable
-private fun ListSearchField(query: String, onQuery: (String) -> Unit) {
+internal fun ListSearchField(query: String, onQuery: (String) -> Unit) {
     val focus = remember { FocusRequester() }
     val fm = LocalFocusManager.current
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
@@ -112,25 +112,35 @@ private fun ListSearchField(query: String, onQuery: (String) -> Unit) {
  * [onNameGone]: whether the big name has gone under the bar ([barBottom], px on screen), so the bar shows the name.
  */
 @Composable
-internal fun ListNameBlock(wishes: List<Wish>, occasion: String?, barBottom: Float, onPrices: () -> Unit, onNameGone: (Boolean) -> Unit) {
+internal fun ListNameBlock(wishes: List<Wish>, occasion: String?, barBottom: Float, onPrices: () -> Unit, onNameGone: (Boolean) -> Unit) =
+    NameBlock(Repo.listName, listLine(wishes), onPrices, tr("Price changes"), listOfNotNull(occasion), barBottom, onNameGone)
+
+/** The big name, the grey [line] ([onLine]: its tap, with [lineLabel] for screen readers) and more grey [lines]. */
+@Composable
+internal fun NameBlock(
+    name: String, line: String, onLine: (() -> Unit)?, lineLabel: String?, lines: List<String>, barBottom: Float,
+    onNameGone: (Boolean) -> Unit
+) {
     val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth()) {
         Text(
-            Repo.listName, style = MaterialTheme.typography.headlineMedium, fontWeight = look.titleWeight,
+            name, style = MaterialTheme.typography.headlineMedium, fontWeight = look.titleWeight,
             maxLines = 3, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(start = 4.dp, end = 4.dp)
                 .onGloballyPositioned { c -> onNameGone(c.boundsInRoot().bottom <= barBottom + 1f) }
         )
         Text(
-            listLine(wishes), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
+            line, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp).clip(RoundedCornerShape(8.dp))
-                .clickable(onClickLabel = tr("Price changes"), role = Role.Button, onClick = onPrices)
+                .then(if (onLine != null) Modifier.clickable(onClickLabel = lineLabel, role = Role.Button, onClick = onLine) else Modifier)
                 .padding(horizontal = 4.dp, vertical = 4.dp)
         )
-        if (occasion != null) Text(
-            occasion, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp)
-        )
+        lines.forEach { l ->
+            Text(
+                l, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp)
+            )
+        }
     }
 }

@@ -43,6 +43,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -72,7 +74,11 @@ fun FriendScreen(
     reactions: Boolean = true,
     // The list's owner when they are your friend: "Chat about this wish" in a wish's ⋮ (owner, 20 November 2026).
     // Null on a gift exchange giftee's list (it would show you are their Secret Santa, owner) and for strangers.
-    chatWith: String? = null
+    chatWith: String? = null,
+    // A friend's page with one list (design reset part 5, owner 4 December 2026): the person above the wishes and a
+    // heading whose tap ([onFull]) opens the full list; no tools, no cover.
+    page: (@Composable () -> Unit)? = null,
+    onFull: (() -> Unit)? = null
 ) {
     val go = LocalGo.current
     val places = LocalPlaces.current
@@ -94,51 +100,50 @@ fun FriendScreen(
     }
 
 
+    // The name shows in the bar once the big name has gone under it (FriendTop.kt).
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
+    // "Wishlist of …" only when the list's name doesn't say whose it is (owner, 7 November 2026), and the occasion
+    // (owner, 2.124): grey lines under the big name.
+    val owner = ownerName?.takeIf { it.isNotBlank() } ?: st.remote?.owner
+    val lines = listOfNotNull(
+        owner?.takeIf { it.isNotBlank() && !nameSaysOwner(f.name, it) }?.let { tr("Wishlist of %s", it) },
+        Occasions.line(st.remote?.occ)
+    )
+    // What comes before the wishes: the person and the heading on their page, else the big name with its lines.
+    val top: @Composable () -> Unit = {
+        if (page != null) Column {
+            page()
+            FriendListHeading(f.name, friendLine(st.remote?.wishes.orEmpty()), onFull ?: {})
+        } else NameBlock(f.name, friendLine(st.remote?.wishes.orEmpty()), null, null, lines, barBottom) { nameGone = it }
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                large = false,
-                title = {
-                    Column {
-                        ScreenTitle(f.name)
-                        val owner = ownerName?.takeIf { it.isNotBlank() } ?: st.remote?.owner
-                        // "Owned by …" only when the list's name doesn't say whose it is (owner, 7 November 2026).
-                        if (!owner.isNullOrBlank() && !nameSaysOwner(f.name, owner)) Text(
-                            tr("Wishlist of %s", owner), style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
-                        )
-                        // The list's occasion (owner, 2.124), e.g. "Birthday · in 3 weeks".
-                        Occasions.line(st.remote?.occ)?.let { o ->
-                            Text(
-                                o, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                },
-                navigationIcon = {
-                    if (onBack != null) IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } else MenuSlot()
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                actions = {
-                    extraAction?.invoke()
-                    // Search, as on your own lists; the view choice is in the row above the wishes (ListTools).
-                    IconButton(onClick = { if (st.searching) st.stopSearch() else st.searching = true }) {
-                        Icon(AppIcons.Search, if (st.searching) tr("Close search") else tr("Search"))
-                    }
-                    // No refresh button (owner, 7 November 2026): the list refreshes itself every 20 seconds.
-                    if (onBack == null) IconButton(onClick = { st.confirmRemove = true }) { Icon(AppIcons.Delete, tr("Remove this list")) }
-                }
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                // On a friend's page only the way back (their name is under the photo); else the list's own bar.
+                if (page != null) TopAppBar(
+                    title = {}, large = false,
+                    navigationIcon = { IconButton(onClick = { (onBack ?: onRemoved)() }) { Icon(AppIcons.ArrowBack, tr("Back")) } },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
+                )
+                // No refresh button (owner, 7 November 2026): the list refreshes itself every 20 seconds.
+                else FriendListTopBar(st, f.name, if (nameGone) 1f else 0f, onBack, if (onBack == null) ({ st.confirmRemove = true }) else null, extraAction)
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
         val r0 = st.remote
         Column(Modifier.padding(pad)) {
-            if (st.searching && r0 != null) SearchField(st.query, { st.query = it }) { st.stopSearch() }
+            // Gone, offline or loading on a friend's page: the person stays, the state shows under them.
+            val around: @Composable (@Composable () -> Unit) -> Unit = { inner ->
+                if (page != null) Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                    Box(Modifier.padding(horizontal = 16.dp)) { page() }
+                    Box(Modifier.fillMaxWidth().padding(top = 24.dp), Alignment.Center) { inner() }
+                } else Box(Modifier.fillMaxSize(), Alignment.Center) { inner() }
+            }
             when {
-                st.state == "gone" -> Box(Modifier.fillMaxSize(), Alignment.Center) {
+                st.state == "gone" -> around {
                     EmptyState(AppIcons.ListIcon, tr("This list isn’t shared any more."), tr("Back"), { (onBack ?: onRemoved)() })
                 }
                 r0 != null -> {
@@ -150,7 +155,8 @@ fun FriendScreen(
                     if (st.cat != "All" && st.cat !in usedCats) st.cat = "All"
                     // An Iconic member's list has a holo edge round its cover, or a holo band without one (owner, 27 November
                     // 2026; Iconic.kt).
-                    val hasCover = r0.cover.isNotEmpty() || st.holo
+                    // Not on a friend's page: there it's just the wishes (owner, 4 December 2026).
+                    val hasCover = page == null && (r0.cover.isNotEmpty() || st.holo)
                     // The cover scrolls away with the wishes; the categories stay pinned at the top (owner, 7 November 2026).
                     val cover: @Composable (Modifier) -> Unit = { m ->
                         if (r0.cover.isEmpty()) HoloBand(m)
@@ -181,15 +187,17 @@ fun FriendScreen(
                     if (shown.isEmpty()) {
                         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                             if (hasCover) cover(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
-                            catRow(PaddingValues(horizontal = 16.dp), true)
+                            Box(Modifier.padding(horizontal = 16.dp)) { top() }
+                            if (page == null) catRow(PaddingValues(horizontal = 16.dp), true)
                             if (st.query.isNotBlank()) EmptyState(AppIcons.Search, tr("No wishes match “%s”.", st.query.trim()), tr("Clear search"), { st.stopSearch() })
                             else if (chatWith != null) EmptyState(AppIcons.Gift, tr("Nothing here yet."), tr("Send a message"), { go(Deep.Chat(chatWith)) })
                             else EmptyState(AppIcons.Gift, tr("Nothing here yet."), tr("Back"), { (onBack ?: onRemoved)() })
                         }
                     } else {
                         // Before the wishes in the grid: the cover (when there is one) and the categories (when used).
-                        val pre = (if (hasCover) 1 else 0) + 1
-                        val catIndex = if (hasCover) 1 else 0
+                        // Your page: the person, then the wishes. A list: cover, big name, categories, then the wishes.
+                        val pre = if (page != null) 1 else (if (hasCover) 1 else 0) + 2
+                        val catIndex = if (page != null) Int.MAX_VALUE else pre - 1
                         // A wish tapped on a friend's "Wishes" or "Top wishes" page: scroll to it if it isn't in
                         // sight and let it glow (2.95, like your own lists).
                         val gridState = rememberLazyGridState()
@@ -236,67 +244,12 @@ fun FriendScreen(
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             if (hasCover) item(key = "cover", span = { GridItemSpan(maxLineSpan) }) { cover(Modifier) }
-                            item(key = "cats", span = { GridItemSpan(maxLineSpan) }) {
+                            item(key = "top", span = { GridItemSpan(maxLineSpan) }) { top() }
+                            if (page == null) item(key = "cats", span = { GridItemSpan(maxLineSpan) }) {
                                 catRow(PaddingValues(0.dp), !pinned)
                             }
                             gridItems(shown, key = { it.id }) { w ->
-                                val r = st.res[w.id]
-                                val c = ResCounts.of(f.code, w.id)
-                                val rs = reserveState(w, c, r)
-                                // The reservation is on the button (owner, 23 November 2026); the line keeps "Owned",
-                                // "1 of 3 reserved" and "Over budget".
-                                val label = if (w.got) tr("Owned") else reserveLine(w, c)
-                                    ?: if (overBudget?.invoke(w) == true) tr("Over budget") else null
-                                val ico = cardIcon(Repo.view)
-                                // A tap opens the wish's own page (design reset part 2; WishPage.kt).
-                                val lover = LocalLover.current
-                                val open = rememberWishOpener(w.id) { friendPageSource(f.code, w.id, st, deco, lover) }
-                                val actions: @Composable RowScope.() -> Unit = {
-                                    // Reserve left, share, then the ⋮ last (owner, 18 November 2026; CardButtons).
-                                    CardButtons(
-                                        spread = Repo.view == "rows",
-                                        // "Unreserve" says exactly what it does (owner: "Undo" could be forgotten).
-                                        reserve = rs?.let { state -> {
-                                            ReserveButton(w, state, reserveButtonText(w, c, state), { on -> st.toggle(w, on) }, onTaken = deco.onBadge?.let { b -> { b(w) } })
-                                        } },
-                                        // Quiet: Share is in the ⋮ sheet (design reset, owner 3 December 2026).
-                                        icons = if (LocalLook.current.design == "quiet") ({}) else ({
-                                            // Share as its own button too (owner, 12 November 2026).
-                                            IconButton(onClick = { shareItem(ctx, w, idea = true) }) {
-                                                Icon(AppIcons.CardShare, tr("Share"), tint = LocalLook.current.cardMuted(w.id), modifier = Modifier.size(ico))
-                                            }
-                                        })
-                                    ) {
-                                        // The wish's ⋮ sheet, as on every list (WishSheet.kt, 12 November 2026): Reserve and
-                                        // Share this gift idea (its shop link, owner 7 November 2026).
-                                        WishMoreButton(
-                                            w, LocalLook.current.cardMuted(w.id), ico,
-                                            WishActions(
-                                                reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) }, shareAsIdea = true,
-                                                chatAbout = chatWith?.let { p -> { go(Deep.Chat(p, ChatWish.of(w, f.code))) } }
-                                            )
-                                        )
-                                    }
-                                }
-                                // Glides to its new place when the order changes, like your own lists (owner, 25 November
-                                // 2026); "Add to my wishlist" peels a copy off it (CardMotion.kt).
-                                Box(Modifier.animateItem(placementSpec = glideUnless(Repo.view))) {
-                                GlowBox(w.id, small = Repo.view == "grid") {
-                                Box(Modifier.motionCard(w.id)) {
-                                when (Repo.view) {
-                                    "grid" -> CompactCard(
-                                        w, readOnly = true,
-                                        reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },
-                                        chatAbout = chatWith?.let { p -> { go(Deep.Chat(p, ChatWish.of(w, f.code))) } },
-                                        onOpen = open
-                                    ) {}
-                                    else -> RowCard(w, badge = label, dim = w.got || rs == "taken", onOpen = open, actions = actions)
-                                }
-                                // New since you last opened this list (owner, 23 November 2026).
-                                if (w.id in st.fresh) NewRibbon(LocalLook.current.cardShape(w.id, Repo.view == "grid"))
-                                }
-                                }
-                                }
+                                FriendWishCell(w, f, st, deco, chatWith, overBudget)
                             }
                         }
                         }
@@ -308,10 +261,10 @@ fun FriendScreen(
                         }
                     }
                 }
-                st.state == "offline" -> Box(Modifier.fillMaxSize(), Alignment.Center) {
+                st.state == "offline" -> around {
                     EmptyState(AppIcons.Refresh, tr("Couldn’t load the list. Check your connection."), tr("Try again"), { st.tick++ })
                 }
-                else -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
+                else -> around { CircularProgressIndicator() }
             }
         }
     }

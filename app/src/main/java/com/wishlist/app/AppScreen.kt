@@ -113,7 +113,7 @@ fun App(deep: Deep?, onDeepUsed: () -> Unit) {
     val here = "${nav.currentBackStackEntryAsState().value?.id}|${Shared.active}|${Repo.openMine}"
     wishPage.route = here
     LaunchedEffect(here) { if (wishPage.open.let { it != null && it.route != here }) wishPage.dismiss() }
-    CompositionLocalProvider(LocalGo provides goStable, LocalPlaces provides places, LocalCardMotion provides cardMotion, LocalWishPage provides wishPage) {
+    CompositionLocalProvider(LocalGo provides goStable, LocalPlaces provides places, LocalCardMotion provides cardMotion, LocalWishPage provides wishPage, LocalAppSnack provides snack) {
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
     // With the bottom bar, the screens above it don't leave room for the phone's own navigation bar again.

@@ -1,6 +1,8 @@
 package com.wishlist.app
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -47,8 +49,9 @@ fun cardIcon(view: String): androidx.compose.ui.unit.Dp = if (view == "rows" || 
  * The one reservation button of a card, in every view and on every list where you reserve (owner, 23 November 2026:
  * "Reserved by you" moved the button down and made cards busy). [state] from [reserveState]:
  *  - "reserve": the filled Reserve button;
- *  - "mine": "Reserved by you" (or "You reserved 2") with a padlock; one tap opens the "Unreserve?" pop-up, like every
- *    other pop-up, with a padlock that opens as it appears (owner, later the same day: not two taps on the button);
+ *  - "mine": "Reserved by you" (or "You reserved 2") with the gold padlock, a dark button in Quiet (design reset part
+ *    5, owner 4 December 2026); one tap unreserves at once with "Unreserved · Undo" (replaces the "Unreserve?"
+ *    pop-up of 23 November 2026; the pop-up stays only where there is no message bar);
  *  - "taken": a greyed "Reserved" with a padlock (the card is darkened); tapping it asks whether it is still being
  *    bought ([onTaken], LocalWishDeco.onBadge), as the old label did.
  */
@@ -58,6 +61,9 @@ fun ReserveButton(
     modifier: Modifier = Modifier
 ) {
     var asking by androidx.compose.runtime.saveable.rememberSaveable(w.id) { androidx.compose.runtime.mutableStateOf(false) }
+    // Here, not in the "mine" branch: that branch leaves as soon as the wish is unreserved, which would cancel the Undo.
+    val snack = LocalAppSnack.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // Just tapped Reserve (owner, 24 November 2026): the golden padlock on "Reserved by you" swings shut once.
     var justReserved by androidx.compose.runtime.saveable.rememberSaveable(w.id) { androidx.compose.runtime.mutableStateOf(false) }
     // Someone else reserved it while you look (owner, 25 November 2026): their grey padlock drops in and shuts, so you
@@ -80,7 +86,32 @@ fun ReserveButton(
     }
     when (state) {
         "reserve" -> Button(onClick = { justReserved = true; set(true) }, modifier = modifier) { androidx.compose.material3.Text(text, maxLines = 1) }
-        "mine" -> OutlinedButton(onClick = { asking = true }, modifier = modifier) { lock(false); FitWords(text) }
+        "mine" -> {
+            val unreserve = {
+                if (snack == null) asking = true
+                else {
+                    set(false)
+                    scope.launch {
+                        snack.currentSnackbarData?.dismiss()
+                        val r = snack.showToast(tr("Unreserved"), actionLabel = tr("Undo"))
+                        if (r == androidx.compose.material3.SnackbarResult.ActionPerformed) { justReserved = true; set(true) }
+                    }
+                }
+                Unit
+            }
+            if (LocalLook.current.design == "quiet") {
+                // Dark, with the gold padlock (the prototype); a lifted grey in dark mode so it still stands out.
+                val dark = LocalLook.current.dark
+                androidx.compose.material3.Button(
+                    onClick = unreserve, modifier = modifier.heightIn(min = 46.dp), shape = LocalLook.current.buttonShape,
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                        containerColor = if (dark) androidx.compose.ui.graphics.Color(0xFF3B3B42) else androidx.compose.ui.graphics.Color(0xFF1B1B1F),
+                        contentColor = androidx.compose.ui.graphics.Color.White
+                    ),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp)
+                ) { lock(false); FitWords(text) }
+            } else OutlinedButton(onClick = unreserve, modifier = modifier) { lock(false); FitWords(text) }
+        }
         "taken" -> Box(modifier, propagateMinConstraints = true) {
             OutlinedButton(onClick = {}, enabled = false) { lock(true); FitWords(text) }
             if (onTaken != null) Box(

@@ -42,6 +42,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -137,7 +138,34 @@ internal fun FriendPage(f: Person, snack: SnackbarHostState) {
     val wishes = friendWishes(f, FriendCache.loaded)
     var noteOpen by remember(f.id) { mutableStateOf(false) }
     var note by remember(f.id) { mutableStateOf(Friends.note(ctx, f.id)) }
-    Scaffold(
+    // You, as their friend, see: the person, Message and your private note (under Message since 4 December 2026).
+    val person: @Composable () -> Unit = {
+        PersonHero(Friends.photos[f.id], f.name, f.birthday, f.bio, ring = Iconic.ringFor(f.id)) {
+            if (f.lists.isEmpty()) Text(
+                tr("%s hasn’t added a wishlist yet.", f.name), style = MaterialTheme.typography.bodyMedium,
+                color = cs.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 16.dp)
+            )
+            // Message (2.98), as a button under the name (owner, 16 November 2026), not an icon in the top bar.
+            OutlinedButton(onClick = { go(Deep.Chat(f.id)) }, modifier = Modifier.padding(top = 16.dp)) {
+                ChatIcon(cs.onSurface, 18.dp)
+                androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
+                Text(if (f.lists.isEmpty()) tr("Send a message") else tr("Message"))
+            }
+            PrivateNoteRow(note) { noteOpen = true }
+        }
+    }
+    val one = f.lists.singleOrNull()
+    if (one != null) {
+        // One list: its wishes right on the page, under "Birthday · 4 wishes ›" (owner, 4 December 2026; the
+        // prototype). The list's own screen draws it, so reserving, the ⋮ and the glow all work as there.
+        key(one.code) {
+            FriendScreen(
+                Friend(one.code, one.name), snack, onRemoved = { places.leavePerson(go) },
+                fetch = { Friends.fetchList(ctx, f.id, one.code) }, ownerName = f.name, chatWith = f.id,
+                onBack = { places.leavePerson(go) }, page = person, onFull = { places.friendList = one }
+            )
+        }
+    } else Scaffold(
         containerColor = cs.background,
         topBar = {
             // Only the way back: the name is under the photo (it was shown twice).
@@ -152,18 +180,7 @@ internal fun FriendPage(f: Person, snack: SnackbarHostState) {
         Column(
             Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)
         ) {
-            PersonHero(Friends.photos[f.id], f.name, f.birthday, f.bio, birthdaySoon = true, ring = Iconic.ringFor(f.id)) {
-                if (f.lists.isEmpty()) Text(
-                    tr("%s hasn’t added a wishlist yet.", f.name), style = MaterialTheme.typography.bodyMedium,
-                    color = cs.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 16.dp)
-                )
-                // Message (2.98), as a button under the name (owner, 16 November 2026), not an icon in the top bar.
-                OutlinedButton(onClick = { go(Deep.Chat(f.id)) }, modifier = Modifier.padding(top = 16.dp)) {
-                    ChatIcon(cs.onSurface, 18.dp)
-                    androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
-                    Text(if (f.lists.isEmpty()) tr("Send a message") else tr("Message"))
-                }
-            }
+            Box(Modifier.padding(horizontal = 16.dp)) { person() }
             if (f.lists.isNotEmpty()) {
                 Text(
                     tr("Wishlists"), style = MaterialTheme.typography.titleLarge, fontWeight = look.titleWeight,
@@ -179,24 +196,29 @@ internal fun FriendPage(f: Person, snack: SnackbarHostState) {
                 }
                 BlockGrid(items, onHome = false, actionsOf = { emptyList() }, onAddTo = {})
             }
-            // The private note (owner, 2.128; only on this phone): a small row under the lists, a sheet to write it.
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp).heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(12.dp)).clickable { noteOpen = true }.padding(horizontal = 4.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(AppIcons.Edit, null, tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
-                Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text(if (note.isBlank()) tr("Add a private note") else tr("Private note"), style = MaterialTheme.typography.titleSmall, color = cs.onSurface)
-                    Text(
-                        note.ifBlank { tr("Only you can see this.") }, style = MaterialTheme.typography.bodySmall,
-                        color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
         }
     }
     if (noteOpen) PrivateNoteSheet(f, note, { note = it.take(500); people.saveNote(f.id, note) }) { noteOpen = false }
+}
+
+/** The private note (owner, 2.128; only on this phone): a small row; a tap opens the sheet to write it. */
+@Composable
+private fun PrivateNoteRow(note: String, onOpen: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp)).clickable(onClick = onOpen).padding(horizontal = 4.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(AppIcons.Edit, null, tint = cs.onSurfaceVariant, modifier = Modifier.size(20.dp))
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(if (note.isBlank()) tr("Add a private note") else tr("Private note"), style = MaterialTheme.typography.titleSmall, color = cs.onSurface)
+            Text(
+                note.ifBlank { tr("Only you can see this.") }, style = MaterialTheme.typography.bodySmall,
+                color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
 }
 
 /** Writing the private note about a friend, in a sheet; saved as you type, on this phone only. */

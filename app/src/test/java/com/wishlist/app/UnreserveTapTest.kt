@@ -10,7 +10,9 @@ import org.junit.Test
 
 /**
  * "Reserved by you" → one tap opens the "Unreserve?" pop-up (owner, 23 November 2026: like the other pop-ups, with a
- * padlock that opens as it appears): "No, keep it" keeps the reservation, "Yes, unreserve" ends it.
+ * padlock that opens as it appears): "No, keep it" keeps the reservation, "Yes, unreserve" ends it. Since 2.317 (owner,
+ * 4 December 2026) the app unreserves at once with Undo (FriendPageTest); the pop-up stays only where no message bar is
+ * given (as here: the button alone).
  */
 class UnreserveTapTest : NavigationBase() {
     private val w = Wish(7, "", "La Vie est Belle", "", "", 79.95, null, "EUR", "")

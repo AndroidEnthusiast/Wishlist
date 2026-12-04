@@ -64,7 +64,7 @@ class EntryTest : NavigationBase() {
     @Test fun reservedGiftGoneOpensTheList() {
         compose.runOnUiThread { Repo.addFriend(app, Friend("TESTCODE2", "Robin’s wishlist")) }
         send(open(MainActivity.FRIEND_CODE, "TESTCODE2"))
-        compose.onAllNodes(hasContentDescription("Remove this list") and hasClickAction()).onFirst().assertExists()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists() // "Remove this list" is in ⋮ (2.317)
         phoneBack()
         tabOn("Home")
     }
