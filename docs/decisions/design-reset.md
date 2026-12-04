@@ -144,3 +144,30 @@ may skip it. The seven points:
   "Note for givers" so it isn't mixed up with "Note"; the ⋮'s Category row is on your own and Co-op lists and turns the
   sheet into the list's categories (No category, each category, New category, Edit categories); Love it set before is
   kept when editing.
+
+## Part 8: Share (owner, 4 December 2026; built in 2.320)
+- 2.319 feels good; Share is next, the last part of the prototype. Build as SPEC "Share (sheet)" and the prototype: the
+  list on top ("Share <name>", "5 wishes · €123.45"), "Send to a friend" with round photos (tap = blue ring and a tick),
+  "Who can see it ›", the main button "Copy link" (green with a tick, "Link copied", closes) or "Send to Alex" / "Send
+  to 2 friends", and "More ways to share" (the phone's share menu).
+- **Send to a friend = a message in your chat with them** (the list card the chat's + already sends). The row only shows
+  when you have friends (owner: "not everyone has friends"); nothing in its place without friends. Not in Android's own
+  share menu (owner chose the row only). **Recent chats first**: up to 4, then "More" with all friends.
+- **"Only me" (or a link on a list only friends see): ask first** ("Let your friends see it?" / "Let anyone with the
+  link see it?"), nothing changes without your OK; offline says so with Try again.
+- **Sending waits and says so:** "Sending…", closes only when it worked ("Sent to Alex in Messages"); a failure keeps the
+  sheet open with Try again, and friends it already reached aren't sent twice.
+- **Co-op lists: the same sheet**, the friends get the in-app invite (as "+ Add friends" today), Copy link and More ways
+  share the invite link (only the phone that made the list makes a new link, Rule 5). "Who can see it: the people on
+  this list" as plain text; the people on the list and who's invited stay, under the friends (26 November kept).
+- **Pictures stay, sent with the link:** the Co-op invite picture and the Iconic holo card go along with "More ways to
+  share", as today; nothing extra on screen. (Claude first described "the share card" wrongly and corrected it.)
+- **Gen Z chaos gets the same layout.**
+- **Built in 2.320 (`ShareSheet.kt`, `ShareModel.kt`; checks `ShareSheetTest`).** Claude's small choices while
+  building: a hidden friend is never offered; "More" opens all friends in a sheet; the question titles are "Your
+  friends can’t see this list yet" and "A link won’t open this list yet" (buttons "Let friends see it" / "Let them see
+  it", offline "Try again"); allowing a link never makes a list narrower than it was; the old "Don’t open your own
+  link" note stays at the bottom; a Co-op list shows "On this list" (with "Nobody else yet.") under the friends and
+  never offers the person it is for; "+ Add friends" left (the friend row and More replace it); the old share card
+  (`HomeShare.kt`) and the old Co-op share dialog are gone, `GiftInviteFriendsDialog` stays only for its pictures;
+  below Android 13 "Link copied. Paste it anywhere." (newer phones say it themselves).

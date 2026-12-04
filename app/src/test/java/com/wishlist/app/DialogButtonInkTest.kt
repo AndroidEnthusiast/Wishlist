@@ -91,7 +91,6 @@ class DialogButtonInkTest : NavigationBase() {
  */
 class NoColouredButtonLabelsTest {
     private val allowed = setOf(
-        "HomeShare.kt:Copied",     // green "Copied" on the page, not in a dialog
         "ChatParts.kt:Cancel",     // white on the photo being sent (always dark)
         "ShopBrowser.kt:Add anyway" // on the dark message bar (inverse colours)
     )

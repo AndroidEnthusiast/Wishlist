@@ -58,7 +58,7 @@ sealed interface Deep {
     data class Invite(val key: String) : Deep
     /** The side sheet (your picture at the top right): Profile, Gifts I reserved, Received gifts, Bin, App settings. */
     object Account : Deep
-    /** The share card of one of your own lists (HomeShare.kt), by its id. */
+    /** The Share sheet of one of your own lists (ShareSheet.kt), by its id. */
     data class ShareCard(val listId: String) : Deep
     /** A shop link shared into the app: the Add wish form with it. */
     data class AddLink(val url: String) : Deep

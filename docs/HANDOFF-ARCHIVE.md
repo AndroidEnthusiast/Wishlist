@@ -1,3 +1,16 @@
+### Next-session plan of 4 December 2026 (after 2.319), replaced after 2.320 (moved here)
+- **START HERE (4 December 2026, after 2.319): the design reset goes on, one part per version** (owner;
+  `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
+  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home, 2.317 a
+  friend's page, 2.318 movement, 2.319 the + sheet and Add a wish. Ask how 2.319 feels (TODO "Try 2.319"), then the last
+  prototype part: **Share** (interview first). After it: Stage D. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+
+### 4 December 2026 (night): the design reset, part 5, 2.317
+Owner: 2.316 "Good, go on"; next a friend's page. Interview: one list inline (covers for more), birthday always, count
+only on a friend's list, Message stays, ⋮ for Remove, chaos the same, unreserve at once with Undo, note under Message.
+Built: `FriendTop.kt`, `FriendCards.kt`, `FriendScreen` draws the one-list page. Found and fixed: the Undo was cancelled
+as the button changed. Checks: `FriendPageTest`. Not checkable here: the real phone, real photos.
+
 ### Next-session plan of 4 December 2026 (after 2.318), replaced after 2.319 (moved here)
 - **START HERE (4 December 2026, after 2.318): the design reset goes on, one part per version** (owner;
   `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the

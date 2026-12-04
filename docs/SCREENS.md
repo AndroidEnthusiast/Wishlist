@@ -23,7 +23,7 @@ move onto them.
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
 | A list's tools (category chips, sort, view) | `ListScreen.kt`, `Categories.kt` | partly: chips and sort sheet still old |
 | A list's settings | `ListSettings.kt`, `ListSharing.kt` | old |
-| Share a list / share card | `HomeShare.kt`, `ShareCard.kt`, `InvitePeople.kt` | old (prototype part still to build) |
+| Share a list (own and Co-op) | `ShareSheet.kt`, `ShareModel.kt`, `ShareCard.kt` | done (2.320) |
 | A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |
 | A wish's page | `WishPage.kt`, `WishPageBody.kt`, `SharedDetails.kt` | done (2.314) |
 | A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | partly: Delete row new (2.313), Category row (2.319), sheet itself old |

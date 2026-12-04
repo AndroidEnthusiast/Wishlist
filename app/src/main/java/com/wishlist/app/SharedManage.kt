@@ -28,15 +28,7 @@ import kotlinx.coroutines.launch
 /* A shared wishlist (see SharedUi.kt): Share, a new invite link, Leave, Delete for everyone, the notice when it is gone,
  * and picking a new owner. */
 
-/**
- * Sharing a Co-op list: the open one, or [list] (shared from its ⋮ on Home, owner 7 November 2026). [justMade]: right
- * after making it. Since 26 November 2026 one neat sheet everywhere (InvitePeople.kt).
- */
-@Composable
-fun SharedShareDialog(list: SharedList? = null, justMade: Boolean = false, onClose: () -> Unit) {
-    val l = list ?: Shared.current ?: return
-    InvitePeopleSheet(l, if (list != null) list.name else Repo.listName, justMade, onClose)
-}
+/* Sharing a Co-op list: SharedShareDialog in ShareSheet.kt (design reset part 8, 2.320). */
 
 /**
  * The questions behind "Make a new invite link" ([confirm] = "reset"), "Leave this wishlist" ("leave") and

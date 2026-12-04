@@ -26,74 +26,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /*
- * Sharing a Co-op list (owner, 26 November 2026, a screen recording: "messy and busy", the friend she had just invited
- * wasn't shown, a naked link): one sheet, the same right after making the list and later. A line on what people can
- * do, the people on it and invited with their status, "+ Add friends" last, one "Share invite link" (the phone's share
- * menu, which can copy too), a short trust note. No link on screen. docs/decisions/people.md, last section.
+ * The people share sheet of wishlist groups and gift exchanges (owner, 26 November 2026, a screen recording: "messy
+ * and busy"): the people on it and invited with their status, "+ Add friends" last, one "Share invite link", a short
+ * trust note. docs/decisions/people.md, last section. Co-op lists have the design reset's Share sheet since 2.320
+ * (ShareSheet.kt), which keeps their people under the friends.
  */
 
 /** Someone on the list or invited: their profile id, name and whether they joined yet. */
 data class CoopPerson(val id: String, val name: String, val joined: Boolean)
-
-/** The sheet's state holder: who is on the list and invited, loading, and opening the friend picker. */
-@Stable
-internal class InvitePeopleState(private val ctx: Context, val list: SharedList, private val scope: CoroutineScope) {
-    var people by mutableStateOf<List<CoopPerson>?>(null)
-    var failed by mutableStateOf(false)
-    var adding by mutableStateOf(false)
-    var attempt by mutableIntStateOf(0)
-
-    /** Friends who could still be invited (the "+ Add friends" row shows when there is one). */
-    fun friendsLeft(): Int {
-        val on = people?.map { it.id }?.toSet() ?: return 0
-        val forWho = Shared.forName(ctx, list.code)
-        return Friends.state?.friends.orEmpty().count { it.id !in on && !Shared.isFor(forWho, it.name) }
-    }
-
-    suspend fun load() {
-        if (!Friends.hasProfile(ctx)) { people = emptyList(); return }
-        failed = false
-        people = try {
-            val (members, invited) = GiftInvites.who(ctx, list)
-            val me = Chat.me(ctx)
-            // Names: your friends', else the list's people (names come from other phones: only ever plain text).
-            val names = SharedPeople.cached(ctx, list.code).orEmpty().associate { it.id to it.name } +
-                Friends.state?.friends.orEmpty().associate { it.id to it.name }
-            members.filter { it != me }.map { CoopPerson(it, names[it].orEmpty(), true) } +
-                invited.filter { it != me }.map { CoopPerson(it, names[it].orEmpty(), false) }
-        } catch (e: Exception) {
-            if (e is kotlinx.coroutines.CancellationException) throw e
-            failed = true
-            null
-        }
-    }
-
-    fun share(title: String) {
-        scope.launch { ShareCard.share(ctx, ShareCard.Kind.INVITE, title, inviteLink(list.key)) }
-    }
-}
-
-/**
- * The share sheet of Co-op list [l] named [title]; [justMade]: right after making it ("“Name” is ready"). Swipe down or
- * tap outside to close ([onClose]).
- */
-@Composable
-fun InvitePeopleSheet(l: SharedList, title: String, justMade: Boolean, onClose: () -> Unit) {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val st = remember(l.code) { InvitePeopleState(ctx, l, scope) }
-    LaunchedEffect(st.attempt) { st.load() }
-    // "+ Add friends": the friend picker, then back here with the new invitations showing.
-    if (st.adding) { GiftInviteFriendsDialog(l) { st.adding = false; st.attempt++ }; return }
-    val forWho = remember(l.code) { Shared.forName(ctx, l.code) }
-    PeopleShareSheet(
-        title = if (justMade) tr("“%s” is ready", title) else tr("Share “%s”", title),
-        note = tr("Everyone on it can add, edit and reserve gifts."),
-        warn = forWho.takeIf { it.isNotBlank() }?.let { tr("Don’t share it with %s: it’s a surprise.", it) },
-        people = if (Friends.hasProfile(ctx)) st.people else emptyList(), failed = st.failed, onRetry = { st.attempt++ },
-        left = st.friendsLeft(), onAdd = { st.adding = true }, onShare = { st.share(title) }, onClose = onClose
-    )
-}
 
 /**
  * The one share sheet for Co-op lists, wishlist groups and gift exchanges (owner, 26 November 2026: neat, the same

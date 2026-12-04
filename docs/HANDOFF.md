@@ -10,11 +10,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (4 December 2026, after 2.319): the design reset goes on, one part per version** (owner;
-  `look.md` "The design reset" parts 1–2, then `design-reset.md`; build exactly as `docs/designs/reset/SPEC.md` and the
-  prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home, 2.317 a
-  friend's page, 2.318 movement, 2.319 the + sheet and Add a wish. Ask how 2.319 feels (TODO "Try 2.319"), then the last
-  prototype part: **Share** (interview first). After it: Stage D. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+- **START HERE (4 December 2026, after 2.320): every prototype part is built; now Stage D** (`docs/ROADMAP.md`,
+  "no patchwork app"; `design-reset.md` last sections; `docs/SCREENS.md`). Built: 2.313 cards, 2.314 a wish's page,
+  2.315 a list's top, 2.316 Home, 2.317 a friend's page, 2.318 movement, 2.319 the + sheet and Add a wish, 2.320 Share.
+  Ask how 2.320 feels (TODO "Try 2.320"; above all whether "Let them see it?" shows on top of the sheet: the test
+  picture stacks the windows the wrong way round). Then Stage D step by step, interview first.
+  Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -182,6 +183,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 4 December 2026 (late night, last): the design reset, part 8, Share, 2.320
+Owner: 2.319 "Good, go on"; Share is the last prototype part. Interview: Send to a friend is a chat message (row only
+with friends, recent chats first), ask before letting friends or a link see a list, sending waits and says so, Co-op
+the same sheet with in-app invites, pictures kept with More ways. Built: `ShareSheet.kt`, `ShareModel.kt`; old share
+card gone. Checks: `ShareSheetTest`. Not checkable here: the real phone, real sending, the question's window order.
+
 ### 4 December 2026 (late night, later): the design reset, part 7, 2.319
 Owner: 2.318 "Good, go on"; next the + / Add a wish sheet. Interview: tap the preview to change name and price, More
 details exactly the prototype, Description becomes Note, Category in the ⋮ (and from the filter), Edit the same, + in a
@@ -193,9 +200,3 @@ Owner: every screen must match the design reset: Stage D in the roadmap, `docs/S
 movement in one big version; older phones play the slide; chaos the same; the bar stays still (Claude first described
 the prototype wrongly and corrected it). Built: `Moving.kt`, `Waiting.kt`, bar under every screen. Checks:
 `MovementTest`. Not checkable here: how it feels on the phone, the back swipe's drag (Android 14+ only).
-
-### 4 December 2026 (night): the design reset, part 5, 2.317
-Owner: 2.316 "Good, go on"; next a friend's page. Interview: one list inline (covers for more), birthday always, count
-only on a friend's list, Message stays, ⋮ for Remove, chaos the same, unreserve at once with Undo, note under Message.
-Built: `FriendTop.kt`, `FriendCards.kt`, `FriendScreen` draws the one-list page. Found and fixed: the Undo was cancelled
-as the button changed. Checks: `FriendPageTest`. Not checkable here: the real phone, real photos.

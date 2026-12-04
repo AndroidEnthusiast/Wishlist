@@ -72,7 +72,6 @@ catch GroupsPhotos.kt 2
 catch HeroEdit.kt 3
 catch History.kt 1
 catch HomeModel.kt 2
-catch HomeShare.kt 1
 catch ImageStore.kt 6
 catch ImageViewer.kt 1
 catch Import.kt 6

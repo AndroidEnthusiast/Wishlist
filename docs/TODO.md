@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.320 (Share):** a list's Share: tap a friend (blue ring, tick) and "Send to Alex", check the chat; Copy link
+  (green, "Link copied"); "More ways to share"; a list only you see (it asks first; also offline); "Who can see it";
+  a Co-op list's Share (invite a friend, the people on it); all again in Gen Z chaos. Does the question show on top?
 - **Try 2.319 (the + sheet and Add a wish):** tap + on Home (the menu), then Add a wish and ← back; paste a shop link
   (or copy one first and tap "Paste the link you copied"); type just a name; tap the name or price to change them; a
   link that can't be read; More details (size, how many, note, private); "Save to"; Edit a wish; a wish's ⋮ →

@@ -97,7 +97,7 @@ internal fun AppPopups(a: AppState, snack: SnackbarHostState, goStable: (Deep) -
             onClose = { a.joinDlg = null }
         )
     }
-    if (a.inviteDlg) SharedShareDialog(justMade = a.inviteMade) { a.inviteDlg = false; a.inviteMade = false }
+    if (a.inviteDlg) SharedShareDialog(justMade = a.inviteMade, snack = snack) { a.inviteDlg = false; a.inviteMade = false }
     // A gift list invitation from a Friend (2.142): a tapped notification or chat card.
     a.giftInvite?.let { code ->
         key(code) {
@@ -159,8 +159,8 @@ internal fun AppPopups(a: AppState, snack: SnackbarHostState, goStable: (Deep) -
     OwnedHost(snack)
     BoughtHost()
     if (a.askBackground) BackgroundQuestion()
-    // The share card of one of your lists (owner, 7 November 2026; HomeShare.kt).
-    a.shareCard?.let { id -> key(id) { ListShareDialog(id) { a.shareCard = null } } }
+    // The Share sheet of one of your lists (design reset part 8, 2.320; ShareSheet.kt).
+    a.shareCard?.let { id -> key(id) { ListShareDialog(id, snack) { a.shareCard = null } } }
     // A "Price alert" notification (or its entry in Notifications): that wish's price history, the alert lit up.
     a.history?.let { id ->
         val w = remember(id, Repo.mineVersion, Repo.myWishes) { Repo.allMine(ctx).flatMap { it.wishes }.firstOrNull { it.id == id } }

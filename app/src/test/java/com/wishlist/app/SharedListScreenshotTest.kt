@@ -27,8 +27,8 @@ class SharedListScreenshotTest : NavigationBase() {
         settle()
     }
 
-    @Test fun share() { show { SharedShareDialog(onClose = {}) }; shot("share") }
-    @Test fun shareDark() { show("dark") { SharedShareDialog(onClose = {}) }; shot("share_dark") }
+    @Test fun share() { show { SharedShareDialog(snack = androidx.compose.material3.SnackbarHostState(), onClose = {}) }; shot("share") }
+    @Test fun shareDark() { show("dark") { SharedShareDialog(snack = androidx.compose.material3.SnackbarHostState(), onClose = {}) }; shot("share_dark") }
     @Test fun newLink() { show { SharedManageDialog("reset", onClose = {}, onGone = {}) }; shot("reset") }
     @Test fun leave() { show { SharedManageDialog("leave", onClose = {}, onGone = {}) }; shot("leave") }
     @Test fun delete() { show { SharedManageDialog("delete", onClose = {}, onGone = {}) }; shot("delete") }

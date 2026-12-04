@@ -106,8 +106,8 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
   `PretendSharedServer`, which writes only the fields sent and can be offline or slow: word for word against
   `shared-same.txt`, recorded before the split), `SharedPartsTest` (two people one wish, failed save undone, old
   answer ignored, offline / gone / left).
-- `SharedUi.kt` (shared lists' screens; the dialogs rebuilt in 2.253: `SharedUi.kt` make and join, `SharedManage.kt` share, new link, leave, delete, gone, new owner; state holder `SharedListModel.kt`; checks `SharedListModelTest`, screenshots `SharedListScreenshotTest`)
-- `ShareCard.kt` (share picture)
+- `SharedUi.kt` (shared lists' screens; the dialogs rebuilt in 2.253: `SharedUi.kt` make and join, `SharedManage.kt` new link, leave, delete, gone, new owner; state holder `SharedListModel.kt`; checks `SharedListModelTest`, screenshots `SharedListScreenshotTest`)
+- `ShareSheet.kt` + `ShareModel.kt` (Share sheet, 2.320; `ShareSheetTest`), `ShareCard.kt` (picture)
 - `Members.kt` (gift list members and a new owner)
 - `CollabPeople.kt` (the people circles on a collab wishlist's block; `supabase-collab.sql`)
 - `GiftInvites.kt` (inviting Friends to a gift list, and `News`: the server's news for this phone, pushed at once; `supabase-together.sql`) + `GiftInviteViews.kt` (Invite Friends, the invitation, its chat card; rebuilt in 2.252) + state holders `GiftInviteModel.kt`; checks `GiftInviteModelTest`, screenshots `GiftInviteScreenshotTest`
