@@ -248,6 +248,9 @@ fun FriendScreen(
                                 val label = if (w.got) tr("Owned") else reserveLine(w, c)
                                     ?: if (overBudget?.invoke(w) == true) tr("Over budget") else null
                                 val ico = cardIcon(Repo.view)
+                                // A tap opens the wish's own page (design reset part 2; WishPage.kt).
+                                val lover = LocalLover.current
+                                val open = rememberWishOpener(w.id) { friendPageSource(f.code, w.id, st, deco, lover) }
                                 val actions: @Composable RowScope.() -> Unit = {
                                     // Reserve left, share, then the ⋮ last (owner, 18 November 2026; CardButtons).
                                     CardButtons(
@@ -284,9 +287,10 @@ fun FriendScreen(
                                     "grid" -> CompactCard(
                                         w, readOnly = true,
                                         reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },
-                                        chatAbout = chatWith?.let { p -> { go(Deep.Chat(p, ChatWish.of(w, f.code))) } }
+                                        chatAbout = chatWith?.let { p -> { go(Deep.Chat(p, ChatWish.of(w, f.code))) } },
+                                        onOpen = open
                                     ) {}
-                                    else -> RowCard(w, badge = label, dim = w.got || rs == "taken", actions = actions)
+                                    else -> RowCard(w, badge = label, dim = w.got || rs == "taken", onOpen = open, actions = actions)
                                 }
                                 // New since you last opened this list (owner, 23 November 2026).
                                 if (w.id in st.fresh) NewRibbon(LocalLook.current.cardShape(w.id, Repo.view == "grid"))

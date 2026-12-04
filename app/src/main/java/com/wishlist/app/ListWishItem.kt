@@ -98,6 +98,10 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
     val rs = if (inShared) reserveState(w, c, r) else null
     val look = LocalLook.current
     val dragged = w.id == drag.dragId && drag.dragArmed
+    // A tap opens the wish's own page, growing out of this card (design reset part 2; WishPage.kt).
+    val deco = LocalWishDeco.current
+    val lover = LocalLover.current
+    val open = rememberWishOpener(w.id) { listPageSource(ctx, w.id, inShared, model, deco, lover) }
     // Where each card is (for the drag), then the dragged one follows the finger, lifted a little.
     Box(
         Modifier.zIndex(if (dragged) 1f else 0f)
@@ -127,7 +131,8 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
             onPrivate = if (inShared) null else ({ PrivateFlow.set(ctx, w, false) }),
             onMove = { MoveFlow.ask(setOf(w.id)) },
             chatAbout = if (inShared) chatOnShared(w) else null,
-            onHistory = if (inShared || w.url.isBlank()) null else ({ model.historyId = w.id })
+            onHistory = if (inShared || w.url.isBlank()) null else ({ model.historyId = w.id }),
+            onOpen = open
         ) { model.editing = w }
         // The buttons of Rows. Quiet (design reset, owner 3 December 2026): only Reserve (on a shared list) and the ⋮;
         // Share and Delete are in the ⋮ sheet. Gen Z chaos keeps its share and bin for now.
@@ -160,18 +165,7 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
             ) {
                 // The bin stays, the rest is in one ⋮ (owner, 2.135: calmer rows), the same sheet as Two
                 // per row on every list (12 November 2026; a collab wishlist had only Share here).
-                WishMoreButton(
-                    w, look.cardMuted(w.id), ico,
-                    if (inShared) WishActions(
-                        reserve = Reserving(r, reserveLine(w, c), c) { on -> model.reserve(w, on) },
-                        onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, shareAsIdea = true,
-                        chatAbout = chatOnShared(w), onDelete = { DeleteFlow.request(ctx, w) }
-                    ) else WishActions(
-                        onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, own = true,
-                        onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id }),
-                        onDelete = { DeleteFlow.request(ctx, w) }
-                    )
-                )
+                WishMoreButton(w, look.cardMuted(w.id), ico, listWishActions(ctx, w, inShared, model))
             }
         } }
         RowCard(
@@ -181,6 +175,7 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
             onLongPress = { onHold(w) },
             onStar = if (inShared) null else ({ model.toggleLove(w) }),
             onPrivate = if (inShared) null else ({ PrivateFlow.set(ctx, w, false) }),
+            onOpen = open,
             actions = actions
         )
         }

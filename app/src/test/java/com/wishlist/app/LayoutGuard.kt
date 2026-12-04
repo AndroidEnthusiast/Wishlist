@@ -30,7 +30,8 @@ object LayoutGuard {
         val out = ArrayList<String>()
         for (root in roots()) {
             val texts = ArrayList<Pair<SemanticsNode, String>>()
-            walk(root, false, false) { n, sideways, floating ->
+            // A wish's own page covers the whole screen (WishPage.kt): only what is on it can be seen.
+            walk(cover(root) ?: root, false, false) { n, sideways, floating ->
                 val text = n.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text } ?: return@walk
                 if (text.isBlank() || n.size.width <= 0 || n.size.height <= 0) return@walk
                 // A copy measured out of sight (to decide whether something fits) is not on the screen.
@@ -124,6 +125,13 @@ object LayoutGuard {
     private fun words(n: SemanticsNode): String {
         val own = n.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
         return if (own.isNotBlank()) own else n.children.joinToString(" ") { words(it) }.trim()
+    }
+
+    /** The open wish page in this window, if any: it hides everything under it. */
+    private fun cover(n: SemanticsNode): SemanticsNode? {
+        if (n.config.getOrNull(SemanticsProperties.TestTag) == WISH_PAGE_TAG) return n
+        for (c in n.children) cover(c)?.let { return it }
+        return null
     }
 
     private fun placed(n: SemanticsNode): Boolean = try { n.layoutInfo.isPlaced && n.layoutInfo.coordinates.isAttached } catch (e: Exception) { true }

@@ -59,6 +59,9 @@ fun CompactCard(
     onHistory: (() -> Unit)? = null,
     // "Chat about this wish" (a friend's list, owner 20 November 2026; Two per row was missing it in 2.266).
     chatAbout: (() -> Unit)? = null,
+    // A tap opens the wish's own page (design reset part 2, owner 4 December 2026; WishPage.kt); a long press still
+    // selects. Null (a preview, "All your wishes"): the photo shows big and the words open the shop, as before.
+    onOpen: (() -> Unit)? = null,
     onEdit: () -> Unit
 ) {
     val ctx = LocalContext.current
@@ -78,19 +81,20 @@ fun CompactCard(
     // The frame comes from the design (Design.kt): shape, colour, lines and shadow.
     Column(
         Modifier.fillMaxWidth().alpha(dimmed(w.got || reserveButton(w, reserve) == "taken")).then(
-            if (onLongPress != null) Modifier.pointerInput(w.id) { detectTapGestures(onLongPress = { onLongPress() }) }
-            else Modifier
-        ).lookCard(look, w.id, look.cardShape(w.id, small = true))
+            if (onOpen != null || onLongPress == null) Modifier
+            else Modifier.pointerInput(w.id) { detectTapGestures(onLongPress = { onLongPress() }) }
+        ).lookCard(look, w.id, look.cardShape(w.id, small = true)).openOnTap(onOpen, onLongPress, look.cardShape(w.id, small = true))
     ) {
         CompositionLocalProvider(LocalContentColor provides ink) {
         Box(
             Modifier.padding(look.inset(small = true)).fillMaxWidth().aspectRatio(1f)
                 .lookMat(look, look.pictureShape(w.id, small = true), look.photoSurface(w.id), over = true)
                 .combinedClickable(
-                    enabled = w.image.isNotEmpty() || w.url.isNotBlank() || onLongPress != null,
-                    onClickLabel = if (w.image.isNotEmpty()) tr("View picture") else null,
+                    enabled = onOpen != null || w.image.isNotEmpty() || w.url.isNotBlank() || onLongPress != null,
+                    onClickLabel = if (onOpen != null) tr("Open") else if (w.image.isNotEmpty()) tr("View picture") else null,
                     onClick = {
-                        if (w.image.isNotEmpty()) viewing = true
+                        if (onOpen != null) onOpen()
+                        else if (w.image.isNotEmpty()) viewing = true
                         else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } }
                     },
                     onLongClick = onLongPress
@@ -119,9 +123,9 @@ fun CompactCard(
             // The name and price lead to the shop page.
             Column(
                 Modifier.weight(1f).padding(top = 8.dp).clip(RoundedCornerShape(8.dp)).combinedClickable(
-                    enabled = w.url.isNotBlank() || onLongPress != null,
-                    onClickLabel = if (w.url.isNotBlank()) tr("View in shop") else null,
-                    onClick = { if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } } },
+                    enabled = onOpen != null || w.url.isNotBlank() || onLongPress != null,
+                    onClickLabel = if (onOpen != null) tr("Open") else if (w.url.isNotBlank()) tr("View in shop") else null,
+                    onClick = { if (onOpen != null) onOpen() else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } } },
                     onLongClick = onLongPress
                 )
             ) {

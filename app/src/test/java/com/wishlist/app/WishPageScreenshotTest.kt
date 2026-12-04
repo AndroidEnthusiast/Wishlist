@@ -1,0 +1,56 @@
+package com.wishlist.app
+
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import org.junit.Test
+
+/**
+ * A wish's own page (design reset part 2) as it looks, with the layout guard (docs/STYLE.md): your own wish in Quiet
+ * light and dark and in Gen Z chaos, a long name with every detail, and a Co-op wish with Reserve and Open in shop.
+ * Pictures in app/build/outputs/roborazzi/wishpage_*.png.
+ */
+class WishPageScreenshotTest : NavigationBase() {
+    private val app get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+    private fun settle() = repeat(10) { Thread.sleep(30); compose.mainClock.advanceTimeBy(250); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+
+    private val board = Wish(9401, "https://www.example.com/board", "Board game for four", "", "", 39.95, 49.95, "EUR", "")
+        .copy(note = "The family edition", size = "")
+    private val book = Wish(9402, "https://shop.example/book", "A very long book title that does not fit on one line at all", "Hardback, about 400 pages, in English", "", 22.5, 30.0, "EUR", "")
+        .copy(note = "Hardback, please", size = "M", qty = 2, star = true)
+
+    private fun ownPage(w: Wish, design: String, mode: String, name: String) {
+        compose.runOnUiThread {
+            Repo.setLook(app, design, mode, Repo.palette); Repo.setView(app, "grid"); MoreTip.finish(app)
+            listOf(board, book).forEach { x -> if (Repo.myWishes.none { it.id == x.id }) Repo.addMine(app, x) else Repo.replaceMine(app, x) }
+        }
+        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
+        compose.onAllNodes(hasText(w.title)).onFirst().performClick()
+        compose.mainClock.autoAdvance = false
+        settle()
+        val file = "build/outputs/roborazzi/wishpage_$name.png"
+        compose.guard(file); captureScreenRoboImage(file)
+    }
+
+    @Test fun quietLight() = ownPage(board, "quiet", "light", "quiet_light")
+    @Test fun quietDarkLongName() = ownPage(book, "quiet", "dark", "quiet_dark_long")
+    @Test fun chaosLight() = ownPage(book, "chaos", "light", "chaos_light")
+
+    @Test fun coopWish() {
+        compose.mainClock.autoAdvance = false
+        val polo = Wish(9403, "https://shop.example/polo", "Polo shirt", "", "", 25.0, null, "EUR", "").copy(by = "Alex", size = "L")
+        compose.runOnUiThread {
+            Repo.setLook(app, "quiet", "light", Repo.palette); MoreTip.finish(app)
+            Shared.lists = listOf(SharedList("SHSHOT1", "SHKEY1234567892", "Clothing"))
+            Shared.content = SharedContent("Clothing", wishes = listOf(polo))
+        }
+        send(Alerts.priceIntent(app, 9403L, "s:SHSHOT1"))
+        settle()
+        compose.runOnUiThread { Shared.content = SharedContent("Clothing", wishes = listOf(polo)) }
+        settle(); settle()
+        val file = "build/outputs/roborazzi/wishpage_coop.png"
+        compose.guard(file); captureScreenRoboImage(file)
+        compose.runOnUiThread { Shared.active = null; Shared.lists = emptyList(); Shared.content = SharedContent() }
+    }
+}

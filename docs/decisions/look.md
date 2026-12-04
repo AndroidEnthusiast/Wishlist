@@ -373,3 +373,21 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
   bin" (the prototype's words). Left for the movement part (not in 2.313): a deleted wish fading out and shrinking, a
   wish dropping in on Undo with the blue ring, the dark Undo bar, cards shrinking while pressed, the heart's pop; the
   dark "Reserved by you" with the gold padlock on friends' lists (still open, to mention to the owner).
+
+## The design reset, part 2: a wish's own page (owner, 4 December 2026; interview before building 2.314)
+- Owner tried 2.313: "Good, go on". Next part chosen: **a wish's page** (as in the prototype and `designs/reset/SPEC.md`).
+- **Details shown when filled in:** Description, Size, How many, Note, Added by (Co-op lists only). Not category or date.
+- **Reactions:** yes, under the price, the same row as the card (with "+ React" where you react).
+- **Gen Z chaos opens the page too** (one behaviour), drawn in its own colours and fonts.
+- **Movement now:** the page grows out of the tapped card and shrinks back into it (⌄ or Back); pulling it down with
+  the finger comes with the movement + gestures part.
+- **No link:** your own wish has no bottom button (Edit is in ⋮); a friend's or Co-op wish shows only Reserve.
+- **Co-op changes while open:** the page updates live; if the wish is deleted or moved away it shrinks back and says
+  "This wish was removed".
+- **Other ways in:** a notification about a wish and a wish card in a chat open the list and then that wish's page.
+  "All your wishes" stays as it is.
+- **Waiting / offline:** a grey shimmer while the photo loads, the gift placeholder if it fails; "Open in shop"
+  offline says "You're offline" instead of opening a blank page.
+- **Built in 2.314.** Claude's own small choices while building (tell the owner; change on request): a Co-op wish's
+  page has ⋮ (Edit is there) but no heart; a friend's page shows their gold heart when loved but no ⋮ (the prototype);
+  no price line when a wish has no price; Gen Z chaos draws the page in its own colours with its framed details box.

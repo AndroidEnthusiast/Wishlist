@@ -50,7 +50,10 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun RowCard(
     w: Wish, badge: String? = null, dim: Boolean = false, onStar: (() -> Unit)? = null, onPrivate: (() -> Unit)? = null,
-    onLongPress: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit
+    onLongPress: (() -> Unit)? = null,
+    // A tap opens the wish's own page (design reset part 2, owner 4 December 2026; WishPage.kt); null: as before.
+    onOpen: (() -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit
 ) {
     val look = LocalLook.current
     val ink = look.cardInk(w.id)
@@ -61,19 +64,20 @@ fun RowCard(
     val label = listOf(host(w.url), w.category.takeIf { it.isNotBlank() && it != "All" })
         .filter { !it.isNullOrBlank() }.joinToString(" · ")
     val card = Modifier.fillMaxWidth().alpha(dimmed(dim)).then(
-        if (onLongPress != null) Modifier.pointerInput(w.id) { detectTapGestures(onLongPress = { onLongPress() }) }
-        else Modifier
-    ).lookCard(look, w.id, look.cardShape(w.id, small = true))
+        if (onOpen != null || onLongPress == null) Modifier
+        else Modifier.pointerInput(w.id) { detectTapGestures(onLongPress = { onLongPress() }) }
+    ).lookCard(look, w.id, look.cardShape(w.id, small = true)).openOnTap(onOpen, onLongPress, look.cardShape(w.id, small = true))
     // The picture, in [box]: the photo surface with the star, the status and the private eye.
     val picture: @Composable (Modifier) -> Unit = { box ->
             Box(
                 box
                     .lookMat(look, look.pictureShape(w.id, small = true), look.photoSurface(w.id), over = true)
                     .combinedClickable(
-                        enabled = w.image.isNotEmpty() || w.url.isNotBlank() || onLongPress != null,
-                        onClickLabel = if (w.image.isNotEmpty()) tr("View picture") else null,
+                        enabled = onOpen != null || w.image.isNotEmpty() || w.url.isNotBlank() || onLongPress != null,
+                        onClickLabel = if (onOpen != null) tr("Open") else if (w.image.isNotEmpty()) tr("View picture") else null,
                         onClick = {
-                            if (w.image.isNotEmpty()) viewing = true
+                            if (onOpen != null) onOpen()
+                            else if (w.image.isNotEmpty()) viewing = true
                             else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } }
                         },
                         onLongClick = onLongPress
@@ -97,9 +101,9 @@ fun RowCard(
                 verticalArrangement = if (look.design == "quiet") Arrangement.SpaceBetween else Arrangement.Top) {
                 Column(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).combinedClickable(
-                        enabled = w.url.isNotBlank() || onLongPress != null,
-                        onClickLabel = if (w.url.isNotBlank()) tr("View in shop") else null,
-                        onClick = { if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } } },
+                        enabled = onOpen != null || w.url.isNotBlank() || onLongPress != null,
+                        onClickLabel = if (onOpen != null) tr("Open") else if (w.url.isNotBlank()) tr("View in shop") else null,
+                        onClick = { if (onOpen != null) onOpen() else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } } },
                         onLongClick = onLongPress
                     )
                 ) {

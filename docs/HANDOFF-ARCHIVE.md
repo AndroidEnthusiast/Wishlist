@@ -49,3 +49,18 @@ build stopped on the web size rule (together.js shrank: limit lowered), rebuilt 
 Owner ticked off 2.277–2.282, the server script, web pages, R7, R8 and S2.5; chose fixes for this session (TODO
 "Build in this session") and moved styles and post-rebuild jobs to Later. Interview: Historic low, Sold out (own +
 Co-op), Price drop for givers, Reservations run out, Shopping list (`five-features.md`). No app change, no build.
+
+### 1 December 2026: bought and saved, one wish menu (notes only)
+Owner: the wish sheet feels different on Co-op and own lists; wants a "total saved". Interview: one sheet shape,
+"Mark as bought" / "Mark as received", "What did you pay?", a pink piggy bank, saved total on Home only, "Bought &
+received" page, paid price on the phone only; built as 2.312 (database 4). Not checkable here: the real phone, the feel.
+
+### Next session plan of 3 December 2026 (replaced on 4 December 2026)
+- **START HERE (3 December 2026, after 2.313): the design reset goes on, one part per version** (owner changed
+  "one big version" to "one by one"; `look.md`, "The design reset, part 1"; build exactly as
+  `docs/designs/reset/SPEC.md` and the prototype's source next to it, owner). Part 1 is built (2.313: calmer cards,
+  Delete in ⋮, delete at once with Undo, Grid ↔ Rows, the tip). Ask how it feels (TODO "Try 2.313"), then **ask which
+  part next** (pop-up): the list's top + settings cuts, a wish's own page with zoom, Home, movement and gestures (the
+  phone's back swipe follows the finger; owner's choice). The approved prototype:
+  https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh (`Prototype.dc.html`). Gen Z chaos keeps its look; removals apply
+  to it too (owner). Then the first start for new people: prototype first.

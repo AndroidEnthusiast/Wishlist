@@ -108,7 +108,12 @@ fun App(deep: Deep?, onDeepUsed: () -> Unit) {
     val showBar = (onMain || tab != null || section != null) && !inChat && !imeOpen && !places.selecting
     // Cards that fly to where they go, and new ones that drop in (CardMotion.kt, owner 25 November 2026).
     val cardMotion = rememberCardMotion()
-    CompositionLocalProvider(LocalGo provides goStable, LocalPlaces provides places, LocalCardMotion provides cardMotion) {
+    // A wish's own page, over every screen (design reset part 2; WishPage.kt). Another screen or list closes it.
+    val wishPage = remember { WishPageModel { id -> cardMotion.bounds[id] } }
+    val here = "${nav.currentBackStackEntryAsState().value?.id}|${Shared.active}|${Repo.openMine}"
+    wishPage.route = here
+    LaunchedEffect(here) { if (wishPage.open.let { it != null && it.route != here }) wishPage.dismiss() }
+    CompositionLocalProvider(LocalGo provides goStable, LocalPlaces provides places, LocalCardMotion provides cardMotion, LocalWishPage provides wishPage) {
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
     // With the bottom bar, the screens above it don't leave room for the phone's own navigation bar again.
@@ -261,6 +266,7 @@ fun App(deep: Deep?, onDeepUsed: () -> Unit) {
     }
     }
 
+    WishPageHost(wishPage, snack)
     AppPopups(a, snack, goStable)
     // Above everything, never taking taps: the cards in flight.
     FlightLayer(cardMotion)

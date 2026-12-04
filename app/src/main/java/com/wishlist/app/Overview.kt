@@ -59,7 +59,24 @@ object WishFocus {
      */
     fun forNote(listKey: String, wishId: Long, kind: String) {
         if (wishId <= 0L || kind.startsWith("ask")) return
-        if (listKey.startsWith("m:") || listKey.startsWith("s:")) target = wishId
+        if (listKey.startsWith("m:") || listKey.startsWith("s:")) { target = wishId; openPage(wishId) }
+    }
+
+    /**
+     * Once the wish has glowed into sight, its own page opens too (design reset part 2, owner 4 December 2026): a
+     * notification about a wish or a chat's wish card. Asked for a short while only, so a wish that was gone never
+     * opens later by surprise. "All your wishes" only glows (owner: it stays as it is).
+     */
+    private var page: Pair<Long, Long>? = null
+
+    fun openPage(id: Long, now: Long = System.currentTimeMillis()) { page = id to now }
+
+    /** True once for [id] when its page was asked for in the last 20 seconds. */
+    fun takePage(id: Long, now: Long = System.currentTimeMillis()): Boolean {
+        val p = page ?: return false
+        if (p.first != id) return false
+        page = null
+        return now - p.second < 20_000L
     }
 
     fun glow(id: Long) { glowing = id to ((glowing?.second ?: 0) + 1) }

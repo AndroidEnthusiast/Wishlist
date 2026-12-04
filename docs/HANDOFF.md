@@ -5,14 +5,12 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE (3 December 2026, after 2.313): the design reset goes on, one part per version** (owner changed
-  "one big version" to "one by one"; `look.md`, "The design reset, part 1"; build exactly as
-  `docs/designs/reset/SPEC.md` and the prototype's source next to it, owner). Part 1 is built (2.313: calmer cards,
-  Delete in ⋮, delete at once with Undo, Grid ↔ Rows, the tip). Ask how it feels (TODO "Try 2.313"), then **ask which
-  part next** (pop-up): the list's top + settings cuts, a wish's own page with zoom, Home, movement and gestures (the
-  phone's back swipe follows the finger; owner's choice). The approved prototype:
-  https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh (`Prototype.dc.html`). Gen Z chaos keeps its look; removals apply
-  to it too (owner). Then the first start for new people: prototype first.
+- **START HERE (4 December 2026, after 2.314): the design reset goes on, one part per version** (owner; `look.md`,
+  "The design reset", parts 1 and 2; build exactly as `docs/designs/reset/SPEC.md` and the prototype's source next to
+  it). Built: part 1 (2.313, calmer cards, delete with Undo) and part 2 (2.314, a wish's own page). Ask how 2.314 feels
+  (TODO "Try 2.314") and tell the owner Claude's small choices (`look.md`, "Built in 2.314"), then **ask which part
+  next** (pop-up): the list's top + settings cuts, Home, movement and gestures (back swipe and pulling the page down
+  follow the finger). Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh. Gen Z chaos keeps its look.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -180,6 +178,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 4 December 2026: the design reset, part 2, 2.314
+Owner: 2.313 "Good, go on"; next a wish's page. Interview: details shown when filled, reactions under the price, Gen Z
+opens it too, grow + shrink now, no-link and Co-op rules, notifications and chat cards open it, shimmer and offline.
+Built: `WishPage*.kt`, photo zoom per the spec; found and fixed a message cancelled as the page closed. Checks:
+`WishPageTest`, `WishPageScreenshotTest`. Not checkable here: the real phone, the movement's feel, real photos.
+
 ### 3 December 2026: the design reset, part 1, 2.313
 Owner chose one part per version (not one big version), cards + delete first, the phone's own back swipe for
 gestures, removals in Gen Z chaos too. Built: Quiet cards with only photo, name, price, heart, ⋮; Delete as the red last
@@ -191,8 +195,3 @@ Owner: the app is good but not "sleek" like Giftful. Looked at screenshots, name
 colour in that order, mock-up first, Quiet first, heart + ⋮ on cards, Delete into the ⋮ sheet, a one-time tip,
 Reserve unchanged. Then a design reset: eight principles, a cut list decided, Gen Z chaos paused. Mock-up on a
 Design canvas, then a clickable prototype. Not checkable here: the real phone, real fonts and photos.
-
-### 1 December 2026: bought and saved, one wish menu (notes only)
-Owner: the wish sheet feels different on Co-op and own lists; wants a "total saved". Interview: one sheet shape,
-"Mark as bought" / "Mark as received", "What did you pay?", a pink piggy bank, saved total on Home only, "Bought &
-received" page, paid price on the phone only; built as 2.312 (database 4). Not checkable here: the real phone, the feel.

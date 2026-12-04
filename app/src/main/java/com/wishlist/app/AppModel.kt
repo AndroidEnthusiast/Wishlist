@@ -200,6 +200,8 @@ internal class AppState(
      * else's list (a friend's, a group member's) opens and then finds it (Friend.kt says so when it is gone).
      */
     fun openWishIn(code: String, id: Long) {
+        // The list opens on the wish, then its own page (design reset part 2, owner 4 December 2026).
+        WishFocus.openPage(id)
         val own = Repo.allMine(ctx).firstOrNull { it.code == code }
         if (own != null) {
             if (own.wishes.any { it.id == id && it.bin == 0L }) WishFocus.target = id

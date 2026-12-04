@@ -141,6 +141,8 @@ class MainActivity : ComponentActivity() {
             val wish = i.getLongExtra(Alerts.NOTE_ID, 0L)
             if ((kind == "ask_free" || kind == "ask_ended" || kind == "ask_yes" || kind == "ask_sent") && wish > 0L && list.length > 2)
                 ask = AskFocus(list.substring(2), wish, kind == "ask_free")
+            // Then its own page (design reset part 2), except "Reserve it now?", which asks instead.
+            if (ask != null && !ask.reserve) WishFocus.openPage(wish)
             if (kind.isNotEmpty()) Notifications.markRead(this, kind, list, wish)
             // A push about one wish on your own list opens the list on that wish (2.161).
             if (i.hasExtra(OPEN_NOTE)) WishFocus.forNote(list, wish, kind)

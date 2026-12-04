@@ -143,7 +143,7 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                                     }
                                     return@clickable
                                 }
-                                is NoteWhere.Moved -> { WishFocus.target = n.wishId; go(Deep.Note("m:" + where.listId)); return@clickable }
+                                is NoteWhere.Moved -> { WishFocus.target = n.wishId; WishFocus.openPage(n.wishId); go(Deep.Note("m:" + where.listId)); return@clickable }
                                 NoteWhere.Open -> {}
                             }
                             if (target) go(Deep.History(n.wishId))
@@ -151,6 +151,8 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                                 // News about a wish you want or reserved (2.142): the list opens on that wish.
                                 val ask = if (n.kind in listOf("ask_sent", "ask_yes", "ask_free", "ask_ended") && n.listKey.length > 2 && n.wishId > 0L)
                                     AskFocus(n.listKey.substring(2), n.wishId, n.kind == "ask_free") else null
+                                // Then its own page (design reset part 2), except "Reserve it now?", which asks instead.
+                                if (ask != null && !ask.reserve) WishFocus.openPage(n.wishId)
                                 WishFocus.forNote(n.listKey, n.wishId, n.kind)
                                 go(Deep.Note(n.listKey, ask))
                             }
