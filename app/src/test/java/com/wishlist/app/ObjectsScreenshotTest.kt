@@ -74,6 +74,15 @@ class ObjectsScreenshotTest : NavigationBase() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
         FriendWatch.reserved(app, "FRIENDC1", Wish(91, "https://example.com/c", "Yankee Candle SIGNATURE Warm Cashmere large jar", "", "", 29.95, null, "EUR", ""))
         FriendWatch.reserved(app, "FRIENDC1", Wish(92, "https://example.com/d", "Mugler Fragrances ALIEN", "", "", 89.0, null, "EUR", ""))
-        each("reserved") { ReservedScreen(onClose = {}, onOpen = {}) }
+        // One "Still buying …?" question at the top (a calm block in Quiet, owner 5 December 2026); the server
+        // can't be reached for the reservations, so the page shows what the phone remembers.
+        val until = java.time.Instant.ofEpochMilli(System.currentTimeMillis() + 30 * 3_600_000L).toString()
+        Cloud.pretendServer = { fn, _ ->
+            if (fn == "wl_ask_mine") """[{"ask":5,"code":"FRIENDC1","item":92,"title":"Mugler Fragrances ALIEN","list":"","owner":"Sam","gift":false,"until":"$until"}]"""
+            else throw java.io.IOException("offline")
+        }
+        try {
+            each("reserved") { ReservedForStyle() }
+        } finally { Cloud.pretendServer = null }
     }
 }

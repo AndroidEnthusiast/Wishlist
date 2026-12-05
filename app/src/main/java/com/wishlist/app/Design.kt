@@ -150,6 +150,12 @@ internal fun hueOf(col: Color): Float {
 fun Look.groupFill(): Color = if (dark) lerp(raised, scheme.onSurface, 0.07f) else page
 
 /**
+ * A group of rows on a page instead of a sheet (Gifts I reserved, 2.328): in light the page is the grey [groupFill],
+ * so the group is white like the cards; in dark the same as in a sheet.
+ */
+fun Look.pageGroupFill(): Color = if (dark) groupFill() else card
+
+/**
  * The thin line between rows in a group (owner, 22 November 2026: Move and Copy looked like one block in dark mode,
  * the old line was 52,53,57 on 50,51,55). Made from the group's own colour, so it shows in every theme; `LookTest`
  * checks it stays visible.

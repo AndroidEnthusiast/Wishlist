@@ -210,3 +210,9 @@ may skip it. The seven points:
   occasion: "One sheet, two steps": the occasions with a tick (one without a date saves at once), then "Pick a day"
   and "Pick a month" in the same sheet with ←; Custom asks its name first. Gen Z chaos keeps its 2.312 screen
   (`old/ListSettings.kt`). The birthday and exchange date pickers come with their own screens.
+- **Gifts I reserved (owner, 5 December 2026, 2.328):** "Groups per list": the screen top with the big title, then
+  per list its name as a heading and its gifts in one group, each with its photo; a tap opens the list. "Nothing,
+  update quietly": what the phone remembers shows at once and the online check updates it without a spinner (grey
+  rows only while there is nothing to show yet). "A calm white block" for "Still buying …?" at the top. Found while
+  building: a sheet's group colour is the page's grey in light, so groups on a page are white (`pageGroupFill`).
+  Gen Z chaos keeps its 2.312 page (`old/Reserved.kt`).

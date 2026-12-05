@@ -1,23 +1,20 @@
 package com.wishlist.app
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,9 +24,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -90,9 +88,14 @@ object ReservedGifts {
     }
 }
 
-/** The "Gifts I reserved" page (profile sheet): a route (Nav.kt, 2.156), ← or Back returns to where it was opened. */
+/**
+ * The "Gifts I reserved" page (profile sheet): a route (Nav.kt, 2.156), ← or Back returns to where it was opened.
+ * Quiet (Stage D3, owner 5 December 2026): the screen top with the big title, then per list a heading and its gifts
+ * in one group ("Groups per list"), each with its photo; a tap opens the list. What the phone remembers shows at once
+ * and is checked online without a spinner ("Nothing, update quietly"); grey rows only while there is nothing to show
+ * yet. "Still buying …?" questions wait at the top as calm blocks. Gen Z chaos keeps its page (old/Reserved.kt).
+ */
 @Composable
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 fun ReservedScreen(onClose: () -> Unit, onOpen: (ReservedGroup) -> Unit) {
     val go = LocalGo.current
     val ctx = LocalContext.current
@@ -102,72 +105,82 @@ fun ReservedScreen(onClose: () -> Unit, onOpen: (ReservedGroup) -> Unit) {
     // "Still buying …?" questions about your reservations wait at the top (owner, 7 November 2026; Asks.kt).
     var asks by remember { mutableStateOf(Asks.waiting) }
     var tick by remember { mutableStateOf(0) }
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     LaunchedEffect(tick) {
         asks = try { Asks.refresh() } catch (e: Exception) { Asks.waiting }
         groups = ReservedGifts.load(ctx)
         loading = false
     }
-    // The app's own frame and top bar (owner, 22 November 2026): the big title that shrinks as you scroll, like every
-    // screen; it had its own small header before.
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Gifts I reserved")) },
-                navigationIcon = { IconButton(onClick = onClose) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                actions = { if (loading) CircularProgressIndicator(Modifier.padding(end = 16.dp).size(20.dp), strokeWidth = 2.dp) },
-                colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(
+                    title = tr("Gifts I reserved"), titleShown = if (nameGone) 1f else 0f,
+                    back = { IconButton(onClick = onClose) { Icon(AppIcons.ArrowBack, tr("Back")) } }
+                )
+            }
         }
     ) { pad ->
-            Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState())) {
-                asks.forEach { a ->
-                    androidx.compose.runtime.key(a.ask) {
-                        AskBlock(a) { msg ->
-                            android.widget.Toast.makeText(ctx, msg, android.widget.Toast.LENGTH_LONG).show()
-                            asks = asks.filter { it.ask != a.ask }
-                            tick++
-                        }
-                    }
-                }
-                // Every empty page says what to do next (owner, 7 November 2026).
-                if (groups.isEmpty() && asks.isEmpty() && !loading) {
-                    EmptyState(
-                        AppIcons.Gift,
-                        tr("Nothing reserved yet. Open a friend’s wishlist, tap Reserve on a gift you’ll buy, and it shows here. They never see who reserved it."),
-                        tr("Go to Friends"), { onClose(); go(Deep.FriendsAsLeft) },
-                        // An open padlock: nothing locked yet (owner, 24 November 2026; Objects.kt).
-                        art = { RestingPadlock() }
-                    )
-                }
-                groups.forEach { g ->
-                    Column(
-                        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(RoundedCornerShape(16.dp))
-                            .clickable { onOpen(g) }.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(if (g.gift) AppIcons.Gift else AppIcons.Favorite, null, tint = cs.primary, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.size(8.dp))
-                            Text(
-                                g.name.ifBlank { tr("A friend’s wishlist") }, style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        // Each gift with its photo (owner, 25 November 2026: "people don't remember or read text").
-                        g.items.forEach { it ->
-                            Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                WishThumb(Wish(it.id, "", it.title, "", it.image, null, null, "", ""), 56.dp)
-                                Text(
-                                    it.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 12.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-                Spacer(Modifier.height(24.dp))
+        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState())) {
+            Box(Modifier.padding(horizontal = 16.dp)) {
+                BigTitle(tr("Gifts I reserved"), reservedLine(groups), null, null, emptyList(), barBottom) { nameGone = it }
             }
+            Spacer(Modifier.height(8.dp))
+            asks.forEach { a ->
+                androidx.compose.runtime.key(a.ask) {
+                    AskBlock(a) { msg ->
+                        android.widget.Toast.makeText(ctx, msg, android.widget.Toast.LENGTH_LONG).show()
+                        asks = asks.filter { it.ask != a.ask }
+                        tick++
+                    }
+                }
+            }
+            // Grey rows only the first time, while the phone remembers nothing yet (no spinner; Waiting.kt).
+            if (groups.isEmpty() && asks.isEmpty() && loading) WaitingRows()
+            // Every empty page says what to do next (owner, 7 November 2026).
+            if (groups.isEmpty() && asks.isEmpty() && !loading) {
+                EmptyState(
+                    AppIcons.Gift,
+                    tr("Nothing reserved yet. Open a friend’s wishlist, tap Reserve on a gift you’ll buy, and it shows here. They never see who reserved it."),
+                    tr("Go to Friends"), { onClose(); go(Deep.FriendsAsLeft) },
+                    // An open padlock: nothing locked yet (owner, 24 November 2026; Objects.kt).
+                    art = { RestingPadlock() }
+                )
+            }
+            groups.forEach { g ->
+                GroupLabel(g.name.ifBlank { tr("A friend’s wishlist") })
+                SheetGroup(g.items.map { item -> { ReservedRow(item) { onOpen(g) } } }, onPage = true)
+            }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+/** The grey line under the title: how many gifts, and the promise that they never see who. */
+fun reservedLine(groups: List<ReservedGroup>): String {
+    val n = groups.sumOf { it.items.size }
+    if (n == 0) return tr("They never see who reserved it.")
+    return (if (n == 1) tr("1 gift") else tr("%d gifts", n)) + " · " + tr("They never see who reserved it.")
+}
+
+/**
+ * One reserved gift in its list's group: its photo (owner, 25 November 2026: "people don't remember or read text"),
+ * 44 dp so the line between rows starts just after it, and its name; a tap opens the list.
+ */
+@Composable
+private fun ReservedRow(item: ReservedItem, onOpen: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(role = Role.Button, onClick = onOpen)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        WishThumb(Wish(item.id, "", item.title, "", item.image, null, null, "", ""), 44.dp)
+        Text(
+            item.title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp)
+        )
     }
 }
 

@@ -35,7 +35,7 @@ class OldPartsGuardTest {
         "BinUi.kt" to 1, "ChatScreen.kt" to 1, "ExchangeScreen.kt" to 1, "ExchangesList.kt" to 1, "FriendsTab.kt" to 1,
         "GroupScreen.kt" to 1, "LevelsScreen.kt" to 1, "MessagesList.kt" to 1,
         "NotificationsScreen.kt" to 1, "Prices.kt" to 1, "Profile.kt" to 1, "ProfileEdit.kt" to 1, "Reminders.kt" to 1,
-        "Reserved.kt" to 1, "Settings.kt" to 2, "ShopsScreen.kt" to 1, "Themer.kt" to 1
+        "Settings.kt" to 2, "ShopsScreen.kt" to 1, "Themer.kt" to 1
     )
 
     /** Spinners: pages waiting (old) and small ones in busy buttons and pop-ups (still old, SCREENS.md "Movement"). */
@@ -44,7 +44,7 @@ class OldPartsGuardTest {
         "DeleteMe.kt" to 1, "ExchangeNew.kt" to 1, "ExchangeRows.kt" to 2, "ExchangeSettings.kt" to 1,
         "ExchangesList.kt" to 1, "FriendsRows.kt" to 1, "GiftInviteViews.kt" to 2, "GroupJoin.kt" to 2,
         "GroupListPick.kt" to 1, "GroupSettings.kt" to 1, "ImportUi.kt" to 1, "InvitePeople.kt" to 1,
-        "MessagesList.kt" to 1, "Move.kt" to 1, "PickSheet.kt" to 1, "Profile.kt" to 1, "Reserved.kt" to 1,
+        "MessagesList.kt" to 1, "Move.kt" to 1, "PickSheet.kt" to 1, "Profile.kt" to 1,
         "SharedManage.kt" to 1, "ShotsFlow.kt" to 1,
         // A web page loading inside My shops: the thin line under its bar, as a browser has.
         "ShopBrowser.kt" to 1
@@ -52,8 +52,8 @@ class OldPartsGuardTest {
 
     private val segmentedTabs = mapOf("Reminders.kt" to 1)
 
-    /** The highest totals ever allowed (2.327). Never raise them: the exceptions only shrink. */
-    private val ceilings = mapOf("TopAppBar" to 23, "spinners" to 28, "SegmentedTabs" to 1)
+    /** The highest totals ever allowed (2.328). Never raise them: the exceptions only shrink. */
+    private val ceilings = mapOf("TopAppBar" to 22, "spinners" to 27, "SegmentedTabs" to 1)
 
     private fun guard(what: String, now: Map<String, Int>, known: Map<String, Int>, instead: String) {
         for ((f, n) in now) {

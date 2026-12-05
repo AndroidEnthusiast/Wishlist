@@ -30,17 +30,26 @@ class ProfilePagesScreenshotTest : NavigationBase() {
         }
     }
 
-    @Test fun reserved() = each("reserved") { ReservedScreen(onClose = {}, onOpen = {}) }
+    @Test fun reserved() = each("reserved") { ReservedForStyle() }
 
     @Test fun received() = each("received") { ReceivedScreen(onClose = {}) }
 
-    // They keep the app's own top bar and buttons (docs/STYLE.md "Screen titles", "Use the app's own parts").
+    // They keep the app's own top bar and buttons (docs/STYLE.md "Screen titles", "Use the app's own parts"). Gifts I
+    // reserved has the shared screen top since 2.328 (Quiet; ReservedLookTest); Gen Z chaos keeps its copy.
     @Test fun theyUseTheAppsOwnTopBar() {
         val dir = File("src/main/java/com/wishlist/app")
-        for (f in listOf("Reserved.kt", "Reminders.kt")) {
+        for (f in listOf("old/Reserved.kt", "Reminders.kt")) {
             val t = File(dir, f).readText()
             assertTrue("$f: the app's TopAppBar", "TopAppBar(" in t && "ScreenTitle(" in t)
             assertTrue("$f: Android's own IconButton", "androidx.compose.material3.IconButton" !in t)
         }
+        assertTrue("androidx.compose.material3.IconButton" !in File(dir, "Reserved.kt").readText())
     }
+}
+
+/** Gifts I reserved as the app draws it in the style shown: Quiet's page, or Gen Z chaos's 2.312 copy (old/). */
+@androidx.compose.runtime.Composable
+fun ReservedForStyle() {
+    if (LocalLook.current.design == "quiet") ReservedScreen(onClose = {}, onOpen = {})
+    else com.wishlist.app.old.ReservedScreen(onClose = {}, onOpen = {})
 }

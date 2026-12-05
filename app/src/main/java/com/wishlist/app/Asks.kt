@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -255,15 +256,21 @@ fun ReserveNowDialog(w: Wish, onReserve: () -> Unit, onClose: () -> Unit) {
 }
 
 /** The questions at the top of Gifts I reserved: the gift, where, the time left and the two answers. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun AskBlock(a: AskItem, onDone: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
     val look = LocalLook.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
+    // Quiet: a calm block in the group colour, like the gifts under it (owner, 5 December 2026, D3: "A calm white
+    // block"); Gen Z chaos keeps its card.
+    val quiet = look.design == "quiet"
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
-            .lookCard(look, a.ask, look.cardShape(a.ask, small = true)).padding(14.dp),
+        Modifier.fillMaxWidth().then(
+            if (quiet) Modifier.padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(look.pageGroupFill())
+            else Modifier.padding(horizontal = 12.dp, vertical = 6.dp).lookCard(look, a.ask, look.cardShape(a.ask, small = true))
+        ).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         // The gift's photo next to the question (owner, 25 November 2026: "wishes are inherently visual"); the phone
@@ -277,14 +284,14 @@ fun AskBlock(a: AskItem, onDone: (String) -> Unit) {
             WishThumb(Wish(a.item, "", a.title, "", img, null, null, "", ""), 56.dp)
             Text(
                 tr("Still buying “%s”?", Asks.title(a.title)), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                color = look.cardInk(a.ask), modifier = Modifier.padding(start = 12.dp)
+                color = if (quiet) cs.onSurface else look.cardInk(a.ask), modifier = Modifier.padding(start = 12.dp)
             )
         }
         Text(
             tr("Someone else would like to buy it, on %s.", Asks.place(a.list, a.owner, a.gift)) + " " + Asks.left(a.until),
-            style = MaterialTheme.typography.bodySmall, color = look.cardMuted(a.ask)
+            style = MaterialTheme.typography.bodySmall, color = if (quiet) cs.onSurfaceVariant else look.cardMuted(a.ask)
         )
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val buttons: @Composable () -> Unit = {
             Button(enabled = !busy, onClick = {
                 busy = true
                 scope.launch {
@@ -302,6 +309,12 @@ fun AskBlock(a: AskItem, onDone: (String) -> Unit) {
                 }
             }) { Text(tr("Let someone else")) }
         }
+        // Quiet: the second button goes onto its own line when both don't fit (large text); Gen Z chaos as it was.
+        if (quiet) androidx.compose.foundation.layout.FlowRow(
+            Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) { buttons() }
+        else Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { buttons() }
     }
 }
 

@@ -1,3 +1,10 @@
+### Next-session plan of 5 December 2026 (after 2.327), replaced after 2.328 (moved here)
+- **START HERE (5 December 2026, after 2.327): Stage D3 goes on with the four journeys' old screens**
+  (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools
+  (2.325), Move or copy and "How many" (2.326), a list's settings with its occasion sheet (2.327). Next: **Gifts I
+  reserved** (`Reserved.kt`). Interview each screen first; lower its numbers in `OldPartsGuardTest` when it moves.
+  Ask how 2.320–2.327 feel (TODO "Try …"). A flaky check on GitHub: TODO "Known gaps".
+
 ### Next-session plan of 5 December 2026 (after 2.326), replaced after 2.327 (moved here)
 - **START HERE (5 December 2026, after 2.326): Stage D3 goes on with the four journeys' old screens**
   (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools
@@ -10,6 +17,11 @@
   (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools (2.325).
   Next: pickers (Move or copy, quantity, occasion), a list's settings, Gifts I reserved. Interview each
   screen first; lower its numbers in `OldPartsGuardTest` when it moves. Ask how 2.320–2.325 feel (TODO "Try …").
+
+### 5 December 2026 (evening): D3, a list's tools, 2.325
+Owner chose: pills as in the design (white, no outline), the category sheet like the sort sheet (count at the right),
+the same pills on friends' lists. New pictures `ScreenshotTest.listTools` (category and sort sheets). Check:
+`ListToolsLookTest`. Not checkable here: the real phone.
 
 ### 5 December 2026 (later still): D3 begins, a wish's ⋮ sheet, 2.324
 Owner chose bare icons in every sheet (Quiet) and the wish's name dark and bold. Found and fixed my own flaw: the

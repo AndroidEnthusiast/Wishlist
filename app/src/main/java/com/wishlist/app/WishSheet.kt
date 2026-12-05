@@ -276,14 +276,18 @@ val LocalInSheetGroup = androidx.compose.runtime.compositionLocalOf { false }
  * keep their rows as they were.
  */
 @Composable
-fun SheetGroup(rows: List<@Composable () -> Unit>) {
+fun SheetGroup(rows: List<@Composable () -> Unit>, onPage: Boolean = false) {
     val look = LocalLook.current
     if (look.design != "quiet") { rows.forEach { it() }; return }
-    val bg = look.groupFill()
+    // [onPage]: on a screen's grey page rather than in a sheet ([pageGroupFill]).
+    val bg = if (onPage) look.pageGroupFill() else look.groupFill()
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(bg)) {
         androidx.compose.runtime.CompositionLocalProvider(LocalInSheetGroup provides true, LocalRowLines provides null) {
             rows.forEachIndexed { i, row ->
-                if (i > 0) Box(Modifier.padding(start = 60.dp).fillMaxWidth().height(1.dp).background(look.groupLine()))
+                if (i > 0) Box(
+                    Modifier.padding(start = 60.dp).fillMaxWidth().height(1.dp)
+                        .background(if (onPage) androidx.compose.ui.graphics.lerp(bg, look.scheme.onSurface, if (look.dark) 0.16f else 0.13f) else look.groupLine())
+                )
                 row()
             }
         }

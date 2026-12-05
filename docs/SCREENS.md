@@ -59,8 +59,8 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | A friend's page | `FriendPage.kt`, `PeopleParts.kt` | done (2.317) |
 | A friend's list | `Friend.kt`, `FriendTop.kt`, `FriendCards.kt` | done (2.317) |
 | "Reserved by you" button, unreserve with Undo | `WishCardParts.kt` | done (2.317) |
-| Gifts I reserved | `Reserved.kt` | old |
-| Stuck reservations asks | `Asks.kt` | old |
+| Gifts I reserved | `Reserved.kt` | done (2.328: the screen top with the big title, per list a heading and one group of gifts with their photos, checked online without a spinner; Gen Z chaos keeps `old/Reserved.kt`) |
+| Stuck reservations asks | `Asks.kt` | done (2.328: "Still buying …?" a calm white block on Gifts I reserved, its buttons wrap with large text; Gen Z chaos keeps its card) |
 | Messages | `MessagesList.kt` | old |
 | A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatParts.kt`, `ReactionViews.kt` | old |
 | Block and report | `Safety.kt` | old |
