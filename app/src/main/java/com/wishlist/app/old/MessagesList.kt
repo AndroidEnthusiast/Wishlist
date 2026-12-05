@@ -1,0 +1,216 @@
+package com.wishlist.app.old
+
+// Gen Z chaos's copy, word for word as before the design reset's version (owner, 5 December 2026: chaos stays the
+// 2.312 app; Chaos.kt, docs/decisions/design-reset.md). Only the screens are copied; their data stays shared.
+import com.wishlist.app.*
+
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
+    val places = LocalPlaces.current
+    val go = LocalGo.current
+    val ctx = LocalContext.current
+    val cs = MaterialTheme.colorScheme
+    val look = LocalLook.current
+    var problem by remember { mutableStateOf(false) }
+    var loaded by remember { mutableStateOf(Chat.conversations.isNotEmpty()) }
+    // No tabs any more (owner, 15 November 2026: Friends is in the bottom bar anyway): only the conversations, and a
+    // round chat button at the bottom right (no +: the bottom bar's + adds a wish) that opens your friends to pick from.
+    var picking by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    Friends.load(ctx)
+    // Live (ROADMAP S3.2, Live.kt): fetched again when a message comes or goes; without the live connection every
+    // 8 seconds, as before.
+    LaunchedEffect(Unit) {
+        Live.follow(Chat.liveTopic(ctx), 8000) {
+            problem = try {
+                Chat.refresh(ctx)
+                false
+            } catch (e: Exception) {
+                true
+            }
+            loaded = true
+        }
+    }
+    Scaffold(
+        containerColor = cs.background,
+        topBar = {
+            TopAppBar(
+                title = { ScreenTitle(tr("Messages"), big = true) }, large = false,
+                navigationIcon = { MenuSlot(back = false) },
+                actions = { ProfileButton(onProfile) },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
+            )
+        },
+        snackbarHost = { AppSnackbarHost(snack) },
+        // Only once there is a chat: before that, the empty page has the same action as its one button.
+        floatingActionButton = { if (Config.enabled && Chat.conversations.isNotEmpty()) StartChatButton { picking = true } }
+    ) { pad ->
+        val list = Chat.conversations
+        Column(Modifier.padding(pad).fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when {
+                    !Config.enabled || !Friends.hasProfile(ctx) && list.isEmpty() -> Empty(
+                        tr("Your chats with friends show up here. Add a friend to start.")
+                    ) {
+                        EmptyAction(tr("Add friends")) { go(Deep.FriendsAsLeft) }
+                    }
+                    list.isEmpty() && !loaded -> if (chaosApp) CircularProgressIndicator(Modifier.align(Alignment.Center)) else WaitingRows(Modifier.align(Alignment.TopCenter))
+                    list.isEmpty() && problem -> Empty(tr("Couldn’t reach the server. Check your connection."))
+                    // No conversations yet: a "Start a chat" chip that shows your friends (it goes once there is a chat).
+                    list.isEmpty() -> Empty(tr("No chats yet. Say hello to a friend.")) {
+                        EmptyAction(tr("Start a chat")) { picking = true }
+                    }
+                    else -> LazyColumn(
+                        Modifier.fillMaxSize(),
+                        // Room at the bottom for the round chat button, so it never covers the last chat.
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        items(list, key = { it.id }) { cv -> ConversationRow(cv) { places.chat = cv.id } }
+                        item {
+                            Text(
+                                tr("Messages are end-to-end encrypted: only you and your friend can read them."),
+                                style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (picking) FriendPicker(onPick = { id -> picking = false; places.chat = id }, onClose = { picking = false })
+}
+
+/**
+ * Start a chat (owner, 15 November 2026): a round button at the bottom right with the chat icon, no + and no words
+ * (the bottom bar's + adds a wish). In your colour's soft wash, so it doesn't compete with that +.
+ */
+@Composable
+private fun StartChatButton(onClick: () -> Unit) {
+    val look = LocalLook.current
+    val cs = look.scheme
+    val shape = CircleShape
+    Box(
+        Modifier.size(56.dp).then(
+            if (look.design == "quiet") Modifier.shadow(6.dp, shape, clip = false).clip(shape).background(cs.primaryContainer)
+            else Modifier.lookSurface(look, look.fabShape, cs.primaryContainer, depth = 5.dp)
+        ).clickable(onClickLabel = tr("Start a chat"), onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) { ChatIcon(cs.onPrimaryContainer, 26.dp) }
+}
+
+@Composable
+private fun Empty(text: String, extra: @Composable () -> Unit = {}) {
+    val look = LocalLook.current
+    Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        // Quiet (2.207): the icon in a soft circle of your colour, like every empty page.
+        if (look.design == "quiet") Box(
+            Modifier.size(88.dp).clip(CircleShape).background(look.scheme.primaryContainer), contentAlignment = Alignment.Center
+        ) { ChatIcon(look.scheme.onPrimaryContainer, 40.dp) }
+        else ChatIcon(look.textAccent, 56.dp)
+        Text(
+            text, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+        extra()
+    }
+}
+
+/** The one thing to do on an empty page: a filled button in every style (owner, 21 November 2026; EmptyState.kt). */
+@Composable
+private fun EmptyAction(label: String, onClick: () -> Unit) {
+    Button(onClick = onClick, modifier = Modifier.padding(top = 16.dp)) { Text(label) }
+}
+
+/** One conversation: picture, name, last message, time and the unread bubble. */
+@Composable
+private fun ConversationRow(cv: Conversation, onOpen: () -> Unit) {
+    val look = LocalLook.current
+    val id = cv.id.hashCode().toLong()
+    val unread = cv.unread > 0
+    Row(
+        Modifier.fillMaxWidth().cardPress().lookCard(look, id, look.cardShape(id, small = true)).clickable(onClick = onOpen).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Avatar(Friends.photos[cv.id], cv.name, 50.dp, ring = Iconic.ringFor(cv.id))
+        Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
+            Text(
+                cv.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.titleMedium, color = look.cardInk(id),
+                fontWeight = if (unread) FontWeight.Bold else null, maxLines = 1, overflow = TextOverflow.Ellipsis
+            )
+            cv.last?.let { m ->
+                Text(
+                    (if (m.mine) tr("You: ") else "") + Chat.preview(m.content), style = MaterialTheme.typography.bodyMedium,
+                    color = if (unread) look.cardInk(id) else look.cardMuted(id), maxLines = 1, overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            cv.last?.let {
+                Text(
+                    shortTime(it.at), style = MaterialTheme.typography.labelSmall,
+                    color = if (unread) look.textAccent else look.cardMuted(id)
+                )
+            }
+            if (unread) Box(
+                Modifier.padding(top = 4.dp).heightIn(min = 22.dp).widthIn(min = 22.dp).clip(CircleShape).background(look.accent)
+                    .padding(horizontal = 6.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(cv.unread.toString(), color = look.onAccent, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}

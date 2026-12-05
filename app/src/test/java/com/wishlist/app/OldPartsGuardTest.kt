@@ -33,18 +33,18 @@ class OldPartsGuardTest {
     private val ownTopBars = mapOf(
         "Home.kt" to 1, "ListScreen.kt" to 1, "Friend.kt" to 1, "FriendPage.kt" to 2,
         "ChatScreen.kt" to 1, "ExchangeScreen.kt" to 1, "ExchangesList.kt" to 1, "FriendsTab.kt" to 1,
-        "GroupScreen.kt" to 1, "MessagesList.kt" to 1,
+        "GroupScreen.kt" to 1,
         "Profile.kt" to 1, "ProfileEdit.kt" to 1,
         "Settings.kt" to 2, "ShopsScreen.kt" to 1, "Themer.kt" to 1
     )
 
     /** Spinners: pages waiting (old) and small ones in busy buttons and pop-ups (still old, SCREENS.md "Movement"). */
     private val spinners = mapOf(
-        "ChatBubbles.kt" to 1, "ChatParts.kt" to 1, "ChatPeople.kt" to 1, "ChatScreen.kt" to 1,
+        "ChatParts.kt" to 1, "ChatPeople.kt" to 1, "ChatScreen.kt" to 1,
         "DeleteMe.kt" to 1, "ExchangeNew.kt" to 1, "ExchangeRows.kt" to 2, "ExchangeSettings.kt" to 1,
         "ExchangesList.kt" to 1, "FriendsRows.kt" to 1, "GiftInviteViews.kt" to 2, "GroupJoin.kt" to 2,
         "GroupListPick.kt" to 1, "GroupSettings.kt" to 1, "InvitePeople.kt" to 1,
-        "MessagesList.kt" to 1, "Move.kt" to 1, "PickSheet.kt" to 1, "Profile.kt" to 1,
+        "Move.kt" to 1, "PickSheet.kt" to 1, "Profile.kt" to 1,
         "SharedManage.kt" to 1, "ShotsFlow.kt" to 1,
         // A web page loading inside My shops: the thin line under its bar, as a browser has.
         "ShopBrowser.kt" to 1
@@ -53,7 +53,7 @@ class OldPartsGuardTest {
     private val segmentedTabs = mapOf<String, Int>()
 
     /** The highest totals ever allowed (D3, the rest). Never raise them: the exceptions only shrink. */
-    private val ceilings = mapOf("TopAppBar" to 17, "spinners" to 25, "SegmentedTabs" to 0)
+    private val ceilings = mapOf("TopAppBar" to 16, "spinners" to 23, "SegmentedTabs" to 0)
 
     private fun guard(what: String, now: Map<String, Int>, known: Map<String, Int>, instead: String) {
         for ((f, n) in now) {

@@ -231,3 +231,8 @@ may skip it. The seven points:
   with Restore and Delete now); Bought & received "Tap the row for Put back" (All / Bought / Received as underlined
   tabs); choosing one option in a form: "Rows with a tick everywhere" (no round radio buttons); waiting inside a sheet:
   "Grey shapes of what's coming" (no spinner anywhere).
+- **Chat (owner, 5 December 2026, big round):** bubbles "Calm bubbles, grouped" (yours in your colour, theirs white,
+  dark grey at night; messages in a row sit close; the time small and grey only under the last of a group); dates
+  "Plain grey words" ("Today", "Yesterday", "Friday 5 December", no pill); a wish or group invite in the chat "A white
+  card" (picture, name and price, the same on both sides); Messages: the round new-chat button "Move it into the top
+  bar" (a pencil next to the bell), the chats as rows like Gifts I reserved. Gen Z chaos keeps 2.312.

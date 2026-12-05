@@ -198,7 +198,7 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
                         ChatRow(m.copy(react = r?.first.orEmpty(), reactTheirs = r?.second.orEmpty()), chat.msgs.getOrNull(i - 1), name,
                             onLongPress = { chat.menuFor = m },
                             onReply = if (canSend) ({ chat.replying = m }) else null,
-                            onOpenPhoto = { chat.viewing = it })
+                            onOpenPhoto = { chat.viewing = it }, next = chat.msgs.getOrNull(i + 1))
                     }
                 }
             }

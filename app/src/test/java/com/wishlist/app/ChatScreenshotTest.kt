@@ -78,6 +78,18 @@ class ChatScreenshotTest : NavigationBase() {
         open("p2"); shot("chat_dark")
     }
 
+    /** The calm bubbles in light (big round, owner 5 December 2026), and Gen Z chaos keeping its own. */
+    @Test fun chatScreensLight() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread { Repo.setLook(app, "quiet", "light", Repo.palette) }
+        compose.mainClock.autoAdvance = false
+        pretend()
+        list(); shot("list_light")
+        open("p2"); shot("chat_light")
+        compose.runOnUiThread { Repo.setLook(app, "chaos", "light", Repo.palette) }
+        open("p2"); shot("chat_chaos")
+    }
+
     @Test fun chatMenus() {
         compose.mainClock.autoAdvance = false
         pretend()
