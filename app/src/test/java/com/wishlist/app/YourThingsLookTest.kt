@@ -36,4 +36,28 @@ class YourThingsLookTest {
             assertTrue(f, old.startsWith("package com.wishlist.app.old"))
         }
     }
+
+    @Test fun choicesInFormsAreRowsWithATick() {
+        // "Rows with a tick everywhere" (owner, 5 December 2026): RadioRow draws a tick in Quiet, the round button
+        // only in Gen Z chaos, and no form draws its own round buttons any more.
+        val rows = File(dir, "Rows.kt").readText()
+        val radio = rows.substring(rows.indexOf("fun RadioRow("))
+        assertTrue(radio.contains("if (!quiet) RadioButton(") && radio.contains("if (quiet && selected) Icon(AppIcons.Check"))
+        for (f in listOf("ExchangeSettings.kt", "Safety.kt", "SharedManage.kt", "DeleteMe.kt")) {
+            assertFalse(f, File(dir, f).readText().contains("RadioButton("))
+        }
+        val who = File(dir, "ListSharing.kt").readText()
+        val picker = who.substring(who.indexOf("fun WhoPicker("), who.indexOf("private fun Choice("))
+        assertTrue("New wishlist's Privacy: rows with a tick", picker.contains("chosen = value == w") && picker.contains("SheetGroup(inset = 0.dp"))
+    }
+
+    @Test fun importWaitsWithGreyShapesAndLevelsHasTheScreenTop() {
+        val import = File(dir, "ImportUi.kt").readText()
+        assertTrue(import.contains("WaitingRows(edge = 0.dp)") && !import.contains("CircularProgressIndicator"))
+        val levels = File(dir, "LevelsScreen.kt").readText()
+        assertTrue(levels.contains("ScreenTop(") && !Regex("\\bTopAppBar\\(").containsMatchIn(levels))
+        assertTrue(File(dir, "old/LevelsScreen.kt").readText().contains("TopAppBar("))
+        // Grey shapes hold still in picture checks, or a picture could never be taken.
+        assertTrue(File(dir, "WishPage.kt").readText().contains("if (StillSpinners.on || remember { animationsOff(ctx) })"))
+    }
 }

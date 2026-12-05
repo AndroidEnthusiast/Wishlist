@@ -115,17 +115,25 @@ fun ValueRow(
     }
 }
 
-/** A choice circle with its [label] (and a [detail] line under it): tap anywhere on the row to choose it. */
+/**
+ * One choice of a few, with its [label] (and a [detail] line under it): tap anywhere on the row to choose it. Quiet: a
+ * tick on the right of the chosen row, as in the sheets (owner, 5 December 2026, big round: "Rows with a tick
+ * everywhere"); Gen Z chaos keeps its choice circle on the left.
+ */
 @Composable
-fun RadioRow(label: String, selected: Boolean, detail: String? = null, onClick: () -> Unit) {
+fun RadioRow(label: String, selected: Boolean, detail: String? = null, enabled: Boolean = true, onClick: () -> Unit) {
+    val quiet = LocalLook.current.design == "quiet"
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(vertical = 2.dp),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.RadioButton, onClick = onClick)
+            .padding(vertical = 2.dp, horizontal = if (quiet) 4.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RadioButton(selected = selected, onClick = onClick)
+        if (!quiet) RadioButton(selected = selected, onClick = onClick, enabled = enabled)
         Column(Modifier.weight(1f).padding(start = 4.dp)) {
             Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (quiet && selected) Icon(AppIcons.Check, tr("Chosen"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp).size(22.dp))
     }
 }

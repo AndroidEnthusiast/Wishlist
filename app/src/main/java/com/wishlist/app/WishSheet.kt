@@ -276,12 +276,13 @@ val LocalInSheetGroup = androidx.compose.runtime.compositionLocalOf { false }
  * keep their rows as they were.
  */
 @Composable
-fun SheetGroup(rows: List<@Composable () -> Unit>, onPage: Boolean = false) {
+fun SheetGroup(rows: List<@Composable () -> Unit>, onPage: Boolean = false, inset: androidx.compose.ui.unit.Dp = 16.dp) {
     val look = LocalLook.current
     if (look.design != "quiet") { rows.forEach { it() }; return }
     // [onPage]: on a screen's grey page rather than in a sheet ([pageGroupFill]).
     val bg = if (onPage) look.pageGroupFill() else look.groupFill()
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(bg)) {
+    // [inset]: 0 inside a form, whose fields already keep their distance from the edge.
+    Column(Modifier.fillMaxWidth().padding(horizontal = inset, vertical = 6.dp).clip(Squircle(18.dp)).background(bg)) {
         androidx.compose.runtime.CompositionLocalProvider(LocalInSheetGroup provides true, LocalRowLines provides null) {
             rows.forEachIndexed { i, row ->
                 if (i > 0) Box(

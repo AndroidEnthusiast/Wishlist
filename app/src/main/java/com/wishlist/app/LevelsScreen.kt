@@ -19,7 +19,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -52,12 +51,11 @@ fun LevelsScreen(onBack: () -> Unit, onPrizes: () -> Unit) {
         containerColor = cs.background,
         topBar = {
             // The small bar: no big title here, so no empty space above the level (owner, 28 November 2026).
-            TopAppBar(
-                title = {},
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background),
-                large = false
-            )
+            // The app's own screen top (big round, owner 5 December 2026), still without a title. Gen Z chaos keeps its
+            // bar (old/LevelsScreen.kt).
+            ScreenTop(title = tr("Levels"), titleShown = 0f, back = {
+                IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) }
+            })
         }
     ) { pad ->
         Column(
@@ -140,7 +138,7 @@ internal fun LevelDisc(l: ValueLevel, size: androidx.compose.ui.unit.Dp, locked:
 }
 
 @Composable
-private fun LevelRow(l: ValueLevel, st: LevelsState, onPrizes: () -> Unit) {
+internal fun LevelRow(l: ValueLevel, st: LevelsState, onPrizes: () -> Unit) {
     val look = LocalLook.current
     val here = l == st.level
     val reached = st.level != null && l.ordinal < st.level.ordinal
@@ -198,7 +196,7 @@ private fun LevelChip(text: String, strong: Boolean) {
  * simple, and its own colour, so it reads as "before the levels").
  */
 @Composable
-private fun StarterDisc(size: androidx.compose.ui.unit.Dp) {
+internal fun StarterDisc(size: androidx.compose.ui.unit.Dp) {
     val lilac = androidx.compose.ui.graphics.Color(0xFFA48BE0)
     val twinkle = remember { androidx.compose.ui.graphics.vector.PathParser().parsePathString(TWINKLE).toPath() }
     Box(

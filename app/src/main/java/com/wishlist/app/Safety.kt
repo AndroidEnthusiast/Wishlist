@@ -136,13 +136,7 @@ fun ReportDialog(id: String, name: String, snack: SnackbarHostState, onClose: ()
                     style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant
                 )
                 reasons.forEach { (k, label) ->
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(enabled = !busy) { reason = k },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(selected = reason == k, onClick = { reason = k }, enabled = !busy)
-                        Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
+                    RadioRow(label, reason == k, enabled = !busy) { reason = k }
                 }
                 OutlinedTextField(
                     note, { note = it.take(2000); err = "" }, label = { Text(tr("What happened?")) }, enabled = !busy,

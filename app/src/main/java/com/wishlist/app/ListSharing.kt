@@ -332,6 +332,24 @@ fun WhoChoices(id: String, snack: SnackbarHostState, sheet: Boolean = false, onC
  */
 @Composable
 fun WhoPicker(value: Who, onPick: (Who) -> Unit) {
+    // Quiet: rows with a tick, as in a list's settings (owner, 5 December 2026, big round: "Rows with a tick
+    // everywhere"). Gen Z chaos keeps the round buttons below.
+    if (LocalLook.current.design == "quiet") {
+        fun row(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, detail: String, w: Who): @Composable () -> Unit = {
+            SheetRow({ Icon(icon, null) }, title, { onPick(w) }, detail = detail, chosen = value == w)
+        }
+        // The label as the fields' labels above it (ThemedFields.QuietLabelled); the group as wide as the fields.
+        Text(
+            tr("Privacy"), color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(start = 4.dp, top = 8.dp),
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+        )
+        SheetGroup(inset = 0.dp, rows = listOf(
+            row(AppIcons.Lock, tr("Only me"), tr("Nobody else sees this wishlist."), Who.ME),
+            row(AppIcons.Group, tr("My friends"), tr("Friends you added in the app."), Who.FRIENDS),
+            row(AppIcons.Share, tr("Friends + anyone with the link"), tr("Also people without the app, in their browser."), Who.LINK)
+        ))
+        return
+    }
     Text(tr("Privacy"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Choice(tr("Only me"), tr("Nobody else sees this wishlist."), value == Who.ME, true) { onPick(Who.ME) }
     Choice(tr("My friends"), tr("Friends you added in the app."), value == Who.FRIENDS, true) { onPick(Who.FRIENDS) }

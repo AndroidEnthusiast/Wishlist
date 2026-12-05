@@ -226,13 +226,7 @@ internal fun GxPickPersonDialog(x: Exchange, title: String, text: String, confir
                     color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp)
                 )
                 others.forEach { m ->
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { chosen = m.id },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(selected = chosen == m.id, onClick = { chosen = m.id })
-                        Text(m.name.ifBlank { tr("Someone") }, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
+                    RadioRow(m.name.ifBlank { tr("Someone") }, chosen == m.id) { chosen = m.id }
                 }
                 error?.let { Text(it, color = cs.error) }
             }

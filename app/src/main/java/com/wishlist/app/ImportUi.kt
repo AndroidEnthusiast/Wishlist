@@ -216,9 +216,10 @@ internal fun PastePart(input: String, onInput: (String) -> Unit, reading: Boolea
             tr("Also works with most shop pages. You choose what to keep before anything is added."),
             style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant
         )
-        if (reading) Row(verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            Text(tr("This can take up to half a minute."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface, modifier = Modifier.padding(start = 12.dp))
+        // Reading: grey shapes of the wishes to come, no spinner (owner, 5 December 2026, big round).
+        if (reading) {
+            Text(tr("This can take up to half a minute."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface, modifier = Modifier.padding(top = 4.dp))
+            WaitingRows(edge = 0.dp)
         }
     }
 }

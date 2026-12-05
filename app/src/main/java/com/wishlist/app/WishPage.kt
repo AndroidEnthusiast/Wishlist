@@ -227,7 +227,8 @@ internal fun PhotoDisc(icon: androidx.compose.ui.graphics.vector.ImageVector, la
 fun Modifier.shimmer(): Modifier = composed {
     val ctx = LocalContext.current
     val base = androidx.compose.material3.MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
-    if (remember { animationsOff(ctx) }) return@composed background(base)
+    // Still in picture checks (StillSpinners), as the spinners: an endless shimmer never lets a picture be taken.
+    if (StillSpinners.on || remember { animationsOff(ctx) }) return@composed background(base)
     val x by rememberInfiniteTransition(label = "shimmer").animateFloat(
         -0.5f, 1.5f, infiniteRepeatable(tween(1100, easing = LinearEasing)), label = "band"
     )

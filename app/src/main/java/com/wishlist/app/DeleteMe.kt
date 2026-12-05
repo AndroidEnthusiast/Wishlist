@@ -220,13 +220,7 @@ private fun DeleteMeFlow(onClose: () -> Unit) {
             text = {
                 Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                     item.people.forEach { (id, name) ->
-                        Row(
-                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable { chosen = id },
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = chosen == id, onClick = { chosen = id })
-                            Text(name.ifBlank { tr("Someone") }, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
+                        RadioRow(name.ifBlank { tr("Someone") }, chosen == id) { chosen = id }
                     }
                 }
             },

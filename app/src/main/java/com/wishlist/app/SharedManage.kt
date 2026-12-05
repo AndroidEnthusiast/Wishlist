@@ -197,13 +197,7 @@ private fun CreatorLeaveDialog(l: SharedList, onClose: () -> Unit, onGone: () ->
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(tr("They can renew the link and delete the list."), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     ms.forEach { m ->
-                        Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { picked = m.id }.padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = picked == m.id, onClick = { picked = m.id })
-                            Text(m.name.ifBlank { tr("Someone") })
-                        }
+                        RadioRow(m.name.ifBlank { tr("Someone") }, picked == m.id) { picked = m.id }
                     }
                 }
             },

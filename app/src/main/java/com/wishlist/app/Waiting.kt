@@ -48,9 +48,10 @@ fun WaitingCards(modifier: Modifier = Modifier) {
 
 /** People or messages on their way: three grey rows (a round photo and two lines). */
 @Composable
-fun WaitingRows(modifier: Modifier = Modifier) {
+fun WaitingRows(modifier: Modifier = Modifier, edge: androidx.compose.ui.unit.Dp = 16.dp) {
+    // [edge]: 0 inside a form, whose text already keeps its distance from the sides.
     Column(
-        modifier.fillMaxWidth().padding(16.dp).semantics { contentDescription = tr("Loading") },
+        modifier.fillMaxWidth().padding(horizontal = edge, vertical = 16.dp).semantics { contentDescription = tr("Loading") },
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         repeat(3) {
