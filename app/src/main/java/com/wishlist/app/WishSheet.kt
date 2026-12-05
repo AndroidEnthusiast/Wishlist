@@ -279,7 +279,11 @@ val LocalInSheetGroup = androidx.compose.runtime.compositionLocalOf { false }
  * keep their rows as they were.
  */
 @Composable
-fun SheetGroup(rows: List<@Composable () -> Unit>, onPage: Boolean = false, inset: androidx.compose.ui.unit.Dp = 16.dp) {
+fun SheetGroup(
+    rows: List<@Composable () -> Unit>, onPage: Boolean = false, inset: androidx.compose.ui.unit.Dp = 16.dp,
+    // [lineStart]: where the thin lines between rows start (after a 32 dp icon; 72 after a 44 dp photo).
+    lineStart: androidx.compose.ui.unit.Dp = 60.dp
+) {
     val look = LocalLook.current
     if (look.design != "quiet") { rows.forEach { it() }; return }
     // [onPage]: on a screen's grey page rather than in a sheet ([pageGroupFill]).
@@ -289,7 +293,7 @@ fun SheetGroup(rows: List<@Composable () -> Unit>, onPage: Boolean = false, inse
         androidx.compose.runtime.CompositionLocalProvider(LocalInSheetGroup provides true, LocalRowLines provides null) {
             rows.forEachIndexed { i, row ->
                 if (i > 0) Box(
-                    Modifier.padding(start = 60.dp).fillMaxWidth().height(1.dp)
+                    Modifier.padding(start = lineStart).fillMaxWidth().height(1.dp)
                         .background(if (onPage) look.pageGroupLine() else look.groupLine())
                 )
                 row()

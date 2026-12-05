@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -30,97 +31,134 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 
 /* Wishlist groups (see GroupsParts.kt): the organiser's settings, deleting a group, and leaving one. */
 
 // ---------- the organiser's settings ----------
 
-/** Name, photo, "Members can invite too", a new link, and deleting the group. Only for the organiser. */
+/**
+ * Name, photo, "Members can invite too", a new link, and deleting the group. Only for the organiser. In Quiet it is
+ * the calm form of a list's settings (owner, 5 December 2026: "Like a list's settings"): the name at the top, rows
+ * in white groups that save at once, "Delete group" a red row at the bottom. Gen Z chaos keeps its pop-up
+ * (old/GroupSettings.kt).
+ */
 @Composable
 fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Unit, onClose: () -> Unit) {
+    if (LocalLook.current.design != "quiet") { com.wishlist.app.old.GroupSettingsDialog(g, snack, onDeleted, onClose); return }
     val ctx = LocalContext.current
     val model = rememberGroup()
     val scope = rememberCoroutineScope()
     val cs = MaterialTheme.colorScheme
     var name by remember(g.id) { mutableStateOf(g.name) }
+    var savedName by remember(g.id) { mutableStateOf(g.name) }
     var inviteAll by remember(g.id) { mutableStateOf(g.inviteAll) }
+    var nameSaved by remember { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     var askLink by remember { mutableStateOf(false) }
     var askDelete by remember { mutableStateOf(false) }
+    var photoMenu by remember { mutableStateOf(false) }
     var pending by remember { mutableStateOf<String?>(null) }
     val fa = coverAspect()
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) scope.launch { ImageStore.import(ctx, uri)?.let { pending = it } }
     }
+    val failed = tr("Couldn’t do that. Check your connection.")
 
-    fun run(done: String, block: suspend () -> Unit) {
+    fun run(done: String?, block: suspend () -> Unit) {
         busy = true
         scope.launch {
-            val msg = try { block(); done } catch (e: Exception) { tr("Couldn’t do that. Check your connection.") }
+            val msg = try { block(); done } catch (e: Exception) { failed }
             busy = false
-            snack.toastSoon(msg)
+            msg?.let { snack.toastSoon(it) }
+        }
+    }
+    // The name saves with the keyboard's tick and when you leave the field, with "Saved" by its label; an empty
+    // name is never saved. "Members can invite too" saves at once and flips back when it couldn't.
+    fun saveName() {
+        val n = name.trim()
+        if (n.isEmpty() || n == savedName) return
+        busy = true
+        scope.launch {
+            try { model.saveSettings(g.id, n, inviteAll); savedName = n; nameSaved++ } catch (e: Exception) { snack.toastSoon(failed) }
+            busy = false
+        }
+    }
+    // Closing with a changed name saves it first (the form stays until then, so the save isn't cut off).
+    fun close() {
+        val n = name.trim()
+        if (n.isEmpty() || n == savedName) { onClose(); return }
+        scope.launch {
+            try { model.saveSettings(g.id, n, inviteAll) } catch (e: Exception) { snack.toastSoon(failed) }
+            onClose()
+        }
+    }
+    fun saveInvite(on: Boolean) {
+        inviteAll = on
+        busy = true
+        scope.launch {
+            try { model.saveSettings(g.id, savedName, on) } catch (e: Exception) { inviteAll = !on; snack.toastSoon(failed) }
+            busy = false
         }
     }
 
-    // While the photo editor is open, these settings step aside (what you typed is kept).
-    if (pending == null) AlertDialog(
-        onDismissRequest = { if (!busy) onClose() },
-        title = { Text(tr("Group settings")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    ListSettingsSheet(savedName, snack, { close() }, subtitle = tr("Group settings")) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                FieldLabel(tr("Name"), nameSaved)
                 OutlinedTextField(
-                    name, { name = it.take(60) }, label = { Text(tr("Group name*")) }, singleLine = true,
-                    isError = name.isBlank(), modifier = Modifier.fillMaxWidth(), keyboardOptions = Capitalised
+                    name, { name = it.take(60) }, singleLine = true, isError = name.isBlank(),
+                    modifier = Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused) saveName() },
+                    keyboardOptions = Capitalised.copy(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { saveName(); keyboard?.hide(); focusManager.clearFocus() })
                 )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(tr("Members can invite too"), style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            tr("Otherwise only you invite people and share the link."),
-                            style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant
-                        )
+                if (name.isBlank()) Text(tr("What is this group called?"), style = MaterialTheme.typography.bodySmall, color = cs.error)
+            }
+            val photo = Groups.photos[g.id]
+            SheetGroup(listOf(
+                {
+                    Box {
+                        if (photo != null) SheetRow(
+                            {
+                                AsyncImage(
+                                    model = photo, contentDescription = null, contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp))
+                                )
+                            },
+                            tr("Group photo"), { photoMenu = true }, detail = tr("Change"), tile = false, enabled = !busy
+                        ) else SheetRow({ Icon(AppIcons.Gallery, null) }, tr("Group photo"), { photoMenu = true }, detail = tr("None"), enabled = !busy)
+                        DropdownMenu(expanded = photoMenu, onDismissRequest = { photoMenu = false }) {
+                            DropdownMenuItem(
+                                text = { Text(tr("Choose a photo")) }, leadingIcon = { Icon(AppIcons.Gallery, null) },
+                                onClick = { photoMenu = false; pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                            )
+                            if (photo != null) DropdownMenuItem(
+                                text = { Text(tr("Remove photo")) }, leadingIcon = { Icon(AppIcons.Delete, null) }, danger = true,
+                                onClick = { photoMenu = false; run(tr("Photo removed")) { model.setPhoto(g.id, null, HeroEdit(), fa) } }
+                            )
+                        }
                     }
-                    Switch(checked = inviteAll, onCheckedChange = { inviteAll = it })
-                }
-                Text(tr("Group photo"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-                Groups.photos[g.id]?.let {
-                    AsyncImage(
-                        model = it, contentDescription = null, contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().height(110.dp).clip(RoundedCornerShape(16.dp))
+                },
+                {
+                    SheetRow(
+                        { Icon(AppIcons.Friends, null) }, tr("Members can invite too"), { saveInvite(!inviteAll) }, checked = inviteAll,
+                        detail = tr("Otherwise only you invite people and share the link."), enabled = !busy
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(enabled = !busy, onClick = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
-                        Text(if (Groups.photos[g.id] == null) tr("Choose a photo") else tr("New photo"))
-                    }
-                    if (Groups.photos[g.id] != null) TextButton(danger = true, enabled = !busy, onClick = {
-                        run(tr("Photo removed")) { model.setPhoto(g.id, null, HeroEdit(), fa) }
-                    }) { Text(tr("Remove photo")) }
-                }
-                Text(tr("Group link"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-                TextButton(enabled = !busy, onClick = { askLink = true }) { Text(tr("Make a new link")) }
-                TextButton(danger = true, enabled = !busy, onClick = { askDelete = true }) { Text(tr("Delete group")) }
-            }
-        },
-        confirmButton = {
-            TextButton(enabled = !busy && name.isNotBlank(), onClick = {
-                if (name.trim() == g.name && inviteAll == g.inviteAll) { onClose(); return@TextButton }
-                busy = true
-                scope.launch {
-                    val msg = try {
-                        model.saveSettings(g.id, name, inviteAll)
-                        tr("Saved!")
-                    } catch (e: Exception) {
-                        tr("Couldn’t do that. Check your connection.")
-                    }
-                    busy = false
-                    onClose()
-                    snack.toastSoon(msg)
-                }
-            }) { Text(if (busy) tr("Saving…") else tr("Save")) }
-        },
-        dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
-    )
+            ))
+            GroupLabel(tr("Group link"))
+            SheetGroup(listOf { SheetRow({ Icon(AppIcons.Refresh, null) }, tr("Make a new link"), { askLink = true }, enabled = !busy) })
+            SheetGroup(listOf { SheetRow({ Icon(AppIcons.Delete, null) }, tr("Delete group"), { askDelete = true }, danger = true, enabled = !busy) })
+        }
+    }
 
     pending?.let { img ->
         HeroEditor(
@@ -149,7 +187,7 @@ fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Uni
 }
 
 @Composable
-private fun DeleteGroupDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Unit, onClose: () -> Unit) {
+internal fun DeleteGroupDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Unit, onClose: () -> Unit) {
     val model = rememberGroup()
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }

@@ -193,7 +193,7 @@ fun ListSettingsScreen(snack: SnackbarHostState, onDeleted: (() -> Unit)? = null
 
 /** A field's label in ink, with "Saved" at its end after a save ([saves] counts them). */
 @Composable
-private fun FieldLabel(text: String, saves: Int) {
+internal fun FieldLabel(text: String, saves: Int) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
         SavedFeedback(saves, compact = true)
@@ -221,7 +221,9 @@ internal fun Hint(text: String) {
  * as you go, so there is no button at the bottom. Messages show inside the sheet.
  */
 @Composable
-fun ListSettingsSheet(title: String, snack: SnackbarHostState, onClose: () -> Unit, content: @Composable () -> Unit) {
+fun ListSettingsSheet(
+    title: String, snack: SnackbarHostState, onClose: () -> Unit, subtitle: String = tr("Wishlist settings"), content: @Composable () -> Unit
+) {
     val cs = MaterialTheme.colorScheme
     FormSheetHost(onClose) {
         val host = LocalFormHost.current!!
@@ -231,7 +233,7 @@ fun ListSettingsSheet(title: String, snack: SnackbarHostState, onClose: () -> Un
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) {
                     Column(Modifier.align(Alignment.Center).padding(horizontal = 56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                        Text(tr("Wishlist settings"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     }
                     androidx.compose.runtime.CompositionLocalProvider(LocalInTopBar provides true) {
                         IconButton(onClick = host.close, modifier = Modifier.align(Alignment.CenterEnd)) { Icon(AppIcons.Close, tr("Close")) }

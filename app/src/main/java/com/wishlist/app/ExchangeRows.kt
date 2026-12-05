@@ -101,12 +101,19 @@ internal fun GxNote(t: String, extra: (@Composable () -> Unit)? = null) {
     }
 }
 
+/** The people of an exchange: rows in one white group on the page (owner, 5 December 2026: "Rows in white groups"). */
+@Composable
+internal fun GxPeople(rows: List<@Composable () -> Unit>) {
+    if (rows.isNotEmpty()) SheetGroup(rows, onPage = true, lineStart = 72.dp)
+}
+
+/** A person in [GxPeople]: their photo, name and role, and Remove (red words) or more at the end. */
 @Composable
 internal fun GxPersonRow(m: GxMember, isMe: Boolean, organiser: Boolean, trailing: (@Composable () -> Unit)?) {
     val cs = MaterialTheme.colorScheme
-    Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Avatar(if (isMe) Friends.myPhoto else Friends.photos[m.id], m.name, 36.dp, ring = Iconic.ringFor(if (isMe) null else m.id))
-        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Avatar(if (isMe) Friends.myPhoto else Friends.photos[m.id], m.name, 44.dp, ring = Iconic.ringFor(if (isMe) null else m.id))
+        Column(Modifier.weight(1f).padding(start = 14.dp)) {
             Text(if (isMe) tr("You") else m.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val bits = listOfNotNull(if (organiser) tr("Organiser") else null, if (m.waiting) tr("Waiting for the draw") else null)
             if (bits.isNotEmpty()) Text(bits.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)

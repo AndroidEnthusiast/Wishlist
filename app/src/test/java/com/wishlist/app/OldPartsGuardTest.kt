@@ -33,8 +33,6 @@ class OldPartsGuardTest {
      */
     private val ownTopBars = mapOf(
         "Home.kt" to 1, "ListScreen.kt" to 1, "Friend.kt" to 1, "FriendPage.kt" to 2, "ChatScreen.kt" to 1,
-        "ExchangeScreen.kt" to 1, "ExchangesList.kt" to 1,
-        "GroupScreen.kt" to 1,
         "ShopsScreen.kt" to 1
     )
 
@@ -47,7 +45,7 @@ class OldPartsGuardTest {
     private val segmentedTabs = mapOf<String, Int>()
 
     /** The highest totals ever allowed (D3, the rest). Never raise them: the exceptions only shrink. */
-    private val ceilings = mapOf("TopAppBar" to 10, "spinners" to 1, "SegmentedTabs" to 0)
+    private val ceilings = mapOf("TopAppBar" to 7, "spinners" to 1, "SegmentedTabs" to 0)
 
     private fun guard(what: String, now: Map<String, Int>, known: Map<String, Int>, instead: String) {
         for ((f, n) in now) {

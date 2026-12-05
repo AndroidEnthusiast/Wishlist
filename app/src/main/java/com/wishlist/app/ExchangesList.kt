@@ -79,6 +79,9 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
 import java.time.LocalDate
 
 /*
@@ -102,6 +105,11 @@ fun ExchangesScreen(snack: SnackbarHostState, onOpenMine: (String) -> Unit, onNe
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Unit, onNew: () -> Unit) {
+    // Quiet (owner, 5 December 2026: "Rows in white groups"): the screen top with the big title, an invitation a
+    // white block with Join / No thanks, the exchanges as rows in one white group. Chaos keeps old/ExchangesList.kt.
+    if (LocalLook.current.design != "quiet") { com.wishlist.app.old.ExchangesList(snack, onOpenMine, onNew); return }
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     val places = LocalPlaces.current
     val go = LocalGo.current
     val ctx = LocalContext.current
@@ -123,17 +131,18 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Gift exchange")) },
-                navigationIcon = { MenuSlot() },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = tr("Gift exchange"), titleShown = if (nameGone) 1f else 0f, back = { MenuSlot() })
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+            Box(Modifier.padding(horizontal = 16.dp)) {
+                BigTitle(tr("Gift exchange"), exchangesLine(Exchanges.list.size, Exchanges.invites.size), null, null, emptyList(), barBottom) { nameGone = it }
+            }
             when (state) {
-                "loading" -> if (chaosApp) com.wishlist.app.old.BigSpinner() else WaitingRows()
+                "loading" -> WaitingRows()
                 "missing" -> Text(
                     tr("Gift exchange needs an update in Supabase first."), color = cs.onSurfaceVariant, modifier = Modifier.padding(24.dp)
                 )
@@ -155,30 +164,24 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                         )
                     }
-                    Exchanges.list.forEach { x ->
-                        Row(
-                            Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()
-                                .cardPress().lookCard(look, x.id.hashCode().toLong(), look.cardShape(x.id.hashCode().toLong(), small = true))
-                                .clickable { go(Deep.ExchangePage(x.id)) }.padding(10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            GxCover(x.theme, Exchanges.photos[x.id], Modifier.size(64.dp))
-                            Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                                Text(x.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text(
-                                    when {
-                                        !x.drawn -> tr("Names not drawn yet")
-                                        x.me.waiting -> tr("Waiting to be added to the draw")
-                                        !x.me.seen -> tr("Your name is ready to open 🎁")
-                                        else -> tr("You’re buying for %s", x.me.giftee?.name ?: tr("someone"))
-                                    },
-                                    style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis
-                                )
-                                listOfNotNull(Exchanges.countdown(x), Exchanges.budgetText(x)).joinToString(" · ").takeIf { it.isNotEmpty() }?.let {
-                                    Text(it, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (Exchanges.list.isNotEmpty()) Spacer(Modifier.height(8.dp))
+                    Exchanges.list.forEachIndexed { i, x ->
+                        GroupItem(i, Exchanges.list.size, inset = 76.dp) {
+                            Row(
+                                Modifier.fillMaxWidth().clickable(role = Role.Button) { go(Deep.ExchangePage(x.id)) }
+                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                GxCover(x.theme, Exchanges.photos[x.id], Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)))
+                                Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                                    Text(x.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(
+                                        listOfNotNull(gxStatus(x), Exchanges.countdown(x)).joinToString(" · "),
+                                        style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis
+                                    )
                                 }
+                                if (x.me.unreadGiftee + x.me.unreadSanta > 0) RedDot(Modifier.padding(start = 8.dp))
                             }
-                            if (x.me.unreadGiftee + x.me.unreadSanta > 0) RedDot()
                         }
                     }
                     Button(onClick = onNew, modifier = Modifier.padding(16.dp)) {
@@ -224,5 +227,19 @@ internal fun GxInviteCard(v: GxInvite, snack: SnackbarHostState) {
         }
     }
 }
+
+/** Where you are in an exchange, in a few words (its row on the list). */
+internal fun gxStatus(x: Exchange): String = when {
+    !x.drawn -> tr("Names not drawn yet")
+    x.me.waiting -> tr("Waiting to be added to the draw")
+    !x.me.seen -> tr("Your name is ready to open 🎁")
+    else -> tr("You’re buying for %s", x.me.giftee?.name ?: tr("someone"))
+}
+
+/** The line under the big title: "2 exchanges · 1 invitation", empty when there are none. */
+internal fun exchangesLine(count: Int, invites: Int): String = listOfNotNull(
+    when (count) { 0 -> null; 1 -> tr("1 exchange"); else -> tr("%d exchanges", count) },
+    when (invites) { 0 -> null; 1 -> tr("1 invitation"); else -> tr("%d invitations", invites) }
+).joinToString(" · ")
 
 // ---------- making and settings ----------

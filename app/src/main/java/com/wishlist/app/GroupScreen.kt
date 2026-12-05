@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 
 /* Wishlist groups (see GroupsParts.kt): a group's page. Its members are drawn in GroupMembers.kt. */
 
@@ -50,6 +52,11 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun GroupScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, onOpenMine: (String) -> Unit) {
+    // Quiet: the screen top with the big title (its name scrolls up into the bar) like every page. Gen Z chaos keeps
+    // old/GroupScreen.kt.
+    if (LocalLook.current.design != "quiet") { com.wishlist.app.old.GroupScreen(gid, snack, onBack, onOpenMine); return }
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     val places = LocalPlaces.current
     val ctx = LocalContext.current
     val model = rememberGroup()
@@ -101,11 +108,11 @@ fun GroupScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, onOpe
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(g?.name ?: tr("Wishlist group")) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background),
-                actions = {
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(
+                    title = g?.name ?: tr("Wishlist group"), titleShown = if (nameGone) 1f else 0f,
+                    back = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } }
+                ) {
                     if (g != null) Box {
                         IconButton(onClick = { st.menu = true }) { Icon(AppIcons.MoreVert, tr("More")) }
                         DropdownMenu(expanded = st.menu, onDismissRequest = { st.menu = false }) {
@@ -120,7 +127,7 @@ fun GroupScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, onOpe
                         }
                     }
                 }
-            )
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -133,19 +140,18 @@ fun GroupScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, onOpe
         val me = Groups.myId(ctx)
         val organiser = g.members.firstOrNull { it.id == g.organiser }
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+            val line = (if (organiser != null) tr("Organised by %s", if (organiser.id == me) tr("you") else organiser.name) + " · " else "") +
+                (if (g.members.size == 1) tr("1 member") else tr("%d members", g.members.size))
+            Box(Modifier.padding(horizontal = 16.dp)) {
+                BigTitle(g.name, line, null, null, emptyList(), barBottom) { nameGone = it }
+            }
             Groups.photos[g.id]?.let { photo ->
                 AsyncImage(
                     model = photo, contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).fillMaxWidth().height(150.dp)
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth().height(150.dp)
                         .clip(RoundedCornerShape(24.dp))
                 )
             }
-            Text(
-                (if (organiser != null) tr("Organised by %s", if (organiser.id == me) tr("you") else organiser.name) + " · " else "") +
-                    (if (g.members.size == 1) tr("1 member") else tr("%d members", g.members.size)),
-                style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-            )
             // Your list was deleted: pick another one.
             if (Groups.me(ctx, g)?.list == null) {
                 Column(

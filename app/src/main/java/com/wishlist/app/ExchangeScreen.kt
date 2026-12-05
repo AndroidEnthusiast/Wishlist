@@ -78,6 +78,8 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import java.time.LocalDate
 
 /*
@@ -87,6 +89,11 @@ import java.time.LocalDate
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, onOpenMine: (String) -> Unit) {
+    // Quiet (owner, 5 December 2026: "Rows in white groups"): the screen top with the big title, the people as rows
+    // in one white group with Remove in red words. Gen Z chaos keeps old/ExchangeScreen.kt.
+    if (LocalLook.current.design != "quiet") { com.wishlist.app.old.ExchangeScreen(gid, snack, onBack, onOpenMine); return }
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     val places = LocalPlaces.current
     val ctx = LocalContext.current
     val ex = rememberExchange()
@@ -156,11 +163,11 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(x?.name ?: tr("Gift exchange")) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background),
-                actions = {
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(
+                    title = x?.name ?: tr("Gift exchange"), titleShown = if (nameGone) 1f else 0f,
+                    back = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } }
+                ) {
                     if (x != null) Box {
                         IconButton(onClick = { st.menu = true }) { Icon(AppIcons.MoreVert, tr("More")) }
                         DropdownMenu(expanded = st.menu, onDismissRequest = { st.menu = false }) {
@@ -174,7 +181,7 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
                         }
                     }
                 }
-            )
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -189,14 +196,14 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
         val me = Exchanges.myId(ctx)
         val org = Exchanges.isOrganiser(ctx, x)
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 40.dp)) {
-            GxCover(x.theme, Exchanges.photos[x.id], Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).fillMaxWidth().height(150.dp))
-            Text(
-                listOfNotNull(
-                    tr("Organised by %s", if (x.organiser == me) tr("you") else x.organiserName.ifBlank { tr("someone") }),
-                    if (x.members.size == 1) tr("1 person") else tr("%d people", x.members.size)
-                ).joinToString(" · "),
-                style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp)
-            )
+            val organised = listOfNotNull(
+                tr("Organised by %s", if (x.organiser == me) tr("you") else x.organiserName.ifBlank { tr("someone") }),
+                if (x.members.size == 1) tr("1 person") else tr("%d people", x.members.size)
+            ).joinToString(" · ")
+            Box(Modifier.padding(horizontal = 16.dp)) {
+                BigTitle(x.name, organised, null, null, emptyList(), barBottom) { nameGone = it }
+            }
+            GxCover(x.theme, Exchanges.photos[x.id], Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth().height(150.dp))
             Exchanges.countdown(x)?.let {
                 Text(it, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = cs.primary, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             }
@@ -215,10 +222,12 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
             if (!x.drawn) {
                 // ---- before the draw ----
                 GxTitle(tr("People"))
-                x.members.forEach { m ->
-                    GxPersonRow(m, isMe = m.id == me, organiser = m.id == x.organiser,
-                        trailing = if (org && m.id != me) ({ TextButton(onClick = { st.removing = m }) { Text(tr("Remove")) } }) else null)
-                }
+                GxPeople(x.members.map { m ->
+                    {
+                        GxPersonRow(m, isMe = m.id == me, organiser = m.id == x.organiser,
+                            trailing = if (org && m.id != me) ({ LinkButton(danger = true, onClick = { st.removing = m }) { Text(tr("Remove")) } }) else null)
+                    }
+                })
                 if (x.invited.isNotEmpty()) {
                     Text(
                         tr("Invited: %s", x.invited.joinToString(", ") { it.second.ifBlank { tr("someone") } }),
@@ -315,23 +324,26 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
                         tr("%1\$d of %2\$d have opened their name", opened, drawn.size),
                         style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 4.dp)
                     )
-                    drawn.forEach { m ->
-                        GxPersonRow(m, isMe = m.id == me, organiser = m.id == x.organiser, trailing = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(if (m.seen == true) "✓ " + tr("Opened") else tr("Not yet"), style = MaterialTheme.typography.bodySmall,
-                                    color = if (m.seen == true) cs.primary else cs.onSurfaceVariant)
-                                if (m.id != me) TextButton(onClick = { st.removing = m }) { Text(tr("Remove")) }
-                            }
-                        })
-                    }
-                    x.members.filter { it.waiting }.forEach { m ->
-                        GxPersonRow(m, isMe = false, organiser = false, trailing = {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(onClick = { st.adding = m }) { Text(tr("Add to the draw")) }
-                                TextButton(onClick = { st.removing = m }) { Text(tr("Remove")) }
-                            }
-                        })
-                    }
+                    GxPeople(drawn.map<GxMember, @Composable () -> Unit> { m ->
+                        {
+                            GxPersonRow(m, isMe = m.id == me, organiser = m.id == x.organiser, trailing = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(if (m.seen == true) "✓ " + tr("Opened") else tr("Not yet"), style = MaterialTheme.typography.bodySmall,
+                                        color = if (m.seen == true) cs.primary else cs.onSurfaceVariant)
+                                    if (m.id != me) LinkButton(danger = true, onClick = { st.removing = m }) { Text(tr("Remove")) }
+                                }
+                            })
+                        }
+                    } + x.members.filter { it.waiting }.map<GxMember, @Composable () -> Unit> { m ->
+                        {
+                            GxPersonRow(m, isMe = false, organiser = false, trailing = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    TextButton(onClick = { st.adding = m }) { Text(tr("Add to the draw")) }
+                                    LinkButton(danger = true, onClick = { st.removing = m }) { Text(tr("Remove")) }
+                                }
+                            })
+                        }
+                    })
                     OutlinedButton(onClick = { st.sharing = true }, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { Text(tr("Invite people")) }
                     val canReveal = x.day == null || !x.day.isAfter(LocalDate.now())
                     if (!x.revealed && canReveal) Button(onClick = { st.revealAsk = true }, modifier = Modifier.padding(horizontal = 16.dp)) {
@@ -343,7 +355,7 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
                     )
                 } else {
                     GxTitle(tr("People"))
-                    x.members.forEach { m -> GxPersonRow(m, isMe = m.id == me, organiser = m.id == x.organiser, trailing = null) }
+                    GxPeople(x.members.map { m -> { GxPersonRow(m, isMe = m.id == me, organiser = m.id == x.organiser, trailing = null) } })
                 }
                 if (x.revealed) {
                     GxTitle(tr("Who had whom") + " " + GxThemes.emoji(x.theme))
