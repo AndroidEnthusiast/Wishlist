@@ -76,7 +76,7 @@ fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Uni
     fun run(done: String?, block: suspend () -> Unit) {
         busy = true
         scope.launch {
-            val msg = try { block(); done } catch (e: Exception) { failed }
+            val msg = try { block(); done } catch (e: Exception) { Crash.report(e); failed }
             busy = false
             msg?.let { snack.toastSoon(it) }
         }
@@ -88,7 +88,7 @@ fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Uni
         if (n.isEmpty() || n == savedName) return
         busy = true
         scope.launch {
-            try { model.saveSettings(g.id, n, inviteAll); savedName = n; nameSaved++ } catch (e: Exception) { snack.toastSoon(failed) }
+            try { model.saveSettings(g.id, n, inviteAll); savedName = n; nameSaved++ } catch (e: Exception) { Crash.report(e); snack.toastSoon(failed) }
             busy = false
         }
     }
@@ -97,7 +97,7 @@ fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Uni
         val n = name.trim()
         if (n.isEmpty() || n == savedName) { onClose(); return }
         scope.launch {
-            try { model.saveSettings(g.id, n, inviteAll) } catch (e: Exception) { snack.toastSoon(failed) }
+            try { model.saveSettings(g.id, n, inviteAll) } catch (e: Exception) { Crash.report(e); snack.toastSoon(failed) }
             onClose()
         }
     }
@@ -105,7 +105,7 @@ fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Uni
         inviteAll = on
         busy = true
         scope.launch {
-            try { model.saveSettings(g.id, savedName, on) } catch (e: Exception) { inviteAll = !on; snack.toastSoon(failed) }
+            try { model.saveSettings(g.id, savedName, on) } catch (e: Exception) { Crash.report(e); inviteAll = !on; snack.toastSoon(failed) }
             busy = false
         }
     }

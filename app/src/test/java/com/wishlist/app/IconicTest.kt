@@ -92,7 +92,7 @@ class IconicTest {
         // a tick on passed levels instead of "Reached", locked levels all grey (Iconic too), the golden padlock.
         assertFalse(page.contains("Only you can see this")); assertFalse(page.contains("tr(\"Reached\")) {"))
         assertTrue("the twinkle before the first level", page.contains("?: StarterDisc(64.dp)"))
-        assertTrue("one screen: the small top bar (owner, 28 November 2026)", page.contains("large = false"))
+        assertTrue("one screen: the small top bar (owner, 28 November 2026)", page.contains("ScreenTop(title = tr(\"Levels\"), titleShown = 0f"))
         assertFalse("the amount sits on the name's line, no \"From …\" line (owner, 28 November 2026)", page.contains("tr(\"From %s\""))
         assertTrue(page.contains("LevelChip(tr(\"Your level\")") && page.contains("passed = reached") && page.contains("Padlock(0f"))
         val settings = File("src/main/java/com/wishlist/app/Settings.kt").readText()

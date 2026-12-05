@@ -22,7 +22,7 @@ class BusyWordsTest {
             val s = File(dir, f).readText()
             assertFalse("$f has no spinner", s.contains("CircularProgressIndicator("))
         }
-        assertTrue(File(dir, "GroupSettings.kt").readText().contains("tr(\"Saving…\")"))
+        assertTrue(File(dir, "ExchangeSettings.kt").readText().contains("tr(\"Saving…\")"))
         assertTrue(File(dir, "PickSheet.kt").readText().contains("busyWords(action)"))
         // Gen Z chaos keeps its circles.
         assertTrue(File(dir, "old/Spinners.kt").readText().contains("CircularProgressIndicator("))

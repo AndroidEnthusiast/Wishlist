@@ -24,7 +24,7 @@ class UiSweepTest : NavigationBase() {
     /** Friends: "Couldn't reach the server" now has Try again. */
     @Test fun friendsOfflineHasTryAgain() {
         val tab = src("FriendsTab.kt")
-        val at = tab.indexOf("if (problem && s != null) item {")
+        val at = tab.indexOf("if (problem && s != null) item(key = \"problem\") {")
         assertTrue(at > 0 && tab.substring(at, at + 500).contains("Try again"))
     }
 

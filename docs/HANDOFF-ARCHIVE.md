@@ -4,6 +4,18 @@
   D3 (`docs/ROADMAP.md`, `SCREENS.md` rows "old"): **ask the owner which screens come next** (pop-up, recommended
   first), interview each screen, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.328 feel (TODO "Try …").
 
+The plan before the big round (done in 2.329):
+- **START HERE (5 December 2026, after 2.328): the rest of D3, every old screen, in ONE version at the end** (owner;
+  `design-reset.md`, last section). Work is committed locally on `main` and pushed only when all of it is done (a push
+  publishes the app). If this session was lost, `git log origin/main..` is empty: start again from `SCREENS.md`.
+  Order: prices (ask about the chart), notifications, your things, friends and chat (ask about the bubbles), you and
+  settings, groups and exchanges, the rest; then the picture sweep, `OldPartsGuardTest` at zero, one version.
+
+### 5 December 2026 (night): D3, the pickers, 2.326
+Owner: "How many will you buy?" as a sheet with big numbers and a Reserve button; occasion and date pickers wait for a
+list's settings. Found "+ New wishlist" still in a tinted square (missed in 2.324), fixed. New pictures
+`PickersScreenshotTest`. Checks: `PickSheetRulesTest`, `BareIconsTest`. Not checkable here: the real phone.
+
 ### Next-session plan of 5 December 2026 (after 2.327), replaced after 2.328 (moved here)
 - **START HERE (5 December 2026, after 2.327): Stage D3 goes on with the four journeys' old screens**
   (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools

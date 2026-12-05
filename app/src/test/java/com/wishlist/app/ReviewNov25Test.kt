@@ -26,7 +26,7 @@ class ReviewNov25Test {
         assertTrue(line.contains("if (was != null) OldPrice(w, was, Modifier) else Text(\" \""))
     }
 
-    @Test fun receivedGiftsShowTheirPhoto() = assertTrue(src("Reminders.kt").contains("WishThumb(w)"))
+    @Test fun receivedGiftsShowTheirPhoto() = assertTrue(src("Reminders.kt").contains("WishThumb(w, 44.dp)") && src("old/Reminders.kt").contains("WishThumb(w)"))
 
     @Test fun unreserveShowsPadlockThenTheGift() {
         val d = src("WishCardParts.kt")

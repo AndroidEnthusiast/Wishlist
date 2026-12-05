@@ -63,7 +63,7 @@ catch GroupMembers.kt 2
 catch GroupModel.kt 1
 catch GroupNew.kt 1
 catch GroupScreen.kt 2
-catch GroupSettings.kt 4
+catch GroupSettings.kt 2
 catch Groups.kt 1
 catch GroupsLinks.kt 2
 catch GroupsMembership.kt 4

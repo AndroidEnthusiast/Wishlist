@@ -13,11 +13,9 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after 2.328): the rest of D3, every old screen, in ONE version at the end** (owner;
-  `design-reset.md`, last section). Work is committed locally on `main` and pushed only when all of it is done (a push
-  publishes the app). If this session was lost, `git log origin/main..` is empty: start again from `SCREENS.md`.
-  Order: prices (ask about the chart), notifications, your things, friends and chat (ask about the bubbles), you and
-  settings, groups and exchanges, the rest; then the picture sweep, `OldPartsGuardTest` at zero, one version.
+- **START HERE (5 December 2026, after 2.329): D3 is done, every screen is calm** (`SCREENS.md`: all done or checked
+  in the code). Ask how 2.329 feels on the phone (TODO "Try 2.329"), fix what the owner finds, then Stage D's last
+  steps in `docs/ROADMAP.md` (the same movement everywhere, the journeys polish) before new features.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -185,7 +183,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 5 December 2026 (latest): D3, Gifts I reserved, 2.328
+### 5 December 2026 (latest): the big round, every screen calm, 2.329
+Owner: all screens at once, one version at the end; chose calm grouped chat bubbles, dates as words, white cards,
+rows in groups for you and settings, bare icons, rows with a tick, grey shapes and busy words instead of spinners,
+Group settings like a list's settings, exchanges as rows. Checks `*LookTest`, `BusyWordsTest`, `OldPartsGuardTest`.
+Not checkable here: the real phone; Licences, Recovery and the Name gate only checked in the code.
+
+### 5 December 2026 (evening): D3, Gifts I reserved, 2.328
 Owner chose groups per list, a quiet update without a spinner, "Still buying …?" as a calm white block. Found in
 the pictures: groups vanished on the grey page in light (fixed, `pageGroupFill`) and the answer buttons squeezed
 with large text (they wrap now). Check `ReservedLookTest`. Gen Z chaos's page compared: unchanged.
@@ -195,8 +199,3 @@ Owner chose a calm form (fields, then grouped rows), who can see it as rows with
 with two steps (day, then month, with ←). Gen Z chaos keeps its screen (`old/ListSettings.kt`). New pictures
 `ScreenshotTest.listSettings`, `PickersScreenshotTest.occasion`; check `ListSettingsLookTest`. Not checkable here:
 the occasion sheet over the settings sheet on a real phone (the test phone draws it underneath).
-
-### 5 December 2026 (night): D3, the pickers, 2.326
-Owner: "How many will you buy?" as a sheet with big numbers and a Reserve button; occasion and date pickers wait for a
-list's settings. Found "+ New wishlist" still in a tinted square (missed in 2.324), fixed. New pictures
-`PickersScreenshotTest`. Checks: `PickSheetRulesTest`, `BareIconsTest`. Not checkable here: the real phone.
