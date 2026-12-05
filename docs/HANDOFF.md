@@ -13,10 +13,10 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after 2.324): Stage D3 goes on with the four journeys' old screens**
-  (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324). Next: a list's tools
-  (chips, sort sheet), pickers (Move or copy, quantity, occasion), a list's settings, Gifts I reserved. Interview each
-  screen first; lower its numbers in `OldPartsGuardTest` when it moves. Ask how 2.320–2.324 feel (TODO "Try …").
+- **START HERE (5 December 2026, after 2.325): Stage D3 goes on with the four journeys' old screens**
+  (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools (2.325).
+  Next: pickers (Move or copy, quantity, occasion), a list's settings, Gifts I reserved. Interview each
+  screen first; lower its numbers in `OldPartsGuardTest` when it moves. Ask how 2.320–2.325 feel (TODO "Try …").
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -184,6 +184,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 5 December 2026 (evening): D3, a list's tools, 2.325
+Owner chose: pills as in the design (white, no outline), the category sheet like the sort sheet (count at the right),
+the same pills on friends' lists. New pictures `ScreenshotTest.listTools` (category and sort sheets). Check:
+`ListToolsLookTest`. Not checkable here: the real phone.
+
 ### 5 December 2026 (later still): D3 begins, a wish's ⋮ sheet, 2.324
 Owner chose bare icons in every sheet (Quiet) and the wish's name dark and bold. Found and fixed my own flaw: the
 picture comparison only looked at transparency; redone in colour, D1 still holds (67 identical, 1 chart off by ≤3/255).
@@ -193,8 +198,3 @@ Check: `BareIconsTest`. Not checkable here: the real phone.
 Owner: "Let's continue". `OldPartsGuardTest`: an own top bar, the old tabs, a banner card, circled icons or a spinner
 fails, with today's old screens as exceptions that only shrink; it was proven to fail on an old part added on purpose.
 It found `ShopBrowser.kt` and `InvitePeople.kt` missing from `SCREENS.md` (added). Not checkable here: nothing visible.
-
-### 5 December 2026: Stage D1, the shared parts, 2.323
-Owner: "continue while it builds". Built with no visible change: `ScreenTop` (←, fading name, icons, ⋮ sheet, search),
-`BigTitle`, `UnderlineTabs`, `OneLineNotice`; a list and a friend's list use them. Pictures before and after compared
-pixel by pixel (list, friend's list, Home, tabs). Check: `ScreenPartsTest`. Not checkable here: the real phone.

@@ -67,20 +67,21 @@ fun SortButton(mode: String, withStar: Boolean = true, quiet: Boolean = false, w
     Box {
         Row(
             // [quiet]: plain text without the filled chip (owner, 2.130: a calmer list top).
-            Modifier.height(40.dp).then(if (quiet) Modifier.clip(RoundedCornerShape(20.dp)) else Modifier.lookChip(look))
+            (if (pill) Modifier.semantics { contentDescription = tr("Sort: %s", tr(sortShortName(mode))) }.toolPill { open = true }
+            else Modifier.height(40.dp).then(if (quiet) Modifier.clip(RoundedCornerShape(20.dp)) else Modifier.lookChip(look))
                 .semantics { contentDescription = tr("Sort: %s", tr(sortShortName(mode))) }
                 .clickable { open = true }
-                .padding(start = if (pill) 14.dp else 10.dp, end = if (pill) 8.dp else 12.dp),
+                .padding(start = 10.dp, end = 12.dp)),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
             // A pill: "Newest ▾" (design reset part 3), the order's name and the arrow, no sort icon.
             if (!pill) { SortIcon(if (quiet) MaterialTheme.colorScheme.onSurface else look.chipContent(false)); Spacer(Modifier.width(6.dp)) }
             Text(
-                tr(sortShortName(mode)), style = MaterialTheme.typography.labelLarge,
-                color = if (quiet) MaterialTheme.colorScheme.onSurface else look.chipContent(false), maxLines = 1, softWrap = false
+                tr(sortShortName(mode)), style = if (pill) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelLarge,
+                color = if (quiet || pill) MaterialTheme.colorScheme.onSurface else look.chipContent(false), maxLines = 1, softWrap = false
             )
-            if (pill) Icon(AppIcons.ArrowDropDown, null, tint = look.chipContent(false))
+            if (pill) Icon(AppIcons.ArrowDropDown, null, tint = MaterialTheme.colorScheme.onSurface)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             // A shared list has no "most wanted", so it can't be sorted by it either.

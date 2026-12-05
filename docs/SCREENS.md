@@ -25,7 +25,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt` | done (2.319) |
 | New wishlist sheet | `NewWishlist.kt` | old |
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
-| A list's tools (category chips, sort, view) | `ListScreen.kt`, `Categories.kt` | partly: chips and sort sheet still old |
+| A list's tools (category chips, sort, view) | `ListTools.kt`, `Browse.kt` (`SortButton`), `ListScreen.kt`, `Friend.kt` | done (2.325: white pills, the category sheet like the sort sheet, the same on friends' lists) |
 | A list's settings | `ListSettings.kt`, `ListSharing.kt` | old |
 | Share a list (own and Co-op) | `ShareSheet.kt`, `ShareModel.kt`, `ShareCard.kt` | done (2.320) |
 | A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |

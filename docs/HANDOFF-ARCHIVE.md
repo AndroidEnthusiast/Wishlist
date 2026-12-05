@@ -1,3 +1,14 @@
+### Next-session plan of 5 December 2026 (after 2.324), updated after 2.325 (moved here)
+- **START HERE (5 December 2026, after 2.324): Stage D3 goes on with the four journeys' old screens**
+  (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324). Next: a list's tools
+  (chips, sort sheet), pickers (Move or copy, quantity, occasion), a list's settings, Gifts I reserved. Interview each
+  screen first; lower its numbers in `OldPartsGuardTest` when it moves. Ask how 2.320–2.324 feel (TODO "Try …").
+
+### 5 December 2026: Stage D1, the shared parts, 2.323
+Owner: "continue while it builds". Built with no visible change: `ScreenTop` (←, fading name, icons, ⋮ sheet, search),
+`BigTitle`, `UnderlineTabs`, `OneLineNotice`; a list and a friend's list use them. Pictures before and after compared
+pixel by pixel (list, friend's list, Home, tabs). Check: `ScreenPartsTest`. Not checkable here: the real phone.
+
 ### Next-session plan of 5 December 2026 (after D2), replaced after 2.324 (moved here)
 - **START HERE (5 December 2026, after D2): Stage D3, the four journeys' old screens first** (`decisions/roadmap.md`,
   last section): a wish's ⋮ sheet, a list's tools (chips, sort), pickers (Move or copy, quantity, occasion), a list's

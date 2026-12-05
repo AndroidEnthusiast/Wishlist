@@ -110,8 +110,9 @@ fun DropdownMenuItem(
                 ProvideTextStyle(MaterialTheme.typography.bodyLarge.copy(color = ink, textAlign = TextAlign.Start)) { text() }
             }
         }
+        // Both when given (a category's count and the tick on the chosen one, D3).
+        if (trailingIcon != null) trailingIcon()
         if (selected) Icon(AppIcons.Check, tr("Chosen"), tint = cs.primary, modifier = Modifier.size(22.dp))
-        else if (trailingIcon != null) trailingIcon()
     }
 }
 

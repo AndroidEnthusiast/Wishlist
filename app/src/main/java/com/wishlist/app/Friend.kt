@@ -174,7 +174,9 @@ fun FriendScreen(
                                 st.cat, usedCats, { c -> if (c == "All") onList.size else onList.count { it.category == c } }, { st.cat = it },
                                 st.catMenu && live, { st.catMenu = it },
                                 Repo.sort, true, { st.setSort(it) },
-                                Repo.view, { st.setView(it) }
+                                Repo.view, { st.setView(it) },
+                                // The same pills as your own lists (owner, 5 December 2026, D3).
+                                pills = true
                             )
                         }
                     }

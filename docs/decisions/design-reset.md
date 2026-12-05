@@ -195,3 +195,7 @@ may skip it. The seven points:
   menu and sheet shows its icons on their own in your colour (red for Delete), as in the prototype, instead of the
   tinted squares of 2.210; Gen Z chaos keeps them (the 2.312 app); App settings' rows aren't sheets and keep theirs for
   now. The wish's name at the top of its ⋮ sheet is in ink, slightly bold ("Dark and bold"), not grey.
+- **A list's tools (owner, 5 December 2026, 2.325):** "All ⌄" and "Newest ⌄" as in the design: plain white pills, no
+  outline, a little smaller words, still 48 dp to tap. The category sheet like the sort sheet: dark words, lines between
+  rows, the count in grey at the right ("Home … 2", lined up) and the tick on the chosen one. A friend's list gets the
+  same pills (it still had the older plain text with a sort icon). Gen Z chaos keeps its 2.312 tools.

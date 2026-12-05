@@ -146,6 +146,13 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
         // Category, from the ⋮ (owner, 4 December 2026): the sheet turns into the list's categories.
         tap("Category"); shot("sheet_category")
     }
+    // A list's tools (Stage D3, 5 December 2026): the category sheet and the sort sheet.
+    @Test fun listTools() {
+        tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
+        tap("Choose category"); shot("list_categories")
+        tap("Tech"); compose.mainClock.advanceTimeBy(1000)
+        tap("Sort: Newest"); shot("list_sort")
+    }
     @Test fun selecting() {
         tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
         compose.onAllNodes(hasText("Ceramic teapot", substring = true)).onFirst().performTouchInput { longClick() }
