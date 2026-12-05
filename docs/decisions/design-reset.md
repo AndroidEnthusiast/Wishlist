@@ -240,3 +240,8 @@ may skip it. The seven points:
   top, then a white group with Gifts I reserved, Bought & received with "Saved", Notifications, Bin, and a group with
   Theme and App settings; bare icons); App settings and its pages "Bare icons, like the sheets" (no tinted squares);
   Profile's "Delete my profile and data" "A red row at the bottom" (its own group, still asks first). Gen Z chaos keeps 2.312.
+- **Groups, gift exchanges, busy buttons (owner, 5 December 2026, big round):** a busy button "Words change, button
+  dims" ("Join" → "Joining…", "Save" → "Saving…", pale and can't be tapped twice; no circle); Group settings "Like a
+  list's settings" (the calm form: name at the top, rows in white groups, "Delete group" a red row at the bottom); a
+  gift exchange's page and the exchanges list "Rows in white groups" (People in one group with Remove as red words, the
+  exchanges in one group, an invitation a white block with Join / No thanks). Gen Z chaos keeps 2.312.
