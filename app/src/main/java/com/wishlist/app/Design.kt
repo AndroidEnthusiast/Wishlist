@@ -155,6 +155,9 @@ fun Look.groupFill(): Color = if (dark) lerp(raised, scheme.onSurface, 0.07f) el
  */
 fun Look.pageGroupFill(): Color = if (dark) groupFill() else card
 
+/** The thin line between rows of a group on a page ([pageGroupFill]), made like [groupLine]. */
+fun Look.pageGroupLine(): Color = lerp(pageGroupFill(), scheme.onSurface, if (dark) 0.16f else 0.13f)
+
 /**
  * The thin line between rows in a group (owner, 22 November 2026: Move and Copy looked like one block in dark mode,
  * the old line was 52,53,57 on 50,51,55). Made from the group's own colour, so it shows in every theme; `LookTest`

@@ -223,3 +223,7 @@ may skip it. The seven points:
   before each screen changes). Pages full of rows look like Gifts I reserved (screen top with the big title, small
   headings, rows in white groups on the grey page, bare icons). Price history's chart and a chat's bubbles are
   **redesigned** ("Redesign them"): ask the owner about each when there.
+- **Prices (owner, 5 December 2026, big round):** the chart "Clean steps, no grid" (a thin line with a soft fade,
+  "Lowest" by the lowest step, a dot on the price shown), "Slide a finger to read a price" (letting go returns to
+  today), under it "Only lowest and highest. Changes are irrelevant" (one grey line). Price changes: "One group,
+  biggest drops first"; the price alert only in the price sheet. Check `PricesLookTest`.

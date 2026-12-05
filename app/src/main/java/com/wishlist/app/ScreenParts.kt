@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -139,5 +140,24 @@ internal fun OneLineNotice(
         IconButton(onClick = onClose, modifier = Modifier.size(48.dp)) {
             Icon(AppIcons.Close, tr("Not now"), tint = cs.onSurfaceVariant, modifier = Modifier.size(18.dp))
         }
+    }
+}
+
+/**
+ * One row of a long group on a page, for a LazyColumn (Price changes, Notifications, the Bin…; D3, 5 December 2026):
+ * row [index] of [count] in one white group like [SheetGroup] with `onPage`, the corners round on the first and the
+ * last, a thin line above every row but the first, starting after a 44 dp picture or icon ([inset]).
+ */
+@Composable
+fun GroupItem(index: Int, count: Int, inset: androidx.compose.ui.unit.Dp = 70.dp, content: @Composable () -> Unit) {
+    val look = LocalLook.current
+    val top = if (index == 0) 18.dp else 0.dp
+    val bottom = if (index == count - 1) 18.dp else 0.dp
+    Column(
+        Modifier.padding(horizontal = 16.dp).fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(top, top, bottom, bottom)).background(look.pageGroupFill())
+    ) {
+        if (index > 0) Box(Modifier.padding(start = inset).fillMaxWidth().height(1.dp).background(look.pageGroupLine()))
+        content()
     }
 }

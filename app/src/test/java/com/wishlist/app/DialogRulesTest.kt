@@ -39,7 +39,8 @@ class DialogRulesTest {
         val missing = slots().filter { (_, slot, code) -> slot != "dismissButton" && removing.containsMatchIn(code) && !code.contains("danger = true") }
             .map { "${it.first} ${it.second}" }
         assertEquals("not red: $missing", emptyList<String>(), missing)
-        val price = File(dir, "Prices.kt").readText()
+        // The alert's pop-up on Price changes lives on only in Gen Z chaos's page since D3 (Quiet: in the price sheet).
+        val price = File(dir, "old/Prices.kt").readText()
         assertTrue("Remove alert", price.contains("TextButton(danger = true, onClick = { Targets.set(ctx, w, null); onClose() }) { Text(tr(\"Remove alert\")) }"))
         assertTrue("Delete all notifications: Yes", File(dir, "NotificationsScreen.kt").readText().contains("TextButton(danger = true, onClick = {\n                    askClear = false"))
     }

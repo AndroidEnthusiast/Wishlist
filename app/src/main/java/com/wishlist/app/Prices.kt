@@ -36,22 +36,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 
 /**
- * Price changes (until 7 November 2026 the "Price watch" tab; now opened from a wish's price page, owner): every wish with a price on your own wishlists, its price now and how much higher or lower
- * that is than when you added it (the first point of its price history). The biggest drops come first. Tapping a
- * wish shows its price history graph. Group wishlists keep no price history, so they are not here.
+ * Price changes (until 7 November 2026 the "Price watch" tab; now opened from a wish's price page, owner): every wish
+ * with a price on your own wishlists, its price now and how much higher or lower that is than when you added it (the
+ * first point of its price history). The biggest drops come first. Tapping a wish shows its price history.
+ * Group wishlists keep no price history, so they are not here.
+ * Quiet (D3, owner 5 December 2026, "One group, biggest drops first"): the screen top with the big title, all wishes in
+ * one white group (photo, name, the list's name; the price with "−20%" under it). The price alert lives in the price
+ * history sheet only. Gen Z chaos keeps its page (old/Prices.kt).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PricesScreen(snack: SnackbarHostState, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
-    val look = LocalLook.current
     val lists = remember(Repo.mineVersion, Repo.myWishes, Repo.mineIds) { Repo.allMine(ctx) }
-    class PriceRow(val list: String, val w: Wish, val change: Double?)
     val rows = lists.flatMap { d ->
         val name = if (d.name == "My wishlist") tr(d.name) else d.name
         d.wishes.filter { it.price != null && !it.got }.map { w ->
@@ -61,136 +67,89 @@ fun PricesScreen(snack: SnackbarHostState, onBack: () -> Unit) {
         }
     }.distinctBy { it.w.id }.sortedBy { it.change ?: 0.0 } // a copied wish (same id) shows once
     var open by remember { mutableStateOf<Wish?>(null) }
-    // (The "Gifts I reserved" tab of 2.138 was dropped, owner 7 November 2026.)
-    var targetFor by remember { mutableStateOf<Wish?>(null) }
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     Targets.load(ctx)
 
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Price changes")) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(
+                    title = tr("Price changes"), titleShown = if (nameGone) 1f else 0f,
+                    back = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } }
+                )
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-        if (rows.isEmpty()) {
-            val back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                EmptyState(
-                    AppIcons.Bag, tr("No prices yet. Wishes with a price show up here, with how much they changed since you added them."),
-                    tr("Back"), { back?.onBackPressedDispatcher?.onBackPressed() }
-                )
-            }
-        } else {
-            LazyColumn(
-                Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(rows, key = { it.w.id }) { r ->
-                    val id = r.w.id
-                    Row(
-                        Modifier.fillMaxWidth().cardPress().lookCard(look, id, look.cardShape(id, small = true))
-                            .clickable { open = r.w }.padding(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        val mat = RoundedCornerShape(12.dp)
-                        Box(Modifier.size(52.dp).lookMat(look, mat, look.pictureBg(id, false)), contentAlignment = Alignment.Center) {
-                            if (r.w.image.isNotBlank()) {
-                                WishImage(r.w.image, Modifier.fillMaxSize().padding(4.dp))
-                            } else PlaceholderIcon("gift", 22.dp)
-                        }
-                        Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
-                            Text(
-                                r.w.label, style = MaterialTheme.typography.titleSmall, color = look.cardInk(id),
-                                maxLines = 2, overflow = TextOverflow.Ellipsis
-                            )
-                            Text(r.list, style = MaterialTheme.typography.labelSmall, color = look.cardMuted(id), maxLines = 1)
-                            AddedOnText(r.w, look.cardMuted(id))
-                            // The price alert on the card (owner, 2.138; "Price alert" since 7 November 2026): gold when
-                            // reached; "Set price alert" without one.
-                            val t = Targets.all[r.w.id]
-                            if (t != null) Text(
-                                "🔔 " + tr("Alert at %s", money(t, r.w.currency)), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
-                                color = if (Targets.reached(r.w)) targetGold(look.dark) else look.cardMuted(id),
-                                modifier = Modifier.clickable { targetFor = r.w }.padding(top = 2.dp)
-                            ) else Text(
-                                "🔔 " + tr("Set price alert"), style = MaterialTheme.typography.labelMedium, color = cs.primary,
-                                modifier = Modifier.clickable { targetFor = r.w }.padding(top = 2.dp)
-                            )
-                        }
-                        Column(horizontalAlignment = Alignment.End) {
-                            Text(
-                                money(r.w.price ?: 0.0, r.w.currency), style = MaterialTheme.typography.titleMedium,
-                                fontWeight = look.priceWeight, fontFamily = look.display, color = look.cardInk(id)
-                            )
-                            val ch = r.change
-                            val pct = if (ch == null) 0L else Math.round(ch)
-                            // Both prices: when it was added and now (only when it changed).
-                            val first = History.of(r.w.id).firstOrNull()?.p
-                            if (first != null && pct != 0L) {
-                                Text(
-                                    money(first, r.w.currency) + " → " + money(r.w.price ?: 0.0, r.w.currency),
-                                    style = MaterialTheme.typography.labelSmall, color = look.cardMuted(id)
-                                )
-                            }
-                            Text(
-                                when {
-                                    ch == null -> ""
-                                    pct < 0 -> tr("−%d%% since added", -pct)
-                                    pct > 0 -> tr("+%d%% since added", pct)
-                                    else -> tr("No price change yet")
-                                },
-                                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold,
-                                color = when {
-                                    pct < 0 -> look.drop
-                                    pct > 0 -> look.rise
-                                    else -> look.cardMuted(id)
-                                }
-                            )
-                        }
-                    }
+        LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+            item(key = "title") {
+                Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+                    BigTitle(tr("Price changes"), pricesLine(rows.map { it.change }), null, null, emptyList(), barBottom) { nameGone = it }
                 }
             }
-        }
+            if (rows.isEmpty()) item(key = "empty") {
+                EmptyState(
+                    AppIcons.Bag, tr("No prices yet. Wishes with a price show up here, with how much they changed since you added them."),
+                    tr("Back"), onBack
+                )
+            }
+            itemsIndexed(rows, key = { _, r -> r.w.id }) { i, r ->
+                GroupItem(i, rows.size) { PriceChangeRow(r) { open = r.w } }
+            }
         }
     }
     open?.let { w -> PriceHistoryDialog(w, showAll = false) { open = null } }
-    targetFor?.let { w -> TargetDialog(w) { targetFor = null } }
 }
 
-/** "Set price alert" from a card (owner, 2.138): below the price now; "Remove" takes it away. */
-@Composable
-private fun TargetDialog(w: Wish, onClose: () -> Unit) {
-    val ctx = LocalContext.current
-    val now = Targets.all[w.id]
-    var text by remember { mutableStateOf(now?.let { String.format(java.util.Locale.ROOT, "%.2f", it) } ?: "") }
-    val v = text.replace(',', '.').toDoubleOrNull()
-    val ok = v != null && v > 0 && (w.price == null || v < w.price)
-    AlertDialog(
-        onDismissRequest = onClose,
-        title = { Text(tr("Price alert")) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    tr("You get a notification when “%s” costs this or less.", w.title), style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                OutlinedTextField(
-                    text, { text = it.take(10) }, singleLine = true, prefix = { Text(currencySymbol(w.currency) + " ") },
-                    label = { Text(tr("Alert at")) }, isError = text.isNotEmpty() && !ok,
-                    supportingText = { Text(tr("Now %s", money(w.price ?: 0.0, w.currency))) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth()
-                )
-            }
-        },
-        confirmButton = { TextButton(enabled = ok, onClick = { Targets.set(ctx, w, v); onClose() }) { Text(tr("Save")) } },
-        // Remove is a choice (the outlined button), Cancel the way out (docs/STYLE.md "Dialogs", 21 November 2026).
-        secondButton = if (now != null) ({ TextButton(danger = true, onClick = { Targets.set(ctx, w, null); onClose() }) { Text(tr("Remove alert")) } }) else null,
-        dismissButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } }
-    )
+/** One wish on Price changes: where it is and how much its price moved since it was added (null: no history). */
+class PriceRow(val list: String, val w: Wish, val change: Double?)
+
+/** The grey line under the title: how many wishes, and how many are cheaper than when you added them. */
+fun pricesLine(changes: List<Double?>): String {
+    if (changes.isEmpty()) return tr("Wishes with a price show here.")
+    val count = if (changes.size == 1) tr("1 wish") else tr("%d wishes", changes.size)
+    val cheaper = changes.count { it != null && Math.round(it) < 0 }
+    return if (cheaper == 0) count else count + " · " + tr("%d cheaper", cheaper)
 }
+
+/** "−20%", "+5%", "" when it didn't move or has no history. */
+fun changeText(change: Double?): String {
+    val pct = if (change == null) 0L else Math.round(change)
+    return when {
+        pct < 0 -> "−" + (-pct) + "%"
+        pct > 0 -> "+$pct%"
+        else -> ""
+    }
+}
+
+@Composable
+private fun PriceChangeRow(r: PriceRow, onOpen: () -> Unit) {
+    val look = LocalLook.current
+    val cs = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(role = Role.Button, onClick = onOpen)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        WishThumb(r.w, 44.dp)
+        Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
+            Text(r.w.label, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(r.list, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                money(r.w.price ?: 0.0, r.w.currency), style = MaterialTheme.typography.titleSmall.number(look),
+                fontWeight = FontWeight.Bold, color = cs.onSurface
+            )
+            val t = changeText(r.change)
+            if (t.isNotEmpty()) Text(
+                t, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                color = if (t.startsWith("−")) look.drop else look.rise
+            )
+        }
+    }
+}
+
+// ("Set price alert" from a row, TargetDialog, went in D3: the alert is in the price history sheet; Gen Z chaos keeps it in old/Prices.kt.)

@@ -42,8 +42,8 @@ fails when a screen uses an old part; its known exceptions are the screens below
 ## Prices, money and the bin
 | Screen or sheet | Code | Status |
 |---|---|---|
-| Price changes | `Prices.kt` | old |
-| Price history sheet | `PriceHistory.kt` | old |
+| Price changes | `Prices.kt` | done (big round: one white group, biggest drops first, the alert only in the price sheet; chaos: `old/Prices.kt`) |
+| Price history sheet | `PriceHistory.kt`, `PriceChart.kt` | done (big round: clean step chart without grid, slide to read a price and let go for today, only lowest and highest; chaos: `old/PriceHistory.kt`, `old/PriceChart.kt`) |
 | Mark as bought, piggy bank | `Bought.kt`, `Piggy.kt` | old |
 | Bought & received | `Reminders.kt` | old (still the old segmented tabs) |
 | The Bin | `BinUi.kt` | old |

@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -38,7 +39,7 @@ import java.text.DateFormat
 import java.util.Date
 import kotlin.math.abs
 
-/* A wish's price page (see PriceHistory.kt): the price history, its chart and the lowest / highest / changes. */
+/* A wish's price page (see PriceHistory.kt): the price history, its chart and the lowest and highest price. */
 
 @Composable
 internal fun HistoryBody(points: List<PricePoint>, currency: String, nowSec: Long, gold: Color? = null, w: Wish) {
@@ -81,9 +82,9 @@ internal fun HistoryBody(points: List<PricePoint>, currency: String, nowSec: Lon
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         PriceChart(
             points, range, frac, { frac = it },
-            line = cs.primary, grid = cs.outline.copy(alpha = 0.3f), dotInner = cs.surface,
+            line = cs.primary, label = cs.onSurfaceVariant, dotInner = look.card,
             modifier = Modifier.fillMaxWidth().height(140.dp)
-                .semantics { contentDescription = tr("Price history graph. Drag to see the price on a date.") }
+                .semantics { contentDescription = tr("Price history graph. Slide a finger to see the price on a date.") }
         )
         Row(Modifier.fillMaxWidth()) {
             Text(day(range.t0), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
@@ -91,21 +92,14 @@ internal fun HistoryBody(points: List<PricePoint>, currency: String, nowSec: Lon
             Text(tr("Today"), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
         }
     }
-    // Lowest, highest and the number of changes as three small chips.
+    // Only the lowest and the highest, as one quiet line (owner, 5 December 2026: "Only lowest and highest. Changes are
+    // irrelevant"; the three tiles went). Not when the price never changed.
     val lo = points.minOf { it.p }
     val hi = points.maxOf { it.p }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        @Composable
-        fun chip(label: String, value: String, m: Modifier) = Column(
-            m.clip(look.soft(12.dp)).background(cs.primaryContainer.copy(alpha = 0.6f)).padding(horizontal = 10.dp, vertical = 8.dp)
-        ) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
-            FitText(value, MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), cs.onSurface, align = androidx.compose.ui.text.style.TextAlign.Start)
-        }
-        chip(tr("Lowest"), money(lo, currency), Modifier.weight(1f))
-        chip(tr("Highest"), money(hi, currency), Modifier.weight(1f))
-        chip(tr("Changes"), (points.size - 1).toString(), Modifier.weight(0.8f))
-    }
+    if (hi > lo) Text(
+        tr("Lowest %s", money(lo, currency)) + " · " + tr("Highest %s", money(hi, currency)),
+        style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant
+    )
     val ch = changeSince(points)
     Text(
         if (ch == null) {
@@ -116,7 +110,12 @@ internal fun HistoryBody(points: List<PricePoint>, currency: String, nowSec: Lon
     )
 }
 
-/** A step graph: a price stays the same until the next change. Touch or drag to move the marker along it. */
+/**
+ * A step graph (a price stays the same until the next change), redrawn for the design reset (owner, 5 December 2026:
+ * "Clean steps, no grid"): a thin line in your colour with a soft fade under it, no grid or box, "Lowest" by the lowest
+ * step and a dot on the price shown. Hold and slide to read the price on a day; let go and it returns to today
+ * ("Slide a finger to read a price").
+ */
 @Composable
 private fun PriceChart(
     points: List<PricePoint>,
@@ -124,10 +123,13 @@ private fun PriceChart(
     frac: Float,
     onFrac: (Float) -> Unit,
     line: Color,
-    grid: Color,
+    label: Color,
     dotInner: Color,
     modifier: Modifier
 ) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val small = MaterialTheme.typography.labelSmall.copy(color = label)
+    val lowest = tr("Lowest")
     Canvas(
         modifier.pointerInput(points) {
             val padX = 8.dp.toPx()
@@ -143,23 +145,21 @@ private fun PriceChart(
                         ch.consume()
                     }
                 } while (ch.pressed)
+                onFrac(1f)
             }
         }
     ) {
         val padX = 8.dp.toPx()
         val padY = 10.dp.toPx()
+        // Room under the line for the "Lowest" label.
+        val padB = 18.dp.toPx()
         val w = size.width - 2 * padX
-        val h = size.height - 2 * padY
-        val bottom = padY + h
+        val h = size.height - padY - padB
+        val bottom = size.height
         val span = (range.t1 - range.t0).toFloat()
         val yr = (range.yMax - range.yMin).toFloat()
         fun x(t: Long): Float = padX + (t - range.t0).toFloat() / span * w
         fun y(p: Double): Float = padY + ((range.yMax - p).toFloat() / yr) * h
-
-        // faint guide lines
-        listOf(padY, padY + h / 2f, bottom).forEach {
-            drawLine(grid, Offset(0f, it), Offset(size.width, it), strokeWidth = 1.dp.toPx())
-        }
 
         fun trace(p: Path) {
             p.moveTo(x(points[0].t), y(points[0].p))
@@ -177,16 +177,24 @@ private fun PriceChart(
             it.lineTo(x(points[0].t), bottom)
             it.close()
         }
-        drawPath(area, line.copy(alpha = 0.14f))
-        drawPath(stroke, line, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-        if (points.size <= 80) {
-            points.forEach { drawCircle(line, 3.5.dp.toPx(), Offset(x(it.t), y(it.p))) }
+        drawPath(area, androidx.compose.ui.graphics.Brush.verticalGradient(listOf(line.copy(alpha = 0.18f), line.copy(alpha = 0f)), startY = padY, endY = bottom))
+        drawPath(stroke, line, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+
+        // "Lowest" under the middle of the lowest step (the latest one when it came back to it), when the price moved.
+        val lo = points.minOf { it.p }
+        if (points.any { it.p > lo }) {
+            val i = points.indexOfLast { it.p == lo }
+            val end = if (i + 1 < points.size) x(points[i + 1].t) else x(range.t1)
+            val mid = (x(points[i].t) + end) / 2f
+            val t = measurer.measure(lowest, small)
+            val left = (mid - t.size.width / 2f).coerceIn(0f, size.width - t.size.width)
+            drawText(t, topLeft = Offset(left, y(lo) + 4.dp.toPx()))
         }
 
-        // the marker you move with your finger
+        // The price shown: a dot on the line; while a finger is on it, a thin line too.
         val cx = padX + frac * w
         val curT = range.t0 + (frac * span).toLong()
-        drawLine(line.copy(alpha = 0.5f), Offset(cx, padY), Offset(cx, bottom), strokeWidth = 1.5.dp.toPx())
+        if (frac < 0.995f) drawLine(line.copy(alpha = 0.45f), Offset(cx, padY), Offset(cx, y(range.yMin)), strokeWidth = 1.dp.toPx())
         drawCircle(line, 6.dp.toPx(), Offset(cx, y(priceAt(points, curT))))
         drawCircle(dotInner, 2.5.dp.toPx(), Offset(cx, y(priceAt(points, curT))))
     }

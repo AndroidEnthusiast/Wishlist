@@ -198,6 +198,18 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
         repeat(10) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
         tap("Price history"); shot("history")
     }
+    // Price changes (D3, owner 5 December 2026: one group, biggest drops first).
+    @Test fun priceChanges() {
+        org.junit.Assume.assumeTrue(System.getProperty("wl.style").orEmpty().ifEmpty { "quiet" } == "quiet")
+        compose.runOnUiThread {
+            Repo.myWishes.firstOrNull { it.id == 5L }?.let { Repo.replace(compose.activity, it.copy(price = 39.95, oldPrice = 49.95)) }
+            val now = System.currentTimeMillis() / 1000
+            History.showForPictures(5L, listOf(PricePoint(now - 40 * 86400, 49.95), PricePoint(now - 15 * 86400, 44.95), PricePoint(now - 2 * 86400, 39.95)))
+        }
+        tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
+        tap("More options"); repeat(10) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+        tap("Price changes"); shot("pricechanges")
+    }
     @Test fun editWish() {
         tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
         compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performTouchInput { click() }

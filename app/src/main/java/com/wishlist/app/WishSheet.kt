@@ -286,7 +286,7 @@ fun SheetGroup(rows: List<@Composable () -> Unit>, onPage: Boolean = false) {
             rows.forEachIndexed { i, row ->
                 if (i > 0) Box(
                     Modifier.padding(start = 60.dp).fillMaxWidth().height(1.dp)
-                        .background(if (onPage) androidx.compose.ui.graphics.lerp(bg, look.scheme.onSurface, if (look.dark) 0.16f else 0.13f) else look.groupLine())
+                        .background(if (onPage) look.pageGroupLine() else look.groupLine())
                 )
                 row()
             }
