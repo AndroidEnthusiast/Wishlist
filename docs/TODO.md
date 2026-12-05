@@ -126,6 +126,9 @@ One line per app feature whose web part was skipped.
 - **A check that sometimes fails on GitHub only:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten`
   (30 November and 5 December 2026, "expected [Teapot] but was []"; always passes here). Find the race (`ListStore.flush`
   / `finishBackground` on a busy machine) and fix it; until then a re-run of the failed job is enough.
+  Also once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a
+  state that was created after the snapshot was taken": the test only reads a file, so it comes from the screen started
+  before it (`NavigationBase`) on a busy machine. Passes here every time.
 - Two prices of one wish recorded within the same second are one row in the database (its key is the wish and the
   second): after a restart only one is left (found 19 November 2026; practically never happens).
 - Reports of abuse have no alert yet (owner: find a better way than a failing backup).
