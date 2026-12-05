@@ -191,3 +191,7 @@ may skip it. The seven points:
 - **Leaving a wish's page (Quiet; owner, 4 December 2026, from a screen recording):** it shrank fast, then crawled
   into the card half see-through, which looked like a delay. Now 300 ms at an even pace, fading out over its last part
   so the real card simply shows ("smooth and seamless"). Opening stays as it is for now (owner: fix closing first).
+- **Stage D3 starts: a wish's ⋮ sheet (owner, 5 December 2026, 2.324):** "Bare icons everywhere": in Quiet every
+  menu and sheet shows its icons on their own in your colour (red for Delete), as in the prototype, instead of the
+  tinted squares of 2.210; Gen Z chaos keeps them (the 2.312 app); App settings' rows aren't sheets and keep theirs for
+  now. The wish's name at the top of its ⋮ sheet is in ink, slightly bold ("Dark and bold"), not grey.

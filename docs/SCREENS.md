@@ -30,7 +30,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Share a list (own and Co-op) | `ShareSheet.kt`, `ShareModel.kt`, `ShareCard.kt` | done (2.320) |
 | A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |
 | A wish's page | `WishPage.kt`, `WishPageBody.kt`, `SharedDetails.kt` | done (2.314) |
-| A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | partly: Delete row new (2.313), Category row (2.319), sheet itself old |
+| A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | done (2.324: bare icons, the name in ink; Delete row 2.313, Category row 2.319) |
 | Add / edit a wish (form), also Screenshot to wish's form | `AddWish.kt`, `AddWishParts.kt`, `WishFormModel.kt` | done (2.319); its photo sheet, crop and Save to picker old |
 | Move or copy to…, pickers | `Move.kt`, `PickSheet.kt` | old |
 | How many (quantity), occasion and date pickers | `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | old |

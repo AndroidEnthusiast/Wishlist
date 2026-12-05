@@ -1,3 +1,15 @@
+### Next-session plan of 5 December 2026 (after D2), replaced after 2.324 (moved here)
+- **START HERE (5 December 2026, after D2): Stage D3, the four journeys' old screens first** (`decisions/roadmap.md`,
+  last section): a wish's ⋮ sheet, a list's tools (chips, sort), pickers (Move or copy, quantity, occasion), a list's
+  settings, Gifts I reserved. Interview each screen's details first (the prototype doesn't show most of them). When a
+  screen moves, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.323 feel (TODO "Try …").
+
+### 4 December 2026 (night, very last): the competitor reviews, 2.322
+Owner sent 5,486 reviews of GoWish, Giftful, Listful: grouped all, read ~1,950 in full (`decisions/reviews.md`). Chosen:
+friends' birthdays on by default, the screenshot hint when a page can't be read (both styles), turning the phone keeps
+the screen (`android:configChanges`). Shop-link checks skipped. Stage D answered: D1+D2, then the four journeys.
+Checks: `TurnPhoneTest` (fails without the fix), `SettingsModelTest`, `AddWishSheetTest`. Not checkable here: a real phone turning.
+
 ### Next-session plan of 5 December 2026 (after 2.323), replaced after D2 (moved here)
 - **START HERE (5 December 2026, after 2.323): Stage D, D2 the guard check** (`decisions/roadmap.md`, last section):
   D1 is done (`docs/STYLE.md` "Shared parts"); D2 makes a check fail when a screen uses an old part, with the screens

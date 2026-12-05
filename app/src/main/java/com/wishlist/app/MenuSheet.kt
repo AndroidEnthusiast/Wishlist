@@ -99,8 +99,12 @@ fun DropdownMenuItem(
             .padding(horizontal = 14.dp, vertical = 6.dp).alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // The icon in its tinted tile (Rows.kt); a menu's icons take the tile's ink as their colour.
-        if (leadingIcon != null) IconTile(danger = danger, recolour = false, icon = leadingIcon)
+        // Quiet: the icon on its own in your colour (owner, 5 December 2026, D3); Gen Z chaos keeps its tinted tile
+        // (Rows.kt). A menu's icons take the ink as their colour.
+        if (leadingIcon != null) {
+            if (LocalLook.current.design == "quiet") BareIcon(danger = danger, recolour = false, icon = leadingIcon)
+            else IconTile(danger = danger, recolour = false, icon = leadingIcon)
+        }
         Box(Modifier.weight(1f).padding(start = if (leadingIcon != null) 14.dp else 4.dp)) {
             CompositionLocalProvider(LocalContentColor provides ink) {
                 ProvideTextStyle(MaterialTheme.typography.bodyLarge.copy(color = ink, textAlign = TextAlign.Start)) { text() }

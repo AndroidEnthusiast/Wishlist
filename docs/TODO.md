@@ -7,6 +7,7 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.324 (bare icons in sheets):** open a wish's ⋮, a list's ⋮ and the + menu, light and dark: icons on their own in your colour, Delete in red, the wish's name dark at the top. Do they read well? (Gen Z chaos should look as before.)
 - **Try 2.322 (after the competitor reviews):** open a list, search or pick a category, tick two wishes, then turn the
   phone (and switch dark mode): is everything still there? Start typing a wish, turn the phone: still typed? Paste a
   link that can't be read: does the preview mention a screenshot (also in Gen Z chaos)? App settings › Notifications:

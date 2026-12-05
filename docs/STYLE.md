@@ -157,6 +157,8 @@ Every screen is built from these; a change to one reaches every screen. Never dr
 - Surfaces in Quiet use `Squircle(…)`, not `RoundedCornerShape`; buttons and chips stay fully round.
 - Dialogs: one rule in every style, see "Dialogs" above (21 November 2026; the earlier rule is in `docs/STYLE-ARCHIVE.md`).
 - Menus: rows in `SheetGroup`s, icons in their tinted tiles (`SheetRow`); every menu is a sheet (see "Dialogs" above).
+  **Since 2.324 (owner, 5 December 2026): in Quiet a sheet's icons are bare, in your colour (`BareIcon`, Rows.kt),
+  no tinted tiles; Gen Z chaos keeps its tiles; App settings' rows keep theirs for now (`BareIconsTest`).**
 - **Rows in a group have a thin line between them** (owner, 22 November 2026, after Move and Copy looked like one
   block in dark mode): starting after the icon tile, in the colour `look.groupLine()` (made from the group's own
   colour, visible in every theme; `LookTest` checks it). `SheetGroup` and every menu (`RowLines`) draw it by themselves.

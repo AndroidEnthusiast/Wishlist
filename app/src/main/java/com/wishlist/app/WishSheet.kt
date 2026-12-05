@@ -158,8 +158,9 @@ fun WishSheet(w: Wish, a: WishActions, onClose: () -> Unit) {
                 }
                 Column(Modifier.padding(start = 16.dp).weight(1f)) {
                     Text(
+                        // In ink, never grey: which wish you're changing (owner, 5 December 2026, D3).
                         w.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis
+                        color = cs.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis
                     )
                     w.price?.let { p ->
                         // Quiet (2.207): the price as on the card, with its change.
@@ -244,8 +245,9 @@ fun SheetRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (!tile) Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) { icon() }
-        // Quiet (2.210): the icon in its tinted tile, recoloured to the tile's ink; red for something that removes.
-        else if (quiet) IconTile(danger = danger, icon = icon)
+        // Quiet: the icon on its own in your colour, red for something that removes (owner, 5 December 2026, D3: bare
+        // icons in every sheet, as in the prototype; the tinted tiles of 2.210 went).
+        else if (quiet) BareIcon(danger = danger, icon = icon)
         else icon()
         Column(Modifier.padding(start = if (quiet) 14.dp else 16.dp, top = 6.dp, bottom = 6.dp).weight(1f)) {
             Text(

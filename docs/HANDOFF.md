@@ -13,10 +13,10 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after D2): Stage D3, the four journeys' old screens first** (`decisions/roadmap.md`,
-  last section): a wish's ⋮ sheet, a list's tools (chips, sort), pickers (Move or copy, quantity, occasion), a list's
-  settings, Gifts I reserved. Interview each screen's details first (the prototype doesn't show most of them). When a
-  screen moves, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.323 feel (TODO "Try …").
+- **START HERE (5 December 2026, after 2.324): Stage D3 goes on with the four journeys' old screens**
+  (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324). Next: a list's tools
+  (chips, sort sheet), pickers (Move or copy, quantity, occasion), a list's settings, Gifts I reserved. Interview each
+  screen first; lower its numbers in `OldPartsGuardTest` when it moves. Ask how 2.320–2.324 feel (TODO "Try …").
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -184,6 +184,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 5 December 2026 (later still): D3 begins, a wish's ⋮ sheet, 2.324
+Owner chose bare icons in every sheet (Quiet) and the wish's name dark and bold. Found and fixed my own flaw: the
+picture comparison only looked at transparency; redone in colour, D1 still holds (67 identical, 1 chart off by ≤3/255).
+Check: `BareIconsTest`. Not checkable here: the real phone.
+
 ### 5 December 2026 (later): Stage D2, the guard check (no new app version)
 Owner: "Let's continue". `OldPartsGuardTest`: an own top bar, the old tabs, a banner card, circled icons or a spinner
 fails, with today's old screens as exceptions that only shrink; it was proven to fail on an old part added on purpose.
@@ -193,9 +198,3 @@ It found `ShopBrowser.kt` and `InvitePeople.kt` missing from `SCREENS.md` (added
 Owner: "continue while it builds". Built with no visible change: `ScreenTop` (←, fading name, icons, ⋮ sheet, search),
 `BigTitle`, `UnderlineTabs`, `OneLineNotice`; a list and a friend's list use them. Pictures before and after compared
 pixel by pixel (list, friend's list, Home, tabs). Check: `ScreenPartsTest`. Not checkable here: the real phone.
-
-### 4 December 2026 (night, very last): the competitor reviews, 2.322
-Owner sent 5,486 reviews of GoWish, Giftful, Listful: grouped all, read ~1,950 in full (`decisions/reviews.md`). Chosen:
-friends' birthdays on by default, the screenshot hint when a page can't be read (both styles), turning the phone keeps
-the screen (`android:configChanges`). Shop-link checks skipped. Stage D answered: D1+D2, then the four journeys.
-Checks: `TurnPhoneTest` (fails without the fix), `SettingsModelTest`, `AddWishSheetTest`. Not checkable here: a real phone turning.

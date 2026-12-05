@@ -61,6 +61,26 @@ fun IconTile(danger: Boolean = false, recolour: Boolean = true, icon: @Composabl
 }
 
 /**
+ * A sheet's icon in Quiet since D3 (owner, 5 December 2026: "Bare icons everywhere", as in the design reset's
+ * prototype): the icon on its own in your colour (red for something that removes), in the same 32 dp as [IconTile], so
+ * the lines between rows still start after it. Menus and sheets only; App settings' rows keep their tiles for now.
+ */
+@Composable
+fun BareIcon(danger: Boolean = false, recolour: Boolean = true, icon: @Composable () -> Unit) {
+    val ink = if (danger) MaterialTheme.colorScheme.error else LocalLook.current.textAccent
+    Box(
+        Modifier.size(32.dp).then(
+            if (recolour) Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                .drawWithContent { drawContent(); drawRect(ink, blendMode = androidx.compose.ui.graphics.BlendMode.SrcAtop) }
+            else Modifier
+        ),
+        contentAlignment = Alignment.Center
+    ) {
+        CompositionLocalProvider(LocalContentColor provides ink) { Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) { icon() } }
+    }
+}
+
+/**
  * A row that opens a page or a choice: [label], its current [value] in grey (red when [warn]) and ›. With an [icon]
  * (App settings): the icon in its tile in Quiet, on its own in the other style, and 56 dp tall; without: 52 dp.
  */
