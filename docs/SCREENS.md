@@ -21,7 +21,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Screen or sheet | Code | Status |
 |---|---|---|
 | Home (top line, tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316) |
-| A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | old |
+| A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | done (checked in the big round (5 December 2026): the ⋮ sheet is rows in white groups with bare icons and the red row apart; Rename and Delete are the app's own pop-ups; pictured) |
 | The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt` | done (2.319) |
 | New wishlist sheet | `NewWishlist.kt` | done (big round: Privacy as rows with a tick, as wide as the fields; chaos keeps its round buttons) |
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
@@ -33,11 +33,11 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | done (2.324: bare icons, the name in ink; Delete row 2.313, Category row 2.319) |
 | Add / edit a wish (form), also Screenshot to wish's form | `AddWish.kt`, `AddWishParts.kt`, `WishFormModel.kt` | done (2.319); its photo sheet, crop and Save to picker old |
 | Move or copy to…, pickers | `Move.kt`, `MoveChoose.kt`, `PickSheet.kt` | done (2.326: checked against the design; "+ New wishlist" bare like the other rows) |
-| How many (quantity), occasion and date pickers | `ReserveCountSheet.kt`, `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | partly: "How many will you buy?" a sheet (2.326); a list's occasion and its date one sheet with two steps (2.327, `OccasionSheet`); the birthday (`ProfileEdit.kt`) and exchange date (`ExchangeNew.kt`) pickers come with their screens |
-| Delete wish? (shared lists only), Undo bar | `DeleteUi.kt`, `ThemedSheets.kt` | partly: Undo bar new (2.318), pop-up old |
+| How many (quantity), occasion and date pickers | `ReserveCountSheet.kt`, `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | done: "How many will you buy?" a sheet (2.326); a list's occasion and its date one sheet with two steps (2.327, `OccasionSheet`); the birthday (`ProfileEdit.kt`) and exchange date (`ExchangeNew.kt`) pickers come with their screens; all pictured in the big round, the app's own sheets with a tick |
+| Delete wish? (shared lists only), Undo bar | `DeleteUi.kt`, `ThemedSheets.kt` | done (Undo bar 2.318; checked in the big round (5 December 2026): the pop-up is the app's own with the wish's photo, red Delete; pictured) |
 | Import sheet | `ImportUi.kt` | done (big round: "Add to" as rows with a tick, grey shapes while reading, no spinner) |
-| Screenshot to wish | `ShotsFlow.kt` | partly: its form is Add a wish (2.319), choosing screenshots old |
-| Collab (shared) wishlist screens: manage, people, chat about a wish | `SharedUi.kt`, `SharedManage.kt`, `ChatPeople.kt` | old |
+| Screenshot to wish | `ShotsFlow.kt` | done (form 2.319; checked in the big round (5 December 2026): choosing screenshots is a sheet with ticked tiles, grey lines while loading, no spinner; pictured) |
+| Collab (shared) wishlist screens: manage, people, chat about a wish | `SharedUi.kt`, `SharedManage.kt`, `ChatPeople.kt` | done (checked in the big round (5 December 2026): share sheet, leave/delete/new-link pop-ups and the people to chat with are the app's own sheets and rows, grey shapes while waiting; pictured) |
 
 ## Prices, money and the bin
 | Screen or sheet | Code | Status |
@@ -48,8 +48,8 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Bought & received | `Reminders.kt` | done (big round: the screen top, underline tabs, one white group, tap a row for Put back; chaos: `old/Reminders.kt`) |
 | The Bin | `BinUi.kt` | done (big round: one white group, Restore on each row, tap for more, grey shapes while waiting; chaos: `old/BinUi.kt`) |
 | Value levels page, "You're Iconic" pop-up | `LevelsScreen.kt`, `IconicViews.kt` | done (big round: the app's screen top, still no title; the pop-up was already the app's own; chaos: `old/LevelsScreen.kt`) |
-| My shops | `ShopsScreen.kt` | old |
-| A shop's page inside the app (My shops, Import) | `ShopBrowser.kt` | old (added to this list 5 December 2026) |
+| My shops | `ShopsScreen.kt` | done (checked in the big round (5 December 2026): a main tab with its one-line bar like Home (bell and you), shops as tiles, Add shop the app's own pop-up; pictured) |
+| A shop's page inside the app (My shops, Import) | `ShopBrowser.kt` | done (checked in the big round (5 December 2026): ✕, the shop and Open in the browser in a one-line bar, Add wish the app's button; the thin loading line under the bar stays on purpose; the page itself can't be pictured here) |
 
 ## Friends, chat, groups and gift exchanges
 | Screen or sheet | Code | Status |
@@ -63,7 +63,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Stuck reservations asks | `Asks.kt` | done (2.328: "Still buying …?" a calm white block on Gifts I reserved, its buttons wrap with large text; Gen Z chaos keeps its card) |
 | Messages | `MessagesList.kt` | done (big round: the screen top with the big title, the chats in one white group, the new-chat pencil in the bar; chaos: `old/MessagesList.kt`) |
 | A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatCards.kt`, `ChatParts.kt`, `ReactionViews.kt` | done (big round: calm bubbles, grouped, the time under the last; dates as words; wishes and invitations as white cards; the one-line bar with their picture kept on purpose; menus checked; chaos: `old/ChatBubbles.kt`). Send goes pale while sending, no circle |
-| Block and report | `Safety.kt` | old |
+| Block and report | `Safety.kt` | done (checked in the big round (5 December 2026): the app's own pop-ups, reasons as rows with a tick, red Block; pictured) |
 | Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | done (big round: the screen top with the big title; Group settings the calm form of a list's settings, saved as you go, "Delete group" a red row; busy buttons say "Joining…"/"Saving…"; chaos: `old/GroupScreen.kt`, `old/GroupSettings.kt`) |
 | Gift exchanges: list, one exchange, new, settings, dialogs, its chat | `ExchangesList.kt`, `ExchangeScreen.kt`, `ExchangeNew.kt`, `ExchangeSettings.kt`, `ExchangeDialogs.kt`, `ExchangeRows.kt`, `ExchangeChat.kt` | done (big round: the screen top with the big title, exchanges and people as rows in white groups, Remove in red words, an invitation a white block; the new-exchange form and settings pop-ups checked in the code (the app's own pop-ups, busy words), not pictured; chaos: `old/ExchangesList.kt`, `old/ExchangeScreen.kt`) |
 | A gift exchange invite | `GiftInviteViews.kt` | done (big round: grey shapes while it loads, "Joining…" while joining; checked in the code) |
@@ -82,9 +82,9 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Delete my profile and data | `DeleteMe.kt` | done (big round: a red row at the bottom of Profile, grey lines instead of the circle while it looks, hand-overs as rows with a tick) |
 | Theme and style pickers | `Themed.kt`, `Themer.kt`, `ThemedSheets.kt`, `ThemedControls.kt` | done (big round: the Theme page has the screen top with the big title, the same in both styles) |
 | Background price checks (battery) | `Background.kt` | checked in the code (big round): no old parts |
-| Welcome steps | `Welcome.kt` | old |
-| Name gate | `NameGate.kt` | old |
-| Rescue (database can't be opened) | `Rescue.kt` | old |
+| Welcome steps | `Welcome.kt` | done (checked in the big round (5 December 2026): the app's buttons and fields, Skip as words; pictured) |
+| Name gate | `NameGate.kt` | done (checked in the big round (5 December 2026): the app's own pop-up; checked in the code, not pictured) |
+| Rescue (database can't be opened) | `Rescue.kt` | done (checked in the big round (5 December 2026): one main button and two second ones; pictured) |
 
 ## Movement (Stage D step D4)
 | What | Status |

@@ -29,7 +29,8 @@ class OldPartsGuardTest {
     /**
      * A top bar of its own. Home (the wordmark), a list and a friend's list ("2 selected") and a friend's page (the
      * person) keep a one-line bar on purpose (docs/STYLE.md "Screen titles"), and so does a chat (its person's picture
-     * and name, as every messaging app; big round, 5 December 2026); the others are old screens.
+     * and name, as every messaging app; big round, 5 December 2026), and My shops, a main tab with Home's bell and you
+     * (big round). No old screens are left.
      */
     private val ownTopBars = mapOf(
         "Home.kt" to 1, "ListScreen.kt" to 1, "Friend.kt" to 1, "FriendPage.kt" to 2, "ChatScreen.kt" to 1,
