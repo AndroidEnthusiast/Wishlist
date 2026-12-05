@@ -227,3 +227,7 @@ may skip it. The seven points:
   "Lowest" by the lowest step, a dot on the price shown), "Slide a finger to read a price" (letting go returns to
   today), under it "Only lowest and highest. Changes are irrelevant" (one grey line). Price changes: "One group,
   biggest drops first"; the price alert only in the price sheet. Check `PricesLookTest`.
+- **Your things (owner, 5 December 2026, big round):** the Bin "Restore on the row, tap for more" (a tap opens a sheet
+  with Restore and Delete now); Bought & received "Tap the row for Put back" (All / Bought / Received as underlined
+  tabs); choosing one option in a form: "Rows with a tick everywhere" (no round radio buttons); waiting inside a sheet:
+  "Grey shapes of what's coming" (no spinner anywhere).

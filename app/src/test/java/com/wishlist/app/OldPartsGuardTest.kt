@@ -32,15 +32,15 @@ class OldPartsGuardTest {
      */
     private val ownTopBars = mapOf(
         "Home.kt" to 1, "ListScreen.kt" to 1, "Friend.kt" to 1, "FriendPage.kt" to 2,
-        "BinUi.kt" to 1, "ChatScreen.kt" to 1, "ExchangeScreen.kt" to 1, "ExchangesList.kt" to 1, "FriendsTab.kt" to 1,
+        "ChatScreen.kt" to 1, "ExchangeScreen.kt" to 1, "ExchangesList.kt" to 1, "FriendsTab.kt" to 1,
         "GroupScreen.kt" to 1, "LevelsScreen.kt" to 1, "MessagesList.kt" to 1,
-        "Profile.kt" to 1, "ProfileEdit.kt" to 1, "Reminders.kt" to 1,
+        "Profile.kt" to 1, "ProfileEdit.kt" to 1,
         "Settings.kt" to 2, "ShopsScreen.kt" to 1, "Themer.kt" to 1
     )
 
     /** Spinners: pages waiting (old) and small ones in busy buttons and pop-ups (still old, SCREENS.md "Movement"). */
     private val spinners = mapOf(
-        "BinUi.kt" to 1, "ChatBubbles.kt" to 1, "ChatParts.kt" to 1, "ChatPeople.kt" to 1, "ChatScreen.kt" to 1,
+        "ChatBubbles.kt" to 1, "ChatParts.kt" to 1, "ChatPeople.kt" to 1, "ChatScreen.kt" to 1,
         "DeleteMe.kt" to 1, "ExchangeNew.kt" to 1, "ExchangeRows.kt" to 2, "ExchangeSettings.kt" to 1,
         "ExchangesList.kt" to 1, "FriendsRows.kt" to 1, "GiftInviteViews.kt" to 2, "GroupJoin.kt" to 2,
         "GroupListPick.kt" to 1, "GroupSettings.kt" to 1, "ImportUi.kt" to 1, "InvitePeople.kt" to 1,
@@ -50,10 +50,10 @@ class OldPartsGuardTest {
         "ShopBrowser.kt" to 1
     )
 
-    private val segmentedTabs = mapOf("Reminders.kt" to 1)
+    private val segmentedTabs = mapOf<String, Int>()
 
     /** The highest totals ever allowed (D3, the rest). Never raise them: the exceptions only shrink. */
-    private val ceilings = mapOf("TopAppBar" to 20, "spinners" to 27, "SegmentedTabs" to 1)
+    private val ceilings = mapOf("TopAppBar" to 18, "spinners" to 26, "SegmentedTabs" to 0)
 
     private fun guard(what: String, now: Map<String, Int>, known: Map<String, Int>, instead: String) {
         for ((f, n) in now) {

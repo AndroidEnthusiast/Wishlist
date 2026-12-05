@@ -1,6 +1,5 @@
 package com.wishlist.app
 
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -45,6 +44,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
@@ -54,8 +61,10 @@ import kotlinx.coroutines.launch
  * Menu > Bin: the deleted wishes of My wishlist and of every shared wishlist, each with Restore and Delete now.
  * Opened from a "your reserved gift has been moved to the bin" alert, it scrolls to that gift (only when it is out of
  * sight) and lets it glow softly for a few seconds.
+ * Quiet (D3 big round, owner 5 December 2026, "Restore on the row, tap for more"): the screen top with the big title,
+ * the wishes in one white group with "Restore" on each row; a tap on a row opens a sheet with Restore and Delete now.
+ * Gen Z chaos keeps its page (old/BinUi.kt).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BinScreen(snack: SnackbarHostState) {
     val ctx = LocalContext.current
@@ -72,6 +81,10 @@ fun BinScreen(snack: SnackbarHostState) {
     var newListFor by remember { mutableStateOf<BinEntry?>(null) }
     // The wish that glows, with a counter so the same wish can glow again after a second alert.
     var lit by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    // The wish whose sheet is open (a tap on its row).
+    var more by remember { mutableStateOf<BinEntry?>(null) }
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
 
     // Kept up to date while it is open, like a shared list: what someone else deletes shows up by itself.
     LaunchedEffect(Unit) {
@@ -134,67 +147,50 @@ fun BinScreen(snack: SnackbarHostState) {
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Bin")) },
-                navigationIcon = { MenuSlot() },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background),
-                actions = {
-                    if (entries.isNotEmpty()) {
-                        TextButton(onClick = { askEmpty = true }, enabled = busy == null) { Text(tr("Empty bin")) }
-                    }
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = tr("Bin"), titleShown = if (nameGone) 1f else 0f, back = { MenuSlot() }) {
+                    if (entries.isNotEmpty()) TextButton(onClick = { askEmpty = true }, enabled = busy == null) { Text(tr("Empty bin")) }
                 }
-            )
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
-        Box(Modifier.padding(pad).fillMaxSize()) {
-            if (entries.isEmpty() && Bin.loading && Shared.lists.isNotEmpty()) {
-                // Gen Z chaos: the 2.312 spinner (Chaos.kt).
-                if (chaosApp) CircularProgressIndicator(Modifier.align(Alignment.Center)) else WaitingCards(Modifier.align(Alignment.TopCenter))
-            } else {
-                LazyColumn(
-                    state = listState,
-                    contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 32.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    item(key = "about") {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                tr("Deleted wishes stay here for %d days. Then they are deleted for good.", BIN_DAYS),
-                                style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant
-                            )
-                            if (Shared.lists.isNotEmpty()) {
-                                Text(
-                                    tr("On a co-op wishlist, everyone can restore its deleted wishes."),
-                                    style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant
-                                )
-                            }
-                            if (Bin.offline) {
-                                Text(
-                                    tr("Couldn’t load every bin. Check your connection."),
-                                    style = MaterialTheme.typography.bodyMedium, color = cs.error
-                                )
-                            }
-                            if (entries.isEmpty()) {
-                                Text(
-                                    tr("The bin is empty."),
-                                    style = MaterialTheme.typography.titleMedium, color = cs.onSurfaceVariant,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth().padding(top = 48.dp)
-                                )
-                            }
-                        }
-                    }
-                    items(entries, key = { it.key }) { e ->
-                        BinRow(
-                            e, enabled = busy == null,
-                            glow = lit?.takeIf { it.first == e.key }?.second ?: 0,
-                            onRestore = { restore(e) },
-                            onDelete = { askDelete = e }
-                        )
-                    }
+        val back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current
+        LazyColumn(Modifier.padding(pad).fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 32.dp)) {
+            item(key = "about") {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    BigTitle(
+                        tr("Bin"), tr("Deleted wishes stay here for %d days. Then they are deleted for good.", BIN_DAYS),
+                        null, null,
+                        if (Shared.lists.isNotEmpty()) listOf(tr("On a co-op wishlist, everyone can restore its deleted wishes.")) else emptyList(),
+                        barBottom
+                    ) { nameGone = it }
+                    if (Bin.offline) Text(
+                        tr("Couldn’t load every bin. Check your connection."),
+                        style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(horizontal = 4.dp)
+                    )
                 }
             }
+            // Grey rows while the co-op lists' bins load and nothing shows yet (no spinner; Waiting.kt).
+            if (entries.isEmpty() && Bin.loading && Shared.lists.isNotEmpty()) item(key = "waiting") { WaitingRows() }
+            else if (entries.isEmpty()) item(key = "empty") {
+                EmptyState(AppIcons.Delete, tr("The bin is empty."), tr("Back"), { back?.onBackPressedDispatcher?.onBackPressed() })
+            }
+            itemsIndexed(entries, key = { _, e -> e.key }) { i, e ->
+                GroupItem(i, entries.size) {
+                    BinRow(
+                        e, enabled = busy == null, glow = lit?.takeIf { it.first == e.key }?.second ?: 0,
+                        onRestore = { restore(e) }, onMore = { more = e }
+                    )
+                }
+            }
+        }
+    }
+
+    more?.let { e ->
+        DropdownMenu(expanded = true, onDismissRequest = { more = null }) {
+            DropdownMenuItem(text = { Text(tr("Restore")) }, leadingIcon = { Icon(AppIcons.Refresh, null) }, enabled = busy == null, onClick = { more = null; restore(e) })
+            DropdownMenuItem(text = { Text(tr("Delete now")) }, leadingIcon = { Icon(AppIcons.Delete, null) }, danger = true, enabled = busy == null, onClick = { more = null; askDelete = e })
         }
     }
 
@@ -223,31 +219,17 @@ fun BinScreen(snack: SnackbarHostState) {
             scope.launch { snack.showToast(tr("“%1\$s” is back on %2\$s.", shortTitle(e.wish.title), Repo.mineName(id))) }
         }
     }
+    // Pick a list (docs/STYLE.md: every "pick a list" is a sheet).
     homeless?.let { e ->
-        AlertDialog(
-            onDismissRequest = { homeless = null },
-            title = { Text(tr("“%s” was deleted", Repo.deletedListOf(e.wish.id).orEmpty().ifBlank { tr("Its wishlist") })) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(tr("Choose a wishlist for this wish, or create a new one."), style = MaterialTheme.typography.bodyMedium)
-                    Repo.mineIds.forEach { id ->
-                        Text(
-                            Repo.mineName(id), style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                                .clickable { homeless = null; restoredTo(e, id) }
-                                .padding(horizontal = 8.dp, vertical = 14.dp)
-                        )
-                    }
-                    Text(
-                        "+ " + tr("New wishlist"), style = MaterialTheme.typography.bodyLarge, color = cs.primary,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                            .clickable { homeless = null; newListFor = e }
-                            .padding(horizontal = 8.dp, vertical = 14.dp)
-                    )
-                }
-            },
-            confirmButton = { TextButton(onClick = { homeless = null }) { Text(tr("Cancel")) } }
-        )
+        PickSheet(
+            tr("“%s” was deleted", Repo.deletedListOf(e.wish.id).orEmpty().ifBlank { tr("Its wishlist") }),
+            note = tr("Choose a wishlist for this wish, or create a new one."), onClose = { homeless = null }
+        ) {
+            val rows: List<@Composable () -> Unit> = Repo.mineIds.map { id ->
+                @Composable { SheetRow({ Icon(listKindIcon(false), null) }, Repo.mineName(id), { homeless = null; restoredTo(e, id) }) }
+            } + listOf(@Composable { SheetRow({ Icon(AppIcons.Add, null) }, tr("New wishlist"), { homeless = null; newListFor = e }) })
+            SheetGroup(rows)
+        }
     }
     // A new list for it: once made, the wish goes straight onto it.
     newListFor?.let { e ->
@@ -281,12 +263,15 @@ fun BinScreen(snack: SnackbarHostState) {
     }
 }
 
-/** One wish in the bin. [glow] > 0 lights it up softly (it goes up again for every new alert). */
+/**
+ * One wish in the bin: its photo, name, where it came from and how long it stays, and "Restore" on the right; a tap on
+ * the row opens its sheet ([onMore]). [glow] > 0 lights it up softly (it goes up again for every new alert).
+ */
 @Composable
-private fun BinRow(e: BinEntry, enabled: Boolean, glow: Int, onRestore: () -> Unit, onDelete: () -> Unit) {
+private fun BinRow(e: BinEntry, enabled: Boolean, glow: Int, onRestore: () -> Unit, onMore: () -> Unit) {
     val cs = MaterialTheme.colorScheme
+    val look = LocalLook.current
     val w = e.wish
-    val shape = LocalLook.current.cardShape(w.id, small = false)
     val g = remember { Animatable(0f) }
     LaunchedEffect(glow) {
         if (glow == 0) return@LaunchedEffect
@@ -297,62 +282,35 @@ private fun BinRow(e: BinEntry, enabled: Boolean, glow: Int, onRestore: () -> Un
         delay(2500)
         g.animateTo(0f, tween(1500))
     }
-    val lit = g.value
-    // A card in the style (its shape, line and shadow); a just-restored wish glows for a moment.
-    Column(
-        Modifier.fillMaxWidth()
-            .shadow((14 * lit).dp, shape, clip = false, ambientColor = cs.primary, spotColor = cs.primary)
-            .lookSurface(LocalLook.current, shape, cs.surfaceVariant, depth = 6.dp)
-            .then(if (lit > 0.01f) Modifier.border(2.dp, cs.primary.copy(alpha = 0.75f * lit), shape) else Modifier)
+    // The row's tap (its sheet) and "Restore" side by side, never on top of each other.
+    Row(
+        Modifier.fillMaxWidth().background(androidx.compose.ui.graphics.lerp(look.pageGroupFill(), cs.primary, 0.16f * g.value)),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.Top) {
-                Box(
-                    Modifier.size(64.dp).clip(RoundedCornerShape(12.dp))
-                        .background(if (w.image.isEmpty()) cs.primaryContainer else Color.White),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (w.image.isNotEmpty()) {
-                        AsyncImage(
-                            model = w.image, contentDescription = w.label, contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize().padding(4.dp)
-                        )
-                    } else PlaceholderIcon("gift", 28.dp)
-                }
-                Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        w.label, style = MaterialTheme.typography.titleMedium,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, color = cs.onSurface
-                    )
-                    val from = listOfNotNull(e.listName, w.price?.let { money(it, w.currency) }).joinToString(" · ")
-                    Text(from, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (w.binBy.isNotBlank()) {
-                        Text(tr("Deleted by %s", w.binBy), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
-                    }
-                    val d = Bin.daysLeft(w)
-                    Text(
-                        when (d) {
-                            0 -> tr("Deleted for good today")
-                            1 -> tr("1 day left")
-                            else -> tr("%d days left", d)
-                        },
-                        style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant
-                    )
-                    reservedLabel(e.reserved)?.let {
-                        Text(it, style = MaterialTheme.typography.labelMedium, color = cs.primary, fontWeight = FontWeight.Medium)
-                    }
-                }
-            }
-            Row(
-                Modifier.fillMaxWidth().padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TextButton(danger = true, onClick = onDelete, enabled = enabled) { Text(tr("Delete now")) }
-                FilledTonalButton(onClick = onRestore, enabled = enabled) { Text(tr("Restore")) }
+        Row(
+            Modifier.weight(1f).heightIn(min = 64.dp).clickable(enabled = enabled, role = Role.Button, onClick = onMore)
+                .padding(start = 14.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            WishThumb(w, 44.dp)
+            Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                Text(w.label, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(binLine(e), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                reservedLabel(e.reserved)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = look.textAccent) }
             }
         }
+        Spacer(Modifier.width(8.dp))
+        TextButton(onClick = onRestore, enabled = enabled, modifier = Modifier.padding(end = 6.dp)) { Text(tr("Restore")) }
     }
+}
+
+/** "My wishlist · €39.95 · 12 days left", and who deleted it on a co-op list. */
+fun binLine(e: BinEntry): String {
+    val w = e.wish
+    val d = Bin.daysLeft(w)
+    val left = when (d) { 0 -> tr("Deleted for good today"); 1 -> tr("1 day left"); else -> tr("%d days left", d) }
+    val by = if (w.binBy.isNotBlank()) tr("Deleted by %s", w.binBy) else null
+    return listOfNotNull(e.listName, w.price?.let { money(it, w.currency) }, left, by).joinToString(" · ")
 }
 
 private fun shortTitle(s: String): String = if (s.length <= 40) s else s.take(39).trimEnd() + "…"

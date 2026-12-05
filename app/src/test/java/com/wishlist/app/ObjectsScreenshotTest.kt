@@ -66,7 +66,7 @@ class ObjectsScreenshotTest : NavigationBase() {
             Repo.addMine(app, Wish(82, "https://example.com/s", "Barbour ICELOCH TAILORED TARTAN - Overhemd - forest mist", "", "", 99.0, null, "EUR", ""))
             Repo.receive(app, Repo.openMine, setOf(81L, 82L))
         }
-        each("received") { ReceivedList() }
+        each("received") { if (LocalLook.current.design == "quiet") ReceivedList() else com.wishlist.app.old.ReceivedList() }
     }
 
     // Gifts I reserved with each gift's photo (owner, 25 November 2026).

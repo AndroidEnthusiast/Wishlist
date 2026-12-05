@@ -45,8 +45,8 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Price changes | `Prices.kt` | done (big round: one white group, biggest drops first, the alert only in the price sheet; chaos: `old/Prices.kt`) |
 | Price history sheet | `PriceHistory.kt`, `PriceChart.kt` | done (big round: clean step chart without grid, slide to read a price and let go for today, only lowest and highest; chaos: `old/PriceHistory.kt`, `old/PriceChart.kt`) |
 | Mark as bought, piggy bank | `Bought.kt`, `Piggy.kt` | old |
-| Bought & received | `Reminders.kt` | old (still the old segmented tabs) |
-| The Bin | `BinUi.kt` | old |
+| Bought & received | `Reminders.kt` | done (big round: the screen top, underline tabs, one white group, tap a row for Put back; chaos: `old/Reminders.kt`) |
+| The Bin | `BinUi.kt` | done (big round: one white group, Restore on each row, tap for more, grey shapes while waiting; chaos: `old/BinUi.kt`) |
 | Value levels page, "You're Iconic" pop-up | `LevelsScreen.kt`, `IconicViews.kt` | old |
 | My shops | `ShopsScreen.kt` | old |
 | A shop's page inside the app (My shops, Import) | `ShopBrowser.kt` | old (added to this list 5 December 2026) |

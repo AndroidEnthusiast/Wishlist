@@ -32,7 +32,32 @@ class ProfilePagesScreenshotTest : NavigationBase() {
 
     @Test fun reserved() = each("reserved") { ReservedForStyle() }
 
-    @Test fun received() = each("received") { ReceivedScreen(onClose = {}) }
+    @Test fun received() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread {
+            Repo.addMine(app, Wish(81, "https://example.com/j", "Mackinaw Wool G9", "", "", 470.0, null, "EUR", ""))
+            Repo.addMine(app, Wish(82, "https://example.com/s", "Barbour ICELOCH TAILORED TARTAN shirt", "", "", 99.0, null, "EUR", ""))
+            Repo.receive(app, Repo.openMine, setOf(81L))
+            Repo.receive(app, Repo.openMine, setOf(82L), paid = 79.0)
+        }
+        each("received") {
+            if (LocalLook.current.design == "quiet") ReceivedScreen(onClose = {}) else com.wishlist.app.old.ReceivedScreen(onClose = {})
+        }
+    }
+
+    // The Bin (D3 big round, owner 5 December 2026: "Restore on the row, tap for more"); Gen Z chaos keeps its page.
+    @Test fun bin() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread {
+            Repo.addMine(app, Wish(83, "https://example.com/t", "Ceramic teapot with a long name", "", "", 34.95, null, "EUR", ""))
+            Repo.addMine(app, Wish(84, "https://example.com/u", "Socks", "", "", 12.5, null, "EUR", ""))
+            Repo.trash(app, 83L); Repo.trash(app, 84L)
+        }
+        each("bin") {
+            if (LocalLook.current.design == "quiet") BinScreen(androidx.compose.material3.SnackbarHostState())
+            else com.wishlist.app.old.BinScreen(androidx.compose.material3.SnackbarHostState())
+        }
+    }
 
     // Notifications (D3 big round, owner 5 December 2026): one white group in Quiet; Gen Z chaos keeps its page.
     @Test fun notifications() {
@@ -53,12 +78,12 @@ class ProfilePagesScreenshotTest : NavigationBase() {
     // reserved has the shared screen top since 2.328 (Quiet; ReservedLookTest); Gen Z chaos keeps its copy.
     @Test fun theyUseTheAppsOwnTopBar() {
         val dir = File("src/main/java/com/wishlist/app")
-        for (f in listOf("old/Reserved.kt", "Reminders.kt")) {
+        for (f in listOf("old/Reserved.kt", "old/Reminders.kt")) {
             val t = File(dir, f).readText()
             assertTrue("$f: the app's TopAppBar", "TopAppBar(" in t && "ScreenTitle(" in t)
             assertTrue("$f: Android's own IconButton", "androidx.compose.material3.IconButton" !in t)
         }
-        assertTrue("androidx.compose.material3.IconButton" !in File(dir, "Reserved.kt").readText())
+        for (f in listOf("Reserved.kt", "Reminders.kt")) assertTrue("androidx.compose.material3.IconButton" !in File(dir, f).readText())
     }
 }
 
