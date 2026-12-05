@@ -74,6 +74,28 @@ class ProfilePagesScreenshotTest : NavigationBase() {
         }
     }
 
+    /** The Friends tab (big round): requests, sent requests, friends and lists from links, each in a white group. */
+    @Test fun friends() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread {
+            app.getSharedPreferences("wishlist", android.content.Context.MODE_PRIVATE).edit()
+                .putString("pf_id", "me1").putString("pf_token", "tok").commit()
+            Shared.lastName = "Sam"
+            Cloud.pretendServer = { _, _ -> "null" }
+            val lists = listOf(FriendList("L1", "Birthday", 3), FriendList("L2", "Mexico", 2))
+            Friends.pretend(FriendsState(
+                "ABCD2345",
+                listOf(Person("p1", "Magdalena", 0, lists = lists, birthday = "07-12"), Person("p2", "Jorai with a very long name indeed", 0, lists = lists.take(1)), Person("p3", "Noor", 0)),
+                listOf(Person("p4", "Alex", 0)), listOf(Person("p5", "Kim", 0))
+            ))
+        }
+        each("friends") {
+            if (LocalLook.current.design == "quiet") FriendsHome(androidx.compose.material3.SnackbarHostState(), {}, {})
+            else com.wishlist.app.old.FriendsHome(androidx.compose.material3.SnackbarHostState(), {}, {})
+        }
+        Cloud.pretendServer = null
+    }
+
     // They keep the app's own top bar and buttons (docs/STYLE.md "Screen titles", "Use the app's own parts"). Gifts I
     // reserved has the shared screen top since 2.328 (Quiet; ReservedLookTest); Gen Z chaos keeps its copy.
     @Test fun theyUseTheAppsOwnTopBar() {

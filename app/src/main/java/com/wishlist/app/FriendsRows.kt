@@ -41,7 +41,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,6 +50,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.width
@@ -83,68 +83,60 @@ import kotlinx.coroutines.launch
  * friend code (and its Copy / Make a new code dialog), a request, a friend with their menu.
  */
 
+/** A white block on the page with a line and its button (Quiet, big round; Gen Z chaos: old/FriendsRows.kt). */
 @Composable
 internal fun Notice(text: String, button: String, onClick: () -> Unit) {
-    val look = LocalLook.current
-    val id = 7L
     Column(
-        Modifier.fillMaxWidth().padding(top = 8.dp).lookCard(look, id, look.cardShape(id, small = true)).padding(16.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(LocalLook.current.pageGroupFill()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(text, color = look.cardInk(id), style = MaterialTheme.typography.bodyMedium)
+        Text(text, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyMedium)
         Button(onClick = onClick) { Text(button) }
     }
 }
 
-/** Your friend code, with Share and Add a friend. */
+/**
+ * Your friend code, with Share and Add a friend. Before your first friend: a white block with the code big; once you
+ * have friends: two rows in a white group ("Add a friend", and your code with Share on the row; a tap on the code
+ * opens Copy / Make a new code, owner 18 November 2026).
+ */
 @Composable
 internal fun CodeCard(code: String, offline: Boolean, onAdd: () -> Unit, onRetry: () -> Unit, small: Boolean = false) {
     val ctx = LocalContext.current
-    val look = LocalLook.current
-    val id = 3L
-    // Tapping the code: Copy or Make a new code (owner, 18 November 2026: the code lives only here, not on Profile).
+    val cs = MaterialTheme.colorScheme
     var codeMenu by remember { mutableStateOf(false) }
     if (codeMenu) CodeDialog(code) { codeMenu = false }
-    // Once you have friends: one slim row (owner, 2.139).
     if (small && !offline && code.isNotEmpty()) {
-        Row(
-            Modifier.fillMaxWidth().padding(top = 8.dp).lookCard(look, id, look.cardShape(id, small = true)).padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = tr("Copy or make a new code")) { codeMenu = true }) {
-                Text(tr("Your code"), style = MaterialTheme.typography.labelSmall, color = look.cardMuted(id))
-                Text(Friends.pretty(code), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = look.cardInk(id), letterSpacing = 1.sp)
+        SheetGroup(onPage = true, rows = listOf(
+            { SheetRow({ Icon(AppIcons.Friends, null) }, tr("Add a friend"), onAdd) },
+            {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) {
+                        SheetRow({ Icon(AppIcons.Share, null) }, tr("Your friend code"), { codeMenu = true }, detail = Friends.pretty(code))
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    TextButton(onClick = { Friends.shareCode(ctx, code) }, modifier = Modifier.padding(end = 6.dp)) { Text(tr("Share")) }
+                }
             }
-            // 8 dp between the two buttons (owner, 26 November 2026: they touched).
-            TextButton(onClick = { Friends.shareCode(ctx, code) }) { Text(tr("Share")) }
-            Spacer(Modifier.width(8.dp))
-            TextButton(onClick = onAdd) { Text(tr("Add a friend")) }
-        }
+        ))
         return
     }
     Column(
-        Modifier.fillMaxWidth().padding(top = 8.dp).lookCard(look, id, look.cardShape(id, small = false)).padding(16.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(LocalLook.current.pageGroupFill()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Quiet (2.207): the label is the heading of the card, the message under it reads as text.
-        if (look.design == "quiet") Text(tr("Your friend code"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = look.cardInk(id))
-        else Text(tr("Your friend code"), style = MaterialTheme.typography.labelLarge, color = look.cardMuted(id))
+        Text(tr("Your friend code"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
         when {
             code.isNotEmpty() -> Text(
                 Friends.pretty(code), style = MaterialTheme.typography.headlineMedium.copy(shadow = null),
-                fontWeight = FontWeight.Bold, color = look.cardInk(id), letterSpacing = 2.sp,
+                fontWeight = FontWeight.Bold, color = cs.onSurface, letterSpacing = 2.sp,
                 modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = tr("Copy or make a new code")) { codeMenu = true }
             )
-            offline -> Text(
-                tr("Couldn’t reach the server. Check your connection."), color = look.cardMuted(id),
-                style = if (look.design == "quiet") MaterialTheme.typography.bodyMedium else LocalTextStyle.current
-            )
-            else -> CircularProgressIndicator(Modifier.size(28.dp))
+            offline -> Text(tr("Couldn’t reach the server. Check your connection."), color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+            // Grey shapes while the code comes (no spinner, owner 5 December 2026).
+            else -> Box(Modifier.width(180.dp).height(32.dp).clip(RoundedCornerShape(8.dp)).shimmer())
         }
-        Text(
-            tr("Share it with friends. You approve them first."),
-            style = MaterialTheme.typography.bodySmall, color = look.cardMuted(id)
-        )
+        Text(tr("Share it with friends. You approve them first."), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (offline) Button(onClick = onRetry) { Text(tr("Try again")) }
             else Button(onClick = { Friends.shareCode(ctx, code) }, enabled = code.isNotEmpty()) { Text(tr("Share code")) }
@@ -187,69 +179,64 @@ internal fun CodeDialog(code: String, onClose: () -> Unit) {
     )
 }
 
-/** Someone in a request: picture, name, a line, and the buttons. */
+/** Someone in a request, a row in a white group: picture, name, a line, and the buttons under them. */
 @Composable
 internal fun PersonRow(p: Person, line: String, meeting: (() -> Unit)? = null, buttons: @Composable () -> Unit) {
-    val look = LocalLook.current
-    val id = p.id.hashCode().toLong()
-    Column(Modifier.fillMaxWidth().lookCard(look, id, look.cardShape(id, small = true)).padding(12.dp)) {
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Approve (owner, 25 November 2026): your picture slides in until it overlaps theirs, with a small bump,
             // then [meeting] goes on (the request becomes a friend).
-            if (meeting != null) MeetingPictures(p, meeting) else Avatar(Friends.photos[p.id], p.name, 48.dp, ring = Iconic.ringFor(p.id))
+            if (meeting != null) MeetingPictures(p, meeting) else Avatar(Friends.photos[p.id], p.name, 44.dp, ring = Iconic.ringFor(p.id))
             // The name steps aside while the pictures meet, so yours never slides over it.
             val words by androidx.compose.animation.core.animateFloatAsState(if (meeting != null) 0f else 1f, androidx.compose.animation.core.tween(120), label = "words")
             Column(Modifier.weight(1f).padding(start = 12.dp).graphicsLayer { alpha = words }) {
-                Text(p.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.titleMedium, color = look.cardInk(id), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(line, style = MaterialTheme.typography.bodySmall, color = look.cardMuted(id))
+                Text(p.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(line, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { buttons() }
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { buttons() }
     }
 }
 
-/** A friend: tap opens their wishlists; long press or ⋮ opens a small menu (Unfriend; "Hide my lists" went in 2.108). */
+/** What a friend's row says under their name: a birthday within 60 days, new wishes, or how many wishlists. */
+internal fun friendLine(f: Person, days: Int?, fresh: Int): String {
+    val parts = mutableListOf<String>()
+    if (days != null && days <= 60) parts += "🎂 " + when (days) { 0 -> tr("Birthday today!"); 1 -> tr("Birthday tomorrow"); else -> tr("Birthday in %d days", days) }
+    if (fresh > 0) parts += if (fresh == 1) tr("1 new wish") else tr("%d new wishes", fresh)
+    if (parts.isEmpty()) parts += when (f.lists.size) { 0 -> tr("No wishlists to see yet"); 1 -> tr("1 wishlist"); else -> tr("%d wishlists", f.lists.size) }
+    return parts.joinToString(" · ")
+}
+
+/**
+ * A friend, a row in a white group: tap opens their page; long press or ⋮ opens a small menu (Unfriend, Block,
+ * Report). New wishes show in bold (owner, 2.139; no red dot, owner 23 November 2026).
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun FriendRow(f: Person, onOpen: () -> Unit, onUnfriend: () -> Unit, onBlock: () -> Unit, onReport: () -> Unit) {
-    val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
-    val id = f.id.hashCode().toLong()
     var menu by remember { mutableStateOf(false) }
+    val fresh = FriendNews.counts[f.id] ?: 0
     Box {
-        Row(
-            Modifier.fillMaxWidth().cardPress().lookCard(look, id, look.cardShape(id, small = true))
-                .combinedClickable(onClick = onOpen, onLongClick = { menu = true })
-                .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Avatar(Friends.photos[f.id], f.name, 52.dp, ring = Iconic.ringFor(f.id))
-            Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                Text(f.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.titleMedium, color = look.cardInk(id), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                // Their birthday when it's within 60 days, and wishes they added since you last looked (owner, 2.139).
-                val days = Friends.daysUntil(f.birthday)
-                val fresh = FriendNews.counts[f.id] ?: 0
-                if (days != null && days <= 60) Text(
-                    "🎂 " + when (days) { 0 -> tr("Birthday today!"); 1 -> tr("Birthday tomorrow"); else -> tr("Birthday in %d days", days) },
-                    style = MaterialTheme.typography.bodySmall, color = look.cardInk(id)
-                )
-                // No red dot here (owner, 23 November 2026): the red badges are on the lists that have the new wishes.
-                if (fresh > 0) Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).heightIn(min = 64.dp).combinedClickable(role = Role.Button, onClick = onOpen, onLongClick = { menu = true })
+                    .padding(start = 14.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Avatar(Friends.photos[f.id], f.name, 44.dp, ring = Iconic.ringFor(f.id))
+                Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                    Text(f.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        if (fresh == 1) tr("1 new wish") else tr("%d new wishes", fresh),
-                        style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = look.cardInk(id)
+                        friendLine(f, Friends.daysUntil(f.birthday), fresh), style = MaterialTheme.typography.bodySmall,
+                        fontWeight = if (fresh > 0) FontWeight.SemiBold else null, color = if (fresh > 0) cs.onSurface else cs.onSurfaceVariant,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis
                     )
                 }
-                if ((days == null || days > 60) && fresh == 0) Text(
-                    when (f.lists.size) {
-                        0 -> tr("No wishlists to see yet")
-                        1 -> tr("1 wishlist")
-                        else -> tr("%d wishlists", f.lists.size)
-                    },
-                    style = MaterialTheme.typography.bodySmall, color = look.cardMuted(id)
-                )
             }
-            IconButton(onClick = { menu = true }) { Icon(AppIcons.MoreVert, tr("More"), tint = look.cardMuted(id)) }
+            Spacer(Modifier.width(8.dp))
+            IconButton(onClick = { menu = true }, modifier = Modifier.padding(end = 4.dp)) { Icon(AppIcons.MoreVert, tr("More"), tint = cs.onSurfaceVariant) }
         }
         Box(Modifier.align(Alignment.TopEnd)) {
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -277,13 +264,13 @@ private fun MeetingPictures(p: Person, done: () -> Unit) {
         }
         done()
     }
-    Box(Modifier.width(48.dp + 30.dp)) {
-        Box(Modifier.graphicsLayer { scaleX = bump.value; scaleY = bump.value }) { Avatar(Friends.photos[p.id], p.name, 48.dp, ring = Iconic.ringFor(p.id)) }
+    Box(Modifier.width(44.dp + 30.dp)) {
+        Box(Modifier.graphicsLayer { scaleX = bump.value; scaleY = bump.value }) { Avatar(Friends.photos[p.id], p.name, 44.dp, ring = Iconic.ringFor(p.id)) }
         Box(
             Modifier.offset { androidx.compose.ui.unit.IntOffset(((30.dp + 90.dp * x.value).toPx()).toInt(), 0) }
                 .graphicsLayer { alpha = ((1f - x.value) * 1.6f).coerceIn(0f, 1f); scaleX = bump.value; scaleY = bump.value }
-                // A ring in the card's colour sets your picture apart where the two overlap.
-                .border(3.dp, LocalLook.current.cardFill(p.id.hashCode().toLong()), androidx.compose.foundation.shape.CircleShape)
-        ) { Avatar(Friends.myPhoto, Shared.lastName, 48.dp, ring = Iconic.myRing) }
+                // A ring in the group's colour sets your picture apart where the two overlap.
+                .border(3.dp, LocalLook.current.pageGroupFill(), androidx.compose.foundation.shape.CircleShape)
+        ) { Avatar(Friends.myPhoto, Shared.lastName, 44.dp, ring = Iconic.myRing) }
     }
 }

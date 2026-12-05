@@ -40,7 +40,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +49,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.width
@@ -148,7 +151,13 @@ internal data class FriendsAt(val person: Person?, val list: FriendList?, val pa
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Under the big title: how many friends, and requests waiting for you. */
+internal fun friendsLine(s: FriendsState?): String {
+    if (s == null) return ""
+    val n = when (s.friends.size) { 0 -> tr("No friends yet"); 1 -> tr("1 friend"); else -> tr("%d friends", s.friends.size) }
+    return if (s.incoming.isEmpty()) n else n + " · " + if (s.incoming.size == 1) tr("1 request") else tr("%d requests", s.incoming.size)
+}
+
 @Composable
 internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpenLink: (String) -> Unit) {
     val places = LocalPlaces.current
@@ -197,15 +206,16 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
     }
 
     val s = Friends.state
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
+    // Quiet (big round, owner 5 December 2026: "Like Gifts I reserved"): the screen top with the big title, small
+    // headings, people in white groups. Gen Z chaos keeps its page (old/FriendsTab.kt, old/FriendsRows.kt).
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Friends"), big = true) }, large = false,
-                navigationIcon = { MenuSlot(back = false) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background),
-                actions = { ProfileButton(onProfile) }
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = tr("Friends"), titleShown = if (nameGone) 1f else 0f, back = { MenuSlot(back = false) }) { ProfileButton(onProfile) }
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -215,82 +225,82 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
             }
             return@Scaffold
         }
-        LazyColumn(
-            Modifier.padding(pad).fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            if (Shared.lastName.isBlank()) item {
+        LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+            item(key = "title") {
+                Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp)) {
+                    BigTitle(tr("Friends"), friendsLine(s), null, null, emptyList(), barBottom) { nameGone = it }
+                }
+            }
+            if (Shared.lastName.isBlank()) item(key = "name") {
                 Notice(tr("Add your name and photo so friends recognise you."), tr("Go to profile"), onProfile)
             }
-            item { CodeCard(s?.code.orEmpty(), problem && s == null, onAdd = { adding = true }, onRetry = { tick++ }, small = s?.friends?.isNotEmpty() == true) }
+            item(key = "code") { CodeCard(s?.code.orEmpty(), problem && s == null, onAdd = { adding = true }, onRetry = { tick++ }, small = s?.friends?.isNotEmpty() == true) }
             // With a way on (the review of 20 November 2026: the message stood there without one).
-            if (problem && s != null) item {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            if (problem && s != null) item(key = "problem") {
+                Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tr("Couldn’t reach the server. Check your connection."), color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                     TextButton(onClick = { tick++ }) { Text(tr("Try again")) }
                 }
             }
             if (s != null && s.incoming.isNotEmpty()) {
-                item { FriendsTitle(tr("Waiting for your approval")) }
-                items(s.incoming, key = { "in" + it.id }) { r ->
-                    // Approve: your two pictures meet first, then they become a friend (owner, 25 November 2026).
-                    PersonRow(r, tr("wants to be your friend"), meeting = if (meeting == r.id) ({
-                        meeting = null
-                        act(tr("You and %s are friends now", r.name)) { people.answer(r.id, true) }
-                    }) else null) {
-                        TextButton(enabled = meeting == null, onClick = { act(tr("Request declined")) { people.answer(r.id, false) } }) { Text(tr("Decline")) }
-                        Button(enabled = meeting == null, onClick = { meeting = r.id }) { Text(tr("Approve")) }
+                item(key = "inTitle") { GroupLabel(tr("Waiting for your approval")) }
+                itemsIndexed(s.incoming, key = { _, r -> "in" + r.id }) { i, r ->
+                    GroupItem(i, s.incoming.size) {
+                        // Approve: your two pictures meet first, then they become a friend (owner, 25 November 2026).
+                        PersonRow(r, tr("wants to be your friend"), meeting = if (meeting == r.id) ({
+                            meeting = null
+                            act(tr("You and %s are friends now", r.name)) { people.answer(r.id, true) }
+                        }) else null) {
+                            TextButton(enabled = meeting == null, onClick = { act(tr("Request declined")) { people.answer(r.id, false) } }) { Text(tr("Decline")) }
+                            Button(enabled = meeting == null, onClick = { meeting = r.id }) { Text(tr("Approve")) }
+                        }
                     }
                 }
             }
             if (s != null && s.outgoing.isNotEmpty()) {
-                item { FriendsTitle(tr("Sent requests")) }
-                items(s.outgoing, key = { "out" + it.id }) { r ->
-                    PersonRow(r, tr("Waiting for approval")) {
-                        TextButton(onClick = { act(tr("Request withdrawn")) { people.withdraw(r.id) } }) { Text(tr("Withdraw")) }
+                item(key = "outTitle") { GroupLabel(tr("Sent requests")) }
+                itemsIndexed(s.outgoing, key = { _, r -> "out" + r.id }) { i, r ->
+                    GroupItem(i, s.outgoing.size) {
+                        PersonRow(r, tr("Waiting for approval")) {
+                            TextButton(onClick = { act(tr("Request withdrawn")) { people.withdraw(r.id) } }) { Text(tr("Withdraw")) }
+                        }
                     }
                 }
             }
             if (s != null) {
-                item { FriendsTitle(tr("Your friends")) }
-                if (s.friends.isEmpty()) item {
+                item(key = "fTitle") { GroupLabel(tr("Your friends")) }
+                if (s.friends.isEmpty()) item(key = "none") {
                     Text(
                         tr("No friends here yet. Share your friend code, or add someone with theirs."),
                         color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(start = 4.dp)
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp)
                     )
                 }
                 // Friends with new wishes first (owner, 2.139), then by name.
                 val ordered = s.friends.sortedWith(compareByDescending<Person> { FriendNews.counts[it.id] ?: 0 }.thenBy { it.name.lowercase() })
-                items(ordered, key = { "f" + it.id }) { f ->
-                    FriendRow(
-                        f,
-                        onOpen = { places.person = f.id },
-                        onUnfriend = { unfollow = f },
-                        onBlock = { blocking = f },
-                        onReport = { reporting = f }
-                    )
+                itemsIndexed(ordered, key = { _, f -> "f" + f.id }) { i, f ->
+                    GroupItem(i, ordered.size) {
+                        FriendRow(f, onOpen = { places.person = f.id }, onUnfriend = { unfollow = f }, onBlock = { blocking = f }, onReport = { reporting = f })
+                    }
                 }
-            } else if (!problem) item {
+            } else if (!problem) item(key = "waiting") {
                 WaitingRows()
             }
             // Lists you opened from a friends' link (before Friends existed, or from people without a profile).
             if (Repo.friends.isNotEmpty()) {
-                item { FriendsTitle(tr("Lists from links")) }
-                items(Repo.friends, key = { "l" + it.code }) { l ->
-                    val look = LocalLook.current
-                    val id = l.code.hashCode().toLong()
-                    Row(
-                        Modifier.fillMaxWidth().pressScale().lookCard(look, id, look.cardShape(id, small = true))
-                            .clickable { onOpenLink(l.code) }.padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        PlaceholderIcon("gift", 22.dp)
-                        Text(
-                            l.name, style = MaterialTheme.typography.titleMedium, color = look.cardInk(id),
-                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp)
-                        )
+                item(key = "lTitle") { GroupLabel(tr("Lists from links")) }
+                itemsIndexed(Repo.friends, key = { _, l -> "l" + l.code }) { i, l ->
+                    GroupItem(i, Repo.friends.size) {
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(role = Role.Button) { onOpenLink(l.code) }.padding(horizontal = 14.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            WishThumb(Wish(l.code.hashCode().toLong(), "", l.name, "", "", null, null, "", ""), 44.dp)
+                            Text(
+                                l.name, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp)
+                            )
+                        }
                     }
                 }
             }

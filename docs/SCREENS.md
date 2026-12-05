@@ -54,7 +54,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 ## Friends, chat, groups and gift exchanges
 | Screen or sheet | Code | Status |
 |---|---|---|
-| The Friends tab | `FriendsTab.kt`, `FriendsRows.kt` | old |
+| The Friends tab | `FriendsTab.kt`, `FriendsRows.kt` | done (big round: the screen top with the big title, your code and Add a friend as rows, requests and friends in white groups; chaos: `old/FriendsTab.kt`, `old/FriendsRows.kt`) |
 | Add a friend | `AddFriend.kt` | old |
 | A friend's page | `FriendPage.kt`, `PeopleParts.kt` | done (2.317) |
 | A friend's list | `Friend.kt`, `FriendTop.kt`, `FriendCards.kt` | done (2.317) |
