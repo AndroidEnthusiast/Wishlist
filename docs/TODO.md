@@ -122,6 +122,9 @@ One line per app feature whose web part was skipped.
    closed test with 12 testers for 14 days, a test channel, maybe a robot test on real phones.
 
 ## Known gaps (small, no date)
+- **A check that sometimes fails on GitHub only:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten`
+  (30 November and 5 December 2026, "expected [Teapot] but was []"; always passes here). Find the race (`ListStore.flush`
+  / `finishBackground` on a busy machine) and fix it; until then a re-run of the failed job is enough.
 - Two prices of one wish recorded within the same second are one row in the database (its key is the wish and the
   second): after a restart only one is left (found 19 November 2026; practically never happens).
 - Reports of abuse have no alert yet (owner: find a better way than a failing backup).
