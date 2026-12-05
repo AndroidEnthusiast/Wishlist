@@ -129,7 +129,7 @@ internal fun GxWrapped(busy: Boolean, onOpen: () -> Unit) {
     val t = rememberInfiniteTransition(label = "wiggle")
     val r by t.animateFloat(-6f, 6f, infiniteRepeatable(tween(420), RepeatMode.Reverse), label = "wiggleAngle")
     Column(
-        Modifier.padding(16.dp).fillMaxWidth().lookCard(look, 3L, look.cardShape(3L, small = false))
+        Modifier.padding(16.dp).fillMaxWidth().cardPress().lookCard(look, 3L, look.cardShape(3L, small = false))
             .clickable(enabled = !busy, onClick = onOpen).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {

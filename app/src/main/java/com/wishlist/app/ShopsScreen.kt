@@ -159,6 +159,7 @@ fun DiscoverScreen(snack: androidx.compose.material3.SnackbarHostState, onProfil
                             } else {
                                 Column(
                                     Modifier.graphicsLayer { scaleX = pulse.value; scaleY = pulse.value }
+                                        .then(if (m.editing) Modifier else Modifier.cardPress())
                                         .clip(RoundedCornerShape(12.dp))
                                         .combinedClickable(
                                             onLongClickLabel = tr("Remove shops"), onLongClick = { m.startEditing() }

@@ -99,7 +99,7 @@ internal fun ExchangeTile(x: Exchange, modifier: Modifier) {
     val go = LocalGo.current
     val cs = MaterialTheme.colorScheme
     val look = LocalLook.current
-    Column(modifier.clip(RoundedCornerShape(16.dp)).clickable { go(Deep.ExchangePage(x.id)) }) {
+    Column(modifier.cardPress().clip(RoundedCornerShape(16.dp)).clickable { go(Deep.ExchangePage(x.id)) }) {
         Box {
             GxCover(x.theme, Exchanges.photos[x.id], Modifier.fillMaxWidth().aspectRatio(1f).clip(look.cardShape(x.id.hashCode().toLong(), small = true)))
             if (x.me.unreadGiftee + x.me.unreadSanta > 0) RedDot(Modifier.align(Alignment.TopEnd).padding(8.dp))

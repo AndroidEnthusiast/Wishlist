@@ -213,7 +213,7 @@ private fun Bubble(m: ChatMessage, first: Boolean, last: Boolean, peerName: Stri
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (m.mine) Arrangement.End else Arrangement.Start) {
         if (m.mine) Spacer(Modifier.widthIn(min = 48.dp))
         Column(
-            Modifier.widthIn(max = if (card) 260.dp else 300.dp).clip(shape).background(fill)
+            Modifier.widthIn(max = if (card) 260.dp else 300.dp).then(if (card) Modifier.cardPress() else Modifier).clip(shape).background(fill)
                 .then(if (card) Modifier.border(1.dp, look.pageGroupLine(), shape) else Modifier)
                 .combinedClickable(onClick = open, onLongClick = onLongPress)
                 .padding(if (card) PaddingValues(0.dp) else PaddingValues(horizontal = 14.dp, vertical = 9.dp))

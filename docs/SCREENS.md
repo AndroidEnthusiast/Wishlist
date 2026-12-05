@@ -91,7 +91,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 |---|---|
 | Screens slide in from the right, the screen behind moves back and dims, back follows the finger (routes and places inside a tab) | done (2.318) |
 | The bottom bar stays still; screens without it slide over it | done (2.318) |
-| Press give on cards and main buttons | done (2.318) for wish cards, list blocks, friends' covers and rows, the main buttons; other tappable cards in the matching round |
+| Press give on cards and main buttons | done (2.318 for wish cards, list blocks, friends' covers and rows, the main buttons; after 2.329 the last ones: Home's exchange tiles, a card in a chat, the wrapped gift, a shop tile; every tappable card is checked by `MovementTest.everyTappableCardGives`). Rows in white groups shade, as rows do |
 | Sheets: the prototype's dim; rising and pulling down are Android's own | done (2.318) |
 | Undo bar, a wish leaving / arriving, heart pop, padlock drop, pulling a wish's page down | done (2.318) |
 | Grey shapes while waiting | done (big round): grey shapes on every page and pop-up that waits; a busy button's words change ("Saving…", "Joining…") and it goes pale, no spinner (owner, 5 December 2026). Only a shop's web page in My shops keeps the thin loading line under its bar; Gen Z chaos keeps its spinners (`old/Spinners.kt`) |

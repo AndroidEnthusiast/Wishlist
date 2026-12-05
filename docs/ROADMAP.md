@@ -232,11 +232,11 @@ Each step is its own version, with pictures before and after each screen (`-Pwl.
 - [x] *(5 December 2026, after 2.323: `OldPartsGuardTest`; it also found two screens missing from `SCREENS.md`)* **D2. The guard check.** A check fails when any screen uses an old part (an old top bar, the old segmented tabs, a
   big banner card, circled icons, a spinner instead of grey shapes). Screens still marked old in `SCREENS.md` are
   listed in the check as known exceptions; the list may only shrink, so no new old-style screen can be added.
-- [ ] **D3. The matching round.** Every screen still old or partly done moves onto the shared parts, a few per version
+- [x] *(2.324–2.329, the big round ended 5 December 2026: every screen done or checked in the code, `docs/SCREENS.md`)* **D3. The matching round.** Every screen still old or partly done moves onto the shared parts, a few per version
   (when one moves, lower its number in `OldPartsGuardTest`) (Messages and a chat, the Friends tab, My shops, gift exchanges, wishlist groups, App settings and its pages, Price
   changes, Notifications, the Bin, Gifts I reserved, Bought & received, the welcome steps, every pop-up and sheet).
   Gen Z chaos gets the same layout in its own look. Mark each one done in `SCREENS.md` and take it off D2's exceptions.
-- [ ] **D4. The same movement everywhere** (once the movement part is built): screens slide in from the right, sheets
+- [x] *(2.318 built it; 5 December 2026, after 2.329: the last tappable cards got the press, `MovementTest.everyTappableCardGives` guards it)* **D4. The same movement everywhere** (once the movement part is built): screens slide in from the right, sheets
   rise, back follows the finger, buttons and cards give a little when pressed. No screen keeps the old movement; the
   guard check covers it too.
 - [ ] **D5. The picture sweep.** Every screen in Quiet light, Quiet dark, big text and Gen Z chaos, side by side; fix

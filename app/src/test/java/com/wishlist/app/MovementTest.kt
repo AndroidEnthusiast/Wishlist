@@ -95,4 +95,28 @@ class MovementTest {
             assertTrue(f, src(f).contains("WaitingCards(") || src(f).contains("WaitingRows("))
         }
     }
+
+    /**
+     * D4 (5 December 2026): every tappable card gives a little when pressed. A card ([lookCard]) that is tapped must
+     * have `cardPress()` or `pressScale()` in the same chain; rows in white groups only shade, as rows do.
+     */
+    @Test fun everyTappableCardGives() {
+        val missing = ArrayList<String>()
+        dir.listFiles()!!.filter { it.isFile && it.name.endsWith(".kt") }.forEach { f ->
+            val lines = f.readLines()
+            lines.forEachIndexed { i, l ->
+                if (!l.contains("lookCard(") || l.trimStart().startsWith("fun ") || l.contains("fun Modifier.lookCard")) return@forEachIndexed
+                val chain = lines.subList(i, minOf(lines.size, i + 4)).joinToString("\n").substringBefore(") {")
+                if ((chain.contains("clickable") || chain.contains("combinedClickable")) &&
+                    !(chain.contains("cardPress()") || chain.contains("pressScale()") || lines[maxOf(0, i - 1)].contains("Press"))
+                ) missing += "${f.name}:${i + 1}"
+            }
+        }
+        assertTrue("tappable cards without the press: $missing", missing.isEmpty())
+        // The last ones (D4): Home's exchange tiles, a wish or invitation card in a chat, the wrapped gift, a shop tile.
+        assertTrue(src("HomeCards.kt").contains("Column(modifier.cardPress().clip(RoundedCornerShape(16.dp)).clickable"))
+        assertTrue(src("ChatBubbles.kt").contains("if (card) Modifier.cardPress() else Modifier"))
+        assertTrue(src("ExchangeRows.kt").contains("fillMaxWidth().cardPress().lookCard(look, 3L"))
+        assertTrue(src("ShopsScreen.kt").contains("if (m.editing) Modifier else Modifier.cardPress()"))
+    }
 }
