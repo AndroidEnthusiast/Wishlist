@@ -4,6 +4,11 @@
   D3 (`docs/ROADMAP.md`, `SCREENS.md` rows "old"): **ask the owner which screens come next** (pop-up, recommended
   first), interview each screen, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.328 feel (TODO "Try …").
 
+The plan after 2.329 (D4 then done in 2.330):
+- **START HERE (5 December 2026, after 2.329): D3 is done, every screen is calm** (`SCREENS.md`: all done or checked
+  in the code). Ask how 2.329 feels on the phone (TODO "Try 2.329"), fix what the owner finds, then Stage D's last
+  steps in `docs/ROADMAP.md` (the same movement everywhere, the journeys polish) before new features.
+
 The plan before the big round (done in 2.329):
 - **START HERE (5 December 2026, after 2.328): the rest of D3, every old screen, in ONE version at the end** (owner;
   `design-reset.md`, last section). Work is committed locally on `main` and pushed only when all of it is done (a push
