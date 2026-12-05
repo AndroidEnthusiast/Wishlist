@@ -109,6 +109,16 @@ Every screen must pass all eight; they come before every other rule here.
 - **A card that opens something** ("Add wishes from other wishlists"): an icon tile, a title, a detail line and ›.
 - The picture version of these rules: the owner's style guide page (link in `docs/HANDOFF.md`).
 
+## Shared parts (Stage D1, 2.323, owner 4 December 2026; `ScreenPartsTest`)
+Every screen is built from these; a change to one reaches every screen. Never draw a screen's own copy.
+- **Screen top** `ScreenTop(title, titleShown, back, search, menu) { icons }` (`ScreenTop.kt`): ←, the name fading in
+  once the big title has scrolled away, icons without circles, ⋮ as a sheet (`TopMenuItem`s), search in the bar
+  (`TopSearch`). **Big title** `BigTitle(name, line, …)`: the big name and one grey line, more grey lines below.
+- **Tabs** `UnderlineTabs` and the **one-line notice** with ✕ `OneLineNotice` (`ScreenParts.kt`).
+- **Waiting**: `WaitingCards`, `WaitingRows` (`Waiting.kt`, grey shapes). **Empty pages**: `EmptyState`.
+- **Sheets and menus**: the app's `DropdownMenu` (a sheet), `SheetGroup`/`SheetRow`; the **Undo bar** and messages:
+  `ThemedSnackbar`; **wish cards**: `WishCardParts.kt`.
+
 ## Empty and error states (owner, 21 November 2026; `EmptyState.kt`, `StyleRulesTest`)
 - Every empty or error page: a **soft icon** in a circle of your colour, **one kind line** saying what happened, and
   **one button** for the next step (Try again, Add a wish, Back, Go to Friends). Never a line alone. `EmptyState(icon,

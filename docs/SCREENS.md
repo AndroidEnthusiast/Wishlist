@@ -13,8 +13,8 @@ Quiet. In chaos, the screens 2.313–2.320 changed are their 2.312 code in `app/
 
 First written 4 December 2026 (after 2.317) from reading the code. The pictures weren't compared yet, so check each
 status with a picture when the matching round reaches that screen. Gen Z chaos follows the Quiet status unless a line
-says otherwise. The shared parts don't exist as one set yet (Stage D step D1), so even "done" screens still have to
-move onto them.
+says otherwise. The shared parts exist since 2.323 (Stage D1, `docs/STYLE.md` "Shared parts"); a list and a friend's list
+use them. Other "done" screens still have to move onto them in the matching round (D3).
 
 ## Home and your own lists
 | Screen or sheet | Code | Status |

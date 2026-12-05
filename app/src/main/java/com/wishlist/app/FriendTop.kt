@@ -1,29 +1,19 @@
 package com.wishlist.app
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,42 +38,20 @@ fun friendLine(wishes: List<Wish>): String {
 }
 
 /** The bar of a friend's list. [onRemove]: null when the list can't be removed (it came with the friend). */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun FriendListTopBar(
     st: FriendListState, title: String, titleShown: Float, onBack: (() -> Unit)?, onRemove: (() -> Unit)?,
     extraAction: (@Composable () -> Unit)?
 ) {
-    val cs = MaterialTheme.colorScheme
-    val colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-    val back: @Composable () -> Unit = { if (onBack != null) IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } else MenuSlot() }
-    if (st.searching) {
-        TopAppBar(
-            title = { ListSearchField(st.query, { st.query = it }) },
-            navigationIcon = { IconButton(onClick = { st.stopSearch() }) { Icon(AppIcons.ArrowBack, tr("Close search")) } },
-            colors = colors, large = false
-        )
-        return
+    ScreenTop(
+        title = title, titleShown = titleShown,
+        back = { if (onBack != null) IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } else MenuSlot() },
+        search = TopSearch(st.searching, st.query, { st.query = it }, { st.stopSearch() }),
+        menu = listOfNotNull(onRemove?.let { TopMenuItem(tr("Remove this list"), { Icon(AppIcons.Delete, null) }, it) })
+    ) {
+        extraAction?.invoke()
+        IconButton(onClick = { st.searching = true }) { Icon(AppIcons.Search, tr("Search this list")) }
     }
-    val shown by animateFloatAsState(titleShown, tween(200), label = "friendBarTitle")
-    var menu by remember { mutableStateOf(false) }
-    TopAppBar(
-        title = { Box(Modifier.alpha(shown)) { ScreenTitle(title) } },
-        navigationIcon = back, colors = colors, large = false,
-        actions = {
-            extraAction?.invoke()
-            IconButton(onClick = { st.searching = true }) { Icon(AppIcons.Search, tr("Search this list")) }
-            if (onRemove != null) Box {
-                IconButton(onClick = { menu = true }) { Icon(AppIcons.MoreVert, tr("More options")) }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(
-                        text = { Text(tr("Remove this list")) }, leadingIcon = { Icon(AppIcons.Delete, null) },
-                        onClick = { menu = false; onRemove() }
-                    )
-                }
-            }
-        }
-    )
 }
 
 /** On a friend's page with one list: "Birthday" with "4 wishes ›" at the right; the whole row opens the full list. */

@@ -224,7 +224,7 @@ The owner's words: "Every screen must match the design reset. No patchwork app."
 last section. The list of every screen and its status: `docs/SCREENS.md` (update it with every screen change). Order:
 the prototype's own parts first (movement and gestures, the + / Add a wish sheet, Share), one per version; then D1–D6.
 Each step is its own version, with pictures before and after each screen (`-Pwl.screens`).
-- [ ] **D1. Shared building blocks.** One set of parts every screen uses: the screen top (big title, one grey line,
+- [x] *(2.323, 5 December 2026: `ScreenTop.kt`, `ScreenParts.kt`, list in `docs/STYLE.md` "Shared parts"; a list and a friend's list use them, pictures unchanged)* **D1. Shared building blocks.** One set of parts every screen uses: the screen top (big title, one grey line,
   bar icons without circles, search inside the bar), tabs with the gliding underline, the one-line notice with ✕, the
   calm cards, the dark "Reserved by you" button, sheets, the Undo bar, empty pages, the grey loading shapes. Built from
   what 2.313–2.317 made (`ListTop.kt` `NameBlock`, `HomeTop.kt` `UnderlineTabs`, `HomeNotices.kt`, `FriendTop.kt`,

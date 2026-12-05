@@ -327,3 +327,7 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   (the shared parts) and D2 (the guard check) first, with no visible change; then the old screens of the owner's four
   journeys first (adding a wish, browsing your wishes, sharing, a friend reserving: the wish's ⋮ sheet, a list's tools,
   pickers, a list's settings, Gifts I reserved). Pictures before building were not chosen.
+- **D1 done (2.323, 5 December 2026; the owner: "Let's continue while it builds"):** the parts' names are code-only,
+  no owner choice needed: `ScreenTop`/`BigTitle` (`ScreenTop.kt`), `UnderlineTabs`/`OneLineNotice` (`ScreenParts.kt`);
+  the grey shapes (`Waiting.kt`), `EmptyState`, sheets, the Undo bar and wish cards already were shared parts.
+  List in `docs/STYLE.md` "Shared parts". Next: D2, the guard check.

@@ -1,3 +1,15 @@
+### Next-session plan of 4 December 2026 (after 2.322), replaced after 2.323 (moved here)
+- **START HERE (4 December 2026, after 2.322): Stage D, D1 then D2** (owner answered: `decisions/roadmap.md`, last
+  section): D1 the shared parts and D2 the guard check, no visible change; then the old screens of the four journeys.
+  Interview on D1's details first (which parts, names). Ask how 2.320–2.322 feel (TODO "Try …"). Shop-link checks were
+  skipped by the owner (`decisions/reviews.md`): don't build them.
+
+### 4 December 2026 (late night, last): the design reset, part 8, Share, 2.320
+Owner: 2.319 "Good, go on"; Share is the last prototype part. Interview: Send to a friend is a chat message (row only
+with friends, recent chats first), ask before letting friends or a link see a list, sending waits and says so, Co-op
+the same sheet with in-app invites, pictures kept with More ways. Built: `ShareSheet.kt`, `ShareModel.kt`; old share
+card gone. Checks: `ShareSheetTest`. Not checkable here: the real phone, real sending, the question's window order.
+
 ### Next-session plan of 4 December 2026 (after 2.321), replaced after 2.322 (moved here)
 - **START HERE (4 December 2026, after 2.321): every prototype part is built (Quiet); Gen Z chaos is 2.312 again.**
   Ask how 2.320 Share and 2.321 feel (TODO "Try 2.321": chaos as before, leaving a wish's page). Then Stage D for

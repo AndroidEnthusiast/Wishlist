@@ -115,7 +115,7 @@ fun FriendScreen(
         if (page != null) Column {
             page()
             FriendListHeading(f.name, friendLine(st.remote?.wishes.orEmpty()), onFull ?: {})
-        } else NameBlock(f.name, friendLine(st.remote?.wishes.orEmpty()), null, null, lines, barBottom) { nameGone = it }
+        } else BigTitle(f.name, friendLine(st.remote?.wishes.orEmpty()), null, null, lines, barBottom) { nameGone = it }
     }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
