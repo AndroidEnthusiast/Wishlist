@@ -13,9 +13,9 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after 2.329): D3 is done, every screen is calm** (`SCREENS.md`: all done or checked
-  in the code). Ask how 2.329 feels on the phone (TODO "Try 2.329"), fix what the owner finds, then Stage D's last
-  steps in `docs/ROADMAP.md` (the same movement everywhere, the journeys polish) before new features.
+- **START HERE (5 December 2026, after 2.330): D3 and D4 are done, every screen is calm** (`SCREENS.md`: all done or
+  checked in the code; 2.330 gave the last tappable cards the press). Ask how 2.329–2.330 feel on the phone (TODO
+  "Try 2.329"), fix what the owner finds, then D5 (the picture sweep; the first run was stopped halfway) and D6.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
