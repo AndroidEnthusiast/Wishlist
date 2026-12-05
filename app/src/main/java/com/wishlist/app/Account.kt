@@ -32,10 +32,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /**
- * You and your settings (owner, 17 November 2026, plan step 4: the pop-up "showing a few items and the rest hidden"
- * looked cheap): a tall sheet from your picture top right, with an X. A card with your photo, name and About me (tap:
- * Profile) and Share (your friend code); four tiles for the places you visit (Gifts I reserved, Received gifts,
- * Notifications, Bin); rows for Theme and App settings; the version at the bottom. Nothing from before went missing.
+ * You and your settings (owner, 17 November 2026: a tall sheet from your picture top right). Quiet (big round, owner
+ * 5 December 2026: "Rows in groups"): you at the top (photo, name, About me; tap: Profile; Share gives your friend
+ * code), then one white group with Gifts I reserved, Bought & received (with "Saved"), Notifications and Bin, and one
+ * with Theme and App settings, bare icons as in every sheet; the version at the bottom. Gen Z chaos keeps its tiles
+ * (old/Account.kt).
  */
 @Composable
 fun AccountSheet(
@@ -48,82 +49,54 @@ fun AccountSheet(
     val version = remember {
         try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName.orEmpty() } catch (e: Exception) { "" }
     }
-    // The tiles one clear step lighter (dark) or darker (light) than the sheet they sit on.
-    // The theme's own colour a step up from the sheet (owner, 18 November 2026: no plain grey tiles on a tinted theme).
-    val tile = if (look.design == "quiet") look.groupFill() else androidx.compose.ui.graphics.lerp(sheetColor(look, cs.surface), cs.onSurface, 0.08f)
-    val shape = if (look.design == "quiet") Squircle(20.dp) else RoundedCornerShape(16.dp)
     FormSheetHost(onClose, menu = true) {
-        val host = LocalFormHost.current!!
         val tall = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.92f).dp
-        Column(Modifier.fillMaxWidth().height(tall)) {
-            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                // A menu: no ✕ (owner, 21 November 2026); swipe it down or tap outside.
-            }
-            Column(
-                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+        // A menu: no ✕ (owner, 21 November 2026); swipe it down or tap outside.
+        Column(Modifier.fillMaxWidth().height(tall).verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+            // You: photo, name and About me; tap for Profile. Share gives your friend code.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(look.groupFill()),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // You: photo, name and About me; tap for Profile. Share gives your friend code.
                 Row(
-                    Modifier.fillMaxWidth().clip(shape).background(tile).clickable(onClick = onProfile).padding(16.dp),
+                    Modifier.weight(1f).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onProfile).padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Avatar(Friends.myPhoto, Shared.lastName, 56.dp, ring = Iconic.myRing)
                     Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                        Text(
-                            Shared.lastName.ifBlank { tr("Add your name") }, style = MaterialTheme.typography.titleLarge,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            Friends.myBio.ifBlank { tr("Profile") }, style = MaterialTheme.typography.bodyMedium,
-                            color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    val code = Friends.state?.code.orEmpty()
-                    if (Config.enabled && code.isNotEmpty()) TextButton(onClick = { Friends.shareCode(ctx, code) }) { Text(tr("Share")) }
-                }
-                @Composable fun Tile(icon: ImageVector, label: String, onClick: () -> Unit, m: Modifier, saved: String? = null) {
-                    Column(
-                        m.heightIn(min = 104.dp).clip(shape).background(tile).clickable(onClick = onClick).padding(16.dp),
-                        verticalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Icon(icon, null, tint = cs.primary, modifier = Modifier.size(26.dp))
-                        Text(label, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 16.dp))
-                        // "Saved €65.00" with the pink piggy (owner, 4 December 2026: moved here from Home's Total value).
-                        if (saved != null) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            PiggyIcon(16.dp)
-                            Text(tr("Saved %s", saved), style = MaterialTheme.typography.labelMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                                color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
-                        }
+                        Text(Shared.lastName.ifBlank { tr("Add your name") }, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(Friends.myBio.ifBlank { tr("Profile") }, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Tile(AppIcons.Bag, tr("Gifts I reserved"), onReserved, Modifier.weight(1f))
-                    Tile(AppIcons.Gift, tr("Bought & received"), onReceived, Modifier.weight(1f), if (chaosApp) null else savedTotal(Repo.myBin))
+                val code = Friends.state?.code.orEmpty()
+                if (Config.enabled && code.isNotEmpty()) {
+                    androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
+                    TextButton(onClick = { Friends.shareCode(ctx, code) }, modifier = Modifier.padding(end = 6.dp)) { Text(tr("Share")) }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Tile(AppIcons.Notifications, tr("Notifications"), onNotes, Modifier.weight(1f))
-                    Tile(AppIcons.Delete, tr("Bin"), onBin, Modifier.weight(1f))
-                }
-                @Composable fun RowItem(icon: ImageVector, label: String, onClick: () -> Unit) {
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(shape).background(tile).clickable(onClick = onClick)
-                            .padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(icon, null, tint = cs.primary, modifier = Modifier.size(24.dp))
-                        Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 14.dp).weight(1f))
-                        Icon(AppIcons.Chevron, null, tint = cs.onSurfaceVariant)
-                    }
-                }
-                RowItem(AppIcons.Palette, tr("Theme"), onTheme)
-                RowItem(AppIcons.Settings, tr("App settings"), onSettings)
-                if (version.isNotEmpty()) Text(
-                    tr("Version %s", version), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                )
             }
+            val saved = savedTotal(Repo.myBin)
+            SheetGroup(listOf(
+                { SheetRow({ Icon(AppIcons.Bag, null) }, tr("Gifts I reserved"), onReserved) },
+                {
+                    // "Saved €65.00" with the pink piggy (owner, 4 December 2026).
+                    SheetRow({ Icon(AppIcons.Gift, null) }, tr("Bought & received"), onReceived, under = saved?.let { v -> {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            PiggyIcon(16.dp)
+                            Text(tr("Saved %s", v), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
+                        }
+                    } })
+                },
+                { SheetRow({ Icon(AppIcons.Notifications, null) }, tr("Notifications"), onNotes) },
+                { SheetRow({ Icon(AppIcons.Delete, null) }, tr("Bin"), onBin) }
+            ))
+            SheetGroup(listOf(
+                { SheetRow({ Icon(AppIcons.Palette, null) }, tr("Theme"), onTheme) },
+                { SheetRow({ Icon(AppIcons.Settings, null) }, tr("App settings"), onSettings) }
+            ))
+            if (version.isNotEmpty()) Text(
+                tr("Version %s", version), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
         }
     }
 }

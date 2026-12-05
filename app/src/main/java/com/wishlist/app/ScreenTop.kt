@@ -123,7 +123,8 @@ internal fun BigTitle(
             modifier = Modifier.padding(start = 4.dp, end = 4.dp)
                 .onGloballyPositioned { c -> onNameGone(c.boundsInRoot().bottom <= barBottom + 1f) }
         )
-        Text(
+        // No line: nothing under the name (Profile, an empty Messages).
+        if (line.isNotEmpty()) Text(
             line, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp).clip(RoundedCornerShape(8.dp))
                 .then(if (onLine != null) Modifier.clickable(onClickLabel = lineLabel, role = Role.Button, onClick = onLine) else Modifier)

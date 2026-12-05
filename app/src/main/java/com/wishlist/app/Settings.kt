@@ -27,6 +27,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
@@ -110,14 +113,15 @@ fun SettingsScreen(snack: SnackbarHostState) {
 private fun SettingsMain(snack: SnackbarHostState, onOpen: (String) -> Unit) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
+    // The app's screen top with the big title (big round, owner 5 December 2026); Gen Z chaos: old/Settings.kt.
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("App settings")) },
-                navigationIcon = { MenuSlot() },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = tr("App settings"), titleShown = if (nameGone) 1f else 0f, back = { MenuSlot() })
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -125,6 +129,7 @@ private fun SettingsMain(snack: SnackbarHostState, onOpen: (String) -> Unit) {
             Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            BigTitle(tr("App settings"), "", null, null, emptyList(), barBottom) { nameGone = it }
             val blocked = remember { Alerts.blockedImportant(ctx) }
             ListVisibility.loadDefault(ctx)
             SettingsGroup("") {
@@ -155,6 +160,8 @@ internal fun appVersion(c: android.content.Context): String =
 private fun SettingsPage(page: String, snack: SnackbarHostState, onBack: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val model = rememberSettings()
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     // The phone's Back: Moving in SettingsScreen.
     val title = when (page) {
         "notes" -> tr("Notifications"); "prices" -> tr("Prices"); "lists" -> tr("New wishlists")
@@ -163,11 +170,11 @@ private fun SettingsPage(page: String, snack: SnackbarHostState, onBack: () -> U
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(title) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = title, titleShown = if (nameGone) 1f else 0f, back = {
+                    IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) }
+                })
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -175,6 +182,7 @@ private fun SettingsPage(page: String, snack: SnackbarHostState, onBack: () -> U
             Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            BigTitle(title, "", null, null, emptyList(), barBottom) { nameGone = it }
             when (page) {
                 "notes" -> NotificationsPage()
                 "prices" -> PricesPage()

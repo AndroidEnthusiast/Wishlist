@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -116,14 +117,18 @@ object DeleteMe {
 fun DeleteMeSection() {
     val cs = MaterialTheme.colorScheme
     var open by remember { mutableStateOf(false) }
-    TextButton(danger = true, onClick = { open = true }, modifier = Modifier.padding(top = 24.dp)) {
-        Text(tr("Delete my profile and data"))
+    // A red row at the bottom in its own group, like "Delete this wishlist" (owner, 5 December 2026, big round). It
+    // still asks first (DeleteMeFlow). Gen Z chaos keeps its button (old/DeleteMe.kt).
+    androidx.compose.foundation.layout.Box(Modifier.padding(top = 16.dp)) {
+        SheetGroup(onPage = true, inset = 0.dp, rows = listOf {
+            SheetRow({ androidx.compose.material3.Icon(AppIcons.Delete, null) }, tr("Delete my profile and data"), { open = true }, danger = true)
+        })
     }
     if (open) DeleteMeFlow { open = false }
 }
 
 @Composable
-private fun DeleteMeFlow(onClose: () -> Unit) {
+internal fun DeleteMeFlow(onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val cs = MaterialTheme.colorScheme
@@ -153,7 +158,13 @@ private fun DeleteMeFlow(onClose: () -> Unit) {
 
     if (step == 0) AlertDialog(
         onDismissRequest = onClose, title = { Text(tr("Delete my profile and data")) },
-        text = { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { CircularProgressIndicator() } },
+        // Grey lines while it looks what you're part of, no spinner (owner, 5 December 2026, big round).
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(0.9f).height(14.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(7.dp)).shimmer())
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(0.6f).height(14.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(7.dp)).shimmer())
+            }
+        },
         confirmButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } }
     )
     if (step == 1) {

@@ -51,6 +51,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.heightIn
@@ -172,7 +174,11 @@ internal fun EditBioSheet(onClose: () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun KeepSafePage(snack: SnackbarHostState, onBack: () -> Unit) {
+    if (chaosApp) { com.wishlist.app.old.KeepSafePage(snack, onBack); return }
     val cs = MaterialTheme.colorScheme
+    // The app's screen top with the big title (big round, owner 5 December 2026); Gen Z chaos: old/ProfileEdit.kt.
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     // The phone's Back: Moving in ProfileScreen.
     var showKey by remember { mutableStateOf(false) }
     if (showKey) RecoveryKeyDialog { showKey = false }
@@ -182,11 +188,11 @@ internal fun KeepSafePage(snack: SnackbarHostState, onBack: () -> Unit) {
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Keep your lists safe")) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = tr("Keep your lists safe"), titleShown = if (nameGone) 1f else 0f, back = {
+                    IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) }
+                })
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -194,6 +200,7 @@ internal fun KeepSafePage(snack: SnackbarHostState, onBack: () -> Unit) {
             Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            BigTitle(tr("Keep your lists safe"), "", null, null, emptyList(), barBottom) { nameGone = it }
             ProfileGroup {
                 Text(tr("With your recovery key, everything comes back on a new phone."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
                 Button(onClick = { showKey = true }, modifier = Modifier.fillMaxWidth()) { Text(tr("Show and save your key")) }

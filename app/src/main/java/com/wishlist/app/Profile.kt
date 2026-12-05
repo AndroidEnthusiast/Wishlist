@@ -50,6 +50,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.width
@@ -99,6 +101,7 @@ fun ProfileScreen(snack: SnackbarHostState) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ProfileMain(snack: SnackbarHostState, onSafe: () -> Unit) {
+    if (chaosApp) { com.wishlist.app.old.ProfileMain(snack, onSafe); return }
     val ctx = LocalContext.current
     val people = rememberPeople()
     // Which small editing sheet is open: "name", "birthday", "bio" or null.
@@ -140,14 +143,15 @@ internal fun ProfileMain(snack: SnackbarHostState, onSafe: () -> Unit) {
         }
     }
 
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
+    // The app's screen top with the big title (big round, owner 5 December 2026); Gen Z chaos: old/Profile.kt.
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Profile")) },
-                navigationIcon = { MenuSlot() },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = tr("Profile"), titleShown = if (nameGone) 1f else 0f, back = { MenuSlot() })
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -155,11 +159,13 @@ internal fun ProfileMain(snack: SnackbarHostState, onSafe: () -> Unit) {
             Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            BigTitle(tr("Profile"), "", null, null, emptyList(), barBottom) { nameGone = it }
             // The photo, with a pencil: choose a photo, or remove it.
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 Box {
                     Box(Modifier.clip(CircleShape).clickable { photoMenu = true }) { Avatar(Friends.myPhoto, me, 120.dp, ring = Iconic.myRing) }
-                    if (busy) CircularProgressIndicator(Modifier.size(120.dp))
+                    // Saving: the photo shimmers (no spinner, owner 5 December 2026).
+                    if (busy) Box(Modifier.size(120.dp).clip(CircleShape).shimmer())
                     Box(
                         Modifier.align(Alignment.BottomEnd).offset((-4).dp, (-4).dp).size(36.dp)
                             .lookChip(look, on = true).clickable { photoMenu = true },

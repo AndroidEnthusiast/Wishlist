@@ -232,7 +232,9 @@ fun SheetRow(
     detail: String? = null, chosen: Boolean? = null,
     // A picture of its own (a friend's photo, a wish's picture; owner, 22 November 2026: pickers as sheets) instead
     // of an icon in a tinted tile: drawn as it is, 32 dp, so the rows' lines still start after it.
-    tile: Boolean = true, enabled: Boolean = true
+    tile: Boolean = true, enabled: Boolean = true,
+    // Drawn under the label instead of [detail] (the piggy with "Saved €65.00" on Bought & received).
+    under: (@Composable () -> Unit)? = null
 ) {
     val look = LocalLook.current
     val quiet = look.design == "quiet"
@@ -254,7 +256,8 @@ fun SheetRow(
                 label, style = MaterialTheme.typography.bodyLarge.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Start),
                 color = if (danger) look.scheme.error else look.scheme.onSurface
             )
-            if (detail != null) Text(
+            if (under != null) under()
+            else if (detail != null) Text(
                 detail, style = MaterialTheme.typography.bodySmall.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Start),
                 color = look.scheme.onSurfaceVariant
             )

@@ -73,15 +73,15 @@ fails when a screen uses an old part; its known exceptions are the screens below
 ## You, settings and the app
 | Screen or sheet | Code | Status |
 |---|---|---|
-| The account panel (you and your settings) | `Account.kt` | partly: "Saved" on the Bought & received tile (2.316), rest old |
-| Profile and its small sheets | `Profile.kt`, `ProfileEdit.kt` | old |
-| App settings and its pages (Notifications, Prices, New wishlists, Iconic, About) | `Settings.kt`, `SettingsPages.kt` | partly: cuts done (2.315), look old |
-| Licences, app info, calls per day | `Licences.kt`, `AppInfo.kt`, `Calls.kt` | old |
+| The account panel (you and your settings) | `Account.kt` | done (big round: you on top, then rows in two white groups with bare icons, "Saved" with the piggy; chaos: `old/Account.kt`) |
+| Profile and its small sheets | `Profile.kt`, `ProfileEdit.kt` | done (big round: the screen top with the big title on Profile and Keep your lists safe, delete as a red row; chaos: `old/Profile.kt`, `old/ProfileEdit.kt`) |
+| App settings and its pages (Notifications, Prices, New wishlists, Iconic, About) | `Settings.kt`, `SettingsPages.kt` | done (cuts 2.315; big round: the screen top with the big title, bare icons; chaos: `old/Settings.kt`) |
+| Licences, app info, calls per day | `Licences.kt`, `AppInfo.kt`, `Calls.kt` | checked in the code (big round): no old parts; not looked at in pictures yet |
 | Notifications | `NotificationsScreen.kt` | done (big round: one white group under the screen top, swipe to delete, Delete all in the bar; chaos: `old/NotificationsScreen.kt`) |
-| Recovery key, restore, backup file | `RecoveryKey.kt`, `Restore.kt`, `Backup.kt` | old |
-| Delete my profile and data | `DeleteMe.kt` | old |
-| Theme and style pickers | `Themed.kt`, `Themer.kt`, `ThemedSheets.kt`, `ThemedControls.kt` | old |
-| Background price checks (battery) | `Background.kt` | old |
+| Recovery key, restore, backup file | `RecoveryKey.kt`, `Restore.kt`, `Backup.kt` | checked in the code (big round): the app's own pop-ups, no old parts; not looked at in pictures yet |
+| Delete my profile and data | `DeleteMe.kt` | done (big round: a red row at the bottom of Profile, grey lines instead of the circle while it looks, hand-overs as rows with a tick) |
+| Theme and style pickers | `Themed.kt`, `Themer.kt`, `ThemedSheets.kt`, `ThemedControls.kt` | done (big round: the Theme page has the screen top with the big title, the same in both styles) |
+| Background price checks (battery) | `Background.kt` | checked in the code (big round): no old parts |
 | Welcome steps | `Welcome.kt` | old |
 | Name gate | `NameGate.kt` | old |
 | Rescue (database can't be opened) | `Rescue.kt` | old |

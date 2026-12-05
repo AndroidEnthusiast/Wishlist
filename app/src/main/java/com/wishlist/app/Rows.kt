@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
  * The parts rows are made of, once (owner, 22 November 2026: "six kinds of row that do nearly the same thing" drifted
  * apart, e.g. the invisible lines between rows and grey text). Before, each row drew its own icon tile, its own
  * "label … value ›" or its own choice circle. They look exactly as before (compared picture by picture).
- *  - [IconTile]: an icon in its soft tinted square (menus, sheets, App settings, "+ New …").
+ *  - [IconTile]: an icon in its soft tinted square (Gen Z chaos's menus; Quiet uses [BareIcon] since the big round).
  *  - [ValueRow]: a label, its current value in grey and › (Profile, App settings and its pages).
  *  - [RadioRow]: a choice circle, a label and perhaps a line under it (Import, the list you bring to a group).
  */
@@ -63,7 +63,7 @@ fun IconTile(danger: Boolean = false, recolour: Boolean = true, icon: @Composabl
 /**
  * A sheet's icon in Quiet since D3 (owner, 5 December 2026: "Bare icons everywhere", as in the design reset's
  * prototype): the icon on its own in your colour (red for something that removes), in the same 32 dp as [IconTile], so
- * the lines between rows still start after it. Menus and sheets only; App settings' rows keep their tiles for now.
+ * the lines between rows still start after it. Menus, sheets and App settings' rows (big round, owner 5 December 2026).
  */
 @Composable
 fun BareIcon(danger: Boolean = false, recolour: Boolean = true, icon: @Composable () -> Unit) {
@@ -82,7 +82,7 @@ fun BareIcon(danger: Boolean = false, recolour: Boolean = true, icon: @Composabl
 
 /**
  * A row that opens a page or a choice: [label], its current [value] in grey (red when [warn]) and ›. With an [icon]
- * (App settings): the icon in its tile in Quiet, on its own in the other style, and 56 dp tall; without: 52 dp.
+ * (App settings): the icon on its own (bare in your colour in Quiet), and 56 dp tall; without: 52 dp.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -100,7 +100,8 @@ fun ValueRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
-            if (look.design == "quiet") IconTile(icon = icon) else Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) { icon() }
+            // Quiet: bare, as in the sheets (owner, 5 December 2026, big round: "Bare icons, like the sheets").
+            if (look.design == "quiet") BareIcon(icon = icon) else Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) { icon() }
         }
         Text(
             label, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface,

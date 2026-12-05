@@ -236,3 +236,7 @@ may skip it. The seven points:
   "Plain grey words" ("Today", "Yesterday", "Friday 5 December", no pill); a wish or group invite in the chat "A white
   card" (picture, name and price, the same on both sides); Messages: the round new-chat button "Move it into the top
   bar" (a pencil next to the bell), the chats as rows like Gifts I reserved. Gen Z chaos keeps 2.312.
+- **You and settings (owner, 5 December 2026, big round):** the profile picture's sheet "Rows in groups" (your name on
+  top, then a white group with Gifts I reserved, Bought & received with "Saved", Notifications, Bin, and a group with
+  Theme and App settings; bare icons); App settings and its pages "Bare icons, like the sheets" (no tinted squares);
+  Profile's "Delete my profile and data" "A red row at the bottom" (its own group, still asks first). Gen Z chaos keeps 2.312.

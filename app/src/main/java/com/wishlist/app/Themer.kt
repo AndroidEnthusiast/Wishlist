@@ -50,6 +50,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -106,22 +108,25 @@ fun ThemerScreen(onBack: () -> Unit) {
     val shownMode = effectiveTheme()
     val style = styleFor(Repo.design).key
     val accent = accentFor(Repo.palette).key
+    var nameGone by remember { mutableStateOf(false) }
+    var barBottom by remember { mutableStateOf(0f) }
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("Theme")) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-                // The big title like every screen (owner, 21 November 2026); every style has it now, so switching to Gen
-                // Z chaos doesn't move the blocks (the jump of 18 November came from Quiet alone having it).
-            )
+            // The big title like every screen (owner, 21 November 2026), now the app's screen top (big round, owner
+            // 5 December 2026), the same in both styles, so switching to Gen Z chaos doesn't move the blocks.
+            Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
+                ScreenTop(title = tr("Theme"), titleShown = if (nameGone) 1f else 0f, back = {
+                    IconButton(onClick = onBack) { Icon(AppIcons.ArrowBack, tr("Back")) }
+                })
+            }
         }
     ) { pad ->
         Column(
             Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            BigTitle(tr("Theme"), "", null, null, emptyList(), barBottom) { nameGone = it }
             // The five themes, then Gen Z chaos as the sixth (a bonus, owner).
             val cards: List<Triple<String, String, String>> = ACCENTS.map { Triple("quiet", it.key, tr(it.name)) } +
                 Triple("chaos", accent, tr("Gen Z chaos"))
