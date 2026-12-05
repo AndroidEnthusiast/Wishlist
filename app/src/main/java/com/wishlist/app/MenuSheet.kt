@@ -58,17 +58,25 @@ fun DropdownMenu(
     if (!expanded) return
     ModalBottomSheet(onDismissRequest = onDismissRequest, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp).verticalScroll(scrollState)) {
-            val look = LocalLook.current
-            // Quiet: a thin line between rows that touch, after the icon (owner, 22 November 2026; RowLines below).
-            val lines = androidx.compose.runtime.remember { RowLines() }
-            Column(
-                Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()
-                    .clip(if (look.design == "quiet") Squircle(18.dp) else androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                    .background(if (look.design == "quiet") look.groupFill() else androidx.compose.ui.graphics.Color.Transparent)
-                    .then(if (look.design == "quiet") lines.drawn(look.groupLine()) else Modifier)
-            ) { CompositionLocalProvider(LocalRowLines provides lines) { content() } }
+            MenuRows(content)
         }
     }
+}
+
+/**
+ * A menu's rows in one group: the group's colour and a thin line between rows that touch, after the icon (Quiet; owner,
+ * 22 November 2026; [RowLines]). Every [DropdownMenu] uses it; a sheet with steps (the occasion, D3) too.
+ */
+@Composable
+fun MenuRows(content: @Composable ColumnScope.() -> Unit) {
+    val look = LocalLook.current
+    val lines = androidx.compose.runtime.remember { RowLines() }
+    Column(
+        Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()
+            .clip(if (look.design == "quiet") Squircle(18.dp) else androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .background(if (look.design == "quiet") look.groupFill() else androidx.compose.ui.graphics.Color.Transparent)
+            .then(if (look.design == "quiet") lines.drawn(look.groupLine()) else Modifier)
+    ) { CompositionLocalProvider(LocalRowLines provides lines) { content() } }
 }
 
 /**

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
 import androidx.test.core.app.ApplicationProvider
@@ -145,6 +146,19 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
         shot("sheet")
         // Category, from the ⋮ (owner, 4 December 2026): the sheet turns into the list's categories.
         tap("Category"); shot("sheet_category")
+    }
+    // A list's settings and its occasion picker (Stage D3, 5 December 2026).
+    @Test fun listSettings() {
+        // Quiet only: Gen Z chaos keeps its 2.312 screen (old/ListSettings.kt), opened another way.
+        org.junit.Assume.assumeTrue(System.getProperty("wl.style").orEmpty().ifEmpty { "quiet" } == "quiet")
+        tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)
+        tap("More options"); repeat(10) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+        tap("List settings"); shot("listsettings")
+        repeat(3) { compose.onAllNodes(hasText("Description")).onFirst().performTouchInput { swipeUp() }; compose.mainClock.advanceTimeBy(600) }
+        shot("listsettings_end")
+        // The occasion: one sheet, two steps (owner, 5 December 2026).
+        tap("Occasion"); shot("listsettings_occasion")
+        tap("Custom"); shot("listsettings_occasion_day")
     }
     // A list's tools (Stage D3, 5 December 2026): the category sheet and the sort sheet.
     @Test fun listTools() {

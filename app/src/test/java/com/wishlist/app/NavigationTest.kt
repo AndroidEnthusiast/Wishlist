@@ -2,6 +2,7 @@ package com.wishlist.app
 
 import android.Manifest
 import android.content.Context
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
@@ -300,8 +301,8 @@ class ListNavigationTest : NavigationBase() {
         send(open(MainActivity.OPEN_NOTE, "m:$id"))
         tap("More options"); tap("List settings")
         // A sheet over the list since 17 November 2026 (owner); its X closes it (on a phone Back does too: the sheet's
-        // own window gets it, which this pretend phone can't send).
-        shows("About this list")
+        // own window gets it, which this pretend phone can't send). The calm form since 2.327.
+        shows("Who can see it")
         compose.onAllNodes(hasContentDescription("Close") and hasClickAction()).onFirst().performClick()
         // The list again: its ⋮ is back, and Back from there goes Home.
         compose.waitForIdle()
@@ -330,10 +331,16 @@ class ScrollTest : NavigationBase() {
 
     @Test fun listSettingsScrolls() {
         val id = Repo.mineIds.first()
+        // The calm form (2.327) fits a phone with little in it; a second list ("Delete this wishlist") and a long
+        // description make it longer than the screen, as on a real phone.
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread { Repo.createMine(app, "Second list", "") }
         send(open(MainActivity.OPEN_NOTE, "m:$id"))
         tap("More options"); tap("List settings")
         shows("Wishlist settings")
-        swipeUpMoves("About this list")
+        // A description of five lines (the most the field shows) adds the rest.
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[1].performTextReplacement("Line one\nLine two\nLine three\nLine four\nLine five")
+        swipeUpMoves("Description")
     }
 
     @Test fun homeScrolls() {

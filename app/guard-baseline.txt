@@ -79,7 +79,7 @@ catch ImportFill.kt 3
 catch ImportReaders.kt 6
 catch ImportUi.kt 2
 catch Licences.kt 1
-catch ListSettings.kt 2
+catch ListSettings.kt 1
 catch ListSharing.kt 3
 catch ListStore.kt 2
 catch Live.kt 4

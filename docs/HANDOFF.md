@@ -13,11 +13,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after 2.326): Stage D3 goes on with the four journeys' old screens**
+- **START HERE (5 December 2026, after 2.327): Stage D3 goes on with the four journeys' old screens**
   (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools
-  (2.325), Move or copy and "How many" (2.326). Next: **a list's settings together with its occasion and "Pick a day"
-  pickers** (owner), then Gifts I reserved. Interview each screen first; lower its numbers in `OldPartsGuardTest` when
-  it moves. Ask how 2.320–2.326 feel (TODO "Try …"). A flaky check on GitHub: TODO "Known gaps".
+  (2.325), Move or copy and "How many" (2.326), a list's settings with its occasion sheet (2.327). Next: **Gifts I
+  reserved** (`Reserved.kt`). Interview each screen first; lower its numbers in `OldPartsGuardTest` when it moves.
+  Ask how 2.320–2.327 feel (TODO "Try …"). A flaky check on GitHub: TODO "Known gaps".
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -185,6 +185,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 5 December 2026 (late night): D3, a list's settings, 2.327
+Owner chose a calm form (fields, then grouped rows), who can see it as rows with a tick, the occasion as one sheet
+with two steps (day, then month, with ←). Gen Z chaos keeps its screen (`old/ListSettings.kt`). New pictures
+`ScreenshotTest.listSettings`, `PickersScreenshotTest.occasion`; check `ListSettingsLookTest`. Not checkable here:
+the occasion sheet over the settings sheet on a real phone (the test phone draws it underneath).
+
 ### 5 December 2026 (night): D3, the pickers, 2.326
 Owner: "How many will you buy?" as a sheet with big numbers and a Reserve button; occasion and date pickers wait for a
 list's settings. Found "+ New wishlist" still in a tinted square (missed in 2.324), fixed. New pictures
@@ -194,8 +200,3 @@ list's settings. Found "+ New wishlist" still in a tinted square (missed in 2.32
 Owner chose: pills as in the design (white, no outline), the category sheet like the sort sheet (count at the right),
 the same pills on friends' lists. New pictures `ScreenshotTest.listTools` (category and sort sheets). Check:
 `ListToolsLookTest`. Not checkable here: the real phone.
-
-### 5 December 2026 (later still): D3 begins, a wish's ⋮ sheet, 2.324
-Owner chose bare icons in every sheet (Quiet) and the wish's name dark and bold. Found and fixed my own flaw: the
-picture comparison only looked at transparency; redone in colour, D1 still holds (67 identical, 1 chart off by ≤3/255).
-Check: `BareIconsTest`. Not checkable here: the real phone.

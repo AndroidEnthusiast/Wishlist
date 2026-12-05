@@ -3,6 +3,8 @@ package com.wishlist.app
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
 import org.junit.Test
 
 /**
@@ -24,6 +26,12 @@ class PickersScreenshotTest : NavigationBase() {
     }
 
     @Test fun howMany() { each("howmany") { ReserveCountSheet(Wish(7, "https://shop.example/7", "Wool socks", "", "", 12.5, null, "EUR", "", qty = 4), max = 4, current = 1, onPick = {}, onClose = {}) } }
-    @Test fun occasion() { each("occasion") { OccasionDialog(gift = false) {} } }
+    // A list's occasion: one sheet, two steps (owner, 5 December 2026; ListSettingsParts.kt).
+    @Test fun occasion() {
+        each("occasion") { OccasionSheet(gift = false) {} }
+        compose.onAllNodes(androidx.compose.ui.test.hasText("Custom") and androidx.compose.ui.test.hasClickAction()).onFirst().performClick()
+        repeat(8) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+        compose.guard("build/outputs/roborazzi/pickers_occasion_day_dark.png"); captureScreenRoboImage("build/outputs/roborazzi/pickers_occasion_day_dark.png")
+    }
     @Test fun dayMonth() { each("daymonth") { DayMonthDialog(14, 3, { _, _ -> }, {}) } }
 }

@@ -204,3 +204,9 @@ may skip it. The seven points:
   amount; Gen Z chaos keeps its 2.312 pop-up. "Move or copy?" already matched; its "+ New wishlist" lost the last
   tinted square ("Bare icons everywhere"). The occasion picker and "Pick a day" are redone **with a list's settings**
   ("With list settings"), so that screen and its pickers are designed together.
+- **A list's settings (owner, 5 December 2026, 2.327):** "Calm form": the name and description as fields at the top,
+  then grouped rows (Occasion, Cover photo; Who can see it; the tools) and the red rows last; no cards. Who can see
+  it: "Rows with a tick" (Only me / Friends / Anyone with the link, saved at once, the link's rows under it). The
+  occasion: "One sheet, two steps": the occasions with a tick (one without a date saves at once), then "Pick a day"
+  and "Pick a month" in the same sheet with ←; Custom asks its name first. Gen Z chaos keeps its 2.312 screen
+  (`old/ListSettings.kt`). The birthday and exchange date pickers come with their own screens.

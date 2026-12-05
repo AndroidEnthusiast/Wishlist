@@ -26,14 +26,14 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | New wishlist sheet | `NewWishlist.kt` | old |
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
 | A list's tools (category chips, sort, view) | `ListTools.kt`, `Browse.kt` (`SortButton`), `ListScreen.kt`, `Friend.kt` | done (2.325: white pills, the category sheet like the sort sheet, the same on friends' lists) |
-| A list's settings | `ListSettings.kt`, `ListSharing.kt` | old |
+| A list's settings | `ListSettings.kt`, `ListSettingsParts.kt`, `ListSharing.kt` | done (2.327: a calm form, "Who can see it" as rows with a tick, the occasion as one sheet with two steps; Gen Z chaos keeps `old/ListSettings.kt`) |
 | Share a list (own and Co-op) | `ShareSheet.kt`, `ShareModel.kt`, `ShareCard.kt` | done (2.320) |
 | A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |
 | A wish's page | `WishPage.kt`, `WishPageBody.kt`, `SharedDetails.kt` | done (2.314) |
 | A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | done (2.324: bare icons, the name in ink; Delete row 2.313, Category row 2.319) |
 | Add / edit a wish (form), also Screenshot to wish's form | `AddWish.kt`, `AddWishParts.kt`, `WishFormModel.kt` | done (2.319); its photo sheet, crop and Save to picker old |
 | Move or copy to…, pickers | `Move.kt`, `MoveChoose.kt`, `PickSheet.kt` | done (2.326: checked against the design; "+ New wishlist" bare like the other rows) |
-| How many (quantity), occasion and date pickers | `ReserveCountSheet.kt`, `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | partly: "How many will you buy?" a sheet (2.326); occasion and date with a list's settings (owner) |
+| How many (quantity), occasion and date pickers | `ReserveCountSheet.kt`, `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | partly: "How many will you buy?" a sheet (2.326); a list's occasion and its date one sheet with two steps (2.327, `OccasionSheet`); the birthday (`ProfileEdit.kt`) and exchange date (`ExchangeNew.kt`) pickers come with their screens |
 | Delete wish? (shared lists only), Undo bar | `DeleteUi.kt`, `ThemedSheets.kt` | partly: Undo bar new (2.318), pop-up old |
 | Import sheet | `ImportUi.kt` | old |
 | Screenshot to wish | `ShotsFlow.kt` | partly: its form is Add a wish (2.319), choosing screenshots old |

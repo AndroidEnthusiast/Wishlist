@@ -1,8 +1,20 @@
+### Next-session plan of 5 December 2026 (after 2.326), replaced after 2.327 (moved here)
+- **START HERE (5 December 2026, after 2.326): Stage D3 goes on with the four journeys' old screens**
+  (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools
+  (2.325), Move or copy and "How many" (2.326). Next: **a list's settings together with its occasion and "Pick a day"
+  pickers** (owner), then Gifts I reserved. Interview each screen first; lower its numbers in `OldPartsGuardTest` when
+  it moves. Ask how 2.320–2.326 feel (TODO "Try …"). A flaky check on GitHub: TODO "Known gaps".
+
 ### Next-session plan of 5 December 2026 (after 2.325), replaced after 2.326 (moved here)
 - **START HERE (5 December 2026, after 2.325): Stage D3 goes on with the four journeys' old screens**
   (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools (2.325).
   Next: pickers (Move or copy, quantity, occasion), a list's settings, Gifts I reserved. Interview each
   screen first; lower its numbers in `OldPartsGuardTest` when it moves. Ask how 2.320–2.325 feel (TODO "Try …").
+
+### 5 December 2026 (later still): D3 begins, a wish's ⋮ sheet, 2.324
+Owner chose bare icons in every sheet (Quiet) and the wish's name dark and bold. Found and fixed my own flaw: the
+picture comparison only looked at transparency; redone in colour, D1 still holds (67 identical, 1 chart off by ≤3/255).
+Check: `BareIconsTest`. Not checkable here: the real phone.
 
 ### 5 December 2026 (later): Stage D2, the guard check (no new app version)
 Owner: "Let's continue". `OldPartsGuardTest`: an own top bar, the old tabs, a banner card, circled icons or a spinner

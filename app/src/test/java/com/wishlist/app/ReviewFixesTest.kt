@@ -77,7 +77,8 @@ class ReviewFixesTest {
     /** Gen Z chaos: every settings screen puts its text on solid cards, never on the coloured circles. */
     @Test fun settingsScreensUseReadingCards() {
         assertTrue(src("Settings.kt").contains("ReadingCard(heading = { SectionTitle(title) }, content = content)"))
-        assertEquals(4, Regex("ReadingCard\\(heading").findAll(src("ListSettings.kt")).count())
+        // A list's settings in chaos is the 2.312 copy since 2.327 (Quiet is a calm form without cards).
+        assertEquals(4, Regex("ReadingCard\\(heading").findAll(src("old/ListSettings.kt")).count())
         assertTrue((listOf("PeopleParts.kt", "FriendsTab.kt", "FriendsRows.kt", "FriendPage.kt", "AddFriend.kt", "Profile.kt", "ProfileEdit.kt", "DayMonthPicker.kt").joinToString("\n") { src(it) }).contains("if (look.design != \"quiet\") { ReadingCard(content = content); return }"))
     }
 
