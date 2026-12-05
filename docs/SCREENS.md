@@ -77,7 +77,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Profile and its small sheets | `Profile.kt`, `ProfileEdit.kt` | old |
 | App settings and its pages (Notifications, Prices, New wishlists, Iconic, About) | `Settings.kt`, `SettingsPages.kt` | partly: cuts done (2.315), look old |
 | Licences, app info, calls per day | `Licences.kt`, `AppInfo.kt`, `Calls.kt` | old |
-| Notifications | `NotificationsScreen.kt` | old |
+| Notifications | `NotificationsScreen.kt` | done (big round: one white group under the screen top, swipe to delete, Delete all in the bar; chaos: `old/NotificationsScreen.kt`) |
 | Recovery key, restore, backup file | `RecoveryKey.kt`, `Restore.kt`, `Backup.kt` | old |
 | Delete my profile and data | `DeleteMe.kt` | old |
 | Theme and style pickers | `Themed.kt`, `Themer.kt`, `ThemedSheets.kt`, `ThemedControls.kt` | old |

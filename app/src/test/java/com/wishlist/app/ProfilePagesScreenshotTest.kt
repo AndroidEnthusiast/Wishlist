@@ -34,6 +34,21 @@ class ProfilePagesScreenshotTest : NavigationBase() {
 
     @Test fun received() = each("received") { ReceivedScreen(onClose = {}) }
 
+    // Notifications (D3 big round, owner 5 December 2026): one white group in Quiet; Gen Z chaos keeps its page.
+    @Test fun notifications() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread {
+            Notifications.add(app, "gift_gone", "f:FRIENDC1", "Mugler Fragrances ALIEN", wishId = 92)
+            Notifications.add(app, "target", "m:mine", "Board game", wishId = 5, amount = 39.95, extra = "EUR")
+            Notifications.add(app, "birthday", "", "Sam", amount = 3.0)
+            Notifications.add(app, "friend_req", "", "Alex")
+        }
+        each("notifications") {
+            if (LocalLook.current.design == "quiet") NotificationsScreen(androidx.compose.material3.SnackbarHostState()) {}
+            else com.wishlist.app.old.NotificationsScreen(androidx.compose.material3.SnackbarHostState()) {}
+        }
+    }
+
     // They keep the app's own top bar and buttons (docs/STYLE.md "Screen titles", "Use the app's own parts"). Gifts I
     // reserved has the shared screen top since 2.328 (Quiet; ReservedLookTest); Gen Z chaos keeps its copy.
     @Test fun theyUseTheAppsOwnTopBar() {
