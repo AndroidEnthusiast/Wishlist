@@ -1,3 +1,9 @@
+### Next-session plan of 5 December 2026 (after 2.328), replaced the same evening (moved here)
+- **START HERE (5 December 2026, after 2.328): Stage D3, the four journeys' old screens are done** (a wish's ⋮
+  sheet 2.324, a list's tools 2.325, pickers 2.326, a list's settings 2.327, Gifts I reserved 2.328). Next: the rest of
+  D3 (`docs/ROADMAP.md`, `SCREENS.md` rows "old"): **ask the owner which screens come next** (pop-up, recommended
+  first), interview each screen, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.328 feel (TODO "Try …").
+
 ### Next-session plan of 5 December 2026 (after 2.327), replaced after 2.328 (moved here)
 - **START HERE (5 December 2026, after 2.327): Stage D3 goes on with the four journeys' old screens**
   (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools

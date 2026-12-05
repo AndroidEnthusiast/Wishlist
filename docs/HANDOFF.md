@@ -13,10 +13,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after 2.328): Stage D3, the four journeys' old screens are done** (a wish's ⋮
-  sheet 2.324, a list's tools 2.325, pickers 2.326, a list's settings 2.327, Gifts I reserved 2.328). Next: the rest of
-  D3 (`docs/ROADMAP.md`, `SCREENS.md` rows "old"): **ask the owner which screens come next** (pop-up, recommended
-  first), interview each screen, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.328 feel (TODO "Try …").
+- **START HERE (5 December 2026, after 2.328): the rest of D3, every old screen, in ONE version at the end** (owner;
+  `design-reset.md`, last section). Work is committed locally on `main` and pushed only when all of it is done (a push
+  publishes the app). If this session was lost, `git log origin/main..` is empty: start again from `SCREENS.md`.
+  Order: prices (ask about the chart), notifications, your things, friends and chat (ask about the bubbles), you and
+  settings, groups and exchanges, the rest; then the picture sweep, `OldPartsGuardTest` at zero, one version.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).

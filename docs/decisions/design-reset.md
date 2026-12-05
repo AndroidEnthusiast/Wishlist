@@ -216,3 +216,10 @@ may skip it. The seven points:
   rows only while there is nothing to show yet). "A calm white block" for "Still buying …?" at the top. Found while
   building: a sheet's group colour is the page's grey in light, so groups on a page are white (`pageGroupFill`).
   Gen Z chaos keeps its 2.312 page (`old/Reserved.kt`).
+- **The rest of D3 in one go (owner, 5 December 2026, after 2.328: "All. The whole app needs to be done so there's no
+  patchwork signs anymore"):** every screen still old or partly done (`SCREENS.md`) is redone **in one big version at
+  the end** ("One big version at the end"; Claude pushed back: risky and nothing to try meanwhile; the owner kept it):
+  the work is committed locally and pushed only when everything is done. Gen Z chaos keeps 2.312 (a copy in `old/`
+  before each screen changes). Pages full of rows look like Gifts I reserved (screen top with the big title, small
+  headings, rows in white groups on the grey page, bare icons). Price history's chart and a chat's bubbles are
+  **redesigned** ("Redesign them"): ask the owner about each when there.
