@@ -284,3 +284,9 @@ private fun Bubble(
         if (!m.mine) Spacer(Modifier.widthIn(min = 48.dp))
     }
 }
+
+/** The 2.312 circle while a chat loads the first time (moved here from ChatScreen.kt in the big round, 5 December 2026). */
+@Composable
+internal fun ChatWaiting(modifier: Modifier) {
+    androidx.compose.material3.CircularProgressIndicator(modifier)
+}

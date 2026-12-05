@@ -81,6 +81,7 @@ class ChatScreenshotTest : NavigationBase() {
     /** The calm bubbles in light (big round, owner 5 December 2026), and Gen Z chaos keeping its own. */
     @Test fun chatScreensLight() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        val was = Triple(Repo.design, Repo.theme, Repo.palette)
         compose.runOnUiThread { Repo.setLook(app, "quiet", "light", Repo.palette) }
         compose.mainClock.autoAdvance = false
         pretend()
@@ -88,6 +89,19 @@ class ChatScreenshotTest : NavigationBase() {
         open("p2"); shot("chat_light")
         compose.runOnUiThread { Repo.setLook(app, "chaos", "light", Repo.palette) }
         open("p2"); shot("chat_chaos")
+        // Back to how it was, so the next tests draw their usual look.
+        compose.runOnUiThread { Repo.setLook(app, was.first, was.second, was.third) }
+    }
+
+    /** "Start a chat" (the pencil in the bar) opens the app's picker sheet with your friends (big round). */
+    @Test fun startAChat() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        val was = Triple(Repo.design, Repo.theme, Repo.palette)
+        compose.runOnUiThread { Repo.setLook(app, "quiet", "light", Repo.palette) }
+        compose.mainClock.autoAdvance = false
+        pretend()
+        list(); tap("Start a chat"); shot("start_light")
+        compose.runOnUiThread { Repo.setLook(app, was.first, was.second, was.third) }
     }
 
     @Test fun chatMenus() {

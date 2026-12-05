@@ -55,14 +55,14 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Screen or sheet | Code | Status |
 |---|---|---|
 | The Friends tab | `FriendsTab.kt`, `FriendsRows.kt` | done (big round: the screen top with the big title, your code and Add a friend as rows, requests and friends in white groups; chaos: `old/FriendsTab.kt`, `old/FriendsRows.kt`) |
-| Add a friend | `AddFriend.kt` | old |
+| Add a friend | `AddFriend.kt` | done (big round: checked, already the app's own pop-up with the code boxes) |
 | A friend's page | `FriendPage.kt`, `PeopleParts.kt` | done (2.317) |
 | A friend's list | `Friend.kt`, `FriendTop.kt`, `FriendCards.kt` | done (2.317) |
 | "Reserved by you" button, unreserve with Undo | `WishCardParts.kt` | done (2.317) |
 | Gifts I reserved | `Reserved.kt` | done (2.328: the screen top with the big title, per list a heading and one group of gifts with their photos, checked online without a spinner; Gen Z chaos keeps `old/Reserved.kt`) |
 | Stuck reservations asks | `Asks.kt` | done (2.328: "Still buying …?" a calm white block on Gifts I reserved, its buttons wrap with large text; Gen Z chaos keeps its card) |
 | Messages | `MessagesList.kt` | done (big round: the screen top with the big title, the chats in one white group, the new-chat pencil in the bar; chaos: `old/MessagesList.kt`) |
-| A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatCards.kt`, `ChatParts.kt`, `ReactionViews.kt` | bubbles done (big round: calm bubbles, grouped, the time under the last; dates as words; wishes and invitations as white cards; chaos: `old/ChatBubbles.kt`); the bar, input and menus still to check |
+| A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatCards.kt`, `ChatParts.kt`, `ReactionViews.kt` | done (big round: calm bubbles, grouped, the time under the last; dates as words; wishes and invitations as white cards; the one-line bar with their picture kept on purpose; menus checked; chaos: `old/ChatBubbles.kt`). Left: the small circle in Send while sending (busy buttons, SCREENS "Movement") |
 | Block and report | `Safety.kt` | old |
 | Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | old |
 | Gift exchanges: list, one exchange, new, settings, dialogs, its chat | `ExchangesList.kt`, `ExchangeScreen.kt`, `ExchangeNew.kt`, `ExchangeSettings.kt`, `ExchangeDialogs.kt`, `ExchangeRows.kt`, `ExchangeChat.kt` | old |

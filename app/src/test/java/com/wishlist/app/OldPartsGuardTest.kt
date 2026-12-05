@@ -28,11 +28,12 @@ class OldPartsGuardTest {
 
     /**
      * A top bar of its own. Home (the wordmark), a list and a friend's list ("2 selected") and a friend's page (the
-     * person) keep a one-line bar on purpose (docs/STYLE.md "Screen titles"); the others are old screens.
+     * person) keep a one-line bar on purpose (docs/STYLE.md "Screen titles"), and so does a chat (its person's picture
+     * and name, as every messaging app; big round, 5 December 2026); the others are old screens.
      */
     private val ownTopBars = mapOf(
-        "Home.kt" to 1, "ListScreen.kt" to 1, "Friend.kt" to 1, "FriendPage.kt" to 2,
-        "ChatScreen.kt" to 1, "ExchangeScreen.kt" to 1, "ExchangesList.kt" to 1, 
+        "Home.kt" to 1, "ListScreen.kt" to 1, "Friend.kt" to 1, "FriendPage.kt" to 2, "ChatScreen.kt" to 1,
+        "ExchangeScreen.kt" to 1, "ExchangesList.kt" to 1,
         "GroupScreen.kt" to 1,
         "Profile.kt" to 1, "ProfileEdit.kt" to 1,
         "Settings.kt" to 2, "ShopsScreen.kt" to 1, "Themer.kt" to 1
@@ -40,12 +41,12 @@ class OldPartsGuardTest {
 
     /** Spinners: pages waiting (old) and small ones in busy buttons and pop-ups (still old, SCREENS.md "Movement"). */
     private val spinners = mapOf(
-        "ChatParts.kt" to 1, "ChatPeople.kt" to 1, "ChatScreen.kt" to 1,
+        "ChatParts.kt" to 1,
         "DeleteMe.kt" to 1, "ExchangeNew.kt" to 1, "ExchangeRows.kt" to 2, "ExchangeSettings.kt" to 1,
         "ExchangesList.kt" to 1, "GiftInviteViews.kt" to 2, "GroupJoin.kt" to 2,
         "GroupListPick.kt" to 1, "GroupSettings.kt" to 1, "InvitePeople.kt" to 1,
         "Move.kt" to 1, "PickSheet.kt" to 1, "Profile.kt" to 1,
-        "SharedManage.kt" to 1, "ShotsFlow.kt" to 1,
+        "ShotsFlow.kt" to 1,
         // A web page loading inside My shops: the thin line under its bar, as a browser has.
         "ShopBrowser.kt" to 1
     )
@@ -53,7 +54,7 @@ class OldPartsGuardTest {
     private val segmentedTabs = mapOf<String, Int>()
 
     /** The highest totals ever allowed (D3, the rest). Never raise them: the exceptions only shrink. */
-    private val ceilings = mapOf("TopAppBar" to 15, "spinners" to 22, "SegmentedTabs" to 0)
+    private val ceilings = mapOf("TopAppBar" to 15, "spinners" to 19, "SegmentedTabs" to 0)
 
     private fun guard(what: String, now: Map<String, Int>, known: Map<String, Int>, instead: String) {
         for ((f, n) in now) {

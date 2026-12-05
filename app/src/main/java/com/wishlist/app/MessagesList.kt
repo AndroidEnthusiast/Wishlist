@@ -32,6 +32,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
@@ -195,44 +196,26 @@ private fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
 }
 
 /**
- * Your friends to start a chat with (it replaces the Friends tab of Messages). Kept on the phone, so it also opens
- * offline (the chat then says it sends once you're back online). No friends yet: says so, with "Add a friend".
+ * Your friends to start a chat with, in the app's picker sheet (big round, owner 5 December 2026; PickSheet.kt): one
+ * white group of people. Kept on the phone, so it also opens offline (the chat then says it sends once you're back
+ * online). No friends yet: says so, with "Add a friend". Gen Z chaos keeps its sheet (old/MessagesList.kt).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun FriendPicker(onPick: (String) -> Unit, onClose: () -> Unit) {
     val go = LocalGo.current
-    val look = LocalLook.current
-    val cs = MaterialTheme.colorScheme
     val friends = Friends.state?.friends.orEmpty().sortedBy { it.name.lowercase() }
-    ModalBottomSheet(onDismissRequest = onClose, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text(
-                tr("Start a chat"), style = MaterialTheme.typography.titleLarge, fontWeight = look.titleWeight,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
-            )
-            if (friends.isEmpty()) {
-                Text(
-                    tr("No friends yet. Add a friend, then chat with them here."), color = cs.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
-                )
-                Button(onClick = { onClose(); go(Deep.FriendsAsLeft) }, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
-                    Text(tr("Add a friend"))
+    PickSheet(tr("Start a chat"), onClose, note = if (friends.isEmpty()) tr("No friends yet. Add a friend, then chat with them here.") else null) {
+        if (friends.isEmpty()) Button(onClick = { onClose(); go(Deep.FriendsAsLeft) }, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
+            Text(tr("Add a friend"))
+        } else Column(Modifier.heightIn(max = 520.dp).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+            SheetGroup(friends.map { f ->
+                {
+                    SheetRow(
+                        { Avatar(Friends.photos[f.id], f.name, 32.dp, ring = Iconic.ringFor(f.id)) }, f.name.ifBlank { tr("Someone") },
+                        { onPick(f.id) }, tile = false
+                    )
                 }
-            } else LazyColumn(Modifier.heightIn(max = 480.dp)) {
-                items(friends, key = { it.id }) { f ->
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable { onPick(f.id) }.padding(horizontal = 24.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Avatar(Friends.photos[f.id], f.name, 44.dp, ring = Iconic.ringFor(f.id))
-                        Text(
-                            f.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.titleSmall,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 16.dp)
-                        )
-                    }
-                }
-            }
+            })
         }
     }
 }

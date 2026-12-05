@@ -129,7 +129,7 @@ private fun ChatPeopleSheet(list: SharedList, snack: SnackbarHostState, onClose:
 }
 
 /**
- * What the picker shows (only draws; ChatPeopleScreenshotTest): the people, a circle while asking the first time,
+ * What the picker shows (only draws; ChatPeopleScreenshotTest): the people, grey shapes while asking the first time,
  * "Can't see who's on this list right now" with Try again offline, or why nobody can be picked yet.
  */
 @Composable
@@ -141,9 +141,8 @@ internal fun ChatPeopleList(
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
         Text(tr("Chat about this wish with…"), style = MaterialTheme.typography.titleMedium, color = cs.onSurface, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
         when {
-            people == null && status == "loading" -> Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
-                CircularProgressIndicator(Modifier.size(28.dp))
-            }
+            // Grey shapes of the people to come, no spinner (owner, 5 December 2026, big round).
+            people == null && status == "loading" -> WaitingRows(edge = 24.dp)
             people == null -> Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
                 Text(
                     if (status == "old") tr("This needs an update of the app’s server first. Try again later.")

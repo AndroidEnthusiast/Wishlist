@@ -3,7 +3,9 @@ package com.wishlist.app
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -164,7 +166,8 @@ private fun CreatorLeaveDialog(l: SharedList, onClose: () -> Unit, onGone: () ->
         )
         state == "loading" -> AlertDialog(
             onDismissRequest = onClose, title = { Text(tr("Leave this wishlist?")) },
-            text = { CircularProgressIndicator() },
+            // A grey line while it checks, no spinner (owner, 5 December 2026, big round).
+            text = { Box(Modifier.fillMaxWidth(0.7f).height(14.dp).clip(RoundedCornerShape(7.dp)).shimmer()) },
             confirmButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } }
         )
         state == "offline" -> AlertDialog(

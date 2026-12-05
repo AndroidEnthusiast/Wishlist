@@ -2,6 +2,10 @@ package com.wishlist.app.old
 
 // Gen Z chaos's copy, word for word as before the design reset's version (owner, 5 December 2026: chaos stays the
 // 2.312 app; Chaos.kt, docs/decisions/design-reset.md). Only the screens are copied; their data stays shared.
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.lazy.itemsIndexed
 import com.wishlist.app.*
 
 import androidx.compose.material3.CircularProgressIndicator
@@ -210,6 +214,49 @@ private fun ConversationRow(cv: Conversation, onOpen: () -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(cv.unread.toString(), color = look.onAccent, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+/**
+ * Your friends to start a chat with (it replaces the Friends tab of Messages). Kept on the phone, so it also opens
+ * offline (the chat then says it sends once you're back online). No friends yet: says so, with "Add a friend".
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun FriendPicker(onPick: (String) -> Unit, onClose: () -> Unit) {
+    val go = LocalGo.current
+    val look = LocalLook.current
+    val cs = MaterialTheme.colorScheme
+    val friends = Friends.state?.friends.orEmpty().sortedBy { it.name.lowercase() }
+    ModalBottomSheet(onDismissRequest = onClose, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
+            Text(
+                tr("Start a chat"), style = MaterialTheme.typography.titleLarge, fontWeight = look.titleWeight,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
+            )
+            if (friends.isEmpty()) {
+                Text(
+                    tr("No friends yet. Add a friend, then chat with them here."), color = cs.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+                )
+                Button(onClick = { onClose(); go(Deep.FriendsAsLeft) }, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
+                    Text(tr("Add a friend"))
+                }
+            } else LazyColumn(Modifier.heightIn(max = 480.dp)) {
+                items(friends, key = { it.id }) { f ->
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable { onPick(f.id) }.padding(horizontal = 24.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Avatar(Friends.photos[f.id], f.name, 44.dp, ring = Iconic.ringFor(f.id))
+                        Text(
+                            f.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.titleSmall,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 16.dp)
+                        )
+                    }
+                }
             }
         }
     }
