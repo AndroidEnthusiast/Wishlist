@@ -14,7 +14,8 @@ Quiet. In chaos, the screens 2.313–2.320 changed are their 2.312 code in `app/
 First written 4 December 2026 (after 2.317) from reading the code. The pictures weren't compared yet, so check each
 status with a picture when the matching round reaches that screen. Gen Z chaos follows the Quiet status unless a line
 says otherwise. The shared parts exist since 2.323 (Stage D1, `docs/STYLE.md` "Shared parts"); a list and a friend's list
-use them. Other "done" screens still have to move onto them in the matching round (D3).
+use them. Other "done" screens still have to move onto them in the matching round (D3). Since D2 `OldPartsGuardTest`
+fails when a screen uses an old part; its known exceptions are the screens below, and they may only shrink.
 
 ## Home and your own lists
 | Screen or sheet | Code | Status |
@@ -48,6 +49,7 @@ use them. Other "done" screens still have to move onto them in the matching roun
 | The Bin | `BinUi.kt` | old |
 | Value levels page, "You're Iconic" pop-up | `LevelsScreen.kt`, `IconicViews.kt` | old |
 | My shops | `ShopsScreen.kt` | old |
+| A shop's page inside the app (My shops, Import) | `ShopBrowser.kt` | old (added to this list 5 December 2026) |
 
 ## Friends, chat, groups and gift exchanges
 | Screen or sheet | Code | Status |
@@ -65,6 +67,7 @@ use them. Other "done" screens still have to move onto them in the matching roun
 | Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | old |
 | Gift exchanges: list, one exchange, new, settings, dialogs, its chat | `ExchangesList.kt`, `ExchangeScreen.kt`, `ExchangeNew.kt`, `ExchangeSettings.kt`, `ExchangeDialogs.kt`, `ExchangeRows.kt`, `ExchangeChat.kt` | old |
 | A gift exchange invite | `GiftInviteViews.kt` | old |
+| Share a group or a gift exchange (the people sheet) | `InvitePeople.kt` | old (added to this list 5 December 2026) |
 | Home's gift exchange cards | `HomeCards.kt` | old |
 
 ## You, settings and the app

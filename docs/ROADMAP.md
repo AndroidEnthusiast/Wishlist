@@ -229,11 +229,11 @@ Each step is its own version, with pictures before and after each screen (`-Pwl.
   calm cards, the dark "Reserved by you" button, sheets, the Undo bar, empty pages, the grey loading shapes. Built from
   what 2.313–2.317 made (`ListTop.kt` `NameBlock`, `HomeTop.kt` `UnderlineTabs`, `HomeNotices.kt`, `FriendTop.kt`,
   `WishCardParts.kt`); a screen built from them looks right on its own; a change to a part reaches every screen.
-- [ ] **D2. The guard check.** A check fails when any screen uses an old part (an old top bar, the old segmented tabs, a
+- [x] *(5 December 2026, after 2.323: `OldPartsGuardTest`; it also found two screens missing from `SCREENS.md`)* **D2. The guard check.** A check fails when any screen uses an old part (an old top bar, the old segmented tabs, a
   big banner card, circled icons, a spinner instead of grey shapes). Screens still marked old in `SCREENS.md` are
   listed in the check as known exceptions; the list may only shrink, so no new old-style screen can be added.
 - [ ] **D3. The matching round.** Every screen still old or partly done moves onto the shared parts, a few per version
-  (Messages and a chat, the Friends tab, My shops, gift exchanges, wishlist groups, App settings and its pages, Price
+  (when one moves, lower its number in `OldPartsGuardTest`) (Messages and a chat, the Friends tab, My shops, gift exchanges, wishlist groups, App settings and its pages, Price
   changes, Notifications, the Bin, Gifts I reserved, Bought & received, the welcome steps, every pop-up and sheet).
   Gen Z chaos gets the same layout in its own look. Mark each one done in `SCREENS.md` and take it off D2's exceptions.
 - [ ] **D4. The same movement everywhere** (once the movement part is built): screens slide in from the right, sheets

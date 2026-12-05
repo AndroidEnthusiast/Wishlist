@@ -111,6 +111,7 @@ Every screen must pass all eight; they come before every other rule here.
 
 ## Shared parts (Stage D1, 2.323, owner 4 December 2026; `ScreenPartsTest`)
 Every screen is built from these; a change to one reaches every screen. Never draw a screen's own copy.
+`OldPartsGuardTest` (D2) fails on an own top bar, the old segmented tabs, a banner card, circled icons or a spinner.
 - **Screen top** `ScreenTop(title, titleShown, back, search, menu) { icons }` (`ScreenTop.kt`): ←, the name fading in
   once the big title has scrolled away, icons without circles, ⋮ as a sheet (`TopMenuItem`s), search in the bar
   (`TopSearch`). **Big title** `BigTitle(name, line, …)`: the big name and one grey line, more grey lines below.

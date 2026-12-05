@@ -1,3 +1,15 @@
+### Next-session plan of 5 December 2026 (after 2.323), replaced after D2 (moved here)
+- **START HERE (5 December 2026, after 2.323): Stage D, D2 the guard check** (`decisions/roadmap.md`, last section):
+  D1 is done (`docs/STYLE.md` "Shared parts"); D2 makes a check fail when a screen uses an old part, with the screens
+  still old in `SCREENS.md` as known exceptions (the list may only shrink). Then the four journeys' old screens. Ask
+  how 2.320–2.323 feel (TODO "Try …"). Shop-link checks were skipped by the owner (`decisions/reviews.md`).
+
+### 4 December 2026 (night, last): Gen Z chaos back as 2.312, leaving a wish's page, 2.321
+Owner regretted changing Gen Z chaos: exactly as 2.312, behaviour too, one version, Display back in chaos, later
+features ask each time (Claude warned: two apps). Built: the 2.312 files in `old/`, `Chaos.kt`, `chaosApp` guards.
+Owner's recording: leaving a wish's page left a faded ghost; now 300 ms, fading as it lands. Checks: `ChaosIsOldTest`,
+`WishPageCloseTest`. Not checkable here: the real phone, how closing feels.
+
 ### Next-session plan of 4 December 2026 (after 2.322), replaced after 2.323 (moved here)
 - **START HERE (4 December 2026, after 2.322): Stage D, D1 then D2** (owner answered: `decisions/roadmap.md`, last
   section): D1 the shared parts and D2 the guard check, no visible change; then the old screens of the four journeys.

@@ -331,3 +331,9 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   no owner choice needed: `ScreenTop`/`BigTitle` (`ScreenTop.kt`), `UnderlineTabs`/`OneLineNotice` (`ScreenParts.kt`);
   the grey shapes (`Waiting.kt`), `EmptyState`, sheets, the Undo bar and wish cards already were shared parts.
   List in `docs/STYLE.md` "Shared parts". Next: D2, the guard check.
+- **D2 done (5 December 2026, owner: "Let's continue"; `OldPartsGuardTest`, no app change):** an old part is a top
+  bar of a screen's own (not `ScreenTop`), `SegmentedTabs`, Home's old banner cards, a filled or circled icon button, or
+  a spinner (page or busy button). Each old screen is listed with how many it uses; numbers only go down. Home, a list,
+  a friend's list and a friend's page keep their one-line bars on purpose (wordmark, "2 selected", the person). Gen Z
+  chaos (`old/`) isn't checked: it is the 2.312 app (owner). `ShopBrowser.kt` and `InvitePeople.kt` were missing from
+  `SCREENS.md` and were added.

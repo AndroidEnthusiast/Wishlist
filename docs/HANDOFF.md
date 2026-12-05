@@ -13,10 +13,10 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after 2.323): Stage D, D2 the guard check** (`decisions/roadmap.md`, last section):
-  D1 is done (`docs/STYLE.md` "Shared parts"); D2 makes a check fail when a screen uses an old part, with the screens
-  still old in `SCREENS.md` as known exceptions (the list may only shrink). Then the four journeys' old screens. Ask
-  how 2.320–2.323 feel (TODO "Try …"). Shop-link checks were skipped by the owner (`decisions/reviews.md`).
+- **START HERE (5 December 2026, after D2): Stage D3, the four journeys' old screens first** (`decisions/roadmap.md`,
+  last section): a wish's ⋮ sheet, a list's tools (chips, sort), pickers (Move or copy, quantity, occasion), a list's
+  settings, Gifts I reserved. Interview each screen's details first (the prototype doesn't show most of them). When a
+  screen moves, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.323 feel (TODO "Try …").
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -184,6 +184,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 5 December 2026 (later): Stage D2, the guard check (no new app version)
+Owner: "Let's continue". `OldPartsGuardTest`: an own top bar, the old tabs, a banner card, circled icons or a spinner
+fails, with today's old screens as exceptions that only shrink; it was proven to fail on an old part added on purpose.
+It found `ShopBrowser.kt` and `InvitePeople.kt` missing from `SCREENS.md` (added). Not checkable here: nothing visible.
+
 ### 5 December 2026: Stage D1, the shared parts, 2.323
 Owner: "continue while it builds". Built with no visible change: `ScreenTop` (←, fading name, icons, ⋮ sheet, search),
 `BigTitle`, `UnderlineTabs`, `OneLineNotice`; a list and a friend's list use them. Pictures before and after compared
@@ -194,9 +199,3 @@ Owner sent 5,486 reviews of GoWish, Giftful, Listful: grouped all, read ~1,950 i
 friends' birthdays on by default, the screenshot hint when a page can't be read (both styles), turning the phone keeps
 the screen (`android:configChanges`). Shop-link checks skipped. Stage D answered: D1+D2, then the four journeys.
 Checks: `TurnPhoneTest` (fails without the fix), `SettingsModelTest`, `AddWishSheetTest`. Not checkable here: a real phone turning.
-
-### 4 December 2026 (night, last): Gen Z chaos back as 2.312, leaving a wish's page, 2.321
-Owner regretted changing Gen Z chaos: exactly as 2.312, behaviour too, one version, Display back in chaos, later
-features ask each time (Claude warned: two apps). Built: the 2.312 files in `old/`, `Chaos.kt`, `chaosApp` guards.
-Owner's recording: leaving a wish's page left a faded ghost; now 300 ms, fading as it lands. Checks: `ChaosIsOldTest`,
-`WishPageCloseTest`. Not checkable here: the real phone, how closing feels.
