@@ -81,8 +81,8 @@ internal fun AppPopups(a: AppState, snack: SnackbarHostState, goStable: (Deep) -
     // "How many will you buy?" for a 2× wish on a gift list (2.128).
     Shared.askCount?.let { w ->
         val code = Shared.active.orEmpty()
-        ReserveCountDialog(
-            ResCounts.free(code, w), ResCounts.of(code, w.id)?.my ?: 1,
+        ReserveCountSheet(
+            w, ResCounts.free(code, w), ResCounts.of(code, w.id)?.my ?: 1,
             onPick = { n -> a.reserveCount(w, n) },
             onClose = { a.reserveCount(w, null) }
         )

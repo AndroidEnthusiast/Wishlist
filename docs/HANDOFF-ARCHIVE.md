@@ -1,3 +1,14 @@
+### Next-session plan of 5 December 2026 (after 2.325), replaced after 2.326 (moved here)
+- **START HERE (5 December 2026, after 2.325): Stage D3 goes on with the four journeys' old screens**
+  (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324), a list's tools (2.325).
+  Next: pickers (Move or copy, quantity, occasion), a list's settings, Gifts I reserved. Interview each
+  screen first; lower its numbers in `OldPartsGuardTest` when it moves. Ask how 2.320–2.325 feel (TODO "Try …").
+
+### 5 December 2026 (later): Stage D2, the guard check (no new app version)
+Owner: "Let's continue". `OldPartsGuardTest`: an own top bar, the old tabs, a banner card, circled icons or a spinner
+fails, with today's old screens as exceptions that only shrink; it was proven to fail on an old part added on purpose.
+It found `ShopBrowser.kt` and `InvitePeople.kt` missing from `SCREENS.md` (added). Not checkable here: nothing visible.
+
 ### Next-session plan of 5 December 2026 (after 2.324), updated after 2.325 (moved here)
 - **START HERE (5 December 2026, after 2.324): Stage D3 goes on with the four journeys' old screens**
   (`decisions/roadmap.md` and `design-reset.md`, last sections). Done: a wish's ⋮ sheet (2.324). Next: a list's tools

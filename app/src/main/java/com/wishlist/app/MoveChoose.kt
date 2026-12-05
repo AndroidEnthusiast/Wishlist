@@ -110,8 +110,8 @@ fun NewRow(label: String, onClick: () -> Unit) {
             .padding(horizontal = if (quiet) 14.dp else 24.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Like SheetRow: the icon in a tinted tile in Quiet, on its own in the other style.
-        if (quiet) IconTile { Icon(AppIcons.Add, null, modifier = Modifier.size(20.dp)) } else Icon(AppIcons.Add, null, tint = cs.primary)
+        // Like SheetRow: in Quiet bare, in your colour (owner, 5 December 2026: bare icons in every sheet).
+        if (quiet) BareIcon { Icon(AppIcons.Add, null, modifier = Modifier.size(20.dp)) } else Icon(AppIcons.Add, null, tint = cs.primary)
         Text(label, style = MaterialTheme.typography.bodyLarge.copy(textAlign = TextAlign.Start), color = cs.primary, modifier = Modifier.padding(start = if (quiet) 14.dp else 16.dp).weight(1f))
     }
 }

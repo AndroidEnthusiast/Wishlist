@@ -7,6 +7,7 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.326 (How many):** on a friend's list or a Co-op list, reserve a wish that asks for 2 or more: a sheet from below with the wish, big numbers and "Reserve 2"? Copy a wish to another list: is "+ New wishlist" without a square?
 - **Try 2.325 (a list's tools):** open a list: are "All ⌄" and "Newest ⌄" white pills without an outline, easy to tap? Tap "All ⌄": dark names, thin lines, the counts lined up on the right. Same on a friend's list?
 - **Try 2.324 (bare icons in sheets):** open a wish's ⋮, a list's ⋮ and the + menu, light and dark: icons on their own in your colour, Delete in red, the wish's name dark at the top. Do they read well? (Gen Z chaos should look as before.)
 - **Try 2.322 (after the competitor reviews):** open a list, search or pick a category, tick two wishes, then turn the

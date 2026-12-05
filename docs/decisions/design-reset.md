@@ -199,3 +199,8 @@ may skip it. The seven points:
   outline, a little smaller words, still 48 dp to tap. The category sheet like the sort sheet: dark words, lines between
   rows, the count in grey at the right ("Home … 2", lined up) and the tick on the chosen one. A friend's list gets the
   same pills (it still had the older plain text with a sort icon). Gen Z chaos keeps its 2.312 tools.
+- **Pickers (owner, 5 December 2026, 2.326):** "How many will you buy?" becomes a sheet from below ("Sheet, numbers +
+  button"): the wish on top, big round numbers and a filled "Reserve 2" button, so a slip can't reserve the wrong
+  amount; Gen Z chaos keeps its 2.312 pop-up. "Move or copy?" already matched; its "+ New wishlist" lost the last
+  tinted square ("Bare icons everywhere"). The occasion picker and "Pick a day" are redone **with a list's settings**
+  ("With list settings"), so that screen and its pickers are designed together.

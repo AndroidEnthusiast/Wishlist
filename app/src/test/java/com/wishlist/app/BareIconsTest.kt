@@ -19,6 +19,7 @@ class BareIconsTest {
         val sheet = src("WishSheet.kt")
         assertTrue("a sheet row: bare in Quiet", sheet.contains("else if (quiet) BareIcon("))
         assertFalse("no tinted tile left in a sheet row", sheet.contains("IconTile("))
+        assertFalse("nor in \"+ New wishlist\" of Move or copy (2.326)", src("MoveChoose.kt").contains("IconTile"))
         val rows = src("Rows.kt")
         val bare = rows.substring(rows.indexOf("fun BareIcon("), rows.indexOf("fun ValueRow("))
         assertFalse("a bare icon has no square behind it", bare.contains("background(") || bare.contains("clip("))

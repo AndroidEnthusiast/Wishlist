@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.padding
 
 // "How many will you buy?" and the wish form's How many / Exactly this (screens). The rules are in Quantity.kt.
 
-/** "How many will you buy?": 1 up to [max] (what's still free), [current] chosen already. */
+/** "How many will you buy?": 1 up to [max] (what's still free), [current] chosen already. Gen Z chaos only since 2.326 (Quiet: [ReserveCountSheet]). */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun ReserveCountDialog(max: Int, current: Int, onPick: (Int) -> Unit, onClose: () -> Unit) {

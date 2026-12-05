@@ -292,8 +292,8 @@ fun FriendScreen(
     }
     st.reserveNow?.let { w -> ReserveNowDialog(w, onReserve = { st.toggle(w, true) }, onClose = { st.reserveNow = null }) }
     st.askFor?.let { w ->
-        ReserveCountDialog(
-            ResCounts.free(f.code, w), ResCounts.of(f.code, w.id)?.my ?: 1,
+        ReserveCountSheet(
+            w, ResCounts.free(f.code, w), ResCounts.of(f.code, w.id)?.my ?: 1,
             onPick = { n -> st.askFor = null; st.reserveCount(w, n) }, onClose = { st.askFor = null }
         )
     }

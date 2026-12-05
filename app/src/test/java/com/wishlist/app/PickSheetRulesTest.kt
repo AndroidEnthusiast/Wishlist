@@ -22,7 +22,9 @@ class PickSheetRulesTest {
         "GroupMembers.kt" to listOf("Add friends"),
         "ExchangeRows.kt" to listOf("Add friends"),
         "InvitePeople.kt" to listOf("People"),
-        "GroupNew.kt" to listOf("Add friends")
+        "GroupNew.kt" to listOf("Add friends"),
+        // Since 2.326 (owner, 5 December 2026: "Sheet, numbers + button").
+        "ReserveCountSheet.kt" to listOf("How many will you buy?")
     )
 
     @Test fun everyPickerIsASheet() {
@@ -41,5 +43,16 @@ class PickSheetRulesTest {
         val host = File(src, "Move.kt").readText()
         assertTrue("(MoveFlow.choosing ?: MoveFlow.picking)" in host)
         assertTrue("MoveToDialog" !in host && "MoveOrCopyDialog" !in File(src, "MoveChoose.kt").readText())
+    }
+
+    /** "How many will you buy?" is the sheet in Quiet (owner, 5 December 2026); Gen Z chaos keeps its 2.312 pop-up. */
+    @Test fun howManyIsASheetInQuiet() {
+        for (f in listOf("AppPopups.kt", "Friend.kt")) {
+            val text = File(src, f).readText()
+            assertTrue("$f uses the sheet", "ReserveCountSheet(" in text && "ReserveCountDialog(" !in text)
+        }
+        val sheet = File(src, "ReserveCountSheet.kt").readText()
+        assertTrue("the wish on top and one filled button", "top = { MovingWishes(" in sheet && "action = tr(\"Reserve %d\", n)" in sheet)
+        assertTrue("numbers big enough to tap", "size(48.dp)" in sheet)
     }
 }

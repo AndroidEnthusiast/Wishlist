@@ -32,8 +32,8 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | A wish's page | `WishPage.kt`, `WishPageBody.kt`, `SharedDetails.kt` | done (2.314) |
 | A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | done (2.324: bare icons, the name in ink; Delete row 2.313, Category row 2.319) |
 | Add / edit a wish (form), also Screenshot to wish's form | `AddWish.kt`, `AddWishParts.kt`, `WishFormModel.kt` | done (2.319); its photo sheet, crop and Save to picker old |
-| Move or copy to…, pickers | `Move.kt`, `PickSheet.kt` | old |
-| How many (quantity), occasion and date pickers | `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | old |
+| Move or copy to…, pickers | `Move.kt`, `MoveChoose.kt`, `PickSheet.kt` | done (2.326: checked against the design; "+ New wishlist" bare like the other rows) |
+| How many (quantity), occasion and date pickers | `ReserveCountSheet.kt`, `QuantityUi.kt`, `OccasionUi.kt`, `DayMonthPicker.kt` | partly: "How many will you buy?" a sheet (2.326); occasion and date with a list's settings (owner) |
 | Delete wish? (shared lists only), Undo bar | `DeleteUi.kt`, `ThemedSheets.kt` | partly: Undo bar new (2.318), pop-up old |
 | Import sheet | `ImportUi.kt` | old |
 | Screenshot to wish | `ShotsFlow.kt` | partly: its form is Add a wish (2.319), choosing screenshots old |
