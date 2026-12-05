@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 /*
  * Waiting (design reset part 6; docs/designs/reset/SPEC.md "Waiting"): grey shapes in the shape of what is coming,
  * with a light band sweeping across ([shimmer], WishPage.kt), never a spinner or a blank. TalkBack says "Loading".
- * A small spinner inside a button that is busy is not a page waiting and stays.
+ * A busy button shows words instead ("Saving…", owner, 5 December 2026): no spinner anywhere.
  */
 
 /** Wishes on their way: two rows of two grey cards (a photo, a name, a price). */
@@ -63,5 +63,17 @@ fun WaitingRows(modifier: Modifier = Modifier, edge: androidx.compose.ui.unit.Dp
                 }
             }
         }
+    }
+}
+
+/** Something small on its way inside a dialog: two grey lines of text. */
+@Composable
+fun WaitingLines(modifier: Modifier = Modifier) {
+    Column(
+        modifier.fillMaxWidth().padding(vertical = 8.dp).semantics { contentDescription = tr("Loading") },
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Box(Modifier.fillMaxWidth(0.9f).height(14.dp).clip(RoundedCornerShape(7.dp)).shimmer())
+        Box(Modifier.fillMaxWidth(0.6f).height(14.dp).clip(RoundedCornerShape(7.dp)).shimmer())
     }
 }

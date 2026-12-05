@@ -100,7 +100,6 @@ fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Uni
                 Text(tr("Group link"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
                 TextButton(enabled = !busy, onClick = { askLink = true }) { Text(tr("Make a new link")) }
                 TextButton(danger = true, enabled = !busy, onClick = { askDelete = true }) { Text(tr("Delete group")) }
-                if (busy) CircularProgressIndicator(Modifier.size(24.dp))
             }
         },
         confirmButton = {
@@ -118,7 +117,7 @@ fun GroupSettingsDialog(g: Group, snack: SnackbarHostState, onDeleted: () -> Uni
                     onClose()
                     snack.toastSoon(msg)
                 }
-            }) { Text(tr("Save")) }
+            }) { Text(if (busy) tr("Saving…") else tr("Save")) }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
     )
@@ -172,7 +171,7 @@ private fun DeleteGroupDialog(g: Group, snack: SnackbarHostState, onDeleted: () 
                         snack.toastSoon(tr("Couldn’t do that. Check your connection."))
                     }
                 }
-            }) { Text(tr("Delete")) }
+            }) { Text(if (busy) tr("Deleting…") else tr("Delete")) }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
     )
@@ -236,7 +235,7 @@ fun LeaveGroupDialog(g: Group, snack: SnackbarHostState, onLeft: () -> Unit, onC
                         snack.toastSoon(tr("Couldn’t do that. Check your connection."))
                     }
                 }
-            }) { Text(tr("Leave")) }
+            }) { Text(if (busy) tr("Leaving…") else tr("Leave")) }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
     )

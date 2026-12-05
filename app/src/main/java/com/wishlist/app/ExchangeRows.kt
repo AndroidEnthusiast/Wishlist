@@ -129,7 +129,7 @@ internal fun GxWrapped(busy: Boolean, onOpen: () -> Unit) {
         Text("🎁", fontSize = 72.sp, modifier = Modifier.rotate(if (busy) 0f else r))
         Text(tr("Your name is ready"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = look.cardInk(3L))
         Text(tr("Tap the gift to open it. Make sure nobody is looking!"), textAlign = TextAlign.Center, color = look.cardMuted(3L))
-        if (busy) CircularProgressIndicator(Modifier.size(24.dp))
+        if (busy) Text(tr("Opening…"), color = look.cardMuted(3L))
     }
 }
 
@@ -175,7 +175,6 @@ internal fun GxRuleDialog(x: Exchange, onClose: () -> Unit) {
                     Switch(both, { both = it })
                 }
                 error?.let { Text(it, color = cs.error, style = MaterialTheme.typography.bodyMedium) }
-                if (busy) CircularProgressIndicator(Modifier.size(24.dp))
             }
         },
         confirmButton = {
@@ -192,7 +191,7 @@ internal fun GxRuleDialog(x: Exchange, onClose: () -> Unit) {
                     busy = false
                     if (error == null) onClose()
                 }
-            }) { Text(tr("Save")) }
+            }) { Text(if (busy) tr("Saving…") else tr("Save")) }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
     )
@@ -236,7 +235,7 @@ internal fun GxInviteDialog(x: Exchange, snack: SnackbarHostState, onClose: () -
     var busy by remember { mutableStateOf(false) }
     // A bottom sheet like every picker (owner, 22 November 2026; PickSheet.kt): tick friends, then Invite.
     PickSheet(
-        tr("Add friends"), onClose = onClose, busy = busy,
+        tr("Add friends"), onClose = onClose, busyAction = tr("Inviting…"), busy = busy,
         action = if (friends.isEmpty()) null else tr("Invite"), actionEnabled = picked.isNotEmpty(),
         onAction = {
             busy = true

@@ -156,9 +156,9 @@ private fun PickSheet(s: ShotsState, loading: Boolean, onClose: () -> Unit) {
                         }
                     }
                     if (loading) item(span = { GridItemSpan(maxLineSpan) }) {
-                        Row(Modifier.padding(vertical = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-                            Text(tr("Getting your screenshots…"), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface, modifier = Modifier.padding(start = 12.dp))
+                        Column(Modifier.padding(vertical = 16.dp)) {
+                            Text(tr("Getting your screenshots…"), style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+                            WaitingLines()
                         }
                     } else items(s.shots) { shot -> ShotTile(shot) { s.toggle(shot) } }
                 }

@@ -291,7 +291,7 @@ fun JoinExchangeDialog(link: String?, gx: String?, onJoined: (String) -> Unit, o
         }
         "loading" -> AlertDialog(
             onDismissRequest = onClose, title = { Text(tr("Gift exchange")) },
-            text = { Box(Modifier.fillMaxWidth(), Alignment.Center) { CircularProgressIndicator() } },
+            text = { WaitingLines() },
             confirmButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } }
         )
         else -> AlertDialog(

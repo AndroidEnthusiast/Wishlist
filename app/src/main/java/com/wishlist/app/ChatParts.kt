@@ -6,6 +6,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -98,8 +99,8 @@ internal fun InputBar(
                 .clickable(enabled = ready, onClick = onSend),
             contentAlignment = Alignment.Center
         ) {
-            if (sending) CircularProgressIndicator(Modifier.size(20.dp), color = look.onAccent, strokeWidth = 2.dp)
-            else SendIcon(look.onAccent)
+            // Sending: the arrow stays and the button goes pale (owner, 5 December 2026: no spinner).
+            Box(Modifier.alpha(if (sending) 0.5f else 1f)) { SendIcon(look.onAccent) }
         }
     }
 }

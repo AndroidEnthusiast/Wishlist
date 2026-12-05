@@ -40,7 +40,8 @@ import androidx.compose.ui.unit.dp
 /**
  * A picker as a bottom sheet. [onBack]: a second step (Move to… after Move or copy): a ← in the title and Back go to
  * the step before instead of closing. [top]: what it is about (the wish). [note]: one line under it. [action] with
- * [onAction]: the filled button at the bottom when you pick several. While [busy] it can't be closed.
+ * [onAction]: the filled button at the bottom when you pick several. While [busy] it can't be closed and the button
+ * says [busyAction] ("Inviting…"), pale, instead of [action] (owner, 5 December 2026: words, no spinner).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,6 +55,7 @@ fun PickSheet(
     actionEnabled: Boolean = true,
     onAction: (() -> Unit)? = null,
     busy: Boolean = false,
+    busyAction: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
@@ -89,7 +91,7 @@ fun PickSheet(
             )
             if (action != null && onAction != null) Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
                 Button(onClick = onAction, enabled = actionEnabled && !busy, modifier = Modifier.fillMaxWidth()) {
-                    if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text(action)
+                    Text(if (busy) busyAction ?: busyWords(action) else action)
                 }
             }
         }

@@ -133,7 +133,7 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
             when (state) {
-                "loading" -> if (chaosApp) Box(Modifier.fillMaxWidth().padding(48.dp), Alignment.Center) { CircularProgressIndicator() } else WaitingRows()
+                "loading" -> if (chaosApp) com.wishlist.app.old.BigSpinner() else WaitingRows()
                 "missing" -> Text(
                     tr("Gift exchange needs an update in Supabase first."), color = cs.onSurfaceVariant, modifier = Modifier.padding(24.dp)
                 )

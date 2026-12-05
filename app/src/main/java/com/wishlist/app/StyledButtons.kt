@@ -218,3 +218,18 @@ fun Switch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: Mo
         }
     }
 }
+
+/**
+ * What a busy button says instead of [label] (owner, 5 December 2026: "Words change, button dims"; no spinner):
+ * "Join" becomes "Joining…", "Save" becomes "Saving…". Pair it with `enabled = !busy` so it goes pale.
+ */
+fun busyWords(label: String): String = when (label) {
+    tr("Save") -> tr("Saving…")
+    tr("Join") -> tr("Joining…")
+    tr("Create"), tr("Create group") -> tr("Creating…")
+    tr("Invite") -> tr("Inviting…")
+    tr("Move") -> tr("Moving…")
+    tr("Delete") -> tr("Deleting…")
+    tr("Leave") -> tr("Leaving…")
+    else -> tr("Just a moment…")
+}

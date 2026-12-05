@@ -162,7 +162,7 @@ fun InviteFriendsDialog(g: Group, snack: SnackbarHostState, onClose: () -> Unit)
     }
     // A bottom sheet like every picker (owner, 22 November 2026; PickSheet.kt): tick friends, then Invite.
     PickSheet(
-        tr("Add friends"), onClose = onClose, busy = busy,
+        tr("Add friends"), onClose = onClose, busyAction = tr("Inviting…"), busy = busy,
         action = if (friends.isNotEmpty()) tr("Invite") else null, actionEnabled = picked.isNotEmpty(), onAction = { invite() }
     ) {
         if (friends.isEmpty()) PickNote(tr("All your friends are in it or invited."))

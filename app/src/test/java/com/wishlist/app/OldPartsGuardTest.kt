@@ -38,22 +38,16 @@ class OldPartsGuardTest {
         "ShopsScreen.kt" to 1
     )
 
-    /** Spinners: pages waiting (old) and small ones in busy buttons and pop-ups (still old, SCREENS.md "Movement"). */
-    private val spinners = mapOf(
-        "ChatParts.kt" to 1,
-        "ExchangeNew.kt" to 1, "ExchangeRows.kt" to 2, "ExchangeSettings.kt" to 1,
-        "ExchangesList.kt" to 1, "GiftInviteViews.kt" to 2, "GroupJoin.kt" to 2,
-        "GroupListPick.kt" to 1, "GroupSettings.kt" to 1, "InvitePeople.kt" to 1,
-        "Move.kt" to 1, "PickSheet.kt" to 1,
-        "ShotsFlow.kt" to 1,
-        // A web page loading inside My shops: the thin line under its bar, as a browser has.
-        "ShopBrowser.kt" to 1
-    )
+    /**
+     * Spinners: none left in the calm style (owner, 5 December 2026: a busy button's words change and it dims, pages
+     * show grey shapes). The one exception is a web page loading inside My shops: the thin line under its bar.
+     */
+    private val spinners = mapOf("ShopBrowser.kt" to 1)
 
     private val segmentedTabs = mapOf<String, Int>()
 
     /** The highest totals ever allowed (D3, the rest). Never raise them: the exceptions only shrink. */
-    private val ceilings = mapOf("TopAppBar" to 10, "spinners" to 17, "SegmentedTabs" to 0)
+    private val ceilings = mapOf("TopAppBar" to 10, "spinners" to 1, "SegmentedTabs" to 0)
 
     private fun guard(what: String, now: Map<String, Int>, known: Map<String, Int>, instead: String) {
         for ((f, n) in now) {

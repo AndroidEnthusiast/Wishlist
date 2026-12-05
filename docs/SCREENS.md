@@ -62,7 +62,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Gifts I reserved | `Reserved.kt` | done (2.328: the screen top with the big title, per list a heading and one group of gifts with their photos, checked online without a spinner; Gen Z chaos keeps `old/Reserved.kt`) |
 | Stuck reservations asks | `Asks.kt` | done (2.328: "Still buying …?" a calm white block on Gifts I reserved, its buttons wrap with large text; Gen Z chaos keeps its card) |
 | Messages | `MessagesList.kt` | done (big round: the screen top with the big title, the chats in one white group, the new-chat pencil in the bar; chaos: `old/MessagesList.kt`) |
-| A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatCards.kt`, `ChatParts.kt`, `ReactionViews.kt` | done (big round: calm bubbles, grouped, the time under the last; dates as words; wishes and invitations as white cards; the one-line bar with their picture kept on purpose; menus checked; chaos: `old/ChatBubbles.kt`). Left: the small circle in Send while sending (busy buttons, SCREENS "Movement") |
+| A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatCards.kt`, `ChatParts.kt`, `ReactionViews.kt` | done (big round: calm bubbles, grouped, the time under the last; dates as words; wishes and invitations as white cards; the one-line bar with their picture kept on purpose; menus checked; chaos: `old/ChatBubbles.kt`). Send goes pale while sending, no circle |
 | Block and report | `Safety.kt` | old |
 | Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | old |
 | Gift exchanges: list, one exchange, new, settings, dialogs, its chat | `ExchangesList.kt`, `ExchangeScreen.kt`, `ExchangeNew.kt`, `ExchangeSettings.kt`, `ExchangeDialogs.kt`, `ExchangeRows.kt`, `ExchangeChat.kt` | old |
@@ -94,4 +94,4 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Press give on cards and main buttons | done (2.318) for wish cards, list blocks, friends' covers and rows, the main buttons; other tappable cards in the matching round |
 | Sheets: the prototype's dim; rising and pulling down are Android's own | done (2.318) |
 | Undo bar, a wish leaving / arriving, heart pop, padlock drop, pulling a wish's page down | done (2.318) |
-| Grey shapes while waiting | partly (2.318): a friend's list and page, Friends, Messages, a chat, Gift exchanges, the Bin; small spinners in busy buttons and pop-ups still old |
+| Grey shapes while waiting | done (big round): grey shapes on every page and pop-up that waits; a busy button's words change ("Saving…", "Joining…") and it goes pale, no spinner (owner, 5 December 2026). Only a shop's web page in My shops keeps the thin loading line under its bar; Gen Z chaos keeps its spinners (`old/Spinners.kt`) |

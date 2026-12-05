@@ -86,7 +86,7 @@ fun JoinGroupDialog(link: String?, gid: String?, onJoined: (String) -> Unit, onC
         }
         "loading" -> AlertDialog(
             onDismissRequest = onClose, title = { Text(tr("Wishlist group")) },
-            text = { Box(Modifier.fillMaxWidth(), Alignment.Center) { CircularProgressIndicator() } },
+            text = { WaitingLines() },
             confirmButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } }
         )
         else -> AlertDialog(
@@ -118,7 +118,6 @@ fun TakeoverDialog(me: Triple<String, String, String>, snack: SnackbarHostState,
             Column {
                 Text(tr("The wishlist you made in the browser, your wishlist groups and your reservations move into the app. Your browser link stops working."))
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp)) }
-                if (busy) CircularProgressIndicator(Modifier.padding(top = 8.dp).size(24.dp))
             }
         },
         confirmButton = {
@@ -135,7 +134,7 @@ fun TakeoverDialog(me: Triple<String, String, String>, snack: SnackbarHostState,
                         error = tr("Couldn’t move it. Check your connection, or the link was already used.")
                     }
                 }
-            }) { Text(tr("Move")) }
+            }) { Text(if (busy) tr("Moving…") else tr("Move")) }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
     )

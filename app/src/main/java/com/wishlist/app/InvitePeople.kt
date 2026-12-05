@@ -53,9 +53,7 @@ fun PeopleShareSheet(
                 PickNote(tr("Couldn’t reach the server. Check your connection."), error = true)
                 Box(Modifier.padding(horizontal = 16.dp)) { TextButton(onClick = onRetry) { Text(tr("Try again")) } }
             }
-            people == null -> Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(Modifier.size(24.dp))
-            }
+            people == null -> WaitingRows()
             else -> {
                 val rows = people.map<CoopPerson, @Composable () -> Unit> { p ->
                     {

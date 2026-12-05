@@ -247,10 +247,10 @@ fun MoveHost(snack: SnackbarHostState) {
 
 internal fun shortName(s: String): String = if (s.length <= 30) s else s.take(29).trimEnd() + "…"
 
-/** A small round spinner while a move runs (it can take a moment online). */
+/** "Moving…" in grey while a move runs (it can take a moment online; owner, 5 December 2026: words, no spinner). */
 @Composable
 fun MoveBusy(modifier: Modifier = Modifier) {
-    if (MoveFlow.busy) CircularProgressIndicator(modifier.size(20.dp), strokeWidth = 2.dp)
+    if (MoveFlow.busy) Text(tr("Moving…"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
 }
 
 /**

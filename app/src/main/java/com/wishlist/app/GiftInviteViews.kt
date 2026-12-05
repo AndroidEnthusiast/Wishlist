@@ -68,7 +68,7 @@ fun GiftInviteFriendsDialog(l: SharedList, onClose: () -> Unit) {
     // who is on it shows on the share screen (InvitePeople.kt). "Add friends", the same words everywhere.
     val left = if (t == null) friends else friends.filter { it.id !in t }
     PickSheet(
-        tr("Add friends"), onClose = onClose, busy = st.busy,
+        tr("Add friends"), onClose = onClose, busyAction = tr("Inviting…"), busy = st.busy,
         note = tr("They get an invitation to join “%s”.", l.name.ifBlank { Repo.listName }),
         action = if (t != null && left.isNotEmpty() && st.err.isEmpty()) tr("Invite") else null,
         actionEnabled = st.picked.isNotEmpty(), onAction = { st.send(onClose) }
@@ -82,7 +82,7 @@ fun GiftInviteFriendsDialog(l: SharedList, onClose: () -> Unit) {
             PickNote(st.err, error = true)
             Box(Modifier.padding(horizontal = 16.dp)) { TextButton(onClick = { st.attempt++ }) { Text(tr("Try again")) } }
         } else if (t == null) {
-            Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(24.dp)) }
+            WaitingRows()
         } else if (friends.isEmpty()) {
             PickNote(tr("No friends yet. Add friends on the Friends tab, or share the invite link."))
         } else if (left.isEmpty()) {
@@ -166,7 +166,7 @@ fun GiftInviteDialog(code: String, onJoined: (String) -> Unit, onClose: () -> Un
                 ) {
                     val i = st.info
                     when {
-                        st.state == "loading" -> CircularProgressIndicator(Modifier.padding(16.dp))
+                        st.state == "loading" -> WaitingLines()
                         st.state == "gone" -> {
                             Text(tr("This invitation is no longer open."), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                             Text(tr("Ask for a new invitation or the invite link."), color = cs.onSurfaceVariant, textAlign = TextAlign.Center)

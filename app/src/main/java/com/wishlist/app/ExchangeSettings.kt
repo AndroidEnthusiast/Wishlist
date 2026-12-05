@@ -138,7 +138,6 @@ fun ExchangeSettingsDialog(x: Exchange, snack: SnackbarHostState, onCancelled: (
                 }
                 if (x.members.any { it.id != Exchanges.myId(ctx) && !it.web }) TextButton(enabled = !busy, onClick = { handing = true }) { Text(tr("Hand over to someone else")) }
                 TextButton(danger = true, enabled = !busy, onClick = { cancelling = true }) { Text(tr("Cancel the exchange")) }
-                if (busy) CircularProgressIndicator(Modifier.size(24.dp))
             }
         },
         confirmButton = {
@@ -154,7 +153,7 @@ fun ExchangeSettingsDialog(x: Exchange, snack: SnackbarHostState, onCancelled: (
                     }
                     busy = false
                 }
-            }) { Text(tr("Save")) }
+            }) { Text(if (busy) tr("Saving…") else tr("Save")) }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
     )

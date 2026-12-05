@@ -93,7 +93,6 @@ fun ListPickDialog(
                     modifier = Modifier.padding(top = 8.dp)
                 )
                 error?.let { Text(it, color = cs.error, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
-                if (busy) CircularProgressIndicator(Modifier.padding(top = 8.dp).size(24.dp))
             }
         },
         confirmButton = {
@@ -116,7 +115,7 @@ fun ListPickDialog(
                     }
                     busy = false
                 }
-            }) { Text(confirm) }
+            }) { Text(if (busy) busyWords(confirm) else confirm) }
         },
         dismissButton = {
             TextButton(enabled = !busy, onClick = { if (onDismissAction != null) onDismissAction() else onClose() }) {
