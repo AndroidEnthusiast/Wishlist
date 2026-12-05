@@ -132,8 +132,12 @@ const delayPuts = (fake, ms) => { fake.hooks.wl_sh_put_item = async () => { awai
   const first = Object.keys(t.fake.photos);
   check("png became a jpeg upload", first.length === 1 && t.fake.log.filter(x => x.fn === "POST").pop().head === "ffd8ff");
   await t.page.locator(".card", { hasText: "Poster" }).getByLabel("Edit", { exact: true }).click();
-  await dlg(t).locator("input[type=file]").setInputFiles(path.join(__dirname, "big.jpg"));
+  // The dialog already shows the first picture: wait until the new one has replaced it, not just for any picture
+  // (GitHub, 5 December 2026: Save was pressed before the new photo was read, so nothing was replaced).
   await t.page.waitForFunction(() => document.querySelector(".dlg .picbox img"));
+  const shown = await t.page.evaluate(() => document.querySelector(".dlg .picbox img").src);
+  await dlg(t).locator("input[type=file]").setInputFiles(path.join(__dirname, "big.jpg"));
+  await t.page.waitForFunction(b => { const i = document.querySelector(".dlg .picbox img"); return i && i.src !== b; }, shown);
   await t.page.getByRole("button", { name: "Save", exact: true }).click();
   await settle(t);
   const second = Object.keys(t.fake.photos);
