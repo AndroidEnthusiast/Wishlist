@@ -64,11 +64,11 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Messages | `MessagesList.kt` | done (big round: the screen top with the big title, the chats in one white group, the new-chat pencil in the bar; chaos: `old/MessagesList.kt`) |
 | A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatCards.kt`, `ChatParts.kt`, `ReactionViews.kt` | done (big round: calm bubbles, grouped, the time under the last; dates as words; wishes and invitations as white cards; the one-line bar with their picture kept on purpose; menus checked; chaos: `old/ChatBubbles.kt`). Send goes pale while sending, no circle |
 | Block and report | `Safety.kt` | old |
-| Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | old |
-| Gift exchanges: list, one exchange, new, settings, dialogs, its chat | `ExchangesList.kt`, `ExchangeScreen.kt`, `ExchangeNew.kt`, `ExchangeSettings.kt`, `ExchangeDialogs.kt`, `ExchangeRows.kt`, `ExchangeChat.kt` | old |
-| A gift exchange invite | `GiftInviteViews.kt` | old |
-| Share a group or a gift exchange (the people sheet) | `InvitePeople.kt` | old (added to this list 5 December 2026) |
-| Home's gift exchange cards | `HomeCards.kt` | old |
+| Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | done (big round: the screen top with the big title; Group settings the calm form of a list's settings, saved as you go, "Delete group" a red row; busy buttons say "Joining…"/"Saving…"; chaos: `old/GroupScreen.kt`, `old/GroupSettings.kt`) |
+| Gift exchanges: list, one exchange, new, settings, dialogs, its chat | `ExchangesList.kt`, `ExchangeScreen.kt`, `ExchangeNew.kt`, `ExchangeSettings.kt`, `ExchangeDialogs.kt`, `ExchangeRows.kt`, `ExchangeChat.kt` | done (big round: the screen top with the big title, exchanges and people as rows in white groups, Remove in red words, an invitation a white block; the new-exchange form and settings pop-ups checked in the code (the app's own pop-ups, busy words), not pictured; chaos: `old/ExchangesList.kt`, `old/ExchangeScreen.kt`) |
+| A gift exchange invite | `GiftInviteViews.kt` | done (big round: grey shapes while it loads, "Joining…" while joining; checked in the code) |
+| Share a group or a gift exchange (the people sheet) | `InvitePeople.kt` | done (big round: a sheet with people as rows, grey rows while loading; pictured) |
+| Home's gift exchange cards | `HomeCards.kt` | done (big round: an invitation a white block with Join / No thanks, Secret Santa a one-line notice; pictured) |
 
 ## You, settings and the app
 | Screen or sheet | Code | Status |
