@@ -133,11 +133,11 @@ object Notifications {
     @Synchronized
     fun add(
         c: Context, kind: String, listKey: String, title: String, image: String = "", wishId: Long = 0L,
-        amount: Double = 0.0, read: Boolean = false, extra: String = ""
+        amount: Double = 0.0, read: Boolean = false, extra: String = "", pct: Double = 0.0
     ) {
         load(c)
         val rest = all.filter { !(it.kind == kind && it.listKey == listKey && it.wishId == wishId) }
-        all = (listOf(PriceNote(wishId, listKey, title, image, 0.0, System.currentTimeMillis(), read, kind, amount, extra)) + rest).take(100)
+        all = (listOf(PriceNote(wishId, listKey, title, image, pct, System.currentTimeMillis(), read, kind, amount, extra)) + rest).take(100)
         save(c)
     }
 

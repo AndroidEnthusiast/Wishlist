@@ -45,14 +45,16 @@ import androidx.compose.ui.unit.dp
 data class ReservedGroup(val code: String, val name: String, val gift: Boolean, val items: List<ReservedItem>)
 
 /** One reserved gift: its name and picture ("" when unknown), shown with its photo (owner, 25 November 2026). */
-data class ReservedItem(val id: Long, val title: String, val image: String, val sold: Boolean = false)
+data class ReservedItem(val id: Long, val title: String, val image: String, val sold: Boolean = false, val drop: String? = null)
 
 object ReservedGifts {
     /** A friend's list's reserved gifts with the pictures this phone remembers. */
     private fun items(c: android.content.Context, code: String, m: Map<Long, String>): List<ReservedItem> {
         val pics = FriendWatch.images(c, code)
         val sold = FriendWatch.soldOut(c, code)
-        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty(), id in sold) }
+        // Price drop for givers (2.334): "Now €X, was €Y" from the list's prices this phone saw last.
+        val drops = GiverDrops.lines(c, code)
+        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty(), id in sold, drops[id]) }
     }
 
     /** What the phone remembers, without asking the server. */
@@ -82,7 +84,7 @@ object ReservedGifts {
             }
             if (mine.isEmpty()) continue
             val wishes = Shared.cachedWishes(c, sl.code).associateBy { it.id }
-            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image, it.soldOut) } }
+            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image, it.soldOut, GiverDrops.line(it)) } }
             if (items.isNotEmpty()) out += ReservedGroup(sl.code, sl.name, true, items)
         }
         return out
@@ -185,6 +187,8 @@ private fun ReservedRow(item: ReservedItem, onOpen: () -> Unit) {
             )
             // Sold out (owner, 6 December 2026): givers see it here, without a notification.
             if (item.sold) Text(tr("Sold out"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // Cheaper than when it was added (owner, 6 December 2026): in red, as a drop on the cards.
+            else item.drop?.let { Text(it, style = MaterialTheme.typography.bodySmall.number(LocalLook.current), color = LocalLook.current.drop) }
         }
     }
 }

@@ -141,7 +141,8 @@ class MainActivity : ComponentActivity() {
             // "X is free. Reserve it now?" / "Your reservation of X has ended" (2.142): the list opens on that wish.
             val list = i.getStringExtra(Alerts.NOTE_LIST).orEmpty()
             val wish = i.getLongExtra(Alerts.NOTE_ID, 0L)
-            if ((kind == "ask_free" || kind == "ask_ended" || kind == "ask_yes" || kind == "ask_sent") && wish > 0L && list.length > 2)
+            // A cheaper gift you reserved (2.334) opens the same way.
+            if ((kind == "ask_free" || kind == "ask_ended" || kind == "ask_yes" || kind == "ask_sent" || kind == "giver_drop") && wish > 0L && list.length > 2)
                 ask = AskFocus(list.substring(2), wish, kind == "ask_free")
             // Then its own page (design reset part 2), except "Reserve it now?", which asks instead.
             if (ask != null && !ask.reserve && !chaosApp) WishFocus.openPage(wish)

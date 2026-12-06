@@ -66,6 +66,8 @@ internal fun NotificationsPage() {
         SettingSwitch(tr("Price drops"), null, Repo.notifyDrops) { model.setPriceDrops(it) }
         // Owner, 6 December 2026: on, with its own switch.
         SettingSwitch(tr("Back in stock"), null, Show["nt_stock"]) { model.setShown("nt_stock", it) }
+        // Price drop for givers (owner, 30 November 2026): off by default.
+        SettingSwitch(tr("Price drops on gifts I reserved"), null, Show["nt_giver"]) { model.setShown("nt_giver", it) }
     }
 }
 

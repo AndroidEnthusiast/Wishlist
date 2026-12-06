@@ -46,6 +46,6 @@ class FriendListModelTest {
     /** Fixed in the rebuild: reserving a 2× wish is remembered on this phone (Gifts I reserved, news about it). */
     @Test fun aCountReservationIsRemembered() {
         val src = File("src/main/java/com/wishlist/app/FriendListModel.kt").readText()
-        assertTrue(src.contains("else if (n > 0) { FriendWatch.reserved(ctx, f.code, w); Celebrate.reserved() }"))
+        assertTrue(src.contains("else if (n > 0) { FriendWatch.reserved(ctx, f.code, w); Celebrate.reserved(); tip() }"))
     }
 }

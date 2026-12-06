@@ -103,6 +103,9 @@ fun Alerts.notifyDrop(c: Context, id: Int, item: String, old: Double, now: Doubl
 internal fun Alerts.priceIntent(c: Context, wishId: Long, listKey: String = ""): Intent {
     if (listKey.startsWith("s:") && wishId != 0L)
         return Intent(c, MainActivity::class.java).note("price", listKey, wishId).putExtra(MainActivity.OPEN_NOTE, listKey)
+    // A gift you reserved on someone else's list (2.334): that list opens on it.
+    if (listKey.startsWith("c:") && wishId != 0L)
+        return Intent(c, MainActivity::class.java).note("giver_drop", listKey, wishId).putExtra(MainActivity.OPEN_NOTE, listKey)
     val open = Intent(c, MainActivity::class.java).note("price")
     if (wishId != 0L) open.putExtra(MainActivity.HISTORY_ID, wishId)
     return open
@@ -148,4 +151,17 @@ fun Alerts.notifyBack(c: Context, w: Wish, price: Double, listKey: String) {
         .setContentIntent(pi)
         .setAutoCancel(true)
     NotifyPace.post(c, id, n)
+}
+
+/**
+ * Price drop for givers (owner, 30 November and 6 December 2026; [GiverDrops]): a gift this phone reserved on someone
+ * else's list got cheaper. With the switch on only. A line on the Notifications page too; tapping either opens that
+ * list on the gift ([listKey] "c:<code>").
+ */
+fun Alerts.notifyGiverDrop(c: Context, code: String, w: Wish, start: Double, now: Double, place: String) {
+    val listKey = "c:$code"
+    val pct = if (start > 0) (now / start - 1) * 100 else 0.0
+    Notifications.add(c, "giver_drop", listKey, w.label, w.image, w.id, amount = now, extra = w.currency, pct = pct)
+    val id = 7_400_000 + ((listKey + w.id).hashCode() and 0xFFFFF)
+    notifyDrop(c, id, w.label, start, now, w.currency, tr("Cheaper: a gift you reserved on %s", place), w.id, listKey)
 }

@@ -111,7 +111,7 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
         if (n.kind == "target") go(Deep.History(n.wishId))
         else {
             // News about a wish you want or reserved (2.142): the list opens on that wish.
-            val ask = if (n.kind in listOf("ask_sent", "ask_yes", "ask_free", "ask_ended") && n.listKey.length > 2 && n.wishId > 0L)
+            val ask = if (n.kind in listOf("ask_sent", "ask_yes", "ask_free", "ask_ended", "giver_drop") && n.listKey.length > 2 && n.wishId > 0L)
                 AskFocus(n.listKey.substring(2), n.wishId, n.kind == "ask_free") else null
             // Then its own page (design reset part 2), except "Reserve it now?", which asks instead.
             if (ask != null && !ask.reserve) WishFocus.openPage(n.wishId)
@@ -179,6 +179,8 @@ fun noteLine(n: PriceNote): String = when (n.kind) {
     "target" -> tr("reached your price alert")
     // Sold out / back in stock (6 December 2026): the price it is back at, when known.
     "stock" -> if (n.amount > 0.0) tr("is back in stock at %s", money(n.amount, n.currency)) else tr("is back in stock")
+    // Price drop for givers (2.334): a gift you reserved, at its new price.
+    "giver_drop" -> tr("A gift you reserved, now %s", money(n.amount, n.currency))
     "friend_req" -> tr("wants to be your friend")
     "friend_ok" -> tr("approved your friend request")
     "gift_binned" -> tr("Your reserved gift was moved to the bin")
@@ -206,7 +208,8 @@ private fun NoteRow(n: PriceNote, onClick: () -> Unit) {
     val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
     val target = n.kind == "target"
-    val other = n.kind != "price" && !target
+    // A gift you reserved that got cheaper shows its "−20%" like a price drop.
+    val other = n.kind != "price" && n.kind != "giver_drop" && !target
     val person = n.kind.startsWith("friend") || n.kind == "birthday"
     Row(
         Modifier.fillMaxWidth().background(look.pageGroupFill()).heightIn(min = 64.dp)

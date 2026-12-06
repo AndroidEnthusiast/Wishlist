@@ -67,7 +67,7 @@ object FriendWatch {
     fun unreserved(c: Context, code: String, id: Long) = write(c, code, read(c, code) - id)
 
     /** The friend's list was removed from this phone. */
-    fun forget(c: Context, code: String) = prefs(c).edit().remove(key(code)).remove("fresn_$code").remove("fresi_$code").remove("fress_$code").apply()
+    fun forget(c: Context, code: String) = prefs(c).edit().remove(key(code)).remove("fresn_$code").remove("fresi_$code").remove("fress_$code").apply().also { GiverDrops.forget(c, code) }
 
     /** Every list this phone reserved on: code -> (wish id -> title), for "Gifts I reserved" (2.129). */
     fun all(c: Context): Map<String, Map<Long, String>> =
@@ -140,6 +140,8 @@ object FriendWatch {
             m = m - id
         }
         write(c, f.code, m)
+        // Price drop for givers (2.334): the list's prices of what is still reserved by this phone.
+        GiverDrops.check(c, f.code, label.ifBlank { f.name }, m.keys, list.wishes)
         // 7 days before the list's occasion (2.128): a reminder of what you reserved there.
         val titles = m.keys.mapNotNull { visible[it]?.takeIf { w -> !w.got }?.label }
         Reminders.giver(c, f.code, gift = false, occ = list.occ, owner = list.owner, listName = list.name.ifBlank { f.name }, titles = titles)

@@ -66,6 +66,9 @@ internal fun NotificationsPage() {
         SettingSwitch(tr("New messages"), null, Show["nt_msg"]) { model.setShown("nt_msg", it) }
         SettingSwitch(tr("Reactions"), tr("Once a day, in the evening"), Show["nt_react"]) { model.setShown("nt_react", it) }
         SettingSwitch(tr("Price drops"), null, Repo.notifyDrops) { model.setPriceDrops(it) }
+        // Sold out (2.333, owner: Gen Z chaos too) and Price drop for givers (2.334): the same switches as in Quiet.
+        SettingSwitch(tr("Back in stock"), null, Show["nt_stock"]) { model.setShown("nt_stock", it) }
+        SettingSwitch(tr("Price drops on gifts I reserved"), null, Show["nt_giver"]) { model.setShown("nt_giver", it) }
     }
 }
 

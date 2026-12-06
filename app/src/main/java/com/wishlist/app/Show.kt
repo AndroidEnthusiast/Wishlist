@@ -14,7 +14,7 @@ import androidx.compose.runtime.setValue
  * app's screens have loaded them.
  */
 object Show {
-    /** Key, default. Everything is on by default (birthdays too since 2.322, owner 4 December 2026). */
+    /** Key, default. Everything is on by default (birthdays too since 2.322, owner 4 December 2026), except nt_giver. */
     private val DEFAULTS = mapOf(
         "show_summary" to true,  // the Wishes / Total value tiles at the top of a list
         "home_summary" to true,  // Home: your photo on the left with Wishes, Wishlists and Total value (18 November 2026)
@@ -28,6 +28,7 @@ object Show {
         "nt_group" to true,      // wishlist groups (2.108): invites, "No thanks", removed from a group
         "nt_react" to true,      // reactions on your wishes (2.142): one summary a day at most, in the evening
         "nt_stock" to true,      // "Back in stock" (owner, 6 December 2026): on, with its own switch
+        "nt_giver" to false,     // "Price drops on gifts I reserved" (owner, 30 November 2026): off by default
         "one_tap_delete" to false, // App settings: delete wishes without "Delete wish?" first (owner, 27 November 2026)
         "value_levels" to true,  // App settings > Display: the level on your own Total value (owner, 27 November 2026)
         "ic_ring" to true,       // App settings > Iconic: the holo ring round your photo (Iconic.kt)
@@ -76,6 +77,7 @@ object Show {
         "birthday" -> "nt_bday"
         "reacts" -> "nt_react"
         "stock" -> "nt_stock"
+        "giver_drop" -> "nt_giver"
         else -> null
     }
 }

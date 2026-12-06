@@ -32,6 +32,16 @@ class ProfilePagesScreenshotTest : NavigationBase() {
 
     @Test fun reserved() = each("reserved") { ReservedForStyle() }
 
+    // Sold out (2.333) and Price drop for givers (2.334): a grey "Sold out" and a red "Now €X, was €Y" line.
+    @Test fun reservedNews() {
+        compose.activity.getSharedPreferences("wishlist", 0).edit()
+            .putString("fres_GDT1", """{"1":"Wireless headphones with a very long name indeed","2":"Wool blanket","3":"Socks"}""")
+            .putString("fresn_GDT1", "Sam’s wishlist").putString("fress_GDT1", "2")
+            .putString("fresp_GDT1", """{"1":[74.99,89.99,"EUR"],"3":[12.5,12.5,"EUR"]}""").commit()
+        each("reserved_news") { ReservedForStyle() }
+        compose.activity.getSharedPreferences("wishlist", 0).edit().remove("fres_GDT1").remove("fresn_GDT1").remove("fress_GDT1").remove("fresp_GDT1").commit()
+    }
+
     @Test fun received() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
         compose.runOnUiThread {

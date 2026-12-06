@@ -91,7 +91,7 @@ internal class FriendListState(
                 if (!Cloud.reserveCount(f.code, w.id, Repo.deviceId, n)) msg = tr("Someone else just reserved that one.")
                 // Fixed in the rebuild (19 November 2026): a 2× wish you reserved was never remembered on this phone, so
                 // it was missing from "Gifts I reserved" and no news came about it.
-                else if (n > 0) { FriendWatch.reserved(ctx, f.code, w); Celebrate.reserved() }
+                else if (n > 0) { FriendWatch.reserved(ctx, f.code, w); Celebrate.reserved(); tip() }
                 else FriendWatch.unreserved(ctx, f.code, w.id)
             } catch (e: Exception) {
                 msg = tr("No connection. Try again.")
@@ -117,7 +117,7 @@ internal class FriendListState(
             try {
                 if (reserve) {
                     if (!Cloud.reserve(f.code, w.id, Repo.deviceId)) { msg = tr("Someone else just reserved that one."); failed = true }
-                    else { FriendWatch.reserved(ctx, f.code, w); Celebrate.reserved() }
+                    else { FriendWatch.reserved(ctx, f.code, w); Celebrate.reserved(); tip() }
                 } else {
                     Cloud.unreserve(f.code, w.id, Repo.deviceId)
                     FriendWatch.unreserved(ctx, f.code, w.id)
@@ -130,6 +130,20 @@ internal class FriendListState(
             pending = pending - w.id
             try { res = fetchRes() } catch (e: Exception) {}
             msg?.let { snack.showToast(it) }
+        }
+    }
+
+    /**
+     * Price drop for givers (owner, 6 December 2026): after the first reservation, once, while the switch is off, a
+     * message offers to turn it on. Turned on, it says where the switch is.
+     */
+    private fun tip() {
+        if (!GiverDrops.tipDue(ctx)) return
+        scope.launch {
+            if (snack.showToast(tr("Get told when it gets cheaper?"), actionLabel = tr("Turn on")) == androidx.compose.material3.SnackbarResult.ActionPerformed) {
+                Show.set(ctx, "nt_giver", true)
+                snack.showToast(tr("Turned on. You can change it in App settings > Notifications."))
+            }
         }
     }
 

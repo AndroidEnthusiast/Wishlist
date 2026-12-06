@@ -1,3 +1,19 @@
+### Next-session plan of 6 December 2026 (after 2.333), replaced after 2.334 (moved here)
+- **START HERE (6 December 2026, after 2.333): Sold out / back in stock is built** (2.333, `five-features.md` part
+  2). Ask how it looks and works (TODO "Try 2.333"), then the next feature: **Price drop for givers** (only a drops
+  switch, see 2.311 below), then Reservations run out, then Shopping list.
+
+### 6 December 2026: Stage D finished, 2.330–2.332
+2.330: the last tappable cards press in (`MovementTest`). 2.331: the picture sweep, 465 pictures; dark shop tiles wait
+as grey shapes, Screenshot to wish's "Save to" a pill. 2.332 (D6): the owner tried 2.329–2.331, all fine; chose
+sheet titles on the left (not "Wishlist name" without the *). Check `PictureSweepTest`. Not checkable here: the phone.
+
+### 5 December 2026: the big round, every screen calm, 2.329
+Owner: all screens at once, one version at the end; chose calm grouped chat bubbles, dates as words, white cards,
+rows in groups for you and settings, bare icons, rows with a tick, grey shapes and busy words instead of spinners,
+Group settings like a list's settings, exchanges as rows. Checks `*LookTest`, `BusyWordsTest`, `OldPartsGuardTest`.
+Not checkable here: the real phone; Licences, Recovery and the Name gate only checked in the code.
+
 ### Next-session plan of 6 December 2026 (after 2.332), replaced after 2.333 (moved here)
 - **START HERE (6 December 2026, after 2.332): Stage D is done** (D1–D6; the owner tried 2.329–2.331, all felt fine;
   D6 put every sheet's title on the left, 2.332). Ask how 2.332 looks (TODO "Try 2.332"), then the next feature:

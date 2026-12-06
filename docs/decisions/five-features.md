@@ -40,6 +40,12 @@ Reservations run out, Shopping list by shop. Each its own version, each with che
   wishlist group. **Co-op lists keep their own alerts** (unchanged, so no drop is told twice).
 - **A tap opens the gift on the friend's list**; it is also on the Notifications page.
 - **Stops when it's no longer reserved by you** (unreserved, received/owned, in the bin); its notes go too.
+- **Asked while building (owner, 6 December 2026):** only **the same drops as own lists** (found by a price check,
+  below the price when added; a price typed by hand never counts); told **as long as it is reserved by you**, also
+  after the occasion; **one tip, once**: after your first reservation a message "Get told when it gets cheaper?" with
+  "Turn on"; **Gifts I reserved shows a red "Now €X, was €Y" line** (also with the switch off), **in both styles**.
+  While a gift is sold out no drop is told (as decided for Sold out).
+- **Built in 2.334** (`GiverDrops.kt`, called by `FriendWatch.check`; switch "nt_giver").
 
 ## 4. Reservations run out
 - **Asked on its own 30 days after reserving** "Still buying …?" (on top of today's "someone else asks", which keeps

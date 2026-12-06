@@ -120,7 +120,7 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                 val id = n.wishId
                 val down = n.pct < 0
                 val target = n.kind == "target"
-                val other = n.kind != "price" && !target
+                val other = n.kind != "price" && n.kind != "giver_drop" && !target
                 // Swipe left or right to delete it straight away, with Undo for 5 seconds.
                 SwipeAway(n, trash = true, onGone = {
                     val at = Notifications.remove(ctx, n)
@@ -151,7 +151,7 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                             if (target) go(Deep.History(n.wishId))
                             else {
                                 // News about a wish you want or reserved (2.142): the list opens on that wish.
-                                val ask = if (n.kind in listOf("ask_sent", "ask_yes", "ask_free", "ask_ended") && n.listKey.length > 2 && n.wishId > 0L)
+                                val ask = if (n.kind in listOf("ask_sent", "ask_yes", "ask_free", "ask_ended", "giver_drop") && n.listKey.length > 2 && n.wishId > 0L)
                                     AskFocus(n.listKey.substring(2), n.wishId, n.kind == "ask_free") else null
                                 // Then its own page (design reset part 2), except "Reserve it now?", which asks instead.
                                 if (ask != null && !ask.reserve) WishFocus.openPage(n.wishId)
@@ -191,6 +191,8 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                                 "recv_ask" -> tr("Did your wishes come true? ✨") + " " + n.currency
                                 "owner" -> tr("You can renew the link and delete the list.")
                                 "target" -> tr("reached your price alert")
+                                // Sold out (2.333) and Price drop for givers (2.334), the same words as in Quiet.
+                                "stock", "giver_drop" -> noteLine(n)
                                 "friend_req" -> tr("wants to be your friend")
                                 "friend_ok" -> tr("approved your friend request")
                                 "gift_binned" -> tr("Your reserved gift was moved to the bin")

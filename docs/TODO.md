@@ -7,6 +7,7 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.334 (Price drop for givers):** reserve a gift on a friend's list: a message "Get told when it gets cheaper?" with "Turn on" (only the first time). App settings > Notifications has "Price drops on gifts I reserved". When the friend's app finds a lower price (below the price when it was added): a notification, tapping it opens that list on the gift; Gifts I reserved shows "Now €X, was €Y" in red. Gen Z chaos: its settings now also have "Back in stock".
 - **Try 2.333 (Sold out / back in stock):** open a wish whose shop says it is sold out (wait for two price checks, or pull down twice a few minutes apart): a grey "Sold out" label on its picture in every view and "Sold out at <shop>" under the price on its wish page? Back in stock later: one notification ("… is back in stock at €…"), and App settings > Notifications has a "Back in stock" switch. A friend's wish and a reserved gift show the label too. Change a sold-out wish's link: the label goes.
 - **Try 2.332 (sheet titles on the left):** tap + › New wishlist, open a list › ⋮ › List settings, a group's settings, New gift exchange and Import: is each title on the left, in line with the boxes under it, the X still top right? Long list names: cut off neatly? Gen Z chaos: still centred, as before?
 - **Try 2.328 (Gifts I reserved):** your photo › Gifts I reserved, light and dark: the big title, each friend's gifts in one white group with photos? Tap a gift: does that list open? With large text, does "Still buying …?" still look tidy?
@@ -65,7 +66,7 @@ Details of each item are in the doc named after it.
   search the row ends with that icon; a link shared with several pictures fills in the first wish; price changes found
   while the app was closed show on the Notifications page; a summary of several opens that page.
 - **Build the five features planned on 30 November 2026** (`docs/decisions/five-features.md`), each its own version,
-  in this order: Historic low (done, 2.309); Sold out / back in stock (done, 2.333); Price drop for givers; Reservations run out (server script
+  in this order: Historic low (done, 2.309); Sold out / back in stock (done, 2.333); Price drop for givers (done, 2.334); Reservations run out (server script
   for the owner); Shopping list by shop.
 - **Import, step 2 (owner, 18 November 2026; `docs/decisions/import.md`):** the owner makes a small PUBLIC test list on
   GoWish, Giftful, Amazon, bol.com, Etsy and Pinterest (3–4 wishes: one with a price, one without a photo, one marked
