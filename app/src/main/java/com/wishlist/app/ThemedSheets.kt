@@ -283,7 +283,7 @@ private object KeepFormOpen : androidx.compose.ui.input.nestedscroll.NestedScrol
 
 /**
  * A form in the full-width sheet, with the same parts as [AlertDialog] so a dialog becomes a sheet by its name alone:
- * the [title] centred with a round X top right, the [text] (the fields, scrolling inside when long) and the
+ * the [title] (on the left in Quiet, centred in Gen Z chaos) with a round X top right, the [text] (the fields, scrolling inside when long) and the
  * [confirmButton] full width at the bottom. There is no Cancel ([dismissButton] is not shown: the X or the pull tab
  * close it, see [FormSheetHost]). The sheet has one fixed height, so changing what's in it never makes it jump.
  */
@@ -308,11 +308,17 @@ fun FormSheet(
     androidx.compose.foundation.layout.Column(
         Modifier.fillMaxWidth().height(tall).imePadding()
     ) {
+        // Quiet: the title on the left, in line with the fields, like every other sheet (owner, 6 December 2026, D6);
+        // Gen Z chaos keeps it centred (the 2.312 app).
+        val left = LocalLook.current.design == "quiet"
         Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) {
             if (title != null) androidx.compose.material3.ProvideTextStyle(
-                MaterialTheme.typography.titleLarge.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                MaterialTheme.typography.titleLarge.copy(
+                    textAlign = if (left) androidx.compose.ui.text.style.TextAlign.Start else androidx.compose.ui.text.style.TextAlign.Center
+                )
             ) {
-                Box(Modifier.align(Alignment.Center).padding(horizontal = 56.dp)) { title() }
+                if (left) Box(Modifier.align(Alignment.CenterStart).padding(start = 8.dp, end = 56.dp)) { title() }
+                else Box(Modifier.align(Alignment.Center).padding(horizontal = 56.dp)) { title() }
             }
             // The X in the same soft round button as the top bars' (LocalInTopBar).
             androidx.compose.runtime.CompositionLocalProvider(LocalInTopBar provides true) {

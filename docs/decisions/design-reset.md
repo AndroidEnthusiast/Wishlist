@@ -245,3 +245,10 @@ may skip it. The seven points:
   list's settings" (the calm form: name at the top, rows in white groups, "Delete group" a red row at the bottom); a
   gift exchange's page and the exchanges list "Rows in white groups" (People in one group with Remove as red words, the
   exchanges in one group, an invitation a white block with Join / No thanks). Gen Z chaos keeps 2.312.
+
+## D6, the journeys polish (owner, 6 December 2026; built in 2.332)
+- The owner tried 2.329–2.331 on the phone: all four journeys felt fine. Claude went through every journey's pictures
+  and found two small things; the owner chose one: **every sheet's title on the left** in Quiet (the form sheets and
+  Wishlist settings had it centred), in line with the fields, the X top right. Gen Z chaos keeps them centred.
+- Not chosen (so not built): "Wishlist name" without the *. Check: `PictureSweepTest.formSheetTitlesOnTheLeftInQuiet`.
+

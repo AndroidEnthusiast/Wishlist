@@ -13,9 +13,9 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (5 December 2026, after 2.330): D3 and D4 are done, every screen is calm** (`SCREENS.md`: all done or
-  checked in the code; 2.330 gave the last tappable cards the press). Ask how 2.329–2.331 feel on the phone (TODO
-  "Try 2.329"), fix what the owner finds, then D6 (D5, the picture sweep, done in 2.331).
+- **START HERE (6 December 2026, after 2.332): Stage D is done** (D1–D6; the owner tried 2.329–2.331, all felt fine;
+  D6 put every sheet's title on the left, 2.332). Ask how 2.332 looks (TODO "Try 2.332"), then the next feature:
+  **Sold out / back in stock** (the 30 November bullet below, `docs/decisions/five-features.md`).
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -183,7 +183,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 5 December 2026 (latest): the big round, every screen calm, 2.329
+### 6 December 2026 (latest): Stage D finished, 2.330–2.332
+2.330: the last tappable cards press in (`MovementTest`). 2.331: the picture sweep, 465 pictures; dark shop tiles wait
+as grey shapes, Screenshot to wish's "Save to" a pill. 2.332 (D6): the owner tried 2.329–2.331, all fine; chose
+sheet titles on the left (not "Wishlist name" without the *). Check `PictureSweepTest`. Not checkable here: the phone.
+
+### 5 December 2026: the big round, every screen calm, 2.329
 Owner: all screens at once, one version at the end; chose calm grouped chat bubbles, dates as words, white cards,
 rows in groups for you and settings, bare icons, rows with a tick, grey shapes and busy words instead of spinners,
 Group settings like a list's settings, exchanges as rows. Checks `*LookTest`, `BusyWordsTest`, `OldPartsGuardTest`.
@@ -193,9 +198,3 @@ Not checkable here: the real phone; Licences, Recovery and the Name gate only ch
 Owner chose groups per list, a quiet update without a spinner, "Still buying …?" as a calm white block. Found in
 the pictures: groups vanished on the grey page in light (fixed, `pageGroupFill`) and the answer buttons squeezed
 with large text (they wrap now). Check `ReservedLookTest`. Gen Z chaos's page compared: unchanged.
-
-### 5 December 2026 (late night): D3, a list's settings, 2.327
-Owner chose a calm form (fields, then grouped rows), who can see it as rows with a tick, the occasion as one sheet
-with two steps (day, then month, with ←). Gen Z chaos keeps its screen (`old/ListSettings.kt`). New pictures
-`ScreenshotTest.listSettings`, `PickersScreenshotTest.occasion`; check `ListSettingsLookTest`. Not checkable here:
-the occasion sheet over the settings sheet on a real phone (the test phone draws it underneath).

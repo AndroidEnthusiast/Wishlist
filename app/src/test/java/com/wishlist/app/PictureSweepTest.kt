@@ -21,4 +21,13 @@ class PictureSweepTest {
         assertTrue(s.contains("if (waiting) Modifier.shimmer() else Modifier.background(Color(0xFFEDEDF0))"))
         assertTrue(s.contains("came = true"))
     }
+
+    /** D6 (owner, 6 December 2026): every sheet's title sits on the left in Quiet, the form sheets too; chaos keeps them centred. */
+    @Test fun formSheetTitlesOnTheLeftInQuiet() {
+        for (f in listOf("ThemedSheets.kt", "ListSettings.kt")) {
+            val s = src(f)
+            assertTrue(f, s.contains("val left = LocalLook.current.design == \"quiet\""))
+            assertTrue(f, s.contains("Alignment.CenterStart).padding(start = 8.dp, end = 56.dp)"))
+        }
+    }
 }

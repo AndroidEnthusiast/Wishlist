@@ -241,7 +241,7 @@ Each step is its own version, with pictures before and after each screen (`-Pwl.
   guard check covers it too.
 - [x] *(2.331, 6 December 2026: 465 pictures; dark shop tiles and Screenshot to wish's "Save to" fixed, `PictureSweepTest`)* **D5. The picture sweep.** Every screen in Quiet light, Quiet dark, big text and Gen Z chaos, side by side; fix
   whatever sticks out.
-- [ ] **D6. A polish pass through the owner's four journeys:** adding a wish, browsing my wishes, sharing, a friend
+- [x] *(2.332, 6 December 2026: the owner tried 2.329–2.331, all fine; every sheet's title on the left, `PictureSweepTest`)* **D6. A polish pass through the owner's four journeys:** adding a wish, browsing my wishes, sharing, a friend
   reserving.
 The web pages stay on hold; "match the new design" is on `docs/TODO.md` "Web pages to catch up".
 

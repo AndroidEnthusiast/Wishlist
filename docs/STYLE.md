@@ -105,7 +105,8 @@ Every screen must pass all eight; they come before every other rule here.
   form that is confirmed with a button (Leave: who organises after you; New wishlist's Privacy).
 - **Forms** (New wishlist, Edit wish, settings, Import, Screenshot to wish): the full-width form sheet, the main button
   filled at the bottom, **the ✕ top right** (in every style), closed only by the ✕ or the pull tab, Back asks when
-  something is typed (`docs/decisions/screens.md`).
+  something is typed (`docs/decisions/screens.md`). In Quiet **the title on the left**, in line with the fields, like
+  every other sheet (owner, 6 December 2026, `design-reset.md` "D6"); Gen Z chaos keeps it centred.
 - **A card that opens something** ("Add wishes from other wishlists"): an icon tile, a title, a detail line and ›.
 - The picture version of these rules: the owner's style guide page (link in `docs/HANDOFF.md`).
 

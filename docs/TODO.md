@@ -7,7 +7,7 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Try 2.329 (every screen calm):** in Quiet, light and dark, open each: Price changes and a price history (slide along the chart), Notifications, the Bin (Restore on a row), Bought & received (tap a row), Messages (pencil top right) and a chat (bubbles grouped, "Today", a wish as a white card), Friends, your photo (the panel), Profile, App settings, a group and its Group settings (change the name, tick Members can invite), Gift exchange (the list, an exchange, Remove in red). Anything still looking old or cut off? Tap Save or Join on a slow connection: do the words change and the button go pale? Press a gift exchange tile on Home, a wish card in a chat, a shop tile (2.330): does each give a little? My shops in dark: grey tiles while the icons load, no white flash (2.331)? Screenshot to wish: "Save to" a small pill (2.331)? Then switch to Gen Z chaos: unchanged?
+- **Try 2.332 (sheet titles on the left):** tap + › New wishlist, open a list › ⋮ › List settings, a group's settings, New gift exchange and Import: is each title on the left, in line with the boxes under it, the X still top right? Long list names: cut off neatly? Gen Z chaos: still centred, as before?
 - **Try 2.328 (Gifts I reserved):** your photo › Gifts I reserved, light and dark: the big title, each friend's gifts in one white group with photos? Tap a gift: does that list open? With large text, does "Still buying …?" still look tidy?
 - **Try 2.327 (a list's settings):** open a list › ⋮ › List settings, light and dark: the name and description at the top, then calm grouped rows? Tap Occasion › Birthday (on a friend's gift list) or Custom: "Pick a day", then "Pick a month", and ← goes back? Change who can see it: a tick moves and it saves at once? Does the Occasion sheet open on top of the settings, not behind them?
 - **Try 2.326 (How many):** on a friend's list or a Co-op list, reserve a wish that asks for 2 or more: a sheet from below with the wish, big numbers and "Reserve 2"? Copy a wish to another list: is "+ New wishlist" without a square?
@@ -32,9 +32,6 @@ Details of each item are in the doc named after it.
   dims, the bar stays still); swipe back slowly from the edge and change your mind halfway; press cards and buttons;
   delete a wish and tap Undo (it drops back in with a blue ring); love a wish (the heart pops); reserve (the padlock);
   pull a wish's page down; all again in Gen Z chaos and with Remove animations on (nothing moves).
-- **Stage D, no patchwork app (owner, 4 December 2026):** after the prototype's parts (movement, the + sheet,
-  Share), every screen onto the shared parts: `docs/ROADMAP.md` Stage D, `docs/SCREENS.md`. Owner (4 December 2026):
-  D1 + D2 first, then the screens of the four journeys (`decisions/roadmap.md`, last section).
 
 - **Try 2.317 (a friend's page):** a friend with one list (wishes on the page, the heading opens the whole list) and
   one with more, the birthday line, the private note under Message, a friend's list top and ⋮, and "Reserved by you"

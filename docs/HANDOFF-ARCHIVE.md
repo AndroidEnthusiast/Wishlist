@@ -4,6 +4,23 @@
   D3 (`docs/ROADMAP.md`, `SCREENS.md` rows "old"): **ask the owner which screens come next** (pop-up, recommended
   first), interview each screen, lower its numbers in `OldPartsGuardTest`. Ask how 2.320–2.328 feel (TODO "Try …").
 
+The plan after 2.331 (D6 then done in 2.332):
+- **START HERE (5 December 2026, after 2.330): D3 and D4 are done, every screen is calm** (`SCREENS.md`: all done or
+  checked in the code; 2.330 gave the last tappable cards the press). Ask how 2.329–2.331 feel on the phone (TODO
+  "Try 2.329"), fix what the owner finds, then D6 (D5, the picture sweep, done in 2.331).
+
+### 5 December 2026 (late night): D3, a list's settings, 2.327
+Owner chose a calm form (fields, then grouped rows), who can see it as rows with a tick, the occasion as one sheet
+with two steps (day, then month, with ←). Gen Z chaos keeps its screen (`old/ListSettings.kt`). New pictures
+`ScreenshotTest.listSettings`, `PickersScreenshotTest.occasion`; check `ListSettingsLookTest`. Not checkable here:
+the occasion sheet over the settings sheet on a real phone (the test phone draws it underneath).
+
+To-do items done 6 December 2026 (moved from `docs/TODO.md`; the owner tried 2.329–2.331, all felt fine; Stage D finished):
+- **Try 2.329 (every screen calm):** in Quiet, light and dark, open each: Price changes and a price history (slide along the chart), Notifications, the Bin (Restore on a row), Bought & received (tap a row), Messages (pencil top right) and a chat (bubbles grouped, "Today", a wish as a white card), Friends, your photo (the panel), Profile, App settings, a group and its Group settings (change the name, tick Members can invite), Gift exchange (the list, an exchange, Remove in red). Anything still looking old or cut off? Tap Save or Join on a slow connection: do the words change and the button go pale? Press a gift exchange tile on Home, a wish card in a chat, a shop tile (2.330): does each give a little? My shops in dark: grey tiles while the icons load, no white flash (2.331)? Screenshot to wish: "Save to" a small pill (2.331)? Then switch to Gen Z chaos: unchanged?
+- **Stage D, no patchwork app (owner, 4 December 2026):** after the prototype's parts (movement, the + sheet,
+  Share), every screen onto the shared parts: `docs/ROADMAP.md` Stage D, `docs/SCREENS.md`. Owner (4 December 2026):
+  D1 + D2 first, then the screens of the four journeys (`decisions/roadmap.md`, last section).
+
 The plan after 2.330 (D5 then done in 2.331):
 - **START HERE (5 December 2026, after 2.330): D3 and D4 are done, every screen is calm** (`SCREENS.md`: all done or
   checked in the code; 2.330 gave the last tappable cards the press). Ask how 2.329–2.330 feel on the phone (TODO

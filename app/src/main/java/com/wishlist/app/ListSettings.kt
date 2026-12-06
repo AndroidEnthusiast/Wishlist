@@ -217,7 +217,7 @@ internal fun Hint(text: String) {
 
 /**
  * Wishlist settings as a full-width sheet over the list (owner, 17 November 2026, plan step 3): the list's name
- * centred with "Wishlist settings" under it, a round X top right; swipe down or X slides it away. Everything saves
+ * (on the left in Quiet, centred in Gen Z chaos) with "Wishlist settings" under it, a round X top right; swipe down or X slides it away. Everything saves
  * as you go, so there is no button at the bottom. Messages show inside the sheet.
  */
 @Composable
@@ -231,7 +231,12 @@ fun ListSettingsSheet(
         androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(tall)) {
             Column(Modifier.fillMaxWidth()) {
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) {
-                    Column(Modifier.align(Alignment.Center).padding(horizontal = 56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    // Quiet: on the left like every other sheet (owner, 6 December 2026, D6); Gen Z chaos keeps it centred.
+                    val left = LocalLook.current.design == "quiet"
+                    Column(
+                        if (left) Modifier.align(Alignment.CenterStart).padding(start = 8.dp, end = 56.dp) else Modifier.align(Alignment.Center).padding(horizontal = 56.dp),
+                        horizontalAlignment = if (left) Alignment.Start else Alignment.CenterHorizontally
+                    ) {
                         Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     }
