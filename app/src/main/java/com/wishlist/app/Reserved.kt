@@ -45,13 +45,14 @@ import androidx.compose.ui.unit.dp
 data class ReservedGroup(val code: String, val name: String, val gift: Boolean, val items: List<ReservedItem>)
 
 /** One reserved gift: its name and picture ("" when unknown), shown with its photo (owner, 25 November 2026). */
-data class ReservedItem(val id: Long, val title: String, val image: String)
+data class ReservedItem(val id: Long, val title: String, val image: String, val sold: Boolean = false)
 
 object ReservedGifts {
     /** A friend's list's reserved gifts with the pictures this phone remembers. */
     private fun items(c: android.content.Context, code: String, m: Map<Long, String>): List<ReservedItem> {
         val pics = FriendWatch.images(c, code)
-        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty()) }
+        val sold = FriendWatch.soldOut(c, code)
+        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty(), id in sold) }
     }
 
     /** What the phone remembers, without asking the server. */
@@ -81,7 +82,7 @@ object ReservedGifts {
             }
             if (mine.isEmpty()) continue
             val wishes = Shared.cachedWishes(c, sl.code).associateBy { it.id }
-            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image) } }
+            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image, it.soldOut) } }
             if (items.isNotEmpty()) out += ReservedGroup(sl.code, sl.name, true, items)
         }
         return out
@@ -177,10 +178,14 @@ private fun ReservedRow(item: ReservedItem, onOpen: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         WishThumb(Wish(item.id, "", item.title, "", item.image, null, null, "", ""), 44.dp)
-        Text(
-            item.title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp)
-        )
+        Column(Modifier.padding(start = 12.dp)) {
+            Text(
+                item.title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2, overflow = TextOverflow.Ellipsis
+            )
+            // Sold out (owner, 6 December 2026): givers see it here, without a notification.
+            if (item.sold) Text(tr("Sold out"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

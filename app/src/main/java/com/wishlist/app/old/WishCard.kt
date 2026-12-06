@@ -100,6 +100,8 @@ fun WishCard(
             )
             // Bottom left: the eye of a private wish (the price change has the top left to itself).
             PrivateBadge(Modifier.align(Alignment.BottomStart).padding(12.dp), onClick = onPrivate, shown = w.priv)
+            // Bottom right: sold out (6 December 2026, SoldOut.kt; owner: Gen Z chaos too).
+            if (w.soldOut) com.wishlist.app.SoldOutLabel(Modifier.align(Alignment.BottomEnd).padding(12.dp))
 
         }
         if (look.pictureLine > 0.dp) Box(Modifier.fillMaxWidth().height(look.pictureLine).background(look.line))

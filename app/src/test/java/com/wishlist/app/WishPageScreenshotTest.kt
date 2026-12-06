@@ -36,6 +36,11 @@ class WishPageScreenshotTest : NavigationBase() {
     @Test fun quietLight() = ownPage(board, "quiet", "light", "quiet_light")
     @Test fun quietDarkLongName() = ownPage(book, "quiet", "dark", "quiet_dark_long")
     @Test fun chaosLight() = ownPage(book, "chaos", "light", "chaos_light")
+    /** Sold out (6 December 2026): the grey label on the photo and "Sold out at example.com" under the price. */
+    @Test fun soldOut() {
+        compose.runOnUiThread { Repo.addMine(app, board.copy(id = 9404, title = "Sold-out lamp", sold = 5L)) }
+        ownPage(board.copy(id = 9404, title = "Sold-out lamp", sold = 5L), "quiet", "light", "soldout")
+    }
 
     @Test fun coopWish() {
         compose.mainClock.autoAdvance = false

@@ -114,6 +114,8 @@ fun CompactCard(
             )
             // Bottom left: the eye of a private wish (the price change has the top left to itself).
             PrivateBadge(Modifier.align(Alignment.BottomStart).padding(8.dp), size = 14.dp, onClick = onPrivate, shown = w.priv)
+            // Bottom right: sold out (6 December 2026, SoldOut.kt; owner: Gen Z chaos too).
+            if (w.soldOut) com.wishlist.app.SoldOutLabel(Modifier.align(Alignment.BottomEnd).padding(8.dp))
         }
         if (look.pictureLine > 0.dp) Box(Modifier.fillMaxWidth().height(look.pictureLine).background(look.line))
         Row(Modifier.padding(start = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.Top) {

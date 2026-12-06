@@ -45,6 +45,16 @@ object FriendWatch {
         prefs(c).edit().putString("fresi_$code", o.toString()).apply()
     }
 
+    /**
+     * Which of the gifts this phone reserved are sold out (6 December 2026: givers see "Sold out" in Gifts I reserved,
+     * no notification), "fress_<code>", filled in by [check].
+     */
+    fun soldOut(c: Context, code: String): Set<Long> =
+        prefs(c).getString("fress_$code", null).orEmpty().split(',').mapNotNull { it.toLongOrNull() }.toSet()
+
+    private fun writeSoldOut(c: Context, code: String, s: Set<Long>) =
+        prefs(c).edit().putString("fress_$code", s.joinToString(",")).apply()
+
     /** This phone reserved [w] on the friend's list [code]. */
     @Synchronized
     fun reserved(c: Context, code: String, w: Wish) {
@@ -57,7 +67,7 @@ object FriendWatch {
     fun unreserved(c: Context, code: String, id: Long) = write(c, code, read(c, code) - id)
 
     /** The friend's list was removed from this phone. */
-    fun forget(c: Context, code: String) = prefs(c).edit().remove(key(code)).remove("fresn_$code").remove("fresi_$code").apply()
+    fun forget(c: Context, code: String) = prefs(c).edit().remove(key(code)).remove("fresn_$code").remove("fresi_$code").remove("fress_$code").apply()
 
     /** Every list this phone reserved on: code -> (wish id -> title), for "Gifts I reserved" (2.129). */
     fun all(c: Context): Map<String, Map<Long, String>> =
@@ -100,6 +110,9 @@ object FriendWatch {
         val pics = images(c, f.code)
         val fresh = m.keys.mapNotNull { id -> visible[id]?.image?.takeIf { it.isNotBlank() }?.let { id to it } }.toMap()
         if (fresh.any { (id, img) -> pics[id] != img }) writeImages(c, f.code, pics.filterKeys { it in m } + fresh)
+        // Which of them are sold out now.
+        val sold = m.keys.filter { (visible[it]?.sold ?: 0L) > 0L }.toSet()
+        if (sold != soldOut(c, f.code)) writeSoldOut(c, f.code, sold)
         for ((id, title) in m) {
             val now = visible[id]
             // Still on the list and not owned: nothing to say.

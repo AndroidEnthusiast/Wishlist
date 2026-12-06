@@ -86,6 +86,8 @@ fun RowCard(
             ) {
                 if (w.image.isNotEmpty()) PhotoStage(w.image, w.label, small = true) else PlaceholderIcon("gift", 32.dp, look.photoInk)
                 PrivateBadge(Modifier.align(Alignment.BottomStart).padding(6.dp), size = 12.dp, onClick = onPrivate, shown = w.priv)
+                // Bottom right: sold out (6 December 2026, SoldOut.kt; both styles).
+                if (w.soldOut) SoldOutLabel(Modifier.align(Alignment.BottomEnd).padding(6.dp), small = true)
                 // The Love label on the picture (owner, 16 November 2026: not in the words); the reservation is under the
                 // words now, above the buttons (owner, 20 November 2026: it didn't fit on the picture).
                 // Quiet: the heart sits at the top right of the words instead (design reset, owner 3 December 2026).

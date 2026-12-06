@@ -206,6 +206,8 @@ internal fun WishPagePhoto(w: Wish, onClose: () -> Unit, top: @Composable () -> 
             Box(Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { top() }
         }
+        // The grey "Sold out" label on the photo, as on the cards (6 December 2026, SoldOut.kt).
+        if (w.soldOut) SoldOutLabel(Modifier.align(Alignment.BottomEnd).padding(16.dp))
     }
 }
 

@@ -108,10 +108,11 @@ fun ReservedScreen(onClose: () -> Unit, onOpen: (ReservedGroup) -> Unit) {
                         g.items.forEach { it ->
                             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 WishThumb(Wish(it.id, "", it.title, "", it.image, null, null, "", ""), 56.dp)
-                                Text(
-                                    it.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 12.dp)
-                                )
+                                Column(Modifier.padding(start = 12.dp)) {
+                                    Text(it.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    // Sold out (6 December 2026; owner: Gen Z chaos too).
+                                    if (it.sold) Text(tr("Sold out"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                                }
                             }
                         }
                     }
