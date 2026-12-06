@@ -27,6 +27,7 @@ Reservations run out, Shopping list by shop. Each its own version, each with che
   **at most once a week** per wish (coming back again within 7 days changes only the label); a giver who reserved it
   is **not notified** (only the label); a sold-out wish **stays where it is** in the list; the wish's page gets **one
   grey line** "Sold out at example.com" under the price, "Open in shop" stays.
+- **Built in 2.333** (`StockWatch.kt`, `SoldOut.kt`, field `sold`, `web/parse-product.js`).
 
 ## 3. Price drop for givers
 - **A setting in App settings > Notifications, off by default** ("Price drops on gifts I reserved"), and **a second

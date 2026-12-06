@@ -7,6 +7,7 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.333 (Sold out / back in stock):** open a wish whose shop says it is sold out (wait for two price checks, or pull down twice a few minutes apart): a grey "Sold out" label on its picture in every view and "Sold out at <shop>" under the price on its wish page? Back in stock later: one notification ("… is back in stock at €…"), and App settings > Notifications has a "Back in stock" switch. A friend's wish and a reserved gift show the label too. Change a sold-out wish's link: the label goes.
 - **Try 2.332 (sheet titles on the left):** tap + › New wishlist, open a list › ⋮ › List settings, a group's settings, New gift exchange and Import: is each title on the left, in line with the boxes under it, the X still top right? Long list names: cut off neatly? Gen Z chaos: still centred, as before?
 - **Try 2.328 (Gifts I reserved):** your photo › Gifts I reserved, light and dark: the big title, each friend's gifts in one white group with photos? Tap a gift: does that list open? With large text, does "Still buying …?" still look tidy?
 - **Try 2.327 (a list's settings):** open a list › ⋮ › List settings, light and dark: the name and description at the top, then calm grouped rows? Tap Occasion › Birthday (on a friend's gift list) or Custom: "Pick a day", then "Pick a month", and ← goes back? Change who can see it: a tick moves and it saves at once? Does the Occasion sheet open on top of the settings, not behind them?
@@ -64,8 +65,8 @@ Details of each item are in the doc named after it.
   search the row ends with that icon; a link shared with several pictures fills in the first wish; price changes found
   while the app was closed show on the Notifications page; a summary of several opens that page.
 - **Build the five features planned on 30 November 2026** (`docs/decisions/five-features.md`), each its own version,
-  in this order: Historic low (done, 2.309); Sold out / back in stock; Price drop for givers; Reservations run out (server script
-  for the owner); Shopping list by shop. Sold out on friends' web pages: add a line under "Web pages to catch up".
+  in this order: Historic low (done, 2.309); Sold out / back in stock (done, 2.333); Price drop for givers; Reservations run out (server script
+  for the owner); Shopping list by shop.
 - **Import, step 2 (owner, 18 November 2026; `docs/decisions/import.md`):** the owner makes a small PUBLIC test list on
   GoWish, Giftful, Amazon, bol.com, Etsy and Pinterest (3–4 wishes: one with a price, one without a photo, one marked
   favourite) and sends the links. Then: put them in `tests/import/lists.json`, look at each real page through the
@@ -108,6 +109,7 @@ Details of each item are in the doc named after it.
 
 ## Web pages to catch up (on hold since 30 November 2026, `docs/decisions/roadmap.md`)
 One line per app feature whose web part was skipped.
+- **Sold out (2.333, `docs/decisions/five-features.md`):** the friends' page (`web/index.html`) and the editor's cards should show the grey "Sold out" label (the field `sold` is already kept by `edit.js`).
 - **Delete with Undo (2.313, `docs/decisions/look.md`, "The design reset, part 1"):** the browser editor (`edit.js`)
   still asks "Delete wish?" with its One-tap delete tickbox; it should delete at once with Undo on own lists (a
   shared wishlist keeps asking), and the cards on the web pages should get the calmer look.

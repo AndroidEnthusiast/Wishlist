@@ -13,9 +13,9 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (6 December 2026, after 2.332): Stage D is done** (D1–D6; the owner tried 2.329–2.331, all felt fine;
-  D6 put every sheet's title on the left, 2.332). Ask how 2.332 looks (TODO "Try 2.332"), then the next feature:
-  **Sold out / back in stock** (the 30 November bullet below, `docs/decisions/five-features.md`).
+- **START HERE (6 December 2026, after 2.333): Sold out / back in stock is built** (2.333, `five-features.md` part
+  2). Ask how it looks and works (TODO "Try 2.333"), then the next feature: **Price drop for givers** (only a drops
+  switch, see 2.311 below), then Reservations run out, then Shopping list.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -183,7 +183,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): Stage D finished, 2.330–2.332
+### 6 December 2026 (latest): Sold out / back in stock, 2.333
+Owner chose: both styles, a switch (on), everyone on a Co-op list, price alerts wait while sold out, at most once a
+week, givers only see the label, the wish stays where it is, one grey line on the wish page. Only the shop's own data,
+whole product, two readings (`StockWatch`); new field `sold` (Rule 1, database 5). `web/parse.js` split
+(`parse-product.js`). Not checkable here: a real phone, real shops over time, the notification itself.
+
+### 6 December 2026: Stage D finished, 2.330–2.332
 2.330: the last tappable cards press in (`MovementTest`). 2.331: the picture sweep, 465 pictures; dark shop tiles wait
 as grey shapes, Screenshot to wish's "Save to" a pill. 2.332 (D6): the owner tried 2.329–2.331, all fine; chose
 sheet titles on the left (not "Wishlist name" without the *). Check `PictureSweepTest`. Not checkable here: the phone.
@@ -193,8 +199,3 @@ Owner: all screens at once, one version at the end; chose calm grouped chat bubb
 rows in groups for you and settings, bare icons, rows with a tick, grey shapes and busy words instead of spinners,
 Group settings like a list's settings, exchanges as rows. Checks `*LookTest`, `BusyWordsTest`, `OldPartsGuardTest`.
 Not checkable here: the real phone; Licences, Recovery and the Name gate only checked in the code.
-
-### 5 December 2026 (evening): D3, Gifts I reserved, 2.328
-Owner chose groups per list, a quiet update without a spinner, "Still buying …?" as a calm white block. Found in
-the pictures: groups vanished on the grey page in light (fixed, `pageGroupFill`) and the answer buttons squeezed
-with large text (they wrap now). Check `ReservedLookTest`. Gen Z chaos's page compared: unchanged.

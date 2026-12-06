@@ -75,6 +75,8 @@ object SharedPrices {
                     Cloud.shPut(l.key, upd, listOf("sold", "chk"))
                     wishes = wishes.map { if (it.id == w.id) upd else it }
                 } catch (e: Exception) {
+                    // Not saved: the next check reads it again. Only an error that isn't the network is worth a report.
+                    if (e !is java.io.IOException) Crash.report(e)
                 }
             }
             for ((w, np) in again) {
@@ -167,6 +169,8 @@ object SharedPrices {
         val o = JSONObject(prefs(c).getString(key, null) ?: "{}")
         o.keys().asSequence().associate { it.toLong() to o.getLong(it) }
     } catch (e: Exception) {
+        // A stored note that can't be read: start afresh (nothing is told twice within a check), and report it.
+        Crash.report(e)
         emptyMap()
     }
 

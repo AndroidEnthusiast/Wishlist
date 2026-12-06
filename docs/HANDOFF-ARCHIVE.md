@@ -1,3 +1,13 @@
+### Next-session plan of 6 December 2026 (after 2.332), replaced after 2.333 (moved here)
+- **START HERE (6 December 2026, after 2.332): Stage D is done** (D1–D6; the owner tried 2.329–2.331, all felt fine;
+  D6 put every sheet's title on the left, 2.332). Ask how 2.332 looks (TODO "Try 2.332"), then the next feature:
+  **Sold out / back in stock** (the 30 November bullet below, `docs/decisions/five-features.md`).
+
+### 5 December 2026 (evening): D3, Gifts I reserved, 2.328
+Owner chose groups per list, a quiet update without a spinner, "Still buying …?" as a calm white block. Found in
+the pictures: groups vanished on the grey page in light (fixed, `pageGroupFill`) and the answer buttons squeezed
+with large text (they wrap now). Check `ReservedLookTest`. Gen Z chaos's page compared: unchanged.
+
 ### Next-session plan of 5 December 2026 (after 2.328), replaced the same evening (moved here)
 - **START HERE (5 December 2026, after 2.328): Stage D3, the four journeys' old screens are done** (a wish's ⋮
   sheet 2.324, a list's tools 2.325, pickers 2.326, a list's settings 2.327, Gifts I reserved 2.328). Next: the rest of
