@@ -43,7 +43,7 @@ object AddToMine {
 
     /** Your copy of [w]: a new id, only what describes the thing, an online photo only (a phone file of theirs isn't yours). */
     fun copyOf(w: Wish, id: Long): Wish = Wish(
-        id = id, url = w.url, title = w.title, desc = w.desc,
+        id = id, url = w.url, title = w.title, desc = "",
         image = w.image.takeIf { it.startsWith("https://") || it.startsWith("http://") }.orEmpty(),
         price = w.price, oldPrice = null, currency = w.currency, category = ""
     )

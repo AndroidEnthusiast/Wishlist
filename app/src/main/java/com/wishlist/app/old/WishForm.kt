@@ -231,18 +231,14 @@ fun WishDialog(
                 // by itself when editing a wish that has one of them, so nothing is changed unseen. Folded, it says what
                 // is set.
                 MoreDetails(
-                    summary = detailsSummary(st.cat, st.qty, st.sizeSel, st.desc),
-                    startOpen = edit != null && detailsSummary(edit.category, edit.qty, edit.size, edit.desc).isNotEmpty()
+                    summary = detailsSummary(st.cat, st.qty, st.sizeSel, ""),
+                    startOpen = edit != null && detailsSummary(edit.category, edit.qty, edit.size, "").isNotEmpty()
                 ) {
                     // One line, however many categories there are; it opens a bottom sheet (16 November 2026).
                     CategoryField(st.cat, Repo.cats, onPick = { st.cat = it }, onNew = { st.newCatDlg = true }, onEdit = { st.editCats = true }, modifier = Modifier.fillMaxWidth())
                     SizeField(st.sizeSel, { st.sizeSel = it }, Modifier.fillMaxWidth())
                     QuantityField(st.qty) { st.qty = it }
-                    // No "Note for givers" field any more (owner, 2.137): Description is for your own words now. A note
-                    // written before stays with the wish and keeps showing.
-                    OutlinedTextField(
-                        st.desc, { st.desc = it }, label = { Text(tr("Description")) },
-                        maxLines = 3, modifier = Modifier.fillMaxWidth(), keyboardOptions = Capitalised)
+                    // No Description or Note for givers any more (owner, 6 December 2026).
                 }
             }
         },

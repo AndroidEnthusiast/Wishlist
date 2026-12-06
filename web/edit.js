@@ -242,9 +242,9 @@
 
   function normWish(o) {
     return {
-      id: Number(o.id), url: String(o.url || ""), title: String(o.title || ""), desc: String(o.desc || ""),
+      id: Number(o.id), url: String(o.url || ""), title: String(o.title || ""), desc: "", // Note and Note for givers are gone (owner, 6 December 2026)
       image: String(o.image || ""), price: num(o.price), old: num(o.old), cur: String(o.cur || "USD"),
-      cat: String(o.cat || ""), got: !!o.got, star: !!o.star, note: String(o.note || ""),
+      cat: String(o.cat || ""), got: !!o.got, star: !!o.star, note: "",
       size: String(o.size || ""), by: String(o.by || ""),
       bin: num(o.bin) || 0, binBy: String(o.binBy || ""), chk: num(o.chk) || 0,
       // How many, "Exactly this" / "Similar is fine" (2.128); sold out since (ms, set by the app's price check, 2.333).
@@ -260,7 +260,6 @@
       cur: w.cur, cat: w.cat, got: !!w.got
     };
     if (w.star) o.star = true;
-    if (w.note) o.note = w.note;
     if (w.size) o.size = w.size;
     if (w.by) o.by = w.by;
     if (w.bin) o.bin = w.bin;
@@ -686,7 +685,7 @@
   function matchesQuery(w, q) {
     var words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) return true;
-    var text = [w.title, w.desc, w.note, w.cat, hostOf(w.url)].join(" ").toLowerCase();
+    var text = [w.title, w.cat, hostOf(w.url)].join(" ").toLowerCase();
     return words.every(function (x) { return text.indexOf(x) >= 0; });
   }
 
@@ -971,9 +970,7 @@
     var tg = WLRes.tags(w);
     if (tg) body.appendChild(el("div", "tags", tg));
     // Rows shows only the shop, name and price (owner, 2.126).
-    if (w.desc && !rows) body.appendChild(el("p", "desc", w.desc));
     if (w.size && !rows) body.appendChild(el("span", "sizetag", T("Size {0}", w.size.slice(0, 8))));
-    if (w.note && !rows) body.appendChild(el("p", "wnote", T("Note: {0}", w.note)));
     if (w.by && !rows) body.appendChild(el("div", "meta", T("Added by {0}", w.by)));
     // Reactions (owner, 7 November 2026): every giver can react.
     var rb = window.WLT ? WLT.bar(code, w, true) : null;
@@ -1399,12 +1396,10 @@
     var f = {
       url: edit ? edit.url : "",
       title: edit ? edit.title : "",
-      desc: edit ? edit.desc : "",
       image: edit ? edit.image : "",
       price: edit && edit.price !== null ? String(edit.price) : "",
       cur: edit ? edit.cur : (lsGet("wl_cur") || mostUsedCurrency()),
       cat: edit ? edit.cat : "",
-      note: edit ? edit.note : "",
       size: edit ? edit.size : "",
       qty: edit ? edit.qty : 1,
       exact: edit ? edit.exact : "", info: edit ? edit.info : "" // the shop's description: not in the form (2.338)
@@ -1515,13 +1510,13 @@
       var mine;
       if (!edit) {
         mine = {
-          id: newId(), url: u, title: title, desc: f.desc, image: f.image, price: p, old: null, cur: f.cur,
-          cat: f.cat, got: false, star: false, note: f.note.trim(), size: f.size, by: me, qty: f.qty, exact: f.exact, sold: 0, info: f.info
+          id: newId(), url: u, title: title, desc: "", image: f.image, price: p, old: null, cur: f.cur,
+          cat: f.cat, got: false, star: false, size: f.size, by: me, qty: f.qty, exact: f.exact, sold: 0, info: f.info
         };
       } else {
         mine = copyWish(edit, {
-          url: u, title: title, desc: f.desc, image: f.image, price: p,
-          old: p === edit.price ? edit.old : null, cur: f.cur, cat: f.cat, note: f.note.trim(), size: f.size,
+          url: u, title: title, image: f.image, price: p,
+          old: p === edit.price ? edit.old : null, cur: f.cur, cat: f.cat, size: f.size,
           qty: f.qty, exact: f.exact, info: u ? f.info : "", sold: u === edit.url ? edit.sold : 0 // another link: not the sold-out product
         });
       }
@@ -1599,10 +1594,6 @@
         els.title = textInput(f.title, "", 120);
         els.title.addEventListener("input", function () { f.title = els.title.value; });
         b.appendChild(field(T("Title*"), els.title));
-        els.desc = el("textarea");
-        els.desc.rows = 2; els.desc.maxLength = 300; els.desc.value = f.desc;
-        els.desc.addEventListener("input", function () { f.desc = els.desc.value; });
-        b.appendChild(field(T("Description"), els.desc));
 
         var pc = el("div", "row2");
         els.price = el("input");
@@ -1633,8 +1624,7 @@
         qe.appendChild(field(T("How many"), els.qty));
         b.appendChild(qe);
 
-        // No "Note for givers" field any more (owner, 2.137, like the app): Description is for your own words. A note
-        // written before stays with the wish and keeps showing.
+        // No note fields any more (owner, 6 December 2026, like the app): old notes are let go.
 
         var cf = el("div", "fld");
         cf.appendChild(el("span", "flab", T("Category")));

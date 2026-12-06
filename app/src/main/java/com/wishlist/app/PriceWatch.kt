@@ -36,11 +36,12 @@ object PriceWatch {
     /**
      * What a shop's page said now. [sure]: the page named the currency itself. [soldOut]: what the shop's own product
      * data says about stock (null = unsure, [StockWatch]). [noPrice]: the page had no price, only a stock answer (a
-     * sold-out product often shows none): its [price] means nothing and the price rules leave it alone.
+     * sold-out product often shows none): its [price] means nothing and the price rules leave it alone. [about]: what
+     * the shop says about the product, for a wish that has none yet (owner, 6 December 2026).
      */
     data class Reading(
         val price: Double, val cur: String, val sure: Boolean, val src: String = "",
-        val soldOut: Boolean? = null, val noPrice: Boolean = false
+        val soldOut: Boolean? = null, val noPrice: Boolean = false, val about: String = ""
     )
 
     enum class Verdict {
@@ -58,6 +59,9 @@ object PriceWatch {
 
     /** What to do, the notes to keep, and for [Verdict.QUIET] and [Verdict.CHANGED] the wish's new price and currency. */
     data class Judged(val verdict: Verdict, val row: PriceWatchRow, val price: Double? = null, val currency: String = "")
+
+    /** The shop's description for a wish that has none yet; never over one it already has. Null: nothing to change. */
+    fun aboutFor(w: Wish, r: Reading): String? = if (w.about.isBlank() && r.about.isNotBlank()) r.about else null
 
     /** Two prices are the same price (also both empty). */
     fun same(a: Double?, b: Double?): Boolean = if (a == null || b == null) a == b else abs(a - b) <= 0.005
@@ -123,9 +127,10 @@ object PriceWatch {
         val m = fetchMeta(url, c, browser) ?: return null
         if (m.blocked) return null
         val p = m.price
-        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut)
+        val about = if (m.product) m.about else ""
+        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut, about = about)
         // No price, but the shop's data says whether it can be bought: only the stock counts.
-        return if (m.soldOut != null) Reading(0.0, m.currency, false, "", m.soldOut, noPrice = true) else null
+        return if (m.soldOut != null) Reading(0.0, m.currency, false, "", m.soldOut, noPrice = true, about = about) else null
     }
 
     // The notes in the database. A database that can't be used never stops a price check: the check then behaves as

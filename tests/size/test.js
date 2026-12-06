@@ -7,10 +7,10 @@ const path = require('path');
 
 const LIMIT = 400;
 const ALLOWED = {
-  'edit.js': 1819,
-  'group.js': 963,
-  'friends.js': 922,
-  'exchange.js': 777,
+  'edit.js': 1809,
+  'group.js': 956,
+  'friends.js': 920,
+  'exchange.js': 772,
   'together.js': 456,
 };
 

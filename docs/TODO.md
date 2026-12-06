@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.341:** open an older wish a day after updating (or pull down on its list first): "About this product" shows
+  the shop's text (4 lines, then More)? The Note fields are gone everywhere; tell me if you miss one (a gift exchange
+  wish without a link now has only its name).
 - **Try 2.339 and 2.340:** paste or share any shop link (bol.com, Baracuta): name, photo and price fill in again?
   A link that still can't be read: tap "Send the shop's page" and send the file. On a Co-op list: a wish's ⋮ › Price
   history (also on its page), set a price alert, "Price is wrong?".

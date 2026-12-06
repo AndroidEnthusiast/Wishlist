@@ -569,9 +569,7 @@
     var meta = hostOf(w.url);
     if (meta) body.appendChild(el("div", "meta", meta));
     body.appendChild(nameEl(w));
-    if (w.desc) body.appendChild(el("p", "desc", w.desc));
     if (w.size) body.appendChild(el("span", "sizetag", T("Size {0}", String(w.size).slice(0, 8))));
-    if (w.note) body.appendChild(el("p", "wnote", T("Note: {0}", w.note)));
     var row = el("div", "row");
     row.appendChild(el("div", "price", typeof w.price === "number" ? money(w.price, w.cur) : T("No price")));
     if (own) {
@@ -633,11 +631,9 @@
     var t = input(edit ? edit.title : "", T("For example: Blue teapot"), 200);
     var u = input(edit ? edit.url : "", "https://…", 2000); u.type = "url";
     var p = input(edit && typeof edit.price === "number" ? String(edit.price) : "", "0.00", 10); p.inputMode = "decimal";
-    var n = input(edit ? edit.note || "" : "", T("Colour, size, anything else"), 300);
     d.body.appendChild(field(T("Name*"), t));
     d.body.appendChild(field(T("Link to the shop"), u));
     d.body.appendChild(field(T("Price"), p));
-    d.body.appendChild(field(T("Note for your Secret Santa"), n));
     var err = el("p", "err"); err.hidden = true; d.body.appendChild(err);
     d.foot.appendChild(btn(T("Cancel"), "outline", d.close));
     d.foot.appendChild(btn(T("Save"), "", async function () {
@@ -647,11 +643,10 @@
       if (url && !safeUrl(url)) { err.textContent = T("That link doesn’t look right. It starts with https://"); err.hidden = false; u.focus(); return; }
       var price = parseFloat(p.value.replace(",", "."));
       var w = {
-        id: edit ? edit.id : Date.now(), url: safeUrl(url), title: title, desc: edit ? edit.desc || "" : "", image: edit ? edit.image || "" : "",
+        id: edit ? edit.id : Date.now(), url: safeUrl(url), title: title, desc: "", image: edit ? edit.image || "" : "",
         price: isFinite(price) && price >= 0 ? price : null, old: null, cur: (edit && edit.cur) || x && x.currency || "EUR", cat: "", got: !!(edit && edit.got)
       };
       if (edit && edit.star) w.star = true;
-      if (n.value.trim()) w.note = n.value.trim();
       var before = mine.items.slice();
       mine.items = edit ? mine.items.map(function (y) { return y.id === w.id ? w : y; }) : [w].concat(mine.items);
       d.close();

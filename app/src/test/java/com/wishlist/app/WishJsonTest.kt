@@ -17,7 +17,8 @@ class WishJsonTest {
     )
 
     @Test fun everyFieldSurvives() {
-        assertEquals(full, wishFromJson(JSONObject(wishToJson(full).toString())))
+        // Except the notes, which are let go (owner, 6 December 2026).
+        assertEquals(full.copy(desc = "", note = ""), wishFromJson(JSONObject(wishToJson(full).toString())))
     }
 
     @Test fun onlySetFieldsAreWritten() {
@@ -28,7 +29,7 @@ class WishJsonTest {
         )
         assertEquals(JSONObject.NULL, o.get("price"))
         val keys = wishToJson(full).keys().asSequence().toSet()
-        for (k in listOf("star", "note", "size", "by", "bin", "binBy", "chk", "priv", "qty", "exact", "recv", "sold", "self")) assert(k in keys) { k }
+        for (k in listOf("star", "size", "by", "bin", "binBy", "chk", "priv", "qty", "exact", "recv", "sold", "self")) assert(k in keys) { k }
     }
 
     @Test fun oldOrOddTextIsRead() {

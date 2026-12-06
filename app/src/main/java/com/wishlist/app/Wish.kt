@@ -89,12 +89,13 @@ data class Friend(val code: String, val name: String)
 
 fun wishToJson(w: Wish): JSONObject = JSONObject().apply {
     put("id", w.id); put("url", w.url); put("title", w.title)
-    put("desc", w.desc); put("image", w.image)
+    // Note (desc) and Note for givers (note) are gone (owner, 6 December 2026): desc is always sent empty, for older
+    // apps that expect it; note never.
+    put("desc", ""); put("image", w.image)
     put("price", w.price ?: JSONObject.NULL)
     put("old", w.oldPrice ?: JSONObject.NULL)
     put("cur", w.currency); put("cat", w.category); put("got", w.got)
     if (w.star) put("star", true)
-    if (w.note.isNotBlank()) put("note", w.note)
     if (w.size.isNotBlank()) put("size", w.size)
     if (w.by.isNotBlank()) put("by", w.by)
     if (w.bin > 0L) put("bin", w.bin)
@@ -112,11 +113,11 @@ fun wishToJson(w: Wish): JSONObject = JSONObject().apply {
 
 fun wishFromJson(o: JSONObject): Wish = Wish(
     o.getLong("id"), o.getString("url"), o.getString("title"),
-    o.optString("desc"), o.optString("image"),
+    "", o.optString("image"),
     if (o.isNull("price")) null else o.getDouble("price"),
     if (o.isNull("old")) null else o.getDouble("old"),
     o.optString("cur", "USD"), o.optString("cat", ""), o.optBoolean("got"),
-    o.optBoolean("star"), o.optString("note", ""), o.optString("size", ""), o.optString("by", ""),
+    o.optBoolean("star"), "", o.optString("size", ""), o.optString("by", ""),
     o.optLong("bin", 0L), o.optString("binBy", ""), o.optLong("chk", 0L), o.optBoolean("priv"),
     o.optInt("qty", 1).coerceIn(1, 99), o.optString("exact", "").takeIf { it == "exact" || it == "similar" }.orEmpty(),
     o.optLong("recv", 0L),

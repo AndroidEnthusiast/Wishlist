@@ -210,5 +210,14 @@ class PriceCheckTest {
         stock(29.95 to false); check()
         assertEquals(29.95, back()!!.amount, 0.0)
     }
-}
 
+    @Test fun aWishWithoutTheShopsTextGetsItFromThePriceCheck() {
+        // Added before 2.339 (owner, 6 December 2026): the next price check fills it in, never over one it has.
+        answers.clear(); answers.add(PriceWatch.Reading(34.95, "EUR", true, about = "A round teapot.")); asked = 0
+        check()
+        assertEquals("A round teapot.", teapot().about)
+        answers.clear(); answers.add(PriceWatch.Reading(34.95, "EUR", true, about = "Other text.")); asked = 0
+        check()
+        assertEquals("A round teapot.", teapot().about)
+    }
+}

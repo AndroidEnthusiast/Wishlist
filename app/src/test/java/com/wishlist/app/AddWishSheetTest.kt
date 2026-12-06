@@ -78,10 +78,10 @@ class AddWishSheetTest : NavigationBase() {
     }
 
     @Test fun moreDetailsIsThePrototypes() {
-        assertEquals("Size M · 2× · Note · Private", moreDetailsSummary("M", 2, "Black", true))
-        assertEquals("Books · Size M", moreDetailsSummary("M", 1, "", false, "Books"))
+        assertEquals("Size M · 2× · Private", moreDetailsSummary("M", 2, true))
+        assertEquals("Books · Size M", moreDetailsSummary("M", 1, false, "Books"))
         val add = src("AddWishParts.kt")
-        for (t in listOf("Category, size, how many, a note, private", "SizeField(", "QuantityField(", "tr(\"Note\")", "PrivacyEye("))
+        for (t in listOf("Category, size, how many, private", "SizeField(", "QuantityField(", "PrivacyEye("))
             assertTrue(t, add.contains(t))
         // Category is back in the form, under More details (owner, 6 December 2026), with New / Edit categories.
         assertTrue(add.contains("CategoryField(st.cat"))

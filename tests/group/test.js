@@ -198,11 +198,11 @@ const A = "AAAAAAAAAAAAAAAAAAAA", AT = "tokA_tokA_tokA_tokA_", LINK = "LNKABCDEF
   const helper = log.filter(x => x.fn === "fetch-page").pop();
   check("the helper is asked with the group link as key", helper && helper.body.key === LINK);
   check("price filled in", await w.page.getByLabel("Price").inputValue() === "24.95");
-  await w.page.getByLabel("Note for givers").fill("Any colour");
+  check("no Note for givers or Description any more (owner, 6 December 2026)", (await w.page.getByLabel("Note for givers").count()) === 0 && (await w.page.getByLabel("Description", { exact: true }).count()) === 0);
   await w.page.locator(".dlg").getByRole("button", { name: "Save" }).click();
   await w.page.waitForSelector(".card");
   const saved = JSON.parse(psql("select data from wl_items where list_code = (select web_list from wl_profiles where id = " + q(wendy) + ")"));
-  check("wish saved online with its fields", saved.title === "Blue teapot" && saved.price === 24.95 && saved.cur === "EUR" && saved.note === "Any colour" && saved.image === "https://img.example/teapot.png" && saved.cat === "" && saved.got === false, saved);
+  check("wish saved online with its fields", saved.title === "Blue teapot" && saved.price === 24.95 && saved.cur === "EUR" && !("note" in saved) && saved.desc === "" && saved.image === "https://img.example/teapot.png" && saved.cat === "" && saved.got === false, saved);
   // Top wish
   await w.page.locator(".card .ibtn").first().click();
   await sleep(300);

@@ -202,9 +202,9 @@ class DragOrderTest : NavigationBase() {
 @org.robolectric.annotation.Config(sdk = [34])
 class WishFormTrimTest {
     @Test fun detailsSummarySaysWhatIsSet() {
-        // The design reset's More details (2.319): size, how many, a note, private.
-        assertEquals("", moreDetailsSummary("", 1, "", false))
-        assertEquals("Size M · 2× · Note · Private", moreDetailsSummary("M", 2, "Black", true))
+        // The design reset's More details (2.319): size, how many, private (no note since 6 December 2026).
+        assertEquals("", moreDetailsSummary("", 1, false))
+        assertEquals("Size M · 2× · Private", moreDetailsSummary("M", 2, true))
     }
 
     /** Exactly this / Similar is fine is never shown any more; the saved value stays in the data. */

@@ -1,3 +1,9 @@
+### 6 December 2026: the experience review, 2.337
+Owner decided every finding (`experience-review.md`). Built: Theme stays open to/from Gen Z chaos (`Deep.Theme`), + menu
+"Import wishes" above gift exchange, Category in the form, Bought & received ("Bought myself" first, tabs and savings
+always, "saved €…" on Home's line), no dead ends (deleted list, friend's list gone, Co-op gone, Messages Try again, no
+browser). Checks: `ExperienceReviewTest`, `ThemeStaysTest`. Not checkable here: the real phone, Chrome missing.
+
 ### 6 December 2026: Shopping list by shop, 2.336
 Owner chose: Mark as bought (not "Got it"), products open in the browser with "Next (2 of 3)" back in the app, in the
 side menu and a list's ⋮, no switch, Quiet only, none ticked, totals of prices only, short links to their shop. Found

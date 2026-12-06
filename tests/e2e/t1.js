@@ -46,7 +46,7 @@ const { boot, done, check, summary, KEY, CODE, sleep, openDrawer, catItems } = r
   check("Reserve buttons", (await t.page.locator(".card").getByRole("button", { name: "Reserve", exact: true }).count()) === 3);
   check("price drop badge", /−\d+%/.test(await t.page.locator(".card").first().innerText()));
   check("Added by", /Added by Mia/.test(await t.page.locator(".card").first().innerText()));
-  check("note", /White, please/.test(await t.page.locator(".card").first().innerText()));
+  check("no notes any more (owner, 6 December 2026)", !/White, please/.test(await t.page.locator(".card").first().innerText()));
   check("size tag", /Size M/.test(await t.page.locator(".card").nth(1).innerText()));
   check("reservations are read for the givers", t.fake.calls("wl_get_reservations").length >= 1 && t.fake.calls("wl_get_reservations")[0].body.p_code === CODE);
   check("no js errors", t.errors.length === 0, t.errors);

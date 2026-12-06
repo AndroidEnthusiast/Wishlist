@@ -22,14 +22,14 @@ fails when a screen uses an old part; its known exceptions are the screens below
 |---|---|---|
 | Home (top line, tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316) |
 | A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | done (checked in the big round (5 December 2026): the ⋮ sheet is rows in white groups with bare icons and the red row apart; Rename and Delete are the app's own pop-ups; pictured) |
-| The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt`, `AddWishParts.kt` | done (2.319; 2.337: "Import wishes" above gift exchange, Category under More details; 2.340: "Send the shop’s page" under the field when a link can't be read, a small `TextButton`, then the same question as "Price is wrong?") |
+| The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt`, `AddWishParts.kt` | done (2.319; 2.337: "Import wishes" above gift exchange, Category under More details; 2.340: "Send the shop’s page" under the field when a link can't be read, a small `TextButton`, then the same question as "Price is wrong?"; 2.341: no Note field under More details) |
 | New wishlist sheet | `NewWishlist.kt` | done (big round: Privacy as rows with a tick, as wide as the fields; chaos keeps its round buttons) |
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
 | A list's tools (category chips, sort, view) | `ListTools.kt`, `Browse.kt` (`SortButton`), `ListScreen.kt`, `Friend.kt` | done (2.325: white pills, the category sheet like the sort sheet, the same on friends' lists) |
 | A list's settings | `ListSettings.kt`, `ListSettingsParts.kt`, `ListSharing.kt` | done (2.327: a calm form, "Who can see it" as rows with a tick, the occasion as one sheet with two steps; Gen Z chaos keeps `old/ListSettings.kt`) |
 | Share a list (own and Co-op) | `ShareSheet.kt`, `ShareModel.kt`, `ShareCard.kt` | done (2.320) |
 | A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |
-| A wish's page | `WishPage.kt`, `WishPageBody.kt`, `WishPageAbout.kt`, `SharedDetails.kt` | done (2.314; 2.338: "About this product" under the details, the shop's description in 4 lines with More / Less, the title `titleMedium`, More a small `TextButton`; not pictured) |
+| A wish's page | `WishPage.kt`, `WishPageBody.kt`, `WishPageAbout.kt`, `SharedDetails.kt` | done (2.314; 2.338: "About this product" under the details, the shop's description in 4 lines with More / Less, the title `titleMedium`, More a small `TextButton`; not pictured; 2.341: no Note or Note for givers rows any more) |
 | A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | done (2.324: bare icons, the name in ink; Delete row 2.313, Category row 2.319) |
 | Add / edit a wish (form), also Screenshot to wish's form | `AddWish.kt`, `AddWishParts.kt`, `WishFormModel.kt` | done (2.319); its photo sheet, crop and Save to picker old |
 | Move or copy to…, pickers | `Move.kt`, `MoveChoose.kt`, `PickSheet.kt` | done (2.326: checked against the design; "+ New wishlist" bare like the other rows) |

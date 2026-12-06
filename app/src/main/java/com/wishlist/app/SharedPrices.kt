@@ -39,11 +39,25 @@ object SharedPrices {
             val again = ArrayList<Pair<Wish, Double>>()
             // Sold out or back (StockWatch): also only when a second reading agrees, in this check.
             val stockAgain = ArrayList<Pair<Wish, Boolean>>()
-            for (w in wishes.toList()) {
-                if (w.url.isBlank()) continue
-                if (System.currentTimeMillis() - w.checked < fresh) continue
+            for (w0 in wishes.toList()) {
+                if (w0.url.isBlank()) continue
+                if (System.currentTimeMillis() - w0.checked < fresh) continue
                 // A shop that couldn't be read is not marked: another phone may have more luck.
-                val r = PriceCheck.reader(c, w.url, w.price != null) ?: continue
+                val r = PriceCheck.reader(c, w0.url, w0.price != null) ?: continue
+                // No shop description yet (added before 2.339): saved for everyone on the list, only that field
+                // (owner, 6 December 2026).
+                var w = w0
+                PriceWatch.aboutFor(w0, r)?.let { a ->
+                    try {
+                        w = w0.copy(about = a)
+                        Cloud.shPut(l.key, w, listOf("info"))
+                        wishes = wishes.map { if (it.id == w0.id) w else it }
+                    } catch (e: Exception) {
+                        // Not saved: the next check tries again. Only an error that isn't the network is worth a report.
+                        w = w0
+                        if (e !is java.io.IOException) Crash.report(e)
+                    }
+                }
                 val sj = StockWatch.judge(w.sold > 0L, null, r.soldOut)
                 if (sj.verdict == StockWatch.Verdict.AGAIN) stockAgain.add(w to (sj.cand == true))
                 // A page without a price only answered about stock; one in another currency is not a price change (2.178).

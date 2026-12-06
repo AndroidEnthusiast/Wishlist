@@ -336,7 +336,7 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   check("star + reserved: the star on the photo, Reserved on the button", mc[0].querySelectorAll(".badges > .badge").length === 1 && mc[0].querySelector(".badges").firstChild.classList.contains("star") && mc[0].querySelector("button.act.taken").textContent === "Reserved");
   check("reserved without star: no badge, the greyed button", !mc[3].querySelector(".badges") && mc[3].querySelector("button.act.taken").textContent === "Reserved");
   check("no badges container when nothing to show", !mc[4].querySelector(".badges"));
-  check("note shown on card", [...D(ms).querySelectorAll(".wnote")].some(n => n.textContent === "Note: blue one please"));
+  check("no notes on cards any more (owner, 6 December 2026)", D(ms).querySelectorAll(".wnote, .card .desc").length === 0);
   check("note with html stays text", !D(ms).querySelector(".wnote b") && !D(ms).querySelector(".wnote img"));
 
   check("filter panel hidden at first", D(ms).getElementById("tools").hidden && D(ms).getElementById("filterBtn").getAttribute("aria-expanded") === "false");
@@ -382,7 +382,7 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   // other views
   let cv = await load("?c=ABCD2345", w => w.localStorage.setItem("wl_view", "grid"));
   const cc2 = [...D(cv).querySelectorAll(".card.compact")];
-  check("compact: star badge + note shown", !!cc2[0].querySelector(".badge.star") && [...D(cv).querySelectorAll(".card.compact .wnote")].length === 2);
+  check("compact: star badge, no notes", !!cc2[0].querySelector(".badge.star") && [...D(cv).querySelectorAll(".card.compact .wnote")].length === 0);
 
   check("no cover: cover hidden", D(ms).getElementById("cover").hidden);
 
@@ -491,7 +491,7 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   check("size tag shown with the size", szc.length === 3 && szc[0].querySelector(".sizetag").textContent === "Size M");
   check("no size, no tag", !szc[2].querySelector(".sizetag"));
   check("size is shown as text only", szc[1].querySelector(".sizetag").textContent === "Size <b>XL</b" && !D(sz).querySelector(".sizetag b") && !D(sz).querySelector(".sizetag *"));
-  check("size tag comes before the note", szc[0].querySelector(".sizetag").nextElementSibling.classList.contains("wnote"));
+  check("size tag shown, no note after it", !!szc[0].querySelector(".sizetag") && !szc[0].querySelector(".wnote"));
   let szg = await load("?c=ABCD2345", w => w.localStorage.setItem("wl_view", "grid"));
   check("two per row: size tag shown too", [...D(szg).querySelectorAll(".card.compact .sizetag")].length === 2);
 

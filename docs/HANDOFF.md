@@ -16,6 +16,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
+- **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
+  anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
   built all of it in one version, as the owner asked: "Build everything"). Ask how 2.338 works (TODO "Try 2.338"). The
   Co-op Shopping list is scratched (owner). Nothing else from the review is left; then Stage R / Stage 4 of the roadmap.
@@ -188,7 +190,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): links fixed (2.339), Co-op price history (2.340)
+### 6 December 2026 (latest): notes gone, the shop's text for older wishes (2.341)
+Owner asked why a wish had no description: only new wishes got the shop's text. Owner chose: the price check fills it in
+(Co-op too, only `info`), and Note and Note for givers dropped everywhere, old ones let go (against Claude's advice;
+Rule 1 changed, `experience-review.md` last section). Checks: `NotesGoneTest`, `PriceCheckTest`, web e2e updated. Not
+checkable here: a real phone, the real price check on shops.
+
+### 6 December 2026: links fixed (2.339), Co-op price history (2.340)
 2.338 broke reading every link on phones: `(?U)` in `shopText` is not in Android's regex (passed here on the JVM); 2.339
 fixed it, `CodeHealthTest.noRegexThatAndroidCannotRun` guards it. 2.340 (owner's choices): "Send the shop's page" when a
 link can't be read (the report file says each step), Co-op price history and your alert on each phone (`CoopHistory`,
@@ -199,9 +207,3 @@ Owner decided the wording (Only you / Friends / Anyone with the link, "Co-op wis
 friends, one friendly line for server errors; `WordingTest`), chaos frozen, the Co-op Shopping list scratched. Built:
 offline delete and "No thanks" sent later, chat sent later (clock, "Not sent"), "list removed" for givers, the shop's
 description (`about`, Rule 1/2, database 7; `LaterTest`). Not checkable here: the real server, the look on a phone.
-
-### 6 December 2026: the experience review, 2.337
-Owner decided every finding (`experience-review.md`). Built: Theme stays open to/from Gen Z chaos (`Deep.Theme`), + menu
-"Import wishes" above gift exchange, Category in the form, Bought & received ("Bought myself" first, tabs and savings
-always, "saved €…" on Home's line), no dead ends (deleted list, friend's list gone, Co-op gone, Messages Try again, no
-browser). Checks: `ExperienceReviewTest`, `ThemeStaysTest`. Not checkable here: the real phone, Chrome missing.

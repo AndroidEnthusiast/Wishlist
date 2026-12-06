@@ -27,12 +27,10 @@ internal class WishFormState(
     var url by mutableStateOf(edit?.url ?: initialUrl)
     var title by mutableStateOf(edit?.title ?: "")
     var price by mutableStateOf(edit?.price?.let { "%.2f".format(Locale.US, it) } ?: "")
-    var desc by mutableStateOf(edit?.desc ?: "")
     var image by mutableStateOf(edit?.image ?: initialImage)
     var cur by mutableStateOf(edit?.currency ?: localCurrency())
     // A new wish starts without a category: you pick one yourself if you want (2.64).
     var cat by mutableStateOf(edit?.category ?: "")
-    var note by mutableStateOf(edit?.note ?: "")
     var sizeSel by mutableStateOf(edit?.size ?: "")
     // How many (owner, 2.128). The exact-or-similar value is kept as it was (no longer shown or chosen, 16 November 2026).
     var qty by mutableStateOf(edit?.qty ?: 1)
@@ -187,8 +185,8 @@ internal class WishFormState(
 
     /** Something was typed or chosen that would be lost: Back asks first (FormSheetHost). */
     val unsaved: Boolean get() =
-        if (edit == null) this.field.isNotBlank() || title.isNotBlank() || image.isNotBlank() || desc.isNotBlank()
-        else title != edit.title || price != (edit.price?.let { "%.2f".format(Locale.US, it) } ?: "") || desc != edit.desc ||
+        if (edit == null) this.field.isNotBlank() || title.isNotBlank() || image.isNotBlank()
+        else title != edit.title || price != (edit.price?.let { "%.2f".format(Locale.US, it) } ?: "") ||
             image != edit.image || url != edit.url || sizeSel != edit.size || qty != edit.qty || priv != edit.priv
 
     // A wish shared in from the browser goes where the last one went (My wishlist, private, or a shared list).
@@ -252,8 +250,8 @@ internal class WishFormState(
             Repo.add(
                 ctx,
                 Wish(
-                    newId, u, title.trim(), desc, image, p, null, cur, cat,
-                    star = star && Shared.active == null, note = note.trim(), size = sizeSel, by = Repo.authorName,
+                    newId, u, title.trim(), "", image, p, null, cur, cat,
+                    star = star && Shared.active == null, size = sizeSel, by = Repo.authorName,
                     priv = priv && Shared.active == null, qty = qty, exact = exact, about = about
                 )
             )
@@ -264,9 +262,9 @@ internal class WishFormState(
             Repo.replace(
                 ctx,
                 edit.copy(
-                    url = u, title = title.trim(), desc = desc, image = image, price = p,
+                    url = u, title = title.trim(), desc = "", image = image, price = p,
                     oldPrice = if (p == edit.price) edit.oldPrice else null,
-                    currency = cur, category = cat, star = star && Shared.active == null, note = note.trim(), size = sizeSel,
+                    currency = cur, category = cat, star = star && Shared.active == null, note = "", size = sizeSel,
                     priv = priv && Shared.active == null, qty = qty, exact = exact,
                     // Another link is another product: "Sold out" was about the old one (6 December 2026).
                     sold = if (u == edit.url) edit.sold else 0L,

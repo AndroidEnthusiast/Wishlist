@@ -167,8 +167,9 @@ fun Wish.cols() = WishCols(
     qty, exact, recv, paid, sold, self, about
 )
 
+// Old notes are let go (owner, 6 December 2026): never read back; the columns stay (Rule 9).
 fun WishCols.toWish(id: Long) = Wish(
-    id, url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked,
+    id, url, title, "", image, price, oldPrice, currency, category, got, star, "", size, by, bin, binBy, checked,
     priv, qty, exact, recv, paid, sold, self, about
 )
 

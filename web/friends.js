@@ -569,9 +569,7 @@ function card(w, compact, rows) {
   body.appendChild(nameEl(w));
   var tg = WLRes.tags(w);
   if (tg) body.appendChild(el("div", "tags", tg));
-  if (w.desc && !compact && !rows) body.appendChild(el("p", "desc", w.desc));
   if (w.size && !rows) body.appendChild(el("span", "sizetag", T("Size {0}", String(w.size).slice(0, 8))));
-  if (w.note && !rows) body.appendChild(el("p", "wnote", T("Note: {0}", w.note)));
 
   // Reactions (owner, 7 November 2026): "😍 2" and "+ react".
   var rb = window.WLT ? WLT.bar(code, w, true, compact ? 2 : 3) : null;

@@ -611,9 +611,7 @@
     var meta = hostOf(w.url);
     if (meta) body.appendChild(el("div", "meta", meta));
     body.appendChild(nameEl(w));
-    if (w.desc) body.appendChild(el("p", "desc", w.desc));
     if (w.size) body.appendChild(el("span", "sizetag", T("Size {0}", String(w.size).slice(0, 8))));
-    if (w.note) body.appendChild(el("p", "wnote", T("Note: {0}", w.note)));
     // Reactions (owner, 7 November 2026): on the others' lists you can react; your own shows them.
     var rb = window.WLT ? WLT.bar(lcode, w, !own) : null;
     if (rb) body.appendChild(rb);
@@ -752,9 +750,9 @@
   // Add a wish (no [edit]) or change one: a shop link fills in the rest; or fill it in yourself.
   function wishForm(edit) {
     var f = {
-      url: edit ? edit.url || "" : "", title: edit ? edit.title || "" : "", desc: edit ? edit.desc || "" : "",
+      url: edit ? edit.url || "" : "", title: edit ? edit.title || "" : "",
       image: edit ? edit.image || "" : "", price: edit && typeof edit.price === "number" ? edit.price.toFixed(2) : "",
-      cur: edit ? edit.cur || "EUR" : (lsGet("wl_cur") || P.localCurrency()), note: edit ? edit.note || "" : ""
+      cur: edit ? edit.cur || "EUR" : (lsGet("wl_cur") || P.localCurrency())
     };
     var blob = null, busy = false;
     var d = modal(edit ? T("Edit wish") : T("Add a wish"));
@@ -804,11 +802,7 @@
     cur.value = f.cur;
     pr.appendChild(field(T("Currency"), cur));
     d.body.appendChild(pr);
-    var desc = el("textarea"); desc.value = f.desc; desc.rows = 3; desc.maxLength = 2000;
-    d.body.appendChild(field(T("Description"), desc));
-    var note = el("textarea"); note.value = f.note; note.rows = 2; note.maxLength = 300;
-    note.placeholder = T("For example: size M, or any colour but pink");
-    d.body.appendChild(field(T("Note for givers"), note));
+    // No Description or Note for givers any more (owner, 6 December 2026): the shop's text is shown in the app.
 
     async function go(raw) {
       var u = P.cleanUrl(raw);
@@ -823,7 +817,7 @@
       else if (failed || m === null) setErr(T("Couldn’t read that page. Fill in the details yourself."));
       else if (m.blocked) setErr(T("Couldn’t read this shop’s page. Fill in the name and price yourself."));
       else {
-        title.value = m.title; desc.value = m.desc;
+        title.value = m.title;
         if (m.currency) {
           if (!Array.prototype.some.call(cur.options, function (o) { return o.value === m.currency; })) {
             var o = el("option", null, m.currency); o.value = m.currency; cur.appendChild(o);
@@ -864,11 +858,10 @@
       lsSet("wl_cur", cur.value);
       var u = P.cleanUrl(url.value) || url.value.trim();
       var w = {
-        id: edit ? edit.id : Date.now(), url: u, title: t, desc: desc.value.trim(), image: safeUrl(image) ? image : "",
+        id: edit ? edit.id : Date.now(), url: u, title: t, desc: "", image: safeUrl(image) ? image : "",
         price: p, old: edit && p === edit.price ? edit.old : null, cur: cur.value, cat: "", got: !!(edit && edit.got)
       };
       if (edit && edit.star) w.star = true;
-      if (note.value.trim()) w.note = note.value.trim();
       var before = snapshot();
       mine.items = edit ? mine.items.map(function (x) { return x.id === w.id ? w : x; }) : [w].concat(mine.items);
       d.close();

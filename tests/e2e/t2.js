@@ -15,18 +15,17 @@ const CHAIR = `<html><head><title>Chair - Shop</title><meta property="og:title" 
   await t.page.waitForFunction(() => { const i = [...document.querySelectorAll(".dlg input")].find(x => x.value === "Ergonomic chair"); return !!i; });
   const get = async (label) => t.page.locator(".dlg").getByLabel(label, { exact: true }).inputValue();
   check("title filled", (await get("Title*")) === "Ergonomic chair");
-  // 2.137 (owner): the shop's sales text no longer fills Description; it stays free for your own words.
-  check("description not filled by the shop", (await get("Description")) === "");
+  // No Description and no Note for givers any more (owner, 6 December 2026).
+  check("no Description field any more", (await t.page.locator(".dlg").getByLabel("Description", { exact: true }).count()) === 0);
   check("no Note for givers field any more (2.137)", (await t.page.locator(".dlg").getByLabel("Note for givers", { exact: false }).count()) === 0);
   check("price filled", (await get("Price")) === "149.99");
   check("currency EUR", (await get("Currency")) === "EUR");
   check("picture shown", (await t.page.locator(".dlg .picbox img").count()) === 1);
   check("helper called with the key and the link", t.fake.calls("fetch-page").length === 1 && t.fake.calls("fetch-page")[0].body.key === KEY && t.fake.calls("fetch-page")[0].body.url === "https://www.shop.example/p/chair?utm=1");
   await t.page.screenshot({ path: "shot_form.png" });
-  // pick category, size, note
+  // pick category and size
   await t.page.locator(".dlg .chips .chip", { hasText: "Home" }).click();
   await t.page.locator(".dlg").getByLabel("Size", { exact: true }).selectOption("L");
-  await t.page.locator(".dlg").getByLabel("Description", { exact: true }).fill("Black");
   // How many (2.128); no "Exactly this / Similar is fine" any more (owner, 16 November 2026)
   await t.page.locator(".dlg").getByLabel("How many", { exact: true }).fill("2");
   check("no Exactly this / Similar is fine in the form", (await t.page.locator(".dlg").getByText(/Exactly this|Similar is fine/).count()) === 0);
@@ -38,7 +37,7 @@ const CHAIR = `<html><head><title>Chair - Shop</title><meta property="og:title" 
   const put = t.fake.calls("wl_sh_put_item").pop();
   check("new wish: all of it is sent (no p_fields)", put && put.body.p_fields === undefined);
   const saved = t.fake.items(CODE).find(i => i.title === "Ergonomic chair");
-  check("saved json", saved && saved.price === 149.99 && saved.cur === "EUR" && saved.cat === "Home" && saved.size === "L" && !("note" in saved) && !saved.star && saved.by === "Sam" && saved.got === false && saved.old === null && saved.image === "https://img.example/chair.png" && saved.url === "https://www.shop.example/p/chair?utm=1" && saved.desc === "Black", saved);
+  check("saved json", saved && saved.price === 149.99 && saved.cur === "EUR" && saved.cat === "Home" && saved.size === "L" && !("note" in saved) && !saved.star && saved.by === "Sam" && saved.got === false && saved.old === null && saved.image === "https://img.example/chair.png" && saved.url === "https://www.shop.example/p/chair?utm=1" && saved.desc === "", saved);
   check("saved id positive number", saved && Number.isInteger(saved.id) && saved.id > 0);
   // 2.137 (owner): the same product again says so (saving still works).
   await t.page.locator("#fab").click();

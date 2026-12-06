@@ -47,6 +47,6 @@ private fun hostOfUrl(url: String): String = try {
 fun matchesQuery(w: Wish, query: String): Boolean {
     val words = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
     if (words.isEmpty()) return true
-    val text = listOf(w.title, w.desc, w.note, w.category, hostOfUrl(w.url)).joinToString(" ").lowercase()
+    val text = listOf(w.title, w.category, hostOfUrl(w.url)).joinToString(" ").lowercase()
     return words.all { it in text }
 }

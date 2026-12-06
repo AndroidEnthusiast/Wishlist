@@ -92,3 +92,16 @@ app as a user … what should be clear, better or removed". Every visible text w
   (it starts the day this phone first sees the wish; someone who joins later sees a shorter history, accepted), with
   **your own price alert** (just for you) and "Price is wrong?". Rule 4 in CLAUDE.md changed with it; before, it said:
 4. Reservations on **My wishlist** are fetched only by the friends' page and friends' devices; the owner's app never fetches its own list's reservations (surprise). A **shared wishlist** is only for the givers (the person the gifts are for is not on it), so everyone on it sees and makes reservations (app: `Shared.reserved` / `Shared.reserve`, editor: `loadRes` / `reserve`, both with the existing `wl_get_reservations` / `wl_reserve_item` and the device id). Shared lists have no "most wanted", no "got it" and no price history; they do get price-drop checks and alerts on every phone on the list (`SharedPrices.kt`).
+
+## Notes gone; the shop's text for older wishes (6 December 2026, after 2.340)
+- The owner asked why a wish showed no description ("I thought we agreed on 4 lines"): the shop's text is only read
+  when a wish is added, so wishes from before 2.339 (and every wish added on 2.338, which read no link) had none.
+- **The next price check fills in a missing shop text** (owner: "your recommendation"), never over one a wish has,
+  only from a product page. **Co-op lists too, for everyone on it**: the first phone that reads it saves only `info`.
+- **Note and Note for givers are gone, everywhere** (owner chose "Drop Note altogether", "Drop it too", "Everywhere",
+  against Claude's advice to keep your own words): no field in Add a wish, the browser editor, groups or gift
+  exchanges ("Note for your Secret Santa" too), nothing on the wish page, cards, the friends' page; search no longer
+  looks in them. **Old notes are let go** ("Hide and let them go"): never read back (JSON or the phone's database),
+  `desc` is always sent empty (older apps expect the key), `note` never; the database columns stay (Rule 9).
+- Rule 1 in CLAUDE.md changed with it; before, it said:
+1. A wish is a JSON object with: id, url, title, desc, image, price, old, cur, cat, got, and only when set: star, note, size, by, bin, binBy, chk, priv, qty, exact, recv, paid (`qty` = how many are wanted, 2–99; `exact` = "exact" or "similar"; `recv` = received after the occasion, own lists only, sent with `bin`, see `Reminders.kt`; `priv` = private wish: My wishlist only, kept on the phone and never sent online, so it is NOT in `Shared.*` or `web/`; `paid`: phone only (`Bought.kt`); `bin` = in the bin since, see `Bin.kt`, and every list and page must hide wishes with `bin`; `chk` = when a phone last checked the shop price of a shared wish, see `SharedPrices.kt`). A NEW FIELD must be added in all of: `Wish`, `wishToJson`, `wishFromJson`, `Shared.changedFields`, `Shared.applyFields` (app) and `normWish`, `wishJson`, `FIELDS` in `web/edit.js`; also show it on `web/index.html` if friends should see it.

@@ -39,7 +39,7 @@ class SortingTest {
         assertTrue(matchesQuery(w, ""))
         assertTrue(matchesQuery(w, "  scarf  red "))
         assertTrue(matchesQuery(w, "zalando fashion"))
-        assertTrue(matchesQuery(w, "warm size"))
+        assertFalse("notes are gone (6 December 2026)", matchesQuery(w, "warm size"))
         assertFalse(matchesQuery(w, "scarf blue"))
         assertTrue(matchesQuery(wish(10, url = "not a url ::"), ""))
     }

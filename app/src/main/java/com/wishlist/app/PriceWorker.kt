@@ -90,6 +90,8 @@ object PriceCheck {
                     if (!second) PriceWatch.put(c, PriceWatch.failed(w, st, now))
                     continue
                 }
+                // A wish added before 2.339 has no shop description yet: the price check fills it in (owner, 6 December 2026).
+                PriceWatch.aboutFor(w, r)?.let { a -> change(c, id) { if (it.about.isBlank()) it.copy(about = a) else it } }
                 // Sold out or back (StockWatch), before the price: a sold-out wish's drops aren't told.
                 val sameLink = st != null && st.url == w.url
                 val sj = StockWatch.judge(w.sold > 0L, if (sameLink) StockWatch.candOf(st!!.stockCand) else null, r.soldOut)

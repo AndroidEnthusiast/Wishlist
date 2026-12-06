@@ -39,7 +39,8 @@ class DbTest {
         dao.putLists(listOf(list("main", 0)))
         dao.putWishes(listOf(WishRow("main", full.id, 0, full.cols())))
         val back = dao.wishes("main").single()
-        assertEquals(full, back.w.toWish(back.id))
+        // The notes are let go (owner, 6 December 2026).
+        assertEquals(full.copy(desc = "", note = ""), back.w.toWish(back.id))
         assertEquals(list("main", 0), dao.lists().single())
     }
 
