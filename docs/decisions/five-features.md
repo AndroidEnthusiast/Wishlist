@@ -77,3 +77,20 @@ Reservations run out, Shopping list by shop. Each its own version, each with che
   existing "is already owned. Tap to pick another gift." (`Alerts.notifyGiftLost`).
 - **Totals: one per currency** ("€45.00 + £12.00"), never converted.
 - **Offline or a shop that won't open:** the app's own message with Try again / "Open in Chrome", as Search the shops.
+- **Asked while building (owner, 6 December 2026), replacing parts above:** ticked wishes are **marked as bought**
+  (2.312's "Mark as bought", not the old "Got it"): one sheet with today's prices filled in, then Bought & received
+  and the piggy bank. Products open **in Chrome** (your login and basket); back in the app a "Next (2 of 3)" button
+  opens the next, after the last "Mark these 3 as bought?". **In the side menu** (your photo), not on Home; inside a
+  list in its **⋮ menu** (the same page with only that list). **No switch: always there** (the owner turned down a
+  switch in App settings > Prices and on the first App settings page). **Quiet only** (Gen Z chaos stays 2.312).
+  **None ticked** at first; a total **only of the prices** (one per currency, wishes without a price left out).
+  **Known short links go to their shop** (amzn.to with Amazon), others in "Other"; cards with **most wishes first**,
+  "Other" last.
+- **Found while building (owner, 6 December 2026):** "Mark as bought" also went online as "received", so a friend
+  who had reserved the wish got "Thank you" instead of "already owned". Owner chose **a small "bought" mark**: a
+  yes/no field `self` goes online (never what you paid), the friend hears "already owned", and Bought & received
+  knows it after a new phone (wishes bought before are marked on this phone by the database update).
+- **Built in 2.336** (`ShoppingList.kt`, `ShoppingModel.kt`, `ShoppingScreen.kt`; field `self`; database version 6).
+  Claude's own small choices: a ticked wish without a link is only marked (nothing to open); several wishes that
+  saved money give one piggy bank (the currency with the most saved); the warning shows on any of your lists that
+  is shared online (not only My wishlist), never for a private wish.

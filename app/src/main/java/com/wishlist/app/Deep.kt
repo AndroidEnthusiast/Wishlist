@@ -18,6 +18,8 @@ sealed interface Deep {
     object Levels : Deep
     /** Home's "Saved" (owner, 1 December 2026): Bought & received showing the wishes you bought and what you saved. */
     object Bought : Deep
+    /** The Shopping list (owner, 6 December 2026): from the side menu (all your lists, null) or a list's ⋮ (that list). */
+    data class Shopping(val listId: String?) : Deep
     /** App settings › Iconic ("Choose what's on" in the "You're Iconic" pop-up). */
     object IconicSettings : Deep
     /** One price change (or a target price) of your own wish: its price page. */

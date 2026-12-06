@@ -35,6 +35,8 @@ object Route {
     const val NOTES = "notifications"
     const val RECEIVED = "received"
     const val RESERVED = "reserved"
+    /** The Shopping list by shop (ShoppingScreen.kt, 6 December 2026). */
+    const val SHOPPING = "shopping"
     const val PRICES = "prices"
     /** The value levels page (LevelsScreen.kt). */
     const val LEVELS = "levels"
@@ -68,7 +70,7 @@ object Route {
     fun friend(code: String) = "friend/" + android.net.Uri.encode(code)
 
     /** The routes that open on top of [MAIN] (from the profile sheet, the bell, a list or a notification). */
-    val onTop = listOf(PROFILE, SETTINGS, THEME, BIN, NOTES, RECEIVED, RESERVED, PRICES, LIST_SETTINGS, FRIEND)
+    val onTop = listOf(PROFILE, SETTINGS, THEME, BIN, NOTES, RECEIVED, RESERVED, SHOPPING, PRICES, LIST_SETTINGS, FRIEND)
 }
 
 /**

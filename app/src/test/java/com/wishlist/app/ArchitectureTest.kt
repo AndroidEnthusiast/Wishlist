@@ -72,7 +72,9 @@ class ArchitectureTest {
             // Reactions on wishes (19 November 2026): the row's state holder is ReactionModel.kt.
             "ReactionViews.kt",
             // Screenshot to wish (20 November 2026): its state holder is ShotsModel.kt; the editor's mini cards.
-            "ShotsFlow.kt", "HeroEditorPreview.kt"
+            "ShotsFlow.kt", "HeroEditorPreview.kt",
+            // The Shopping list (6 December 2026): its state holder is ShoppingModel.kt.
+            "ShoppingScreen.kt"
         )
 
         /** A store's data set straight away ("Exchanges.list = …"; only the checks' pretend data may). */

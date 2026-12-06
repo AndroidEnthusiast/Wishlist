@@ -124,7 +124,8 @@ fun Repo.receive(c: Context, listId: String, ids: Set<Long>, paid: Double? = nul
     val now = System.currentTimeMillis()
     val src = if (listId == openMine) myWishes else MyLists.read(prefs(c), listId).wishes
     // [paid]: "Mark as bought" (1 December 2026), what you paid; it stays on this phone (Cloud.listItems leaves it out).
-    val got = src.filter { it.id in ids }.map { it.copy(bin = now, recv = now, got = true, paid = paid) }
+    // Bought by you (self, 6 December 2026) goes online as a yes/no, so a giver hears "already owned".
+    val got = src.filter { it.id in ids }.map { it.copy(bin = now, recv = now, got = true, paid = paid, self = paid != null) }
     if (got.isEmpty()) return
     OwnBin.myBin = got + myBin.filter { b -> got.none { it.id == b.id } }
     OwnBin.binOwner = OwnBin.binOwner + got.associate { it.id to listId }
@@ -140,7 +141,7 @@ fun Repo.receive(c: Context, listId: String, ids: Set<Long>, paid: Double? = nul
 
 /** A received gift goes back on its list (from "Received gifts"), as it was before. */
 fun Repo.unreceive(c: Context, id: Long): Boolean = synchronized(this) {
-    OwnBin.myBin = myBin.map { if (it.id == id) it.copy(recv = 0L, got = false, paid = null) else it }
+    OwnBin.myBin = myBin.map { if (it.id == id) it.copy(recv = 0L, got = false, paid = null, self = false) else it }
     return restoreMine(c, id)
 }
 

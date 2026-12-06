@@ -47,6 +47,7 @@ object AppIcons {
     val Group: ImageVector @Composable get() = set.group
     val Gift: ImageVector @Composable get() = set.gift
     val Bag: ImageVector @Composable get() = set.bag
+    val Cart: ImageVector @Composable get() = set.cart
     val Swap: ImageVector @Composable get() = set.swap
     val Move: ImageVector @Composable get() = set.moveOut
     val Copy: ImageVector @Composable get() = set.copy

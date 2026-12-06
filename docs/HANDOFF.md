@@ -13,9 +13,9 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (6 December 2026, after 2.335): Reservations run out is built** (2.335, `five-features.md` part 4;
-  `supabase-together.sql` version 3). First ask whether the owner ran that script (TODO "Waiting on the owner"), then
-  how 2.333–2.335 work ("Try 2.333/2.334/2.335"), then the last of the five: **Shopping list by shop**.
+- **START HERE (6 December 2026, after 2.336): all five features are built** (`five-features.md`; Shopping list by
+  shop is 2.336). First ask whether the owner ran `supabase-together.sql` version 3 (TODO "Waiting on the owner"), then
+  how 2.333–2.336 work ("Try 2.333" … "Try 2.336"), then ask what's next (TODO "Owner's next projects").
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -183,7 +183,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): Reservations run out, 2.335
+### 6 December 2026 (latest): Shopping list by shop, 2.336
+Owner chose: Mark as bought (not "Got it"), products open in the browser with "Next (2 of 3)" back in the app, in the
+side menu and a list's ⋮, no switch, Quiet only, none ticked, totals of prices only, short links to their shop. Found
+and fixed: Mark as bought told a reserving friend "Thank you" (new field `self`, Rule 1, database 6). Checks:
+`ShoppingListTest`, `SelfBoughtTest`. Not checkable here: Chrome and the shops on a phone, the look on a real phone.
+
+### 6 December 2026: Reservations run out, 2.335
 Owner chose: not after the list's own occasion, many at once as one notification, a grey "Bought" line, "Still buying
 “AirPods”?". Server: `wl_ask_auto_run` in the 10-minute timer, `wl_ask_reply`, `wl_ask_auto_on` (only phones that can
 answer), checks `tests/sql/auto_asks_test.sql`. App: `AutoAsksTest`, `AskBlock.kt` split out. Not checkable here: the

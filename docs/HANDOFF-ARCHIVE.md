@@ -1,3 +1,8 @@
+### Next-session plan of 6 December 2026 (after 2.335), replaced after 2.336 (moved here)
+- **START HERE (6 December 2026, after 2.335): Reservations run out is built** (2.335, `five-features.md` part 4;
+  `supabase-together.sql` version 3). First ask whether the owner ran that script (TODO "Waiting on the owner"), then
+  how 2.333–2.335 work ("Try 2.333/2.334/2.335"), then the last of the five: **Shopping list by shop**.
+
 ### Next-session plan of 6 December 2026 (after 2.334), replaced after 2.335 (moved here)
 - **START HERE (6 December 2026, after 2.334): Price drop for givers is built** (2.334, `five-features.md` part 3).
   Ask how 2.333 and 2.334 work (TODO "Try 2.333", "Try 2.334"), then the next feature: **Reservations run out**

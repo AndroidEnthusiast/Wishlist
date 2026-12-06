@@ -248,7 +248,7 @@
       size: String(o.size || ""), by: String(o.by || ""),
       bin: num(o.bin) || 0, binBy: String(o.binBy || ""), chk: num(o.chk) || 0,
       // How many, "Exactly this" / "Similar is fine" (2.128); sold out since (ms, set by the app's price check, 2.333).
-      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : "", sold: num(o.sold) || 0
+      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : "", sold: num(o.sold) || 0, self: !!o.self // bought by the owner (2.336)
     };
   }
 
@@ -267,11 +267,11 @@
     if (w.binBy) o.binBy = w.binBy;
     if (w.chk) o.chk = w.chk;
     if (w.qty > 1) o.qty = w.qty;
-    if (w.exact) o.exact = w.exact; if (w.sold) o.sold = w.sold;
+    if (w.exact) o.exact = w.exact; if (w.sold) o.sold = w.sold; if (w.self) o.self = true;
     return o;
   }
 
-  var FIELDS = ["url", "title", "desc", "image", "price", "old", "cur", "cat", "got", "star", "note", "size", "qty", "exact", "sold"];
+  var FIELDS = ["url", "title", "desc", "image", "price", "old", "cur", "cat", "got", "star", "note", "size", "qty", "exact", "sold", "self"];
 
   // The names of the fields that differ between two versions of a wish. ("by" is only set when a wish is made; "bin"
   // and "binBy" only when a wish goes to the bin or comes back; "chk" only by the app's price check.)

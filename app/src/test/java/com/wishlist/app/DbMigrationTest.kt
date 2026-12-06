@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -44,6 +45,11 @@ class DbMigrationTest {
                     "VALUES ('main', 7, 0, 'https://shop.example/x', 'Teapot', '', '', 34.95, 'EUR', 'Home', 0, 1, '', '', '', 0, '', 0, 0, 1, '', 0)"
             )
             s.execSQL("INSERT INTO price_points (wish_id, at, price) VALUES (7, 100, 34.95)")
+            // 5: a wish you bought yourself (what you paid, received), in the bin.
+            if (version == 5) s.execSQL(
+                "INSERT INTO bin (list_id, id, position, url, title, `desc`, image, price, currency, category, got, star, note, size, by_name, bin, bin_by, checked, priv, qty, exact, recv, paid) " +
+                    "VALUES ('main', 8, 0, '', 'Mug', '', '', 9.0, 'EUR', '', 1, 0, '', '', '', 5, '', 0, 0, 1, '', 5, 8.5)"
+            )
             s.version = version
         }
     }
@@ -65,6 +71,9 @@ class DbMigrationTest {
                 assertNull(w.w.paid)
                 // 5 (6 December 2026): not sold out, for every wish that was there.
                 assertEquals(0L, w.w.sold)
+                // 6 (6 December 2026): not bought by you; a wish bought before (with what was paid) is marked.
+                assertFalse(w.w.self)
+                if (v == 5) assertTrue(dao.bin().single().w.self)
                 assertEquals(1, dao.countPricePoints())
                 // The new table is there and works.
                 assertNull(dao.watch(7))

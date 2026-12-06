@@ -34,14 +34,15 @@ import androidx.compose.ui.unit.dp
 /**
  * You and your settings (owner, 17 November 2026: a tall sheet from your picture top right). Quiet (big round, owner
  * 5 December 2026: "Rows in groups"): you at the top (photo, name, About me; tap: Profile; Share gives your friend
- * code), then one white group with Gifts I reserved, Bought & received (with "Saved"), Notifications and Bin, and one
+ * code), then one white group with Gifts I reserved, Shopping list, Bought & received (with "Saved"), Notifications and Bin, and one
  * with Theme and App settings, bare icons as in every sheet; the version at the bottom. Gen Z chaos keeps its tiles
  * (old/Account.kt).
  */
 @Composable
 fun AccountSheet(
     onClose: () -> Unit, onProfile: () -> Unit, onReserved: () -> Unit, onReceived: () -> Unit,
-    onBin: () -> Unit, onSettings: () -> Unit, onNotes: () -> Unit = {}, onTheme: () -> Unit = onSettings
+    onBin: () -> Unit, onSettings: () -> Unit, onNotes: () -> Unit = {}, onTheme: () -> Unit = onSettings,
+    onShopping: () -> Unit = {}
 ) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
@@ -77,6 +78,8 @@ fun AccountSheet(
             val saved = savedTotal(Repo.myBin)
             SheetGroup(listOf(
                 { SheetRow({ Icon(AppIcons.Bag, null) }, tr("Gifts I reserved"), onReserved) },
+                // Your open wishes by shop (owner, 6 December 2026), next to what you bought.
+                { SheetRow({ Icon(AppIcons.Cart, null) }, tr("Shopping list"), onShopping) },
                 {
                     // "Saved €65.00" with the pink piggy (owner, 4 December 2026).
                     SheetRow({ Icon(AppIcons.Gift, null) }, tr("Bought & received"), onReceived, under = saved?.let { v -> {

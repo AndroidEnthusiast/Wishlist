@@ -61,7 +61,9 @@ data class WishCols(
     /** What you paid ("Mark as bought", 1 December 2026); null when not bought. Added in database version 4. */
     val paid: Double? = null,
     /** Sold out since (ms), 0 when not (Wish.sold, 6 December 2026). Added in database version 5. */
-    @ColumnInfo(defaultValue = "0") val sold: Long = 0L
+    @ColumnInfo(defaultValue = "0") val sold: Long = 0L,
+    /** Bought by the owner themselves (Wish.self, 6 December 2026). Added in database version 6. */
+    @ColumnInfo(defaultValue = "0") val self: Boolean = false
 )
 
 /** A wish on one of your lists, in its place on that list. Deleting a list deletes its wishes. */
@@ -160,12 +162,12 @@ data class MetaRow(@PrimaryKey val key: String, val value: String)
 
 fun Wish.cols() = WishCols(
     url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked, priv,
-    qty, exact, recv, paid, sold
+    qty, exact, recv, paid, sold, self
 )
 
 fun WishCols.toWish(id: Long) = Wish(
     id, url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked,
-    priv, qty, exact, recv, paid, sold
+    priv, qty, exact, recv, paid, sold, self
 )
 
 fun PriceNote.toRow(position: Int) = NoteRow(
@@ -231,7 +233,7 @@ interface WishlistDao {
         ListRow::class, WishRow::class, BinRow::class, CategoryRow::class, PricePointRow::class,
         FriendListRow::class, NoteRow::class, MetaRow::class, PriceWatchRow::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 abstract class WishlistDb : RoomDatabase() {
@@ -287,6 +289,15 @@ abstract class WishlistDb : RoomDatabase() {
                     db.execSQL("ALTER TABLE `bin` ADD COLUMN `sold` INTEGER NOT NULL DEFAULT 0")
                     db.execSQL("ALTER TABLE `price_watch` ADD COLUMN `stock_cand` INTEGER")
                     db.execSQL("ALTER TABLE `price_watch` ADD COLUMN `back_at` INTEGER NOT NULL DEFAULT 0")
+                }
+            },
+            // 6 (owner, 6 December 2026, "Shopping list"): bought by the owner themselves, on wishes and in the bin. The
+            // wishes bought before (with what was paid) are marked too.
+            object : androidx.room.migration.Migration(5, 6) {
+                override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE `wishes` ADD COLUMN `self` INTEGER NOT NULL DEFAULT 0")
+                    db.execSQL("ALTER TABLE `bin` ADD COLUMN `self` INTEGER NOT NULL DEFAULT 0")
+                    db.execSQL("UPDATE `bin` SET `self` = 1 WHERE `paid` IS NOT NULL AND `recv` > 0")
                 }
             }
         )

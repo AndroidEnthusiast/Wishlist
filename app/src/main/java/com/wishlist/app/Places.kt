@@ -54,6 +54,9 @@ class Places {
     /** What "Bought & received" shows: "all", "bought" (Home's "Saved", 1 December 2026) or "received". */
     var receivedShow by mutableStateOf("all")
 
+    /** Which list the Shopping list shows: null for all your lists (the side menu), a list's id from its ⋮. */
+    var shoppingList by mutableStateOf<String?>(null)
+
     /** A group or exchange just made (its id): its page opens with "Invite friends" once (was GroupNav/ExchangeNav). */
     var inviteNow by mutableStateOf<String?>(null)
     /** "X is free. Reserve it now?" and friends (2.142): the list that opens next opens on that wish (was AskNav). */

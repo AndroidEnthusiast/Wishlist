@@ -130,6 +130,11 @@ class OwnIcons(private val stroke: Float) {
     val bag by lazy {
         icon("Bag", line("M6,8h12l-0.8,10.4a1.7,1.7 0 0,1 -1.7,1.6H8.5a1.7,1.7 0 0,1 -1.7,-1.6z"), line("M9,10V7a3,3 0 0,1 6,0v3"))
     }
+    /** The Shopping list (owner, 6 December 2026): a shopping cart, drawn here. */
+    val cart by lazy {
+        icon("Cart", line("M3.5,4.5h2l2,10.5a1.5,1.5 0 0,0 1.5,1.2h8a1.5,1.5 0 0,0 1.5,-1.1L20,8H6.4"),
+            line("M8,19.5a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0z"), line("M15.6,19.5a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0z"))
+    }
     val swap by lazy {
         icon("Swap", line("M5,9h13"), line("M15,5.5L18.5,9L15,12.5"), line("M19,15H6"), line("M9,11.5L5.5,15L9,18.5"))
     }
@@ -181,7 +186,7 @@ class OwnIcons(private val stroke: Float) {
     /** Every icon, for the checks (all drawn, none empty). */
     val all: List<ImageVector> get() = listOf(
         add, close, check, back, chevron, palette, dropDown, bin, edit, heart, heartFilled, home, homeFilled, lock, lockOpen, list, bell, more,
-        person, personFilled, friends, friendsFilled, refresh, search, gear, share, group, gift, bag, swap, store, storeFilled, chat, chatFilled, eye, eyeOff, gallery,
+        person, personFilled, friends, friendsFilled, refresh, search, gear, share, group, gift, bag, cart, swap, store, storeFilled, chat, chatFilled, eye, eyeOff, gallery,
         moveOut, openOutside, copy, camera, flag, block, leave
     )
 }

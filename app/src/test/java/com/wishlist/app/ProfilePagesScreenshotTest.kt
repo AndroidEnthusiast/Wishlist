@@ -12,9 +12,9 @@ import java.io.File
  * checked by the layout inspector. Pictures in app/build/outputs/roborazzi/pages_*.png; only with -Pwl.screens.
  */
 class ProfilePagesScreenshotTest : NavigationBase() {
-    private fun each(name: String, content: @androidx.compose.runtime.Composable () -> Unit) {
+    private fun each(name: String, styles: List<String> = listOf("quiet", "chaos"), content: @androidx.compose.runtime.Composable () -> Unit) {
         compose.mainClock.autoAdvance = false
-        for (st in listOf("quiet", "chaos")) for (m in listOf("light", "dark", "big")) {
+        for (st in styles) for (m in listOf("light", "dark", "big")) {
             compose.runOnUiThread { compose.activity.setContent {} }
             repeat(4) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
             compose.runOnUiThread { compose.activity.setContent {
@@ -70,6 +70,29 @@ class ProfilePagesScreenshotTest : NavigationBase() {
         each("received") {
             if (LocalLook.current.design == "quiet") ReceivedScreen(onClose = {}) else com.wishlist.app.old.ReceivedScreen(onClose = {})
         }
+    }
+
+    // The Shopping list (owner, 6 December 2026): Quiet only. Three shops, two wishes ticked at Amazon; then ordering.
+    @Test fun shopping() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread {
+            Repo.addMine(app, Wish(91, "https://www.amazon.nl/dp/B01", "Wireless headphones with a very long name that wraps", "", "", 89.0, 99.0, "EUR", ""))
+            Repo.addMine(app, Wish(92, "https://amzn.to/abc", "Book light", "", "", 12.5, null, "EUR", "", qty = 2))
+            Repo.addMine(app, Wish(93, "https://www.amazon.nl/dp/B02", "Phone case", "", "", null, null, "EUR", ""))
+            Repo.addMine(app, Wish(94, "https://www.bol.com/nl/p/1", "Board game", "", "", 34.99, null, "EUR", ""))
+            Repo.addMine(app, Wish(95, "", "Concert tickets", "", "", 60.0, null, "GBP", ""))
+        }
+        val st = ShoppingState(app, null)
+        compose.runOnUiThread { st.load(); st.toggle(91); st.toggle(92) }
+        each("shopping", listOf("quiet")) { ShoppingPage(st, androidx.compose.material3.SnackbarHostState()) {} }
+        ShoppingList.writeOrder(app, ShoppingList.Order("amazon.nl", listOf(91, 92), 1, listOf(91, 92)))
+        compose.runOnUiThread { st.load() }
+        each("shopping_order", listOf("quiet")) { ShoppingPage(st, androidx.compose.material3.SnackbarHostState()) {} }
+        ShoppingList.writeOrder(app, ShoppingList.Order("amazon.nl", listOf(91, 92), 2, listOf(91, 92)))
+        compose.runOnUiThread { st.load() }
+        each("shopping_done", listOf("quiet")) { ShoppingPage(st, androidx.compose.material3.SnackbarHostState()) {} }
+        ShoppingList.writeOrder(app, null)
+        compose.runOnUiThread { Repo.updateMine(app, Repo.openMine) { ws -> ws.filter { it.id !in 91L..95L } } }
     }
 
     // The Bin (D3 big round, owner 5 December 2026: "Restore on the row, tap for more"); Gen Z chaos keeps its page.

@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 
 /*
  * A list's top (design reset, part 3; owner 4 December 2026, docs/decisions/design-reset.md): the bar ← … Search,
- * Share, ⋮ (List settings, Select wishes, Price changes), with the list's name fading into it once the big name has
+ * Share, ⋮ (List settings, Select wishes, Price changes, Shopping list), with the list's name fading into it once the big name has
  * scrolled away; Search turns the bar into a search field with the keyboard up. Under the cover photo (when chosen):
  * the big name, one grey line "5 wishes · €276.39" (tap: Price changes) and the occasion on its own grey line.
  */
@@ -24,7 +24,7 @@ fun listLine(wishes: List<Wish>): String {
 @Composable
 internal fun ListTopBar(
     model: ListModel, inShared: Boolean, titleShown: Float, onBack: () -> Unit, onShare: () -> Unit,
-    onSettings: () -> Unit, onPrices: () -> Unit
+    onSettings: () -> Unit, onPrices: () -> Unit, onShopping: () -> Unit = {}
 ) {
     val cs = MaterialTheme.colorScheme
     ScreenTop(
@@ -35,6 +35,9 @@ internal fun ListTopBar(
             TopMenuItem(tr("List settings"), { Icon(AppIcons.Settings, null) }, onSettings),
             TopMenuItem(tr("Select wishes"), { Icon(AppIcons.Check, null) }) { model.startSelecting() },
             TopMenuItem(tr("Price changes"), { HistoryIcon(cs.onSurfaceVariant) }, onPrices)
+        ) + listOfNotNull(
+            // Your own lists only (owner, 6 December 2026): the Shopping list with only this list's wishes.
+            if (!inShared) TopMenuItem(tr("Shopping list"), { Icon(AppIcons.Cart, null) }, onShopping) else null
         )
     ) {
         IconButton(onClick = { model.searching = true }) { Icon(AppIcons.Search, tr("Search this list")) }

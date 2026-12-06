@@ -238,6 +238,7 @@ fun App(deep: Deep?, onDeepUsed: () -> Unit) {
         screen(Route.BIN, navKind, bar = false) { RouteBox { BinScreen(snack) } }
         screen(Route.NOTES, navKind, bar = false) { RouteBox { NotificationsScreen(snack) { key -> a.openNote(key) } } }
         screen(Route.RECEIVED, navKind, bar = false) { RouteBox { ReceivedScreen { nav.popBackStack() } } }
+        screen(Route.SHOPPING, navKind, bar = false) { RouteBox { ShoppingScreen(snack, places.shoppingList) { nav.popBackStack() } } }
         // "Gifts I reserved" (2.129): tapping a list opens it where it lives (a friend, a group, a gift exchange, a
         // collab wishlist).
         screen(Route.RESERVED, navKind, bar = false) {

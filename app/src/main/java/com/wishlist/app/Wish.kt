@@ -67,7 +67,14 @@ data class Wish(
      * price check when two readings of the shop's own product data agree the whole product is sold out ([StockWatch]),
      * cleared when it is back. Own lists and Co-op lists; friends see it too. Stored as "sold".
      */
-    val sold: Long = 0L
+    val sold: Long = 0L,
+    /**
+     * Bought by the list's owner themselves (owner, 6 December 2026: "Mark as bought", also from the Shopping list), not
+     * received as a gift: a yes/no that goes online (never what was paid, [paid] stays on this phone), so a friend who
+     * reserved it hears "already owned" instead of a thank-you ([FriendWatch]), and Bought & received survives a new
+     * phone. Set together with [recv]. Stored as "self".
+     */
+    val self: Boolean = false
 )
 
 /** A wishlist that someone else shared with you. */
@@ -92,6 +99,7 @@ fun wishToJson(w: Wish): JSONObject = JSONObject().apply {
     if (w.recv > 0L) put("recv", w.recv)
     if (w.paid != null) put("paid", w.paid)
     if (w.sold > 0L) put("sold", w.sold)
+    if (w.self) put("self", true)
 }
 
 fun wishFromJson(o: JSONObject): Wish = Wish(
@@ -105,7 +113,8 @@ fun wishFromJson(o: JSONObject): Wish = Wish(
     o.optInt("qty", 1).coerceIn(1, 99), o.optString("exact", "").takeIf { it == "exact" || it == "similar" }.orEmpty(),
     o.optLong("recv", 0L),
     if (o.has("paid") && !o.isNull("paid")) o.optDouble("paid").takeIf { !it.isNaN() && it >= 0.0 } else null,
-    o.optLong("sold", 0L).coerceAtLeast(0L)
+    o.optLong("sold", 0L).coerceAtLeast(0L),
+    o.optBoolean("self")
 )
 
 fun money(p: Double, cur: String): String = try {

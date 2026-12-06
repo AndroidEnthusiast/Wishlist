@@ -128,8 +128,9 @@ object FriendWatch {
                 continue
             }
             // Received by the friend after the occasion (2.128): a thank-you, not "pick another gift".
+            // Bought by the friend themselves (self, 2.336): "already owned" below, not a thank-you.
             val recv = list.wishes.firstOrNull { it.id == id && it.recv > 0L }
-            if (recv != null) {
+            if (recv != null && !recv.self) {
                 Alerts.notifyThanks(c, f.code, id, title, list.owner.ifBlank { list.name.ifBlank { f.name } })
                 m = m - id
                 continue
@@ -137,7 +138,7 @@ object FriendWatch {
             // Taken off, or (2.113, owner) marked as owned by the friend: say so once, so nobody buys a duplicate.
             // One notification for both (owner, 2.126), naming whose list it was.
             val place = list.owner.takeIf { it.isNotBlank() }?.let { tr("%s’s wishlist", it) } ?: ("“" + list.name.ifBlank { f.name } + "”")
-            Alerts.notifyGiftLost(c, f.code, gift = false, id = id, title = title, image = now?.image.orEmpty(), place = place, owned = now != null)
+            Alerts.notifyGiftLost(c, f.code, gift = false, id = id, title = title, image = (now ?: recv)?.image.orEmpty(), place = place, owned = now != null || recv != null)
             m = m - id
         }
         write(c, f.code, m)

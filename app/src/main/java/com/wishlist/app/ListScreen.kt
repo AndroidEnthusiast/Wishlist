@@ -247,7 +247,7 @@ fun HomeScreen(
             ) else ListTopBar(
                 model, inShared, if (gridState.firstVisibleItemIndex > 0 || nameGone) 1f else 0f, onBack,
                 onShare = { if (inShared) NameGate.ensure(onInvite) else NameGate.ensureListName { go(Deep.ShareCard(Repo.openMine)) } },
-                onSettings = onListSettings, onPrices = { go(Deep.Prices) }
+                onSettings = onListSettings, onPrices = { go(Deep.Prices) }, onShopping = { go(Deep.Shopping(Repo.openMine)) }
             )
         } },
         // No floating "Add wish" button any more (owner, 2.112): the + in the bottom bar does the same.

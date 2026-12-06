@@ -26,7 +26,7 @@ import java.util.Locale
  */
 
 /** Bought with "Mark as bought": in Bought & received with the price you paid. */
-val Wish.bought: Boolean get() = recv > 0L && paid != null
+val Wish.bought: Boolean get() = recv > 0L && (paid != null || self)
 
 /** What you saved when buying for [paidNow] (or the paid price): never below 0 (owner: the total never goes down). */
 fun Wish.savedFor(paidNow: Double? = paid): Double {
