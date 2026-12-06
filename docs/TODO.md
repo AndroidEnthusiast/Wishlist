@@ -124,6 +124,7 @@ One line per app feature whose web part was skipped.
 
 ## Known gaps (small, no date)
 - **A flaky check:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten` failed once in the full run (6 December 2026, 2.332, "expected [Teapot] but was []") and passed twice alone: a timing race in the check (or the background save). Look into it before it blocks a GitHub build.
+- **A second flaky check:** `DialogInkTest.dialogTextIsLightInDark` failed once on GitHub (6 December 2026, 2.332; passed on the re-run): "Reading a state that was created after the snapshot was taken" in `RecoveryKey.cardShown` (Home's recovery key card). Likely cause: the `RecoveryKey` object (and its state) is first created during drawing; fix by creating it before the first screen is drawn, with a check. Could rarely touch a real phone too.
 - **A check that sometimes fails on GitHub only:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten`
   (30 November and 5 December 2026, "expected [Teapot] but was []"; always passes here). Find the race (`ListStore.flush`
   / `finishBackground` on a busy machine) and fix it; until then a re-run of the failed job is enough.
