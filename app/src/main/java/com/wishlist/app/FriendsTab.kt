@@ -221,7 +221,7 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
     ) { pad ->
         if (!Config.enabled) {
             Box(Modifier.padding(pad).fillMaxSize().padding(32.dp), Alignment.Center) {
-                Text(tr("Online sharing isn’t set up in this build yet."), color = cs.onSurfaceVariant)
+                Text(notYet(), color = cs.onSurfaceVariant)
             }
             return@Scaffold
         }

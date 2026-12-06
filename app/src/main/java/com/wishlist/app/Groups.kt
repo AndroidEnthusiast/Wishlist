@@ -68,12 +68,15 @@ object Groups {
     fun load(c: Context) {
         if (loaded) return
         loaded = true
-        prefs(c).getString("gr_state", null)?.let { parse(it) }?.let { (g, i) -> groups = g; invites = i }
+        prefs(c).getString("gr_state", null)?.let { parse(it) }?.let { (g, i) -> groups = g; invites = notDeclined(c, i) }
         GroupPhotos.photos = files(groupDir(c))
         GroupPhotos.faces = files(faceDir(c))
     }
 
     fun myId(c: Context): String = prefs(c).getString("pf_id", "") ?: ""
+
+    /** Invitations without those you said "No thanks" to that the server doesn't have yet (Declines.kt). */
+    private fun notDeclined(c: Context, i: List<GroupInvite>) = i.filter { !PendingDeclines.has(c, "g:" + it.group) }
 
     internal fun base(c: Context): JSONObject {
         val p = prefs(c)
@@ -156,7 +159,9 @@ object Groups {
 
     internal suspend fun fetchLocked(c: Context, onScreen: Boolean) {
         val t = Cloud.rpc("wl_gr_state", base(c))
-        val (g, i) = parse(t) ?: return
+        val (g, i0) = parse(t) ?: return
+        // A "No thanks" that is still on its way never brings the invitation back (Declines.kt).
+        val i = notDeclined(c, i0)
         groups = g
         invites = i
         prefs(c).edit().putString("gr_state", t).apply()

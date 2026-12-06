@@ -141,7 +141,7 @@ fun ExchangeScreen(gid: String, snack: SnackbarHostState, onBack: () -> Unit, on
             val msg = try {
                 block()
             } catch (e: Exception) {
-                if (gxMissing(e)) tr("Gift exchange needs an update in Supabase first.") else tr("Couldn’t do that. Check your connection.")
+                if (gxMissing(e)) notYet(e) else tr("Couldn’t do that. Check your connection.")
             }
             st.busy = false
             msg?.let { snack.showToast(it) }

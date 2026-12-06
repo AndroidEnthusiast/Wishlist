@@ -93,7 +93,7 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
             ImageStore.import(ctx, cameraUriLazy.value)?.let { chat.preview = it } ?: snack.showToast(tr("Couldn’t open that photo."))
         }
     }
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = (chat.msgs.size - 1).coerceAtLeast(0))
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = (chat.shown.size - 1).coerceAtLeast(0))
 
     // Load, then ask for new messages (and read ticks) whenever something changes in your chats (live, ROADMAP S3.2,
     // Live.kt); without the live connection every 3 seconds, as before.
@@ -105,10 +105,12 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
         }
     }
     LaunchedEffect(chat.msgs) { chat.keep() }
-    LaunchedEffect(chat.msgs.size) {
-        if (chat.msgs.isEmpty()) return@LaunchedEffect
-        if (!chat.placed) { listState.scrollToItem(chat.msgs.size - 1); chat.placed = true }
-        else listState.animateScrollToItem(chat.msgs.size - 1)
+    // With the messages still on the phone (ChatOutbox.kt): what you just wrote slides in at once, also offline.
+    val shown = chat.shown
+    LaunchedEffect(shown.size) {
+        if (shown.isEmpty()) return@LaunchedEffect
+        if (!chat.placed) { listState.scrollToItem(shown.size - 1); chat.placed = true }
+        else listState.animateScrollToItem(shown.size - 1)
     }
 
     // "Read" (owner, 2.105): only once you have really seen their newest message: the app is in front, this chat is
@@ -183,7 +185,7 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
         Column(Modifier.padding(pad).fillMaxSize().imePadding()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (chat.loading && chat.msgs.isEmpty()) (if (chaosApp) com.wishlist.app.old.ChatWaiting(Modifier.align(Alignment.Center)) else WaitingRows(Modifier.align(Alignment.TopCenter)))
-                else if (chat.msgs.isEmpty()) Text(
+                else if (shown.isEmpty()) Text(
                     tr("The beginning of your conversation with %s", name),
                     color = cs.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.align(Alignment.Center).padding(32.dp)
                 )
@@ -191,13 +193,15 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
                     state = listState, modifier = Modifier.fillMaxSize().alpha(if (chat.placed) 1f else 0f),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
                 ) {
-                    items(chat.msgs.size, key = { chat.msgs[it].id }) { i ->
-                        val m = chat.msgs[i]
+                    items(shown.size, key = { shown[it].id }) { i ->
+                        val m = shown[i]
                         val r = chat.reacts[m.id]
-                        ChatRow(m.copy(react = r?.first.orEmpty(), reactTheirs = r?.second.orEmpty()), chat.msgs.getOrNull(i - 1), name,
-                            onLongPress = { chat.menuFor = m },
-                            onReply = if (canSend) ({ chat.replying = m }) else null,
-                            onOpenPhoto = { chat.viewing = it }, next = chat.msgs.getOrNull(i + 1))
+                        // Not on the server yet: no reactions or replies; a "Not sent" one offers Try again or Delete.
+                        val onPhone = m.state.isNotEmpty()
+                        ChatRow(m.copy(react = r?.first.orEmpty(), reactTheirs = r?.second.orEmpty()), shown.getOrNull(i - 1), name,
+                            onLongPress = if (!onPhone) ({ chat.menuFor = m }) else if (m.state == ChatOutbox.FAILED) ({ chat.notSent = m }) else null,
+                            onReply = if (canSend && !onPhone) ({ chat.replying = m }) else null,
+                            onOpenPhoto = { chat.viewing = it }, next = shown.getOrNull(i + 1))
                     }
                 }
             }
@@ -301,4 +305,13 @@ internal fun ChatScreen(peer: String, snack: SnackbarHostState) {
         PhotoPreview(img, onCancel = { chat.preview = null; ImageStore.delete(ctx, img) }, onSend = { chat.preview = null; chat.sendPhoto(img) })
     }
     chat.viewing?.let { f -> PhotoViewer(f, onClose = { chat.viewing = null }) }
+    // A message that couldn't be sent (ChatOutbox.kt): Try again or Delete.
+    chat.notSent?.let { m ->
+        PickSheet(tr("Not sent"), onClose = { chat.notSent = null }, note = tr("This message couldn’t be sent.")) {
+            SheetGroup(listOf(
+                { SheetRow({ Icon(AppIcons.Refresh, null, tint = cs.onSurfaceVariant) }, tr("Try again"), { chat.retry(m) }) },
+                { SheetRow({ Icon(AppIcons.Delete, null, tint = cs.error) }, tr("Delete"), { chat.dropUnsent(m) }, danger = true) }
+            ))
+        }
+    }
 }

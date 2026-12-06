@@ -128,7 +128,8 @@ object ImportFill {
 
     /**
      * [w] with what the shop's page adds: a name when it has none, a price when it has none (never a changed price:
-     * Rule 8), and the shop's own photo (bigger than a list page's thumbnail; only when the page is a product page).
+     * Rule 8), and the shop's own photo and description (a photo bigger than a list page's thumbnail; only when the page
+ * is a product page).
      */
     fun filled(w: Wish, meta: Meta): Wish {
         if (meta.blocked) return w
@@ -136,6 +137,8 @@ object ImportFill {
         val price = w.price ?: meta.price
         val currency = if (w.price == null && meta.price != null) meta.currency else w.currency
         val image = if (meta.image.startsWith("http") && (w.image.isBlank() || meta.product)) secureImage(meta.image) else w.image
-        return w.copy(title = title, price = price, currency = currency, image = image)
+        // What the shop says about the product (6 December 2026), for the wish's page.
+        val about = w.about.ifBlank { if (meta.product) meta.about else "" }
+        return w.copy(title = title, price = price, currency = currency, image = image, about = about)
     }
 }

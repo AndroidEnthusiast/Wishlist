@@ -101,7 +101,7 @@ class ReviewFixesTest {
     @Test fun chatOpensAtTheEnd() {
         val m = src("ChatModel.kt") + src("ChatScreen.kt")
         assertTrue(m.contains("mutableStateOf(Chat.opened[peer].orEmpty())"))
-        assertTrue(m.contains("if (!chat.placed) { listState.scrollToItem(chat.msgs.size - 1); chat.placed = true }"))
+        assertTrue(m.contains("if (!chat.placed) { listState.scrollToItem(shown.size - 1); chat.placed = true }"))
         assertTrue(m.contains(".alpha(if (chat.placed) 1f else 0f)"))
     }
 

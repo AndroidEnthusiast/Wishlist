@@ -8,16 +8,17 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 - **GEN Z CHAOS IS THE 2.312 APP (owner, 4 December 2026; `design-reset.md` last section).** Quiet keeps the design
   reset; chaos looks and works as 2.312 on every screen 2.313–2.320 changed. A feature touching those screens: ask the
   owner each time, chaos too or Quiet only? Stage D is for Quiet only.
+  Since 6 December 2026 chaos is frozen instead: Quiet only, no more asking (the bullet below).
 - **NO PATCHWORK APP (owner, 4 December 2026): every screen must match the design reset.** Stage D in
   `docs/ROADMAP.md` (shared parts, a guard check, the matching round, the same movement everywhere, a picture sweep, a
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (6 December 2026, after 2.337): the experience review is decided** (`experience-review.md`); 2.337
-  built its first part. Ask how 2.337 works (TODO "Try 2.337"), then build the rest in order, one version each (TODO
-  "Now", first line): a shared list deleted offline, "list removed" for givers and "No thanks" offline (2.338), chat
-  sent later (2.339), the shop's description (2.340, Rule 1 everywhere), then interview the owner on a Co-op Shopping
-  list. Ask "chaos too?" for each one that touches a screen.
+- **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
+  built all of it in one version, as the owner asked: "Build everything"). Ask how 2.338 works (TODO "Try 2.338"). The
+  Co-op Shopping list is scratched (owner). Nothing else from the review is left; then Stage R / Stage 4 of the roadmap.
+- **GEN Z CHAOS IS FROZEN (owner, 6 December 2026, the deep dive):** Quiet only from now on; don't ask "chaos too?"
+  any more. Safety and crash fixes still go to both apps.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -185,7 +186,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): the experience review, 2.337
+### 6 December 2026 (latest): the deep dive, 2.338
+Owner decided the wording (Only you / Friends / Anyone with the link, "Co-op wishlist", the groups line, lower-case
+friends, one friendly line for server errors; `WordingTest`), chaos frozen, the Co-op Shopping list scratched. Built:
+offline delete and "No thanks" sent later, chat sent later (clock, "Not sent"), "list removed" for givers, the shop's
+description (`about`, Rule 1/2, database 7; `LaterTest`). Not checkable here: the real server, the look on a phone.
+
+### 6 December 2026: the experience review, 2.337
 Owner decided every finding (`experience-review.md`). Built: Theme stays open to/from Gen Z chaos (`Deep.Theme`), + menu
 "Import wishes" above gift exchange, Category in the form, Bought & received ("Bought myself" first, tabs and savings
 always, "saved €…" on Home's line), no dead ends (deleted list, friend's list gone, Co-op gone, Messages Try again, no
@@ -196,9 +203,3 @@ Owner chose: Mark as bought (not "Got it"), products open in the browser with "N
 side menu and a list's ⋮, no switch, Quiet only, none ticked, totals of prices only, short links to their shop. Found
 and fixed: Mark as bought told a reserving friend "Thank you" (new field `self`, Rule 1, database 6). Checks:
 `ShoppingListTest`, `SelfBoughtTest`. Not checkable here: Chrome and the shops on a phone, the look on a real phone.
-
-### 6 December 2026: Reservations run out, 2.335
-Owner chose: not after the list's own occasion, many at once as one notification, a grey "Bought" line, "Still buying
-“AirPods”?". Server: `wl_ask_auto_run` in the 10-minute timer, `wl_ask_reply`, `wl_ask_auto_on` (only phones that can
-answer), checks `tests/sql/auto_asks_test.sql`. App: `AutoAsksTest`, `AskBlock.kt` split out. Not checkable here: the
-real server, real pushes, 30 days passing on a phone.

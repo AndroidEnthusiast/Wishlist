@@ -37,7 +37,7 @@ object ShareCard {
     }
 
     private fun subline(kind: Kind) = when (kind) {
-        Kind.INVITE -> tr("Add gift ideas together and see what’s already reserved.")
+        Kind.INVITE -> tr("Add wishes together and see what’s already reserved.")
     }
 
     /** The picture: 1200 x 630, like the link previews. */

@@ -68,6 +68,8 @@ internal class WishFormState(
     // The price as the page gave it (2.178): another price at Save was typed by the person, and the first price check
     // leaves a typed price alone (PriceWatch).
     private var readPrice by mutableStateOf<String?>(null)
+    // What the shop says about the product (6 December 2026): not in the form, kept for the wish's page.
+    private var about = edit?.about.orEmpty()
 
     /** A photo taken or chosen (its copy on the phone, null when it couldn't be used): the crop comes next. */
     fun imported(p: String?) {
@@ -88,6 +90,7 @@ internal class WishFormState(
     fun useFirst(m: Meta) {
         title = m.title; cur = m.currency
         if (!ImageStore.isLocal(image)) image = if (m.image.isNotEmpty() || edit == null) m.image else image
+        if (m.about.isNotBlank()) about = m.about
         priceBefore = price
         lookingForPrice = true
     }
@@ -100,6 +103,7 @@ internal class WishFormState(
         lookingForPrice = false
         if (shown != null && m != null && !m.blocked) {
             title = keepTyped(title, shown.title, m.title)
+            if (m.about.isNotBlank()) about = m.about
             if (!ImageStore.isLocal(image)) image = keepTyped(image, shown.image, m.image)
             // A price typed while waiting stays; the currency goes with the price.
             if (price == priceBefore && (m.price != null || edit == null)) {
@@ -115,6 +119,7 @@ internal class WishFormState(
         } else {
             // The shop's sales text no longer fills Description (owner, 2.137): it stays free for your own words.
             title = m.title; cur = m.currency
+            about = m.about.ifBlank { about }
             // A picture you chose yourself is kept. Otherwise the image comes from the link.
             if (!ImageStore.isLocal(image)) image = if (m.image.isNotEmpty() || edit == null) m.image else image
             if (m.price != null || edit == null) { price = m.price?.let { "%.2f".format(Locale.US, it) }.orEmpty(); readPrice = price }
@@ -127,6 +132,8 @@ internal class WishFormState(
         val u = cleanUrl(raw)
         if (u == null) { err = tr("Enter a full product link"); return }
         url = u; busy = true; err = ""; lookingForPrice = false; cantRead = false
+        // Another product: what the shop said about the old one goes (6 December 2026).
+        if (u != edit?.url) about = ""
         reading?.cancel()
         reading = scope.launch {
             var shown: Meta? = null
@@ -233,7 +240,7 @@ internal class WishFormState(
                 Wish(
                     newId, u, title.trim(), desc, image, p, null, cur, cat,
                     star = star && Shared.active == null, note = note.trim(), size = sizeSel, by = Repo.authorName,
-                    priv = priv && Shared.active == null, qty = qty, exact = exact
+                    priv = priv && Shared.active == null, qty = qty, exact = exact, about = about
                 )
             )
             if (chooseList) Repo.setLastSaveTo(ctx, Shared.active ?: MyLists.saveKey(Repo.openMine, false))
@@ -248,7 +255,8 @@ internal class WishFormState(
                     currency = cur, category = cat, star = star && Shared.active == null, note = note.trim(), size = sizeSel,
                     priv = priv && Shared.active == null, qty = qty, exact = exact,
                     // Another link is another product: "Sold out" was about the old one (6 December 2026).
-                    sold = if (u == edit.url) edit.sold else 0L
+                    sold = if (u == edit.url) edit.sold else 0L,
+                    about = if (u.isBlank()) "" else about
                 ),
                 base = edit
             )

@@ -46,6 +46,8 @@ for (const pg of cases.pages) {
     const s = got.soldOut === true ? "out" : got.soldOut === false ? "in" : "unsure";
     check("page: " + pg.name + " stock = " + pg.stock + " (got " + s + ")", s === pg.stock);
   }
+  // The shop's description (6 December 2026): the same plain text, cut at the same place.
+  if (got && pg.about !== undefined) check("page: " + pg.name + " about (got " + JSON.stringify(got.about) + ")", got.about === pg.about);
   if (got && pg.product !== undefined) check("page: " + pg.name + " product = " + pg.product + " (got " + got.product + ")", got.product === pg.product);
 }
 console.log((fails ? fails + " of " : "all ") + n + " shared checks " + (fails ? "FAILED" : "passed"));

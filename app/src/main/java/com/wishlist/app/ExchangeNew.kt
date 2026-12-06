@@ -148,7 +148,7 @@ class GxShowAsk {
             AlertDialog(
                 onDismissRequest = { d.complete(false); pending = null },
                 title = { Text(tr("Show to your Secret Santa?")) },
-                text = { Text(tr("This list is set to Only me. Only your Secret Santa will see it.")) },
+                text = { Text(tr("This list is set to Only you. Only your Secret Santa will see it.")) },
                 confirmButton = { TextButton(onClick = { d.complete(true); pending = null }) { Text(tr("Show it")) } },
                 dismissButton = { TextButton(onClick = { d.complete(false); pending = null }) { Text(tr("Back")) } }
             )
@@ -300,7 +300,7 @@ fun JoinExchangeDialog(link: String?, gx: String?, onJoined: (String) -> Unit, o
                 Text(
                     when (state) {
                         "gone" -> tr("This invitation doesn’t work any more. Ask for a new one.")
-                        "missing" -> tr("Gift exchange needs an update in Supabase first.")
+                        "missing" -> notYet()
                         else -> tr("Couldn’t reach the server. Check your connection.")
                     }
                 )

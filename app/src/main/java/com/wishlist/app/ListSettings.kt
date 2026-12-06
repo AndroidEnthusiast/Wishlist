@@ -177,10 +177,9 @@ fun ListSettingsScreen(snack: SnackbarHostState, onDeleted: (() -> Unit)? = null
                 TextButton(danger = true, onClick = {
                     deleteMineDlg = false
                     scope.launch {
-                        // Online first (when it has a friends' link), then on the phone.
-                        if (Repo.shareCode != null) {
-                            try { Sync.unpublish(ctx) } catch (e: Exception) { }
-                        }
+                        // Online first (when it has a friends' link), then on the phone; offline it goes online later
+                        // (owner, 6 December 2026; Unpublish.kt).
+                        Sync.dropOnline(ctx, Repo.mine(ctx, id))
                         Repo.deleteMine(ctx, id)
                         (onDeleted ?: onBack)()
                     }

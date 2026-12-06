@@ -124,7 +124,7 @@ object MoveFlow {
                         .put("p_to", dst.code).put("p_to_token", dst.token).put("p_item", w.id)
                 )
             } catch (e: Exception) {
-                problem = if ((e.message ?: "").contains("wl_move_item")) tr("Moving needs an update in Supabase first.")
+                problem = if ((e.message ?: "").contains("wl_move_item")) notYet(e)
                 else tr("Couldn’t move. Check your connection.")
                 continue
             }

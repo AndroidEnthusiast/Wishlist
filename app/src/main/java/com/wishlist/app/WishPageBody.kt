@@ -154,6 +154,8 @@ internal fun WishPageBody(w: Wish, src: WishPageSource, model: WishPageModel, sn
                         }
                     }
                 }
+                // What the shop says about it (owner, 6 December 2026): 4 lines, then "More".
+                AboutProduct(w, ink, Modifier.padding(top = 18.dp))
                 val history = actions?.onHistory
                 if (own && history != null) Row(
                     Modifier.padding(top = 14.dp).fillMaxWidth().lookSurface(look, look.cardShape(w.id, small = true), cs.background, raised = false)

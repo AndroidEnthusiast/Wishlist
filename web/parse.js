@@ -139,6 +139,17 @@
   }
   // A wish name without the shop (owner, 6 November 2026): article numbers in brackets go, and so does a part that
   // names the shop at the end or the start. Same rules as cleanTitle in Fetch.kt.
+  // A shop's description as plain text, as the app's shopText (Fetch.kt): tags out, common entities read, spaces
+  // folded, at most 2,000 characters ending on a whole word with "…".
+  function shopText(raw) {
+    var s = String(raw || "").replace(/<[^>]*>/g, " ");
+    s = s.split("&nbsp;").join(" ").split("&quot;").join('"').split("&#39;").join("'").split("&apos;").join("'")
+      .split("&lt;").join("<").split("&gt;").join(">").split("&amp;").join("&");
+    s = s.replace(/\s+/g, " ").trim().replace(/ ([.,;:!?])/g, "$1"); // "mug</b>." reads "mug."
+    if (s.length <= 2000) return s;
+    var cut = s.slice(0, 1999), sp = cut.lastIndexOf(" ");
+    return (sp > 1000 ? cut.slice(0, sp) : cut).replace(/\s+$/, "") + "…";
+  }
   function cleanTitle(title, host) {
     var word = shopWord(host);
     var t = String(title || "").replace(/\s*[(\[][^)\]]*\d{5,}[^)\]]*[)\]]/g, "").replace(/\s+/g, " ").trim();
@@ -329,7 +340,8 @@
       desc: m("og:description", "twitter:description", "description").slice(0, 200),
       image: secureImage(image), price: price, currency: cur || currencyOf("", host), blocked: false, product: product,
       currencySure: sure && price !== null, src: price !== null ? src : "",
-      soldOut: gone || !ld ? null : ld.soldOut
+      soldOut: gone || !ld ? null : ld.soldOut,
+      about: shopText((ld && ld.desc && ld.desc.trim()) ? ld.desc : m("og:description", "twitter:description", "description"))
     };
   }
 
@@ -344,7 +356,7 @@
   var api = {
     cleanUrl: cleanUrl, toNum: toNum, currencyOf: currencyOf, localCurrency: localCurrency, looksBlocked: looksBlocked,
     parsePage: parsePage, readHelperAnswer: readHelperAnswer, hostOfUrl: hostOfUrl, cleanTitle: cleanTitle,
-    secureImage: secureImage
+    secureImage: secureImage, shopText: shopText
   };
   root.WLParse = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

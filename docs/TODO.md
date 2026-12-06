@@ -7,11 +7,11 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Experience review (owner, 6 December 2026; `docs/decisions/experience-review.md`), one version each:**
-  built in 2.337: the theme, the + menu, Category in the form, Bought & received, the small fixes (Quiet only; ask the
-  owner whether Gen Z chaos should get the + menu, Category and Bought & received changes too). Still to build: a
-  shared list deleted offline, "list removed" for givers, "No thanks" offline (2.338); chat sent later (2.339); the
-  shop's description (2.340); then interview the owner on a Co-op Shopping list.
+- **Try 2.338 (the deep dive):** a list's ⋮ › Who can see it: "Only you", "Friends", "Anyone with the link". Turn on
+  aeroplane mode: send a chat message (a small clock, then it goes by itself when you're back online), say "No thanks"
+  to a group invitation (it goes and doesn't come back), delete a list that friends can see (friends stop seeing it
+  once you're online). Add a wish from a shop link, open it: "About this product", 4 lines, then More. Ask a friend
+  whose gift you reserved to delete that list: one notification, "… was removed".
 - **Try 2.337 (the experience review, part 1):** App settings › Theme: pick Gen Z chaos, then Lilac: you stay on Theme
   both times? Tap +: "Import wishes" above "New gift exchange"? Add a wish › More details › Category (also New
   category). Your photo › Bought & received: savings line at the top, "Bought myself" (tick, then what you paid) and
@@ -122,6 +122,9 @@ Details of each item are in the doc named after it.
 
 ## Web pages to catch up (on hold since 30 November 2026, `docs/decisions/roadmap.md`)
 One line per app feature whose web part was skipped.
+- **The deep dive (2.338, `experience-review.md`):** the web pages keep their old words ("Only me", "Gift list",
+  technical messages) and their own offline behaviour; `edit.js` and `parse.js` already read and keep the shop's
+  description (`info`), but no web page shows it (the owner chose: app only).
 - **Bought by the owner (2.336, `five-features.md` part 5):** `edit.js` keeps the new field `self`; the web pages have no Shopping list and no several-at-once "Mark as bought" (app only).
 - **Sold out (2.333, `docs/decisions/five-features.md`):** the friends' page (`web/index.html`) and the editor's cards should show the grey "Sold out" label (the field `sold` is already kept by `edit.js`).
 - **Delete with Undo (2.313, `docs/decisions/look.md`, "The design reset, part 1"):** the browser editor (`edit.js`)

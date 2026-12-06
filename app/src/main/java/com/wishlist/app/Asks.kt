@@ -294,7 +294,7 @@ fun AskDialog(code: String, w: Wish, occ: Occasion?, onClose: () -> Unit, onSaid
                     }
                     busy = false
                     onClose()
-                    onSaid(if (r == "missing") tr("Asking needs an update in Supabase first.") else Asks.said(r))
+                    onSaid(if (r == "missing") notYet() else Asks.said(r))
                     // The short push comes from the server; the news is fetched now so it doesn't wait.
                     if (r == "ok") try { News.poll(ctx) } catch (e: Exception) {}
                 }

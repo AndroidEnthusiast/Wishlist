@@ -178,6 +178,12 @@ object Sync {
      * background check (owner, 8 November 2026: "keep it, retry later").
      */
     suspend fun catchUp(c: Context) {
+        // Lists deleted while offline go offline now (Unpublish.kt).
+        PendingUnpublish.retry(c)
+        // "No thanks" said offline to a group or exchange invitation (Declines.kt).
+        PendingDeclines.retry(c)
+        // Chat messages written offline (ChatOutbox.kt).
+        ChatOutbox.flush(c)
         for (id in Repo.mineIds.toList()) {
             val d = Repo.mine(c, id)
             if (d.code == null) continue

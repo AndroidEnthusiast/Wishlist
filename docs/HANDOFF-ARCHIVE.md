@@ -1,3 +1,23 @@
+### To-do item of 6 December 2026, done in 2.338 (moved here from `docs/TODO.md`)
+- **Experience review (owner, 6 December 2026; `docs/decisions/experience-review.md`), one version each:**
+  built in 2.337: the theme, the + menu, Category in the form, Bought & received, the small fixes (Quiet only; ask the
+  owner whether Gen Z chaos should get the + menu, Category and Bought & received changes too). Still to build: a
+  shared list deleted offline, "list removed" for givers, "No thanks" offline (2.338); chat sent later (2.339); the
+  shop's description (2.340); then interview the owner on a Co-op Shopping list.
+
+### Next-session plan of 6 December 2026 (after 2.337), replaced after 2.338 (moved here)
+- **START HERE (6 December 2026, after 2.337): the experience review is decided** (`experience-review.md`); 2.337
+  built its first part. Ask how 2.337 works (TODO "Try 2.337"), then build the rest in order, one version each (TODO
+  "Now", first line): a shared list deleted offline, "list removed" for givers and "No thanks" offline (2.338), chat
+  sent later (2.339), the shop's description (2.340, Rule 1 everywhere), then interview the owner on a Co-op Shopping
+  list. Ask "chaos too?" for each one that touches a screen.
+
+### 6 December 2026: Reservations run out, 2.335
+Owner chose: not after the list's own occasion, many at once as one notification, a grey "Bought" line, "Still buying
+“AirPods”?". Server: `wl_ask_auto_run` in the 10-minute timer, `wl_ask_reply`, `wl_ask_auto_on` (only phones that can
+answer), checks `tests/sql/auto_asks_test.sql`. App: `AutoAsksTest`, `AskBlock.kt` split out. Not checkable here: the
+real server, real pushes, 30 days passing on a phone.
+
 ### Next-session plan of 6 December 2026 (after 2.336), replaced after 2.337 (moved here)
 - **START HERE (6 December 2026, after 2.336): all five features are built** (`five-features.md`; Shopping list by
   shop is 2.336). First ask whether the owner ran `supabase-together.sql` version 3 (TODO "Waiting on the owner"), then

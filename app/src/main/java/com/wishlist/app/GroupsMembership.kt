@@ -70,10 +70,11 @@ suspend fun Groups.setList(c: Context, gid: String, listId: String) {
 }
 
 /** "No thanks" to an invite. Whoever invited you is told. */
+/** "No thanks": the invitation goes at once, also offline; the server hears it now or later (Declines.kt). */
 suspend fun Groups.decline(c: Context, gid: String) {
-    Cloud.rpc("wl_gr_decline", base(c).put("p_group", gid))
     invites = invites.filter { it.group != gid }
-    refresh(c)
+    PendingDeclines.add(c, "g:$gid")
+    if (PendingDeclines.trySend(c, "g:$gid")) refresh(c)
 }
 
 /** Leave a group. The organiser names the next organiser ([next]) first. */

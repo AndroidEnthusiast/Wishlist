@@ -45,6 +45,10 @@ internal class ChatModel(
     // The first time the messages are there, the list jumps to the end while still invisible (owner, 16 November
     // 2026: it scrolled through the whole conversation in front of you); after that a new message slides in.
     var placed by mutableStateOf(msgs.isNotEmpty())
+    // Written offline, still on the phone (ChatOutbox.kt): shown after the others; [notSent] is the "Not sent" one tapped.
+    var pending by mutableStateOf(ChatOutbox.shown(ctx, peer))
+    var notSent by mutableStateOf<ChatMessage?>(null)
+    val shown: List<ChatMessage> get() = msgs + pending
     var seenUpTo by mutableStateOf(0L)
 
     /**
@@ -54,6 +58,12 @@ internal class ChatModel(
      * (every other round; every round when live, since a round then only happens when something changed).
      */
     suspend fun refresh(live: Boolean, round: Int) {
+        // What waited on the phone goes first, so it comes before newer news (ChatOutbox.kt).
+        if (pending.any { it.state == ChatOutbox.WAITING }) {
+            val sent = ChatOutbox.flush(ctx, peer)
+            if (sent.isNotEmpty()) msgs = (msgs + sent).distinctBy { it.id }
+            pending = ChatOutbox.shown(ctx, peer)
+        }
         try {
             val full = round % (if (live) 5 else 10) == 0
             val after = if (full) 0L else msgs.lastOrNull()?.id ?: 0L
@@ -110,7 +120,7 @@ internal class ChatModel(
             } catch (e: Exception) {
                 reacts = before
                 snack.showToast(
-                    if ((e.message ?: "").contains("wl_chat_react")) tr("Reactions need an update in Supabase first.")
+                    if ((e.message ?: "").contains("wl_chat_react")) notYet(e)
                     else tr("Couldn’t react. Check your connection.")
                 )
             }
@@ -121,18 +131,37 @@ internal class ChatModel(
     var about by mutableStateOf<ChatWish?>(null)
     private var aboutSent: ChatContent? = null
 
+    /**
+     * Sends [content]: it shows at once (a clock while it waits) and is kept on the phone until the server has it, so
+     * offline it simply goes later (owner, 6 December 2026; ChatOutbox.kt).
+     */
     fun send(content: ChatContent) {
-        sending = true
+        val item = ChatOutbox.add(ctx, peer, content)
+        pending = ChatOutbox.shown(ctx, peer)
+        if (content.kind == "text" || content.about != null || content === aboutSent) { text = ""; replying = null; about = null }
+        scope.launch { delivered(ChatOutbox.sendOne(ctx, item)) }
+    }
+
+    /** "Not sent" › Try again. */
+    fun retry(m: ChatMessage) {
+        notSent = null
         scope.launch {
-            try {
-                val m = Chat.send(ctx, peer, content)
-                msgs = (msgs + m).distinctBy { it.id }
-                if (content.kind == "text" || content.about != null || content === aboutSent) { text = ""; replying = null; about = null }
-            } catch (e: Exception) {
-                snack.showToast(tr("Couldn’t send. Check your connection."))
-            }
-            sending = false
+            pending = pending.map { if (it.id == m.id) it.copy(state = ChatOutbox.WAITING) else it }
+            delivered(ChatOutbox.retry(ctx, m.id))
+            if (pending.any { it.id == m.id && it.state == ChatOutbox.FAILED }) snack.showToast(tr("Couldn’t send. Check your connection."))
         }
+    }
+
+    /** "Not sent" › Delete: it never goes. */
+    fun dropUnsent(m: ChatMessage) {
+        notSent = null
+        ChatOutbox.remove(ctx, m.id)
+        pending = ChatOutbox.shown(ctx, peer)
+    }
+
+    private fun delivered(m: ChatMessage?) {
+        if (m != null) msgs = (msgs + m).distinctBy { it.id }
+        pending = ChatOutbox.shown(ctx, peer)
     }
 
     /**

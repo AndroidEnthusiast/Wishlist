@@ -148,7 +148,7 @@ private fun SettingsMain(snack: SnackbarHostState, onOpen: (String) -> Unit) {
 
 
 private fun whoLabel(w: Who): String = when (w) {
-    Who.ME -> tr("Only me"); Who.FRIENDS -> tr("My friends"); Who.LINK -> tr("Friends + link")
+    Who.ME -> tr("Only you"); Who.FRIENDS -> tr("Friends"); Who.LINK -> tr("Anyone with the link")
 }
 
 internal fun appVersion(c: android.content.Context): String =

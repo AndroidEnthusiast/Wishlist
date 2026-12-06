@@ -61,7 +61,7 @@ object Alerts {
         ch(MESSAGES_CHANNEL, tr("Messages"), tr("New messages from your friends"))
         ch(EXCHANGE_CHANNEL, tr("Gift exchange"), tr("Invitations, names drawn, anonymous messages and the exchange day"))
         ch(OCC_CHANNEL, tr("Occasions"), tr("Reminders around birthdays and other occasions"))
-        ch(GIFTLIST_CHANNEL, tr("Wishlist invitations"), tr("A Friend invites you to plan gifts together"))
+        ch(GIFTLIST_CHANNEL, tr("Wishlist invitations"), tr("A friend invites you to a co-op wishlist"))
         ch(REACT_CHANNEL, tr("Reactions"), tr("Once a day: who reacted to your wishes"))
     }
 
@@ -79,7 +79,7 @@ object Alerts {
         return listOfNotNull(
             if (off(BIN_CHANNEL)) tr("Notifications about gifts you reserved are off. You’ll miss important updates about them.") else null,
             if (off(GROUPS_CHANNEL)) tr("Group notifications are off. You’ll miss invitations.") else null,
-            if (off(GIFTLIST_CHANNEL)) tr("Wishlist invitations are off. You’ll miss invitations from Friends.") else null,
+            if (off(GIFTLIST_CHANNEL)) tr("Wishlist invitations are off. You’ll miss invitations from friends.") else null,
             if (off(EXCHANGE_CHANNEL)) tr("Gift exchange notifications are off. You’ll miss invitations and the draw.") else null
         )
     }

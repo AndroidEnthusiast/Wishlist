@@ -60,6 +60,6 @@ class SelfBoughtTest {
         assertTrue(src.contains("paid = null, self = false"))
         // The browser editor keeps it too (Rule 1).
         val js = File("../web/edit.js").readText()
-        assertTrue(js.contains("self: !!o.self") && js.contains("if (w.self) o.self = true") && js.contains("\"sold\", \"self\"]"))
+        assertTrue(js.contains("self: !!o.self") && js.contains("if (w.self) o.self = true") && js.contains("\"sold\", \"self\""))
     }
 }

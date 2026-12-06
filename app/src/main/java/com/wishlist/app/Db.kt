@@ -63,7 +63,9 @@ data class WishCols(
     /** Sold out since (ms), 0 when not (Wish.sold, 6 December 2026). Added in database version 5. */
     @ColumnInfo(defaultValue = "0") val sold: Long = 0L,
     /** Bought by the owner themselves (Wish.self, 6 December 2026). Added in database version 6. */
-    @ColumnInfo(defaultValue = "0") val self: Boolean = false
+    @ColumnInfo(defaultValue = "0") val self: Boolean = false,
+    /** What the shop says about the product (Wish.about, 6 December 2026). Added in database version 7. */
+    @ColumnInfo(defaultValue = "''") val about: String = ""
 )
 
 /** A wish on one of your lists, in its place on that list. Deleting a list deletes its wishes. */
@@ -162,12 +164,12 @@ data class MetaRow(@PrimaryKey val key: String, val value: String)
 
 fun Wish.cols() = WishCols(
     url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked, priv,
-    qty, exact, recv, paid, sold, self
+    qty, exact, recv, paid, sold, self, about
 )
 
 fun WishCols.toWish(id: Long) = Wish(
     id, url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked,
-    priv, qty, exact, recv, paid, sold, self
+    priv, qty, exact, recv, paid, sold, self, about
 )
 
 fun PriceNote.toRow(position: Int) = NoteRow(
@@ -233,7 +235,7 @@ interface WishlistDao {
         ListRow::class, WishRow::class, BinRow::class, CategoryRow::class, PricePointRow::class,
         FriendListRow::class, NoteRow::class, MetaRow::class, PriceWatchRow::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = true
 )
 abstract class WishlistDb : RoomDatabase() {
@@ -298,6 +300,13 @@ abstract class WishlistDb : RoomDatabase() {
                     db.execSQL("ALTER TABLE `wishes` ADD COLUMN `self` INTEGER NOT NULL DEFAULT 0")
                     db.execSQL("ALTER TABLE `bin` ADD COLUMN `self` INTEGER NOT NULL DEFAULT 0")
                     db.execSQL("UPDATE `bin` SET `self` = 1 WHERE `paid` IS NOT NULL AND `recv` > 0")
+                }
+            },
+            // 7 (owner, 6 December 2026, the deep dive): what the shop says about the product, on wishes and in the bin.
+            object : androidx.room.migration.Migration(6, 7) {
+                override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE `wishes` ADD COLUMN `about` TEXT NOT NULL DEFAULT ''")
+                    db.execSQL("ALTER TABLE `bin` ADD COLUMN `about` TEXT NOT NULL DEFAULT ''")
                 }
             }
         )

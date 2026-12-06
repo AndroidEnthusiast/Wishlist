@@ -74,7 +74,14 @@ data class Wish(
      * reserved it hears "already owned" instead of a thank-you ([FriendWatch]), and Bought & received survives a new
      * phone. Set together with [recv]. Stored as "self".
      */
-    val self: Boolean = false
+    val self: Boolean = false,
+    /**
+     * What the shop says about the product (owner, 6 December 2026, the deep dive; docs/decisions/experience-review.md
+     * "The shop's description"): read when the wish is added (Meta.about, at most [SHOP_TEXT_MAX] characters), not in the
+     * form. Shown only on the wish's own page in the app, for you and for friends. Stored as "info" (not "about": that
+     * key is the list's own description, on its item 0).
+     */
+    val about: String = ""
 )
 
 /** A wishlist that someone else shared with you. */
@@ -100,6 +107,7 @@ fun wishToJson(w: Wish): JSONObject = JSONObject().apply {
     if (w.paid != null) put("paid", w.paid)
     if (w.sold > 0L) put("sold", w.sold)
     if (w.self) put("self", true)
+    if (w.about.isNotBlank()) put("info", w.about)
 }
 
 fun wishFromJson(o: JSONObject): Wish = Wish(
@@ -114,7 +122,8 @@ fun wishFromJson(o: JSONObject): Wish = Wish(
     o.optLong("recv", 0L),
     if (o.has("paid") && !o.isNull("paid")) o.optDouble("paid").takeIf { !it.isNaN() && it >= 0.0 } else null,
     o.optLong("sold", 0L).coerceAtLeast(0L),
-    o.optBoolean("self")
+    o.optBoolean("self"),
+    o.optString("info", "").take(SHOP_TEXT_MAX)
 )
 
 fun money(p: Double, cur: String): String = try {

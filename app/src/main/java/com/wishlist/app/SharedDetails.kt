@@ -27,7 +27,7 @@ fun Shared.setOccasion(c: Context, occ: Occasion?) {
     val after = before.copy(occ = occ)
     // Without the script of 5 November 2026 the online function doesn't exist yet: say so.
     val noScript: (Exception) -> String? = { e ->
-        if ((e.message ?: "").contains("wl_sh_set_occasion")) tr("Occasions need an update in Supabase first: run supabase-shared.sql again.") else null
+        if ((e.message ?: "").contains("wl_sh_set_occasion")) notYet(e) else null
     }
     write(c, l, before, after, noScript) { Cloud.shOccasion(l.key, occ) }
 }

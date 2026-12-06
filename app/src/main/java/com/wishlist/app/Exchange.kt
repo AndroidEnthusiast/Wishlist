@@ -50,12 +50,15 @@ object Exchanges {
     fun load(c: Context) {
         if (loaded) return
         loaded = true
-        prefs(c).getString("gx_state", null)?.let { parse(it) }?.let { (x, i) -> list = x; invites = i }
+        prefs(c).getString("gx_state", null)?.let { parse(it) }?.let { (x, i) -> list = x; invites = notDeclined(c, i) }
         ExchangePhotos.photos = (dir(c).listFiles() ?: emptyArray()).filter { it.name.endsWith(".jpg") }
             .associate { it.name.substringBefore('_') to Uri.fromFile(it).toString() }
     }
 
     fun myId(c: Context): String = prefs(c).getString("pf_id", "") ?: ""
+
+    /** Invitations without those you said "No thanks" to that the server doesn't have yet (Declines.kt). */
+    private fun notDeclined(c: Context, i: List<GxInvite>) = i.filter { !PendingDeclines.has(c, "x:" + it.gx) }
 
     internal fun base(c: Context): JSONObject {
         val p = prefs(c)
@@ -173,7 +176,9 @@ object Exchanges {
 
     internal suspend fun fetchLocked(c: Context, onScreen: Boolean) {
         val t = Cloud.rpc("wl_gx_state", base(c))
-        val (x, i) = parse(t) ?: return
+        val (x, i0) = parse(t) ?: return
+        // A "No thanks" that is still on its way never brings the invitation back (Declines.kt).
+        val i = notDeclined(c, i0)
         val before = list
         list = x
         invites = i

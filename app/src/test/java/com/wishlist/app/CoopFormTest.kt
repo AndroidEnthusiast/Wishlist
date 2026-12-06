@@ -38,7 +38,7 @@ class CoopFormTest : NavigationBase() {
         open()
         compose.onAllNodes(hasText("Add friends")).onFirst().performClick()
         idle()
-        compose.onAllNodes(hasText("No Friends yet. After creating, you can send the invite link.")).onFirst().assertExists()
+        compose.onAllNodes(hasText("No friends yet. After creating, you can send the invite link.")).onFirst().assertExists()
     }
 
     @Test fun everyNewFormUsesTheSameCard() {
@@ -54,8 +54,8 @@ class CoopFormTest : NavigationBase() {
     }
 
     @Test fun failedInvitationsSayWhereToTryAgain() {
-        assertEquals("Couldn’t send 1 invitation. Tap Share, then Invite Friends, to try again.", coopInviteFailed(1))
-        assertEquals("Couldn’t send 3 invitations. Tap Share, then Invite Friends, to try again.", coopInviteFailed(3))
+        assertEquals("Couldn’t send 1 invitation. Tap Share and invite them again.", coopInviteFailed(1))
+        assertEquals("Couldn’t send 3 invitations. Tap Share and invite them again.", coopInviteFailed(3))
         // The list is made and opens even when the invitations fail.
         val shared = File(dir, "SharedUi.kt").readText()
         val at = shared.indexOf("model.inviteFriends(code, friendIds)")

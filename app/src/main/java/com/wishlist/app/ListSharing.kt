@@ -221,7 +221,7 @@ fun WhoCanSeeSection(snack: SnackbarHostState) {
         style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant
     )
     if (!Config.enabled) {
-        Text(tr("Online sharing isn’t set up in this build yet."), color = cs.onSurfaceVariant)
+        Text(notYet(), color = cs.onSurfaceVariant)
         return
     }
     val now = WhoChoices(id, snack)
@@ -290,19 +290,19 @@ fun WhoChoices(id: String, snack: SnackbarHostState, sheet: Boolean = false, onC
         }
         val lock = AppIcons.Lock; val group = AppIcons.Group; val link = AppIcons.Share
         SheetGroup(listOf(
-            row(lock, tr("Only me"), if (inGroups.isEmpty()) tr("Nobody else sees this wishlist.") else tr("Only your wishlist groups see it."), Who.ME),
-            row(group, tr("My friends"), tr("Friends you added in the app."), Who.FRIENDS),
-            row(link, tr("Friends + anyone with the link"), tr("Also people without the app, in their browser."), Who.LINK)
+            row(lock, tr("Only you"), if (inGroups.isEmpty()) tr("Nobody else sees this wishlist.") else tr("Only your wishlist groups see it."), Who.ME),
+            row(group, tr("Friends"), tr("Friends you added in the app."), Who.FRIENDS),
+            row(link, tr("Anyone with the link"), tr("Your friends too, and people without the app, in their browser."), Who.LINK)
         ))
     } else {
     Choice(
-        tr("Only me"),
+        tr("Only you"),
         if (inGroups.isEmpty()) tr("Nobody else sees this wishlist.") else tr("Only your wishlist groups see it."),
         now == Who.ME, !busy
     ) { choose(Who.ME) }
-    Choice(tr("My friends"), tr("Friends you added in the app."), now == Who.FRIENDS, !busy) { choose(Who.FRIENDS) }
+    Choice(tr("Friends"), tr("Friends you added in the app."), now == Who.FRIENDS, !busy) { choose(Who.FRIENDS) }
     Choice(
-        tr("Friends + anyone with the link"), tr("Also people without the app, in their browser."),
+        tr("Anyone with the link"), tr("Your friends too, and people without the app, in their browser."),
         now == Who.LINK, !busy
     ) { choose(Who.LINK) }
     }
@@ -318,7 +318,7 @@ fun WhoChoices(id: String, snack: SnackbarHostState, sheet: Boolean = false, onC
                 )
             },
             confirmButton = {
-                TextButton(onClick = { askPrivate = false; go(Who.ME) }) { Text(tr("Only me")) }
+                TextButton(onClick = { askPrivate = false; go(Who.ME) }) { Text(tr("Only you")) }
             },
             dismissButton = { TextButton(onClick = { askPrivate = false }) { Text(tr("Cancel")) } }
         )
@@ -344,16 +344,16 @@ fun WhoPicker(value: Who, onPick: (Who) -> Unit) {
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
         )
         SheetGroup(inset = 0.dp, rows = listOf(
-            row(AppIcons.Lock, tr("Only me"), tr("Nobody else sees this wishlist."), Who.ME),
-            row(AppIcons.Group, tr("My friends"), tr("Friends you added in the app."), Who.FRIENDS),
-            row(AppIcons.Share, tr("Friends + anyone with the link"), tr("Also people without the app, in their browser."), Who.LINK)
+            row(AppIcons.Lock, tr("Only you"), tr("Nobody else sees this wishlist."), Who.ME),
+            row(AppIcons.Group, tr("Friends"), tr("Friends you added in the app."), Who.FRIENDS),
+            row(AppIcons.Share, tr("Anyone with the link"), tr("Your friends too, and people without the app, in their browser."), Who.LINK)
         ))
         return
     }
     Text(tr("Privacy"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Choice(tr("Only me"), tr("Nobody else sees this wishlist."), value == Who.ME, true) { onPick(Who.ME) }
-    Choice(tr("My friends"), tr("Friends you added in the app."), value == Who.FRIENDS, true) { onPick(Who.FRIENDS) }
-    Choice(tr("Friends + anyone with the link"), tr("Also people without the app, in their browser."), value == Who.LINK, true) { onPick(Who.LINK) }
+    Choice(tr("Only you"), tr("Nobody else sees this wishlist."), value == Who.ME, true) { onPick(Who.ME) }
+    Choice(tr("Friends"), tr("Friends you added in the app."), value == Who.FRIENDS, true) { onPick(Who.FRIENDS) }
+    Choice(tr("Anyone with the link"), tr("Your friends too, and people without the app, in their browser."), value == Who.LINK, true) { onPick(Who.LINK) }
 }
 
 @Composable
@@ -383,10 +383,10 @@ fun NewListVisibilitySetting() {
         tr("You can still change it for each wishlist in its settings."),
         style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant
     )
-    Choice(tr("Only me"), tr("Nobody else sees new wishlists."), now == Who.ME, true) { ListVisibility.setNewDefault(ctx, Who.ME) }
-    Choice(tr("My friends"), tr("Friends you added in the app."), now == Who.FRIENDS, true) { ListVisibility.setNewDefault(ctx, Who.FRIENDS) }
+    Choice(tr("Only you"), tr("Nobody else sees new wishlists."), now == Who.ME, true) { ListVisibility.setNewDefault(ctx, Who.ME) }
+    Choice(tr("Friends"), tr("Friends you added in the app."), now == Who.FRIENDS, true) { ListVisibility.setNewDefault(ctx, Who.FRIENDS) }
     Choice(
-        tr("Friends + anyone with the link"), tr("Also people without the app, in their browser."),
+        tr("Anyone with the link"), tr("Your friends too, and people without the app, in their browser."),
         now == Who.LINK, true
     ) { ListVisibility.setNewDefault(ctx, Who.LINK) }
 }

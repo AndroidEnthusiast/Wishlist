@@ -174,5 +174,11 @@ r = at('<html><head><title>Jas</title></head><body><a href="/barbour-marlow-jas-
 check("a link to this same product (another size) still counts", r.price === 299.95);
 r = at('<html><head><title>Jas</title></head><body><a href="#reviews"><span class="price">€ 299,95</span></a></body></html>', JACKET);
 check("a link within the page still counts", r.price === 299.95);
+// The shop's description (6 December 2026, shown as "About this product" in the app): plain text, never HTML.
+check("shopText strips tags and reads entities", P.shopText("<b>Soft</b>&nbsp;&amp; warm<script>x</script>") === "Soft & warm x");
+check("shopText empty", P.shopText(null) === "" && P.shopText("  ") === "");
+check("shopText cuts at 2000 with …", (function (t) { return t.length <= 2000 && t.slice(-1) === "…"; })(P.shopText(new Array(600).join("abc "))));
+r = meta('<html><head><title>Mug</title><meta name="description" content="A big &lt;b&gt;mug&lt;/b&gt;."></head><body></body></html>', "shop.example");
+check("about from the page's description, no space before the full stop", r.about === "A big mug.");
 console.log(fails === 0 ? "ALL PASSED (" + n + " checks)" : fails + " FAILED of " + n);
 process.exit(fails ? 1 : 0);

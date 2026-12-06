@@ -65,7 +65,7 @@ object Cloud {
 
     internal suspend fun rpc(fn: String, body: JSONObject): String = withContext(Dispatchers.IO) {
         pretendServer?.let { return@withContext it(fn, body) }
-        if (!Config.enabled) throw CloudException(tr("Online sharing isn’t set up in this build."))
+        if (!Config.enabled) throw CloudException(notYet())
         noServerInChecks()
         Calls.count(fn)
         val conn = URL(Config.SUPABASE_URL.trimEnd('/') + "/rest/v1/rpc/" + fn)
@@ -114,7 +114,7 @@ object Cloud {
     suspend fun uploadPhoto(
         code: String, token: String, name: String, bytes: ByteArray, header: String = "x-owner-token"
     ) = withContext(Dispatchers.IO) {
-        if (!Config.enabled) throw CloudException(tr("Online sharing isn’t set up in this build."))
+        if (!Config.enabled) throw CloudException(notYet())
         noServerInChecks()
         Calls.count("photo upload")
         val conn = URL(storageUrl(Config.PHOTO_BUCKET + "/" + code + "/" + name)).openConnection() as HttpURLConnection
@@ -143,7 +143,7 @@ object Cloud {
     suspend fun deletePhoto(
         code: String, token: String, name: String, header: String = "x-owner-token"
     ) = withContext(Dispatchers.IO) {
-        if (!Config.enabled) throw CloudException(tr("Online sharing isn’t set up in this build."))
+        if (!Config.enabled) throw CloudException(notYet())
         noServerInChecks()
         Calls.count("photo delete")
         val conn = URL(storageUrl(Config.PHOTO_BUCKET + "/" + code + "/" + name)).openConnection() as HttpURLConnection

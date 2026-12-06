@@ -88,7 +88,7 @@ fun PrivacyRows(snack: SnackbarHostState) {
         }
     }
     val pad = Modifier.padding(horizontal = 20.dp)
-    if (!Config.enabled) { Box(pad) { Hint(tr("Online sharing isn’t set up in this build yet.")) }; return }
+    if (!Config.enabled) { Box(pad) { Hint(notYet()) }; return }
     val now = WhoChoices(id, snack, sheet = true)
     Box(pad) { Hint(tr("They can reserve gifts; you never see what. Private wishes stay hidden.")) }
     if (now == Who.LINK && code != null) {

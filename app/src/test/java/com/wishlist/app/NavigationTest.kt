@@ -432,7 +432,7 @@ class WishlistSheetTest : NavigationBase() {
         compose.onAllNodes(hasText("Visible to")).assertCountEquals(0)
         tap("Privacy")
         compose.waitForIdle()
-        for (t in listOf("Only me", "My friends", "Friends + anyone with the link")) shows(t)
+        for (t in listOf("Only you", "Friends", "Anyone with the link")) shows(t)
     }
 
     /**

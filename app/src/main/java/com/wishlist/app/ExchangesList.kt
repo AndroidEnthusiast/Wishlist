@@ -144,7 +144,7 @@ internal fun ExchangesList(snack: SnackbarHostState, onOpenMine: (String) -> Uni
             when (state) {
                 "loading" -> WaitingRows()
                 "missing" -> Text(
-                    tr("Gift exchange needs an update in Supabase first."), color = cs.onSurfaceVariant, modifier = Modifier.padding(24.dp)
+                    notYet(), color = cs.onSurfaceVariant, modifier = Modifier.padding(24.dp)
                 )
                 "offline" -> EmptyState(AppIcons.Refresh, tr("Couldn’t reach the server. Check your connection."), tr("Try again"), {
                     state = "loading"

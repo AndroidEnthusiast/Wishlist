@@ -117,7 +117,9 @@
       var own = ldStock(p.offers);
       var soldOut = !variants || !variants.length ? own
         : stockOfAll(variants.map(function (x) { return ldStock(x.offers); }).concat(own === null ? [] : [own]));
-      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut };
+      // The shop's own words about the product (6 December 2026: "About this product" in the app).
+      var desc = typeof p.description === "string" ? p.description : "";
+      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut, desc: desc };
     }
     return null;
   }

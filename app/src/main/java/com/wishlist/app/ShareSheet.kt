@@ -130,7 +130,7 @@ private fun ShareSheetBody(holder: ShareHolder, justMade: Boolean, snack: Snackb
             Text(tr("Don’t share it with %s: it’s a surprise.", it), fontSize = 13.sp, color = cs.error, modifier = Modifier.padding(start = 4.dp, bottom = 10.dp))
         }
         when {
-            !Config.enabled -> Text(tr("Online sharing isn’t set up in this build yet."), color = cs.onSurfaceVariant, modifier = Modifier.padding(4.dp))
+            !Config.enabled -> Text(notYet(), color = cs.onSurfaceVariant, modifier = Modifier.padding(4.dp))
             unnamed && d != null -> NameFirst(d.id)
             else -> ShareChoices(st, mineId, coop, snack)
         }
@@ -173,8 +173,8 @@ private fun ShareChoices(st: ShareState, mineId: String?, coop: SharedList?, sna
     val detail = when (who) {
         null -> tr("The people on this list")
         Who.ME -> tr("Only you")
-        Who.FRIENDS -> tr("Your friends in the app")
-        Who.LINK -> tr("Your friends and anyone with the link")
+        Who.FRIENDS -> tr("Friends")
+        Who.LINK -> tr("Anyone with the link")
     }
     Row(
         Modifier.padding(top = 18.dp).fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(LocalLook.current.groupFill())

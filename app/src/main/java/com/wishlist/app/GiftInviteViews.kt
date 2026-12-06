@@ -173,7 +173,7 @@ fun GiftInviteDialog(code: String, onJoined: (String) -> Unit, onClose: () -> Un
                             LinkButton(onClick = onClose) { Text(tr("Close")) }
                         }
                         st.state == "missing" -> {
-                            Text(tr("Invitations need an update in Supabase first."), color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
+                            Text(notYet(), color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
                             LinkButton(onClick = onClose) { Text(tr("Close")) }
                         }
                         st.state == "offline" || i == null -> {
@@ -185,7 +185,7 @@ fun GiftInviteDialog(code: String, onJoined: (String) -> Unit, onClose: () -> Un
                         }
                         else -> {
                             Text(
-                                tr("%s invited you to plan gifts for", i.by.ifBlank { tr("Someone") }),
+                                tr("%s invited you to the co-op wishlist", i.by.ifBlank { tr("Someone") }),
                                 style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, textAlign = TextAlign.Center
                             )
                             Text(
@@ -206,7 +206,7 @@ fun GiftInviteDialog(code: String, onJoined: (String) -> Unit, onClose: () -> Un
                             )
                             Text(bits.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
                             Text(
-                                tr("Add ideas, reserve what you’ll buy, and keep it a surprise."),
+                                tr("Add wishes together, and reserve what you’ll buy."),
                                 style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp)
                             )
                             if (st.err.isNotEmpty()) Text(st.err, color = cs.error, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
@@ -238,7 +238,7 @@ fun GiftListChatCard(title: String, mine: Boolean, ink: Color) {
             contentAlignment = Alignment.Center
         ) { GiftIcon(Color.White, 30.dp) }
         Column(Modifier.padding(start = 10.dp)) {
-            Text(tr("Plan gifts with me 🎁"), color = ink.copy(alpha = 0.8f), style = MaterialTheme.typography.labelMedium)
+            Text(tr("Join my co-op wishlist 🎁"), color = ink.copy(alpha = 0.8f), style = MaterialTheme.typography.labelMedium)
             Text(title, color = ink, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(if (mine) tr("Invitation sent") else tr("Tap to join"), color = ink.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall)
         }

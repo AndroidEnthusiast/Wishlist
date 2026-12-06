@@ -105,7 +105,7 @@ fun Alerts.notifyGiftInvite(c: Context, code: String, who: String, name: String)
         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     val pi = PendingIntent.getActivity(c, nid, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     val title = tr("🎁 %1\$s invited you to “%2\$s”", who, name)
-    val text = tr("Plan gifts together and keep it a surprise. Tap to join.")
+    val text = tr("Add wishes and reserve gifts together. Tap to join.")
     val n = NotificationCompat.Builder(c, GIFTLIST_CHANNEL)
         .setSmallIcon(R.drawable.ic_stat)
         .setLargeIcon(giftPicture(c))
@@ -219,3 +219,17 @@ fun Alerts.notifyAutoAsk(c: Context, kind: String, ask: Long, title: String, tex
     NotifyPace.post(c, nid, b, NotifyPace.Bundle(kind, title, many,
         Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "v:").note(kind, "v:")))
 }
+
+/** A friend's list you reserved [n] gifts on is gone (FriendWatch.listGone): opens Gifts I reserved. */
+fun Alerts.notifyListGone(c: Context, code: String, place: String, n: Int) {
+    ensureChannel(c)
+    val open = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "v:")
+        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    // Also on the Notifications page, so it is still there after the push was swiped away.
+    Notifications.add(c, "list_gone", "v:", listGoneTitle(place), wishId = code.hashCode().toLong().and(0x7fffffff) + 1, extra = listGoneText(n))
+    post(c, BIN_CHANNEL, ("gone:$code").hashCode(), open, listGoneTitle(place), listGoneText(n))
+}
+
+internal fun listGoneTitle(place: String) = tr("%s was removed", place)
+internal fun listGoneText(n: Int) =
+    if (n == 1) tr("The gift you reserved there is free again.") else tr("The %d gifts you reserved there are free again.", n)

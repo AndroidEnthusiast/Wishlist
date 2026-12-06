@@ -145,7 +145,7 @@ internal fun ChatPeopleList(
             people == null && status == "loading" -> WaitingRows(edge = 24.dp)
             people == null -> Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
                 Text(
-                    if (status == "old") tr("This needs an update of the app’s server first. Try again later.")
+                    if (status == "old") notYet()
                     else tr("Can’t see who’s on this list right now. Check your connection."),
                     style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant
                 )

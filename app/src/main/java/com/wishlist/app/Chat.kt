@@ -42,7 +42,9 @@ data class ChatContent(
 /** [react] / [reactTheirs]: the emoji you and your friend put on this message (owner, 2.128), or "". */
 data class ChatMessage(
     val id: Long, val mine: Boolean, val content: ChatContent, val at: Long, val read: Boolean,
-    val react: String = "", val reactTheirs: String = ""
+    val react: String = "", val reactTheirs: String = "",
+    /** "" when the server has it; ChatOutbox.WAITING (a clock) or ChatOutbox.FAILED ("Not sent") while on the phone. */
+    val state: String = ""
 )
 
 data class Conversation(
@@ -130,7 +132,7 @@ object Chat {
             .put("name", content.title).put("link", content.url)
             .put("x", tr("Join my gift exchange “%1\$s”: %2\$s", content.title, content.url)).toString()
         else if (content.kind == "giftlist") JSONObject().put("t", "giftlist").put("code", content.text)
-            .put("name", content.title).put("x", tr("I invited you to plan gifts together for “%s”. Update the app to join.", content.title)).toString()
+            .put("name", content.title).put("x", tr("I invited you to the co-op wishlist “%s”. Update the app to join.", content.title)).toString()
         else if (content.kind == "list") JSONObject().put("t", "list").put("code", content.text).put("name", content.title)
             .put("img", content.img).put("n", content.count)
             .put("x", tr("My wishlist “%s”: you’ll find it on my page under Friends.", content.title)).toString()

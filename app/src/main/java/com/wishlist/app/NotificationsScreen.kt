@@ -193,10 +193,12 @@ fun noteLine(n: PriceNote): String = when (n.kind) {
     // Gift exchange (2.129): the invite says who; the others carry their own line.
     "gx_invite" -> tr("%s invited you to this gift exchange", n.currency)
     // 2.142: gift list invitations, "Still buying …?" and reactions.
-    "gl_invite" -> tr("%s invited you to plan gifts together", n.currency)
+    "gl_invite" -> tr("%s invited you to a co-op wishlist", n.currency)
     "gl_declined" -> tr("said no thanks to “%s”", n.currency)
     "ask", "ask_sent", "ask_yes", "ask_free", "ask_ended", "ask_auto", "ask_remind" -> Asks.noteLine(n.kind, n.currency)
     "reacts" -> n.currency
+    // A friend's list you reserved on was removed (6 December 2026): "The gift you reserved there is free again."
+    "list_gone" -> n.currency
     else -> if (n.kind.startsWith("gx_")) n.currency
         else if (n.pct < 0) tr("decreased in price") else tr("increased in price")
 }

@@ -20,7 +20,7 @@ catch Calls.kt 3
 catch Chat.kt 4
 catch ChatBubbles.kt 1
 catch ChatCrypto.kt 1
-catch ChatModel.kt 6
+catch ChatModel.kt 5
 catch ChatPeople.kt 1
 catch ChatPhotos.kt 4
 catch ChatScreen.kt 1
@@ -48,7 +48,7 @@ catch FormParts.kt 1
 catch FriendListModel.kt 5
 catch FriendNews.kt 1
 catch FriendPage.kt 1
-catch FriendWatch.kt 3
+catch FriendWatch.kt 2
 catch Friends.kt 2
 catch FriendsAbout.kt 2
 catch FriendsLinks.kt 1
@@ -71,14 +71,13 @@ catch GroupsParts.kt 1
 catch GroupsPhotos.kt 2
 catch HeroEdit.kt 3
 catch History.kt 1
-catch HomeModel.kt 2
+catch HomeModel.kt 1
 catch ImageStore.kt 6
 catch Import.kt 6
 catch ImportFill.kt 3
 catch ImportReaders.kt 6
 catch ImportUi.kt 2
 catch Licences.kt 1
-catch ListSettings.kt 1
 catch ListSharing.kt 3
 catch ListStore.kt 2
 catch Live.kt 4
@@ -148,6 +147,8 @@ state Celebrate
 state Chat
 state ChatAboutFlow
 state ChatOnScreen
+# ChatOutbox (6 December 2026, the deep dive): chat messages waiting to be sent; saves them in the phone's settings (its vars are seams for the checks).
+state ChatOutbox
 state Cloud
 state CollabPeople
 state CurrencyChoice
@@ -189,6 +190,8 @@ state OwnBin
 state OwnCopies
 state OwnLists
 state OwnedFlow
+# PendingDeclines (6 December 2026, the deep dive): "No thanks" waiting to be sent; saves them in the phone's settings (its var is a seam for the checks).
+state PendingDeclines
 state PriceAlertQueue
 state PriceCheck
 state PriceRefresh

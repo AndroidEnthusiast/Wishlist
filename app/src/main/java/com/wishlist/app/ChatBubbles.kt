@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -135,7 +136,15 @@ internal fun ChatRow(
                 modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(LocalLook.current.pageGroupFill()).padding(horizontal = 8.dp, vertical = 2.dp)
             )
         }
-        if (last) Row(Modifier.fillMaxWidth().padding(top = 3.dp, start = 6.dp, end = 6.dp), horizontalArrangement = side) {
+        // A message still on the phone always shows its clock or "Not sent" (ChatOutbox.kt); a tap on "Not sent"
+        // offers Try again or Delete.
+        val failed = m.state == ChatOutbox.FAILED
+        if (last || m.state.isNotEmpty()) Row(
+            Modifier.fillMaxWidth().then(
+                if (failed && onLongPress != null) Modifier.heightIn(min = 48.dp).clickable(onClickLabel = tr("Try again or delete"), onClick = onLongPress) else Modifier
+            ).padding(top = 3.dp, start = 6.dp, end = 6.dp),
+            horizontalArrangement = side, verticalAlignment = Alignment.CenterVertically
+        ) {
             TimeAndTicks(m)
         }
     }
@@ -145,8 +154,17 @@ internal fun ChatRow(
 @Composable
 private fun TimeAndTicks(m: ChatMessage) {
     val cs = MaterialTheme.colorScheme
+    if (m.state == ChatOutbox.FAILED) {
+        Text(tr("Not sent. Tap to try again."), color = cs.error, style = MaterialTheme.typography.labelSmall)
+        return
+    }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(SimpleDateFormat("HH:mm", Locale.UK).format(Date(m.at)), color = cs.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
+        // Waiting on the phone for a connection: a small clock instead of the tick (drawn here, Rule 7).
+        if (m.state == ChatOutbox.WAITING) {
+            ClockMark(cs.onSurfaceVariant, Modifier.padding(start = 4.dp).size(11.dp).semantics { contentDescription = tr("Waiting to send") })
+            return@Row
+        }
         // The two read ticks sit close together, overlapping a little (owner, 2.102); read ones in your colour.
         if (m.mine) Text(
             if (m.read) "✓✓" else "✓", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold,
@@ -283,5 +301,17 @@ internal fun ChatWishRow(title: String, price: Double?, cur: String, img: String
             price?.let { Text(money(it, cur), color = ink, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold) }
             if (hint != null) Text(hint, color = ink.copy(alpha = 0.8f), style = MaterialTheme.typography.labelSmall)
         }
+    }
+}
+
+/** A small clock: a ring with two hands, for a message that waits to be sent. */
+@Composable
+private fun ClockMark(color: androidx.compose.ui.graphics.Color, modifier: Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val r = size.minDimension / 2f
+        val w = r * 0.22f
+        drawCircle(color, r - w / 2f, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+        drawLine(color, center, center.copy(y = center.y - r * 0.55f), w, androidx.compose.ui.graphics.StrokeCap.Round)
+        drawLine(color, center, center.copy(x = center.x + r * 0.45f), w, androidx.compose.ui.graphics.StrokeCap.Round)
     }
 }

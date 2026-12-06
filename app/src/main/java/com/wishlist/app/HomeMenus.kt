@@ -105,7 +105,7 @@ internal fun ListMenuSheet(item: HubItem, actions: List<Triple<String, Boolean, 
             Spacer(Modifier.height(8.dp))
             val visibility = remember(code, ListVisibility.version, Repo.mineVersion) {
                 when (ListVisibility.of(ctx, code)) {
-                    Who.ME -> tr("Only me"); Who.FRIENDS -> tr("My friends"); Who.LINK -> tr("Friends + anyone with the link")
+                    Who.ME -> tr("Only you"); Who.FRIENDS -> tr("Friends"); Who.LINK -> tr("Anyone with the link")
                 }
             }
             fun row(a: Triple<String, Boolean, () -> Unit>): @Composable () -> Unit = {

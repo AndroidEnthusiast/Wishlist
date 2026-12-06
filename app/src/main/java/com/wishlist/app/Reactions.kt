@@ -99,7 +99,7 @@ object Reactions {
             if (!ok) { map[code] = before; tr("Couldn’t react. Check your connection.") } else null
         } catch (e: Exception) {
             map[code] = before
-            if ((e.message ?: "").contains("wl_rx_set")) tr("Reactions need an update in Supabase first.")
+            if ((e.message ?: "").contains("wl_rx_set")) notYet(e)
             else tr("Couldn’t react. Check your connection.")
         }
     }

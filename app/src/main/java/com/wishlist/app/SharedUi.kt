@@ -116,8 +116,8 @@ fun NewSharedDialog(onCreated: (String) -> Unit, onClose: () -> Unit, top: (@Com
 
 /** What a new Co-op wishlist says when [failed] of its invitations couldn't be sent (the list was made). */
 internal fun coopInviteFailed(failed: Int): String =
-    if (failed == 1) tr("Couldn’t send 1 invitation. Tap Share, then Invite Friends, to try again.")
-    else tr("Couldn’t send %d invitations. Tap Share, then Invite Friends, to try again.", failed)
+    if (failed == 1) tr("Couldn’t send 1 invitation. Tap Share and invite them again.")
+    else tr("Couldn’t send %d invitations. Tap Share and invite them again.", failed)
 
 /**
  * Accepting an invitation that reached the app as a link, a shared text, or (after an install) from the clipboard.
@@ -160,7 +160,7 @@ fun JoinDialog(key: String, onJoined: (String) -> Unit, onClose: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (name != null) {
                     Text(
-                        tr("Add wishes and reserve gifts together with the other givers."),
+                        tr("Add wishes and reserve gifts together."),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     // Your profile name is used (owner, 2.102); only asked when there is none yet (a brand-new install).

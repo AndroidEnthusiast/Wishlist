@@ -3,7 +3,7 @@ blocked=[]
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4
@@ -15,7 +15,7 @@ one-off work: price checks=0 bin checks=0
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4
@@ -33,7 +33,7 @@ notification 7000099 channel=price_drops title='Wishlist' text='2 updates' big='
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4
@@ -52,7 +52,7 @@ notification 7000099 channel=price_drops title='Wishlist' text='3 updates' big='
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4
@@ -83,7 +83,7 @@ notification 2095511341 channel=occasions title='7 days to Mum’s 60th 🎈' te
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4
@@ -125,7 +125,7 @@ notification 2095511341 channel=occasions title='7 days to Mum’s 60th 🎈' te
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4
@@ -173,7 +173,7 @@ notification 2095511341 channel=occasions title='7 days to Mum’s 60th 🎈' te
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4
@@ -223,7 +223,7 @@ notification 2095511341 channel=occasions title='7 days to Mum’s 60th 🎈' te
 channel birthdays 'Friends’ birthdays' 'A few days before a friend’s birthday' importance=4
 channel exchange 'Gift exchange' 'Invitations, names drawn, anonymous messages and the exchange day' importance=4
 channel friends 'Friend requests' 'Someone wants to be your friend' importance=4
-channel gift_lists 'Wishlist invitations' 'A Friend invites you to plan gifts together' importance=4
+channel gift_lists 'Wishlist invitations' 'A friend invites you to a co-op wishlist' importance=4
 channel groups 'Wishlist groups' 'Invitations, and being removed from a group' importance=4
 channel messages 'Messages' 'New messages from your friends' importance=4
 channel occasions 'Occasions' 'Reminders around birthdays and other occasions' importance=4

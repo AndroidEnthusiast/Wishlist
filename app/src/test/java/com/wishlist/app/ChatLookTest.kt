@@ -37,11 +37,11 @@ class ChatLookTest {
     @Test fun theBubblesAndCards() {
         val b = File(dir, "ChatBubbles.kt").readText()
         assertTrue("chaos keeps its bubbles", b.contains("com.wishlist.app.old.ChatRow("))
-        assertTrue("the time only under the last of a group", b.contains("if (last) Row(") && b.contains("TimeAndTicks(m)"))
+        assertTrue("the time only under the last of a group (and under one still on the phone)", b.contains("if (last || m.state.isNotEmpty()) Row(") && b.contains("TimeAndTicks(m)"))
         assertTrue("theirs white, cards white on both sides", b.contains("val fill = if (m.mine && !card) look.accent else look.pageGroupFill()"))
         assertFalse("no day pill and no spinner", b.contains("lookChip(") || b.contains("CircularProgressIndicator"))
         assertTrue(File(dir, "ChatCards.kt").readText().contains("fun ChatCard("))
-        assertTrue(File(dir, "ChatScreen.kt").readText().contains("next = chat.msgs.getOrNull(i + 1)"))
+        assertTrue(File(dir, "ChatScreen.kt").readText().contains("next = shown.getOrNull(i + 1)"))
     }
 
     @Test fun theLineUnderMessages() {

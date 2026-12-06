@@ -135,10 +135,11 @@ suspend fun Exchanges.setList(c: Context, gx: String, listId: String) {
     refresh(c)
 }
 
+/** "No thanks": the invitation goes at once, also offline; the server hears it now or later (Declines.kt). */
 suspend fun Exchanges.decline(c: Context, gx: String) {
-    Cloud.rpc("wl_gx_decline", base(c).put("p_gx", gx))
     invites = invites.filter { it.gx != gx }
-    refresh(c)
+    PendingDeclines.add(c, "x:$gx")
+    if (PendingDeclines.trySend(c, "x:$gx")) refresh(c)
 }
 
 suspend fun Exchanges.leave(c: Context, gx: String, next: String?) {

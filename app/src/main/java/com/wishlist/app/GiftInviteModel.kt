@@ -33,7 +33,7 @@ internal class InviteFriendsState(private val ctx: Context, private val l: Share
         taken = try {
             GiftInvites.taken(ctx, l)
         } catch (e: Exception) {
-            err = if ((e.message ?: "").contains("wl_sh_invited")) tr("Inviting Friends needs an update in Supabase first.")
+            err = if ((e.message ?: "").contains("wl_sh_invited")) notYet(e)
             else tr("Couldn’t reach the server. Check your connection.")
             null
         }

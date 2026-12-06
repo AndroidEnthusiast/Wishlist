@@ -163,12 +163,30 @@ object FriendWatch {
             val list = try {
                 Cloud.fetchList(f.code)
             } catch (e: Exception) {
-                null
-            } ?: continue
+                // Offline or the server is away: nothing is concluded (never "removed" because of a bad connection).
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                continue
+            }
+            if (list == null) { listGone(c, f.code); handled += code; continue }
             check(c, f, list, moved = movedFrom(c, f.code, list))
             handled += code
         }
         return handled
+    }
+
+    /**
+     * The server says list [code] is gone (deleted, or no longer shared) while this phone had gifts reserved there
+     * (owner, 6 December 2026, the experience review: "One notification"): one notification, "Sam’s wishlist was
+     * removed. The 2 gifts you reserved there are free again.", and they leave Gifts I reserved. Once: what this phone
+     * remembered about the list is forgotten.
+     */
+    @Synchronized
+    fun listGone(c: Context, code: String) {
+        val n = read(c, code).size
+        if (n == 0) return
+        val place = label(c, code).ifBlank { tr("A wishlist") }
+        forget(c, code)
+        Alerts.notifyListGone(c, code, place, n)
     }
 
     /** Every list this phone reserved on (also friends' lists opened from the Friends tab). */

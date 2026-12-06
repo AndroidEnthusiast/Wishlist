@@ -87,9 +87,8 @@ internal class HomeModel(
                 Shared.deleteForEveryone(ctx)
             } else {
                 val d = Repo.mine(ctx, code)
-                if (d.code != null) {
-                    try { Sync.unpublishStored(d) } catch (e: Exception) { }
-                }
+                // Offline it is taken offline later (owner, 6 December 2026; Unpublish.kt).
+                Sync.dropOnline(ctx, d)
                 Repo.deleteMine(ctx, code)
             }
             tr("“%s” was deleted", item.name)

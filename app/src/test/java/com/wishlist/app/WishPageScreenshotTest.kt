@@ -42,6 +42,15 @@ class WishPageScreenshotTest : NavigationBase() {
         ownPage(board.copy(id = 9404, title = "Sold-out lamp", sold = 5L), "quiet", "light", "soldout")
     }
 
+    /** The shop's description (6 December 2026, the deep dive): "About this product", 4 lines, then More. */
+    @Test fun aboutThisProduct() {
+        val k = board.copy(id = 9405, title = "Quiet kettle", about = "A quiet kettle that boils 1.7 litres in under four minutes. " +
+            "Brushed steel with a soft-touch handle, a limescale filter you can wash, and a light that shows when the water is ready. " +
+            "Switches off by itself when it is empty or lifted from its base. Two-year guarantee.")
+        compose.runOnUiThread { Repo.addMine(app, k) }
+        ownPage(k, "quiet", "light", "about")
+    }
+
     @Test fun coopWish() {
         compose.mainClock.autoAdvance = false
         val polo = Wish(9403, "https://shop.example/polo", "Polo shirt", "", "", 25.0, null, "EUR", "").copy(by = "Alex", size = "L")

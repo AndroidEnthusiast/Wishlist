@@ -7,7 +7,7 @@ import org.jsoup.nodes.Document
 // since the data rebuild, owner 19 November 2026; nothing in it changed). Same rules as web/parse.js (Rule 2).
 
 /** What the shop's own product data (JSON-LD, schema.org) says: the product itself, never "related" products. */
-internal data class LdProduct(val name: String, val image: String, val price: Double?, val currency: String, val soldOut: Boolean? = null)
+internal data class LdProduct(val name: String, val image: String, val price: Double?, val currency: String, val soldOut: Boolean? = null, val desc: String = "")
 
 /**
  * Sold out (owner, 30 November 2026): only from the shop's own product data (schema.org availability), never from words
@@ -145,7 +145,9 @@ internal fun ldProduct(d: Document, url: String): LdProduct? {
         val own = ldStock(p.opt("offers"))
         val soldOut = if (variants == null || variants.length() == 0) own
         else stockOfAll((0 until variants.length()).map { ldStock(variants.optJSONObject(it)?.opt("offers")) } + listOfNotNull(own))
-        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut)
+        // The shop's own words about the product (owner, 6 December 2026: "About this product" on a wish's page).
+        val desc = p.opt("description").let { if (it is String) it else "" }
+        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut, desc)
     }
     return null
 }

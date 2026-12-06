@@ -248,7 +248,7 @@
       size: String(o.size || ""), by: String(o.by || ""),
       bin: num(o.bin) || 0, binBy: String(o.binBy || ""), chk: num(o.chk) || 0,
       // How many, "Exactly this" / "Similar is fine" (2.128); sold out since (ms, set by the app's price check, 2.333).
-      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : "", sold: num(o.sold) || 0, self: !!o.self // bought by the owner (2.336)
+      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : "", sold: num(o.sold) || 0, self: !!o.self, info: String(o.info || "").slice(0, 2000) // bought by the owner (2.336); the shop's description (2.338)
     };
   }
 
@@ -267,11 +267,11 @@
     if (w.binBy) o.binBy = w.binBy;
     if (w.chk) o.chk = w.chk;
     if (w.qty > 1) o.qty = w.qty;
-    if (w.exact) o.exact = w.exact; if (w.sold) o.sold = w.sold; if (w.self) o.self = true;
+    if (w.exact) o.exact = w.exact; if (w.sold) o.sold = w.sold; if (w.self) o.self = true; if (w.info) o.info = w.info;
     return o;
   }
 
-  var FIELDS = ["url", "title", "desc", "image", "price", "old", "cur", "cat", "got", "star", "note", "size", "qty", "exact", "sold", "self"];
+  var FIELDS = ["url", "title", "desc", "image", "price", "old", "cur", "cat", "got", "star", "note", "size", "qty", "exact", "sold", "self", "info"];
 
   // The names of the fields that differ between two versions of a wish. ("by" is only set when a wish is made; "bin"
   // and "binBy" only when a wish goes to the bin or comes back; "chk" only by the app's price check.)
@@ -1407,7 +1407,7 @@
       note: edit ? edit.note : "",
       size: edit ? edit.size : "",
       qty: edit ? edit.qty : 1,
-      exact: edit ? edit.exact : ""
+      exact: edit ? edit.exact : "", info: edit ? edit.info : "" // the shop's description: not in the form (2.338)
     };
     var picked = ""; // a picture chosen in this form and not saved yet (a blob URL)
     var busy = false;
@@ -1437,7 +1437,7 @@
     async function go(raw) {
       var u = P.cleanUrl(raw);
       if (u === null) { setErr(T("Enter a full product link.")); return; }
-      f.url = u; els.url.value = u;
+      f.url = u; els.url.value = u; if (!edit || u !== edit.url) f.info = ""; // another product, another description
       busy = true; setErr(""); els.fetchBtn.disabled = true; els.fetchBtn.textContent = T("Reading…");
       // The same product already on this list (owner, 2.137): said under the link; saving still works.
       var dup = !edit && ((content && content.items) || []).some(function (w) { return !w.bin && P.cleanUrl(w.url || "") === u; });
@@ -1457,7 +1457,7 @@
       } else if (m.blocked) {
         setErr(T("Couldn’t read this shop’s page. Fill in the name and price yourself."));
       } else {
-        f.title = m.title; els.title.value = m.title;
+        f.title = m.title; els.title.value = m.title; f.info = m.about || f.info;
         // The shop's sales text no longer fills Description (owner, 2.137): it stays free for your own words.
         setCurrency(m.currency);
         if (dup) setErr(T("This item is already on “{0}”", (content && content.name) || T("this list")));
@@ -1516,13 +1516,13 @@
       if (!edit) {
         mine = {
           id: newId(), url: u, title: title, desc: f.desc, image: f.image, price: p, old: null, cur: f.cur,
-          cat: f.cat, got: false, star: false, note: f.note.trim(), size: f.size, by: me, qty: f.qty, exact: f.exact, sold: 0
+          cat: f.cat, got: false, star: false, note: f.note.trim(), size: f.size, by: me, qty: f.qty, exact: f.exact, sold: 0, info: f.info
         };
       } else {
         mine = copyWish(edit, {
           url: u, title: title, desc: f.desc, image: f.image, price: p,
           old: p === edit.price ? edit.old : null, cur: f.cur, cat: f.cat, note: f.note.trim(), size: f.size,
-          qty: f.qty, exact: f.exact, sold: u === edit.url ? edit.sold : 0 // another link: not the sold-out product
+          qty: f.qty, exact: f.exact, info: u ? f.info : "", sold: u === edit.url ? edit.sold : 0 // another link: not the sold-out product
         });
       }
       if (picked && f.image === picked) picked = ""; // now owned by the save (uploaded there)

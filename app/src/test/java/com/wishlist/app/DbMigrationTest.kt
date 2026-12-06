@@ -74,6 +74,8 @@ class DbMigrationTest {
                 // 6 (6 December 2026): not bought by you; a wish bought before (with what was paid) is marked.
                 assertFalse(w.w.self)
                 if (v == 5) assertTrue(dao.bin().single().w.self)
+                // 7 (6 December 2026): no shop description yet, for every wish that was there.
+                assertEquals("", w.w.about)
                 assertEquals(1, dao.countPricePoints())
                 // The new table is there and works.
                 assertNull(dao.watch(7))

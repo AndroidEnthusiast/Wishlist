@@ -31,8 +31,33 @@ data class Meta(
     val src: String = "",
     // Sold out (owner, 30 November 2026): true when the shop's own product data says the whole product is sold out,
     // false when it says it can be bought, null when unsure (no data, an error page). FetchProduct.ldStock.
-    val soldOut: Boolean? = null
+    val soldOut: Boolean? = null,
+    // The shop's description of the product (owner, 6 December 2026): its product data's, else the page's own summary;
+    // plain text, at most [SHOP_TEXT_MAX] characters (shopText). Shown as "About this product" on a wish's page only.
+    val about: String = ""
 )
+
+/** The longest shop description kept with a wish (owner: about 2,000 characters). */
+const val SHOP_TEXT_MAX = 2000
+
+/**
+ * A shop's description as plain text (web/parse.js shopText does the same, Rule 2): tags out (a line break or
+ * paragraph end becomes a space), the common entities read, spaces and lines folded into one space (none before a
+ * full stop or comma), at most
+ * [SHOP_TEXT_MAX] characters ending on a whole word with "…".
+ */
+fun shopText(raw: String): String {
+    var s = raw.replace(Regex("<[^>]*>"), " ")
+    s = s.replace("&nbsp;", " ").replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
+        .replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+    s = s.replace(Regex("(?U)\\s+"), " ").trim()
+    // A tag before a full stop or comma left a space: "mug</b>." reads "mug." again.
+    s = s.replace(Regex(" ([.,;:!?])"), "$1")
+    if (s.length <= SHOP_TEXT_MAX) return s
+    val cut = s.substring(0, SHOP_TEXT_MAX - 1)
+    val sp = cut.lastIndexOf(' ')
+    return (if (sp > SHOP_TEXT_MAX / 2) cut.substring(0, sp) else cut).trimEnd() + "…"
+}
 
 private const val UA =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"

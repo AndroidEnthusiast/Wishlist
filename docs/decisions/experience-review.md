@@ -48,3 +48,37 @@ Gen Z chaos stays as 2.312 for all of these unless a line says otherwise (asked 
 
 ## Later
 - **A Co-op Shopping list:** "Yes, plan it": interview the owner on the details first, then its own version.
+  Later the same day: **"Scratch the shopping list for coop lists for now"** (not built, not planned).
+
+## The deep dive of 6 December 2026 (after 2.337)
+The owner asked: "Build everything" (no longer one version each) and "what do you see when you really deepdive into the
+app as a user … what should be clear, better or removed". Every visible text was read; the owner's answers:
+- **A Co-op wishlist is any wishlist built together** (owner: "It's inherently a wishlist you can cooperate on with
+  someone and that could be to plan gifts for someone but I'm for example using it with my partner for a household
+  wishlist"). Its line "Collaborate on a wishlist with two or more people." stays. Claude's earlier idea that it is only
+  for givers was wrong. One name everywhere: **"Co-op wishlist"** (not "shared wishlist", "Our wishlist", "plan gifts
+  together"). Rule 4 in CLAUDE.md describes how reservations work on it (everyone on it sees them); unchanged.
+- **Who can see a list, the same words everywhere: "Only you" · "Friends" · "Anyone with the link"** (the owner's own
+  choice over "Only me / Friends + link"). "Anyone with the link" includes your friends in the app, as before.
+- **No technical messages:** everything that said "… needs an update in Supabase first", "this build" or "the app's
+  server" says one friendly line: "This isn't available yet. Try again later, or update the app."
+- **A wish's ⋮ keeps "Mark as bought" / "Mark as received"** (Claude's recommendation; "Mark" says it's an action,
+  and "I bought it" already means something else in Gifts I reserved). The page keeps "Bought myself" / "Received as a
+  gift".
+- **Wishlist groups stay, explained better:** "Family or friends sharing wishlists in a private group."
+- **Gen Z chaos is frozen: Quiet only.** Chaos keeps working as 2.312; new features are built for Quiet only and
+  Claude no longer asks "chaos too?"; safety and crash fixes still go to both.
+- **Value levels and "You're Iconic" stay as they are.**
+- **Small fixes:** only "friends" in lower case mid-sentence ("No friends yet", "Invite friends"; "Friends" stays as
+  the tab's name). Not chosen (so not built): "Add a wish" everywhere, a line under Note, no "giftee", one import offer
+  on the welcome.
+
+## How 2.338 built it (Claude's choices while building, tell the owner)
+- Everything above in one version. The shop's description is the field `about` (online `info`, as `about` is the
+  list's own description; Rule 1: app, `SharedWishes`,
+  `edit.js`; database 7), read first from the shop's product data, else the page's own description tags, as plain
+  text (tags out, no space before a full stop), at most 2,000 characters cut at a word with "…" (Rule 2, same in
+  `parse.js`). Imported wishes get it when their page is read. Another link clears it. "More" turns into "Less".
+- "… was removed" for givers also stays on the Notifications page (not only as a push) and opens Gifts I reserved.
+- A chat message that couldn't go while there was a connection is not retried by itself (it says "Not sent"); one
+  that waited for a connection goes by itself. Photos in chat still need a connection (they say so).

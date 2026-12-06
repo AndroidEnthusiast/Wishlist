@@ -59,7 +59,7 @@ fun NewGroupDialog(onCreated: (String) -> Unit, onClose: () -> Unit) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        tr("Everyone shares one wishlist. You see each other’s lists and reserve gifts."),
+                        tr("Family or friends sharing wishlists in a private group. Everyone brings one wishlist and can reserve gifts."),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     OutlinedTextField(
@@ -123,4 +123,4 @@ fun PickFriendsDialog(
 }
 
 /** What "Add friends" says on a New … form when you have no Friends yet. */
-internal fun noFriendsYet(): String = tr("No Friends yet. After creating, you can send the invite link.")
+internal fun noFriendsYet(): String = tr("No friends yet. After creating, you can send the invite link.")
