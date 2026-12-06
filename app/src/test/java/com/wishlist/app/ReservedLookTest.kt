@@ -29,7 +29,8 @@ class ReservedLookTest {
     }
 
     @Test fun askIsACalmBlockInQuiet() {
-        val asks = File(dir, "Asks.kt").readText()
+        // AskBlock moved to its own file in 2.335.
+        val asks = File(dir, "AskBlock.kt").readText()
         val block = asks.substring(asks.indexOf("fun AskBlock("))
         assertTrue(block.contains("if (quiet) Modifier.padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(look.pageGroupFill())"))
     }

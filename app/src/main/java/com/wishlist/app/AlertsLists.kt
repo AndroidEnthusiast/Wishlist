@@ -195,3 +195,27 @@ internal fun Alerts.giftPicture(c: Context): android.graphics.Bitmap {
     cv.drawOval(android.graphics.RectF(12f * u, 4.6f * u, 16.4f * u, 8.2f * u), p)
     return bmp
 }
+
+/**
+ * Reservations run out (2.335; [Asks]): the app's own "Still buying …?" ([kind] "ask_auto") and its reminder
+ * ("ask_remind"). Many at once (after the update) are one notification, "Still buying 4 gifts?" (owner, 6 December
+ * 2026); a tap opens Gifts I reserved, where each question waits with its three answers.
+ */
+fun Alerts.notifyAutoAsk(c: Context, kind: String, ask: Long, title: String, text: String) {
+    ensureChannel(c)
+    val nid = kind.hashCode() * 31 + 67
+    val open = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "v:").note(kind, "v:", ask)
+        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    val pi = PendingIntent.getActivity(c, nid, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    val b = NotificationCompat.Builder(c, BIN_CHANNEL)
+        .setSmallIcon(R.drawable.ic_stat)
+        .setContentTitle(title)
+        .setContentText(text)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+        .setPriority(NotificationCompat.PRIORITY_HIGH)
+        .setContentIntent(pi)
+        .setAutoCancel(true)
+    val many: (Int) -> String = if (kind == "ask_remind") { n -> tr("2 days left: still buying %d gifts?", n) } else { n -> tr("Still buying %d gifts?", n) }
+    NotifyPace.post(c, nid, b, NotifyPace.Bundle(kind, title, many,
+        Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "v:").note(kind, "v:")))
+}

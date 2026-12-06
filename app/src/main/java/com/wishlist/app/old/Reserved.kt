@@ -111,7 +111,9 @@ fun ReservedScreen(onClose: () -> Unit, onOpen: (ReservedGroup) -> Unit) {
                                 Column(Modifier.padding(start = 12.dp)) {
                                     Text(it.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     // Sold out (6 December 2026; owner: Gen Z chaos too).
-                                    if (it.sold) Text(tr("Sold out"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                                    // "I bought it" (2.335): only you see it.
+                                    if (it.bought) Text(tr("Bought"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                                    else if (it.sold) Text(tr("Sold out"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                                     // Price drop for givers (2.334; owner: both styles).
                                     else it.drop?.let { d -> Text(d, style = MaterialTheme.typography.bodySmall.number(LocalLook.current), color = LocalLook.current.drop) }
                                 }

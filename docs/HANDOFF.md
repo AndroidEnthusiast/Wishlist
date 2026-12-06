@@ -13,9 +13,9 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (6 December 2026, after 2.334): Price drop for givers is built** (2.334, `five-features.md` part 3).
-  Ask how 2.333 and 2.334 work (TODO "Try 2.333", "Try 2.334"), then the next feature: **Reservations run out**
-  (a server script for the owner), then Shopping list by shop.
+- **START HERE (6 December 2026, after 2.335): Reservations run out is built** (2.335, `five-features.md` part 4;
+  `supabase-together.sql` version 3). First ask whether the owner ran that script (TODO "Waiting on the owner"), then
+  how 2.333–2.335 work ("Try 2.333/2.334/2.335"), then the last of the five: **Shopping list by shop**.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -183,14 +183,14 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): Price drop for givers, 2.334
+### 6 December 2026 (latest): Reservations run out, 2.335
+Owner chose: not after the list's own occasion, many at once as one notification, a grey "Bought" line, "Still buying
+“AirPods”?". Server: `wl_ask_auto_run` in the 10-minute timer, `wl_ask_reply`, `wl_ask_auto_on` (only phones that can
+answer), checks `tests/sql/auto_asks_test.sql`. App: `AutoAsksTest`, `AskBlock.kt` split out. Not checkable here: the
+real server, real pushes, 30 days passing on a phone.
+
+### 6 December 2026: Price drop for givers, 2.334
 Owner chose: own lists' drop rules, told as long as it is reserved (also after the occasion), one tip once, a red
 "Now €X, was €Y" line on Gifts I reserved in both styles. `GiverDrops.kt`, called by `FriendWatch.check`; switch
 "nt_giver" off by default. Found and fixed: chaos lacked 2.333's switch and called "Back in stock" a rise. Not
 checkable here: a real phone, the notification, a friend's phone checking prices over days.
-
-### 6 December 2026: Sold out / back in stock, 2.333
-Owner chose: both styles, a switch (on), everyone on a Co-op list, price alerts wait while sold out, at most once a
-week, givers only see the label, the wish stays where it is, one grey line on the wish page. Only the shop's own data,
-whole product, two readings (`StockWatch`); new field `sold` (Rule 1, database 5). `web/parse.js` split
-(`parse-product.js`). Not checkable here: a real phone, real shops over time, the notification itself.

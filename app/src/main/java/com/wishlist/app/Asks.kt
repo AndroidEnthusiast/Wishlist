@@ -44,12 +44,17 @@ import java.time.LocalDate
  *  - Only the first ask counts ("Someone already asked"). A 2× wish asks everyone who reserved part of it (owner).
  *  - Every push comes at once from the server; the 2-day deadline is a timer on the server (pg_cron, every 10 minutes).
  *    The list's owner never sees any of it.
+ *  - Reservations run out (2.335, owner 30 November and 6 December 2026; five-features.md part 4): 30 days after
+ *    reserving the server asks on its own ([AskItem.auto], kind "ask_auto"): Still buying / I bought it / Unreserve,
+ *    7 days to answer, a reminder on day 5 ("ask_remind"). Many at once come as one notification that opens Gifts I
+ *    reserved. "I bought it" is remembered on this phone too (the grey "Bought" line, [bought]). Only phones that
+ *    said they can answer ([autoOn]) are asked.
  */
 
 /** A question waiting for you: [until] is when the gift becomes free without an answer (milliseconds). */
 data class AskItem(
     val ask: Long, val code: String, val item: Long, val title: String, val list: String, val owner: String,
-    val gift: Boolean, val until: Long
+    val gift: Boolean, val until: Long, val auto: Boolean = false
 )
 
 object Asks {
@@ -75,7 +80,7 @@ object Asks {
         waiting = (0 until a.length()).map { a.getJSONObject(it) }.map {
             AskItem(
                 it.optLong("ask"), it.optString("code"), it.optLong("item"), it.optString("title"), it.optString("list"),
-                it.optString("owner"), it.optBoolean("gift"), time(it.optString("until"))
+                it.optString("owner"), it.optBoolean("gift"), time(it.optString("until")), it.optBoolean("auto")
             )
         }
         return waiting
@@ -123,6 +128,57 @@ object Asks {
         val r = Cloud.rpc("wl_ask_answer", JSONObject().put("p_device", Repo.deviceId).put("p_ask", ask).put("p_yes", yes)).trim()
         waiting = waiting.filter { it.ask != ask }
         return r == "true"
+    }
+
+    /**
+     * An answer to the app's own question (2.335): "yes" Still buying, "bought" I bought it, "free" Unreserve. False when
+     * there is nothing to answer any more. Unreserve and I bought it are remembered on this phone as well.
+     */
+    suspend fun reply(c: Context, a: AskItem, answer: String): Boolean {
+        val r = Cloud.rpc("wl_ask_reply", JSONObject().put("p_device", Repo.deviceId).put("p_ask", a.ask).put("p_answer", answer)).trim()
+        waiting = waiting.filter { it.ask != a.ask }
+        if (r != "true") return false
+        when (answer) {
+            "bought" -> setBought(c, a.code, a.item)
+            "free" -> if (!a.gift) FriendWatch.unreserved(c, a.code, a.item)
+        }
+        Notifications.markRead(c, "ask_auto", "v:", a.ask)
+        return true
+    }
+
+    /** What a [reply] says on screen. */
+    fun replied(answer: String): String = when (answer) {
+        "yes" -> tr("Thanks! We’ll ask again in a month.")
+        "bought" -> tr("Got it. We won’t ask about it again.")
+        else -> tr("Done. Someone else can reserve it now.")
+    }
+
+    private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("wishlist", Context.MODE_PRIVATE)
+
+    /** The gifts you said you bought, on list [code] (the grey "Bought" line on Gifts I reserved; only you see it). */
+    fun bought(c: Context, code: String): Set<Long> =
+        prefs(c).getString("resb_$code", null).orEmpty().split(',').mapNotNull { it.toLongOrNull() }.toSet()
+
+    @Synchronized
+    fun setBought(c: Context, code: String, item: Long) =
+        prefs(c).edit().putString("resb_$code", (bought(c, code) + item).joinToString(",")).apply()
+
+    /** A new reservation, or none any more: not bought (yet). */
+    @Synchronized
+    fun clearBought(c: Context, code: String, item: Long) {
+        val b = bought(c, code)
+        if (item in b) prefs(c).edit().putString("resb_$code", (b - item).joinToString(",")).apply()
+    }
+
+    /** Tells the server this phone's app can answer the questions (once per start; only with a profile, for the push). */
+    private var on = false
+    suspend fun autoOn() {
+        if (on) return
+        try { Cloud.rpc("wl_ask_auto_on", JSONObject().put("p_device", Repo.deviceId)); on = true } catch (e: Exception) {
+            // Offline: tried again at the next news check. Supabase doesn't know it yet (supabase-together.sql version 3
+            // not run): tried again at the next start.
+            on = e !is java.io.IOException
+        }
     }
 
     /** An answer from the notification's buttons: saved, then a short message. */
@@ -173,7 +229,19 @@ object Asks {
             "ask_ended" -> {
                 Notifications.add(c, kind, key, t, wishId = item, extra = where)
                 Alerts.notifyAsk(c, kind, ask, key, item, tr("Your reservation of “%s” has ended", t),
-                    tr("There was no answer within 2 days, so someone else can reserve it now. Tap to see the gift."))
+                    if (d.optBoolean("auto")) tr("There was no answer within 7 days, so someone else can reserve it now. Tap to see the gift.")
+                    else tr("There was no answer within 2 days, so someone else can reserve it now. Tap to see the gift."))
+            }
+            // The app's own question after 30 days, and its reminder on day 5 (2.335): many at once in one notification.
+            "ask_auto" -> {
+                Notifications.add(c, kind, "v:", t, wishId = ask, extra = where)
+                Alerts.notifyAutoAsk(c, kind, ask, tr("Still buying “%s”?", t),
+                    tr("You reserved it on %s a month ago. Answer within 7 days, or it becomes free for others.", where))
+            }
+            "ask_remind" -> {
+                Notifications.add(c, kind, "v:", t, wishId = ask, extra = where)
+                Alerts.notifyAutoAsk(c, kind, ask, tr("2 days left: still buying “%s”?", t),
+                    tr("Answer in Gifts I reserved, or it becomes free for others."))
             }
         }
     }
@@ -185,6 +253,8 @@ object Asks {
         "ask_yes" -> tr("It’s still being bought (%s).", where)
         "ask_free" -> tr("It’s free now. Reserve it on %s?", where)
         "ask_ended" -> tr("Your reservation on %s has ended.", where)
+        "ask_auto" -> tr("Still buying it? You reserved it a month ago (%s). Tap to answer.", where)
+        "ask_remind" -> tr("2 days left to answer (%s). Tap to answer.", where)
         else -> where
     }
 }
@@ -254,67 +324,3 @@ fun ReserveNowDialog(w: Wish, onReserve: () -> Unit, onClose: () -> Unit) {
         dismissButton = { TextButton(onClick = onClose) { Text(tr("Not now")) } }
     )
 }
-
-/** The questions at the top of Gifts I reserved: the gift, where, the time left and the two answers. */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-@Composable
-fun AskBlock(a: AskItem, onDone: (String) -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    val look = LocalLook.current
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
-    // Quiet: a calm block in the group colour, like the gifts under it (owner, 5 December 2026, D3: "A calm white
-    // block"); Gen Z chaos keeps its card.
-    val quiet = look.design == "quiet"
-    Column(
-        Modifier.fillMaxWidth().then(
-            if (quiet) Modifier.padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(look.pageGroupFill())
-            else Modifier.padding(horizontal = 12.dp, vertical = 6.dp).lookCard(look, a.ask, look.cardShape(a.ask, small = true))
-        ).padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        // The gift's photo next to the question (owner, 25 November 2026: "wishes are inherently visual"); the phone
-        // remembers it from the reservation (FriendWatch) or the gift list's copy.
-        val ctx = androidx.compose.ui.platform.LocalContext.current
-        val img = remember(a.ask) {
-            if (a.gift) Shared.cachedWishes(ctx, a.code).firstOrNull { it.id == a.item }?.image.orEmpty()
-            else FriendWatch.images(ctx, a.code)[a.item].orEmpty()
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            WishThumb(Wish(a.item, "", a.title, "", img, null, null, "", ""), 56.dp)
-            Text(
-                tr("Still buying “%s”?", Asks.title(a.title)), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                color = if (quiet) cs.onSurface else look.cardInk(a.ask), modifier = Modifier.padding(start = 12.dp)
-            )
-        }
-        Text(
-            tr("Someone else would like to buy it, on %s.", Asks.place(a.list, a.owner, a.gift)) + " " + Asks.left(a.until),
-            style = MaterialTheme.typography.bodySmall, color = if (quiet) cs.onSurfaceVariant else look.cardMuted(a.ask)
-        )
-        val buttons: @Composable () -> Unit = {
-            Button(enabled = !busy, onClick = {
-                busy = true
-                scope.launch {
-                    val msg = try { if (Asks.answer(a.ask, true)) tr("Thanks! They’ll hear you’re still buying it.") else tr("This question was already answered.") }
-                    catch (e: Exception) { busy = false; tr("Couldn’t answer. Check your connection.") }
-                    onDone(msg)
-                }
-            }) { Text(tr("Yes, I’m buying it")) }
-            OutlinedButton(enabled = !busy, onClick = {
-                busy = true
-                scope.launch {
-                    val msg = try { if (Asks.answer(a.ask, false)) tr("Done. Someone else can reserve it now.") else tr("This question was already answered.") }
-                    catch (e: Exception) { busy = false; tr("Couldn’t answer. Check your connection.") }
-                    onDone(msg)
-                }
-            }) { Text(tr("Let someone else")) }
-        }
-        // Quiet: the second button goes onto its own line when both don't fit (large text); Gen Z chaos as it was.
-        if (quiet) androidx.compose.foundation.layout.FlowRow(
-            Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) { buttons() }
-        else Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { buttons() }
-    }
-}
-

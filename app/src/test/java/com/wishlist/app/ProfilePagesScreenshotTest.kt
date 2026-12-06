@@ -32,6 +32,23 @@ class ProfilePagesScreenshotTest : NavigationBase() {
 
     @Test fun reserved() = each("reserved") { ReservedForStyle() }
 
+    // Reservations run out (2.335): the app's own question with its three answers above the gifts, and a "Bought" gift.
+    @Test fun reservedAutoAsk() {
+        compose.activity.getSharedPreferences("wishlist", 0).edit()
+            .putString("fres_GDT2", """{"1":"Wireless headphones","2":"Wool blanket"}""").putString("fresn_GDT2", "Sam’s wishlist")
+            .putString("resb_GDT2", "2").commit()
+        Cloud.pretendServer = { fn, _ ->
+            when (fn) {
+                "wl_ask_mine" -> """[{"ask":5,"code":"GDT2","item":1,"title":"Wireless headphones","list":"Birthday","owner":"Sam","gift":false,"auto":true,"until":"${java.time.Instant.now().plusSeconds(6L * 24 * 3600 + 3600)}"}]"""
+                "wl_get_reservations" -> """[{"id":1,"mine":true},{"id":2,"mine":true}]"""
+                else -> "[]"
+            }
+        }
+        each("reserved_auto") { ReservedForStyle() }
+        Cloud.pretendServer = null
+        compose.activity.getSharedPreferences("wishlist", 0).edit().remove("fres_GDT2").remove("fresn_GDT2").remove("resb_GDT2").commit()
+    }
+
     // Sold out (2.333) and Price drop for givers (2.334): a grey "Sold out" and a red "Now €X, was €Y" line.
     @Test fun reservedNews() {
         compose.activity.getSharedPreferences("wishlist", 0).edit()

@@ -1,3 +1,14 @@
+### Next-session plan of 6 December 2026 (after 2.334), replaced after 2.335 (moved here)
+- **START HERE (6 December 2026, after 2.334): Price drop for givers is built** (2.334, `five-features.md` part 3).
+  Ask how 2.333 and 2.334 work (TODO "Try 2.333", "Try 2.334"), then the next feature: **Reservations run out**
+  (a server script for the owner), then Shopping list by shop.
+
+### 6 December 2026: Sold out / back in stock, 2.333
+Owner chose: both styles, a switch (on), everyone on a Co-op list, price alerts wait while sold out, at most once a
+week, givers only see the label, the wish stays where it is, one grey line on the wish page. Only the shop's own data,
+whole product, two readings (`StockWatch`); new field `sold` (Rule 1, database 5). `web/parse.js` split
+(`parse-product.js`). Not checkable here: a real phone, real shops over time, the notification itself.
+
 ### Next-session plan of 6 December 2026 (after 2.333), replaced after 2.334 (moved here)
 - **START HERE (6 December 2026, after 2.333): Sold out / back in stock is built** (2.333, `five-features.md` part
   2). Ask how it looks and works (TODO "Try 2.333"), then the next feature: **Price drop for givers** (only a drops

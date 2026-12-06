@@ -57,6 +57,13 @@ Reservations run out, Shopping list by shop. Each its own version, each with che
 - **Phones on an old app version are never asked automatically** (nothing freed without a real chance to answer).
 - Needs a server script (pg_cron timer, like `supabase-together.sql`): the owner runs it.
 - The wish's owner never sees any of it (surprise).
+- **Asked while building (owner, 6 December 2026):** **not asked once the list's own occasion has passed** (the
+  reservation stays; lists without a date or with a yearly one are still asked); many at once (after the update) come as
+  **one notification** ("Still buying 4 gifts?") that opens Gifts I reserved, where each question waits; after "I
+  bought it" a **small grey "Bought" line** on that gift (only you see it) and "We won't ask about it again"; the
+  wording: **"Still buying the AirPods?"**, "You reserved it on Sam's wishlist a month ago. Answer within 7 days, or it
+  becomes free for others."
+- **Built in 2.335** (`supabase-together.sql` version 3: `wl_ask_auto_run`, `wl_ask_reply`, `wl_ask_auto_on`; app `Asks.kt`, `AskBlock.kt`).
 
 ## 5. Shopping list by shop
 - What it is (owner didn't remember it, then: "Yes, plan it"): your own open wishes grouped by shop, to order several

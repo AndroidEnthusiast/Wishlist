@@ -121,6 +121,9 @@ object News {
                 Cloud.rpc("wl_dev_link", Friends.auth(c)!!.put("p_device", Repo.deviceId)); linked = true
             } catch (e: Exception) {
             }
+            // This app can answer "Still buying …?" on its own (Reservations run out, 2.335); only with a profile, so
+            // the question reaches it with a push.
+            Asks.autoOn()
             val a = JSONArray(Cloud.rpc("wl_news_get", Friends.auth(c)!!.put("p_device", Repo.deviceId)))
             var upto = 0L
             for (i in 0 until a.length()) {

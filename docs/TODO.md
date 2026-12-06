@@ -7,6 +7,7 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.335 (Reservations run out), after running `supabase-together.sql`:** nothing shows at first: questions only come 30 days after this version is installed. Then "Still buying “…”?" (several at once: "Still buying 4 gifts?") opens Gifts I reserved with Still buying / I bought it / Unreserve; I bought it shows a grey "Bought" line. Check Gen Z chaos too.
 - **Try 2.334 (Price drop for givers):** reserve a gift on a friend's list: a message "Get told when it gets cheaper?" with "Turn on" (only the first time). App settings > Notifications has "Price drops on gifts I reserved". When the friend's app finds a lower price (below the price when it was added): a notification, tapping it opens that list on the gift; Gifts I reserved shows "Now €X, was €Y" in red. Gen Z chaos: its settings now also have "Back in stock".
 - **Try 2.333 (Sold out / back in stock):** open a wish whose shop says it is sold out (wait for two price checks, or pull down twice a few minutes apart): a grey "Sold out" label on its picture in every view and "Sold out at <shop>" under the price on its wish page? Back in stock later: one notification ("… is back in stock at €…"), and App settings > Notifications has a "Back in stock" switch. A friend's wish and a reserved gift show the label too. Change a sold-out wish's link: the label goes.
 - **Try 2.332 (sheet titles on the left):** tap + › New wishlist, open a list › ⋮ › List settings, a group's settings, New gift exchange and Import: is each title on the left, in line with the boxes under it, the X still top right? Long list names: cut off neatly? Gen Z chaos: still centred, as before?
@@ -66,8 +67,7 @@ Details of each item are in the doc named after it.
   search the row ends with that icon; a link shared with several pictures fills in the first wish; price changes found
   while the app was closed show on the Notifications page; a summary of several opens that page.
 - **Build the five features planned on 30 November 2026** (`docs/decisions/five-features.md`), each its own version,
-  in this order: Historic low (done, 2.309); Sold out / back in stock (done, 2.333); Price drop for givers (done, 2.334); Reservations run out (server script
-  for the owner); Shopping list by shop.
+  in this order: Historic low (done, 2.309); Sold out / back in stock (done, 2.333); Price drop for givers (done, 2.334); Reservations run out (done, 2.335); Shopping list by shop.
 - **Import, step 2 (owner, 18 November 2026; `docs/decisions/import.md`):** the owner makes a small PUBLIC test list on
   GoWish, Giftful, Amazon, bol.com, Etsy and Pinterest (3–4 wishes: one with a price, one without a photo, one marked
   favourite) and sends the links. Then: put them in `tests/import/lists.json`, look at each real page through the
@@ -78,6 +78,7 @@ Details of each item are in the doc named after it.
   2026: after the four ideas, these areas): Friends, chat and groups; Lists and wishes; Settings and profile.
 
 ## Waiting on the owner (things only the owner can do)
+- **Run `supabase-together.sql` (version 3, Reservations run out, 2.335)** in Supabase: SQL Editor, paste, Run. Safe to run again.
 - **Crashlytics:** check that version 2.194 shows up (it said "Latest release 2.182" on 12 November); if not, crash
   reports may have stopped after 2.191. Close the two old 2.154 issues ("issues" = the crash groups listed on
   Crashlytics' page; owner asked "What issues?" on 30 November 2026: steps given in the chat).

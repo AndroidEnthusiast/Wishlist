@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
 data class ReservedGroup(val code: String, val name: String, val gift: Boolean, val items: List<ReservedItem>)
 
 /** One reserved gift: its name and picture ("" when unknown), shown with its photo (owner, 25 November 2026). */
-data class ReservedItem(val id: Long, val title: String, val image: String, val sold: Boolean = false, val drop: String? = null)
+data class ReservedItem(val id: Long, val title: String, val image: String, val sold: Boolean = false, val drop: String? = null, val bought: Boolean = false)
 
 object ReservedGifts {
     /** A friend's list's reserved gifts with the pictures this phone remembers. */
@@ -54,7 +54,9 @@ object ReservedGifts {
         val sold = FriendWatch.soldOut(c, code)
         // Price drop for givers (2.334): "Now €X, was €Y" from the list's prices this phone saw last.
         val drops = GiverDrops.lines(c, code)
-        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty(), id in sold, drops[id]) }
+        // "I bought it" (2.335): only on this phone.
+        val bought = Asks.bought(c, code)
+        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty(), id in sold, drops[id], id in bought) }
     }
 
     /** What the phone remembers, without asking the server. */
@@ -84,7 +86,10 @@ object ReservedGifts {
             }
             if (mine.isEmpty()) continue
             val wishes = Shared.cachedWishes(c, sl.code).associateBy { it.id }
-            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image, it.soldOut, GiverDrops.line(it)) } }
+            // A gift no longer reserved by you loses its "Bought" (reserved again later: not bought yet).
+            Asks.bought(c, sl.code).filter { it !in mine }.forEach { Asks.clearBought(c, sl.code, it) }
+            val bought = Asks.bought(c, sl.code)
+            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image, it.soldOut, GiverDrops.line(it), id in bought) } }
             if (items.isNotEmpty()) out += ReservedGroup(sl.code, sl.name, true, items)
         }
         return out
@@ -186,7 +191,9 @@ private fun ReservedRow(item: ReservedItem, onOpen: () -> Unit) {
                 maxLines = 2, overflow = TextOverflow.Ellipsis
             )
             // Sold out (owner, 6 December 2026): givers see it here, without a notification.
-            if (item.sold) Text(tr("Sold out"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // "I bought it" (owner, 6 December 2026): a small grey line, only you see it; then nothing else matters.
+            if (item.bought) Text(tr("Bought"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else if (item.sold) Text(tr("Sold out"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             // Cheaper than when it was added (owner, 6 December 2026): in red, as a drop on the cards.
             else item.drop?.let { Text(it, style = MaterialTheme.typography.bodySmall.number(LocalLook.current), color = LocalLook.current.drop) }
         }

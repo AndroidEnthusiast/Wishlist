@@ -207,7 +207,7 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
                                 // 2.142: gift list invitations, "Still buying …?" and reactions.
                                 "gl_invite" -> tr("%s invited you to plan gifts together", n.currency)
                                 "gl_declined" -> tr("said no thanks to “%s”", n.currency)
-                                "ask", "ask_sent", "ask_yes", "ask_free", "ask_ended" -> Asks.noteLine(n.kind, n.currency)
+                                "ask", "ask_sent", "ask_yes", "ask_free", "ask_ended", "ask_auto", "ask_remind" -> Asks.noteLine(n.kind, n.currency)
                                 "reacts" -> n.currency
                                 else -> if (n.kind.startsWith("gx_")) n.currency
                                     else if (down) tr("decreased in price") else tr("increased in price")

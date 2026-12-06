@@ -312,6 +312,31 @@ create table if not exists wl_ask_to (
 create index if not exists wl_ask_to_device on wl_ask_to (device);
 alter table wl_ask_to enable row level security;
 
+-- Reservations run out (owner, 30 November and 6 December 2026; docs/decisions/five-features.md part 4): 30 days after
+-- reserving, the app asks on its own "Still buying …?" ([auto]: asked by nobody, so nobody else hears the answer).
+-- 7 days to answer, a reminder on day 5 ([reminded]); no answer: the gift is free. "I bought it" ([bought_at] on the
+-- reservation) stops the questions for that gift for good.
+alter table wl_asks add column if not exists auto boolean not null default false;
+alter table wl_asks add column if not exists reminded boolean not null default false;
+alter table wl_reservations add column if not exists bought_at timestamptz;
+-- The phones whose app can answer such a question (2.335 and later), since when. Phones on an older app are never
+-- asked on their own, and a reservation from before counts from [since] (owner). Only device ids and a time; a row
+-- goes when its device has no reservations left (wl_ask_auto_run).
+create table if not exists wl_ask_auto (
+  device text primary key,
+  since timestamptz not null default now()
+);
+alter table wl_ask_auto enable row level security;
+
+-- The app says it can answer (every start; the first time counts).
+create or replace function wl_ask_auto_on(p_device text)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if length(coalesce(p_device, '')) < 8 or length(p_device) > 64 then return false; end if;
+  insert into wl_ask_auto (device) values (p_device) on conflict (device) do nothing;
+  return true;
+end $$;
+
 -- Where a list is, for the words of a notification: a gift list's name, or the owner's name for a wishlist.
 create or replace function wl_ask_place(p_code text)
 returns jsonb language sql stable security definer set search_path = public as $$
@@ -343,7 +368,7 @@ begin
     update wl_asks set state = 'free', answered_at = now() where id = p_ask;
   else
     update wl_asks set state = 'yes', answered_at = now() where id = p_ask;
-    perform wl_news_add(a.asker_profile, a.asker, a.list_code, 'ask_yes', v_place);
+    if not a.auto then perform wl_news_add(a.asker_profile, a.asker, a.list_code, 'ask_yes', v_place); end if;
   end if;
 end $$;
 revoke execute on function wl_ask_settle(bigint) from public, anon;
@@ -360,8 +385,8 @@ begin
   update wl_ask_to set state = 'gone' where ask_id = p_ask and device = p_device and state = 'open';
   if not found then return; end if;
   delete from wl_reservations where list_code = a.list_code and item_id = a.item_id and device = p_device;
-  v_place := wl_ask_place(a.list_code) || jsonb_build_object('item', a.item_id, 'title', a.title, 'ask', a.id);
-  if v_first then perform wl_news_add(a.asker_profile, a.asker, a.list_code, 'ask_free', v_place); end if;
+  v_place := wl_ask_place(a.list_code) || jsonb_build_object('item', a.item_id, 'title', a.title, 'ask', a.id, 'auto', a.auto);
+  if v_first and not a.auto then perform wl_news_add(a.asker_profile, a.asker, a.list_code, 'ask_free', v_place); end if;
   if p_tell then perform wl_news_add(null, p_device, a.list_code, 'ask_ended', v_place); end if;
   perform wl_ask_settle(p_ask);
 end $$;
@@ -386,8 +411,8 @@ begin
   v_q := wl_qty(p_code, p_item);
   select coalesce(sum(n), 0) into v_taken from wl_reservations where list_code = p_code and item_id = p_item;
   if v_taken = 0 or v_taken < v_q then return 'free'; end if;
-  if exists (select 1 from wl_asks where list_code = p_code and item_id = p_item and state = 'open') then return 'asked'; end if;
-  if exists (select 1 from wl_asks where list_code = p_code and item_id = p_item and state = 'yes'
+  if exists (select 1 from wl_asks where list_code = p_code and item_id = p_item and state = 'open' and not auto) then return 'asked'; end if;
+  if exists (select 1 from wl_asks where list_code = p_code and item_id = p_item and state = 'yes' and not auto
              and answered_at > now() - interval '7 days') then return 'recent'; end if;
   select coalesce(nullif(btrim(data->>'title'), ''), '') into v_title from wl_items where list_code = p_code and id = p_item;
   insert into wl_asks (list_code, item_id, asker, asker_profile, title)
@@ -411,8 +436,8 @@ declare v jsonb;
 begin
   if length(coalesce(p_device, '')) < 8 then return '[]'::jsonb; end if;
   select coalesce(jsonb_agg(wl_ask_place(a.list_code) || jsonb_build_object(
-      'ask', a.id, 'code', a.list_code, 'item', a.item_id, 'title', a.title,
-      'until', a.created_at + interval '2 days') order by a.id desc), '[]'::jsonb)
+      'ask', a.id, 'code', a.list_code, 'item', a.item_id, 'title', a.title, 'auto', a.auto,
+      'until', a.created_at + case when a.auto then interval '7 days' else interval '2 days' end) order by a.id desc), '[]'::jsonb)
     into v
     from wl_ask_to t join wl_asks a on a.id = t.ask_id
     where t.device = p_device and t.state = 'open' and a.state = 'open'
@@ -435,6 +460,25 @@ begin
   else
     perform wl_ask_free(p_ask, p_device, false);
   end if;
+  return true;
+end $$;
+
+-- The reserver answers (2.335): 'yes' still buying, 'bought' I bought it (never asked about it again), 'free' Unreserve
+-- / Let someone else. Returns false when there is nothing to answer (any more).
+create or replace function wl_ask_reply(p_device text, p_ask bigint, p_answer text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare a wl_asks;
+begin
+  if length(coalesce(p_device, '')) < 8 or p_answer not in ('yes', 'bought', 'free') then return false; end if;
+  select x.* into a from wl_ask_to t join wl_asks x on x.id = t.ask_id
+    where t.ask_id = p_ask and t.device = p_device and t.state = 'open' and x.state = 'open';
+  if not found then return false; end if;
+  if p_answer = 'free' then perform wl_ask_free(p_ask, p_device, false); return true; end if;
+  if p_answer = 'bought' then
+    update wl_reservations set bought_at = now() where list_code = a.list_code and item_id = a.item_id and device = p_device;
+  end if;
+  update wl_ask_to set state = 'yes' where ask_id = p_ask and device = p_device;
+  perform wl_ask_settle(p_ask);
   return true;
 end $$;
 
@@ -477,13 +521,75 @@ returns void language plpgsql security definer set search_path = public as $$
 declare t record;
 begin
   for t in select x.ask_id, x.device from wl_ask_to x join wl_asks a on a.id = x.ask_id
-           where x.state = 'open' and a.state = 'open' and a.created_at <= now() - interval '2 days' loop
+           where x.state = 'open' and a.state = 'open' and not a.auto and a.created_at <= now() - interval '2 days' loop
     perform wl_ask_free(t.ask_id, t.device, true);
   end loop;
+  -- The questions after 30 days (2.335): a problem there never stops the 2-day questions above.
+  begin
+    perform wl_ask_auto_run();
+  exception when others then
+    raise warning 'wl_ask_auto_run: %', sqlerrm;
+  end;
   delete from wl_asks where created_at < now() - interval '60 days';
   delete from wl_news where created_at < now() - interval '30 days';
 end $$;
 revoke execute on function wl_ask_expire() from public, anon;
+
+-- True when [p_device] belongs to someone who drew the owner of list [p_code] in a gift exchange (never asked there).
+-- Without supabase-exchange.sql: false.
+create or replace function wl_ask_gx_giver(p_device text, p_code text)
+returns boolean language plpgsql stable security definer set search_path = public as $$
+begin
+  if to_regclass('public.wl_gx_members') is null then return false; end if;
+  return exists (select 1 from wl_devices d join wl_gx_members me on me.profile = d.profile
+    join wl_gx_members g on g.gx_id = me.gx_id and g.profile = me.gives_to
+    where d.device = p_device and g.list_code = p_code);
+end $$;
+revoke execute on function wl_ask_gx_giver(text, text) from public, anon;
+
+-- Reservations run out (2.335): new questions after 30 days, the reminder on day 5, free after 7 days without an answer.
+-- Only phones whose app can answer (wl_ask_auto); never a reservation marked "I bought it", never after the list's own
+-- occasion, never a gift exchange's giftee list for the person who drew them, never a wish in the bin or owned.
+create or replace function wl_ask_auto_run()
+returns void language plpgsql security definer set search_path = public as $$
+declare r record; v_ask bigint; v_place jsonb;
+begin
+  for r in select x.ask_id, x.device from wl_ask_to x join wl_asks a on a.id = x.ask_id
+           where x.state = 'open' and a.state = 'open' and a.auto and a.created_at <= now() - interval '7 days' loop
+    perform wl_ask_free(r.ask_id, r.device, true);
+  end loop;
+  for r in select a.id, a.list_code, a.item_id, a.title, x.device from wl_ask_to x join wl_asks a on a.id = x.ask_id
+           where x.state = 'open' and a.state = 'open' and a.auto and not a.reminded
+             and a.created_at <= now() - interval '5 days' loop
+    update wl_asks set reminded = true where id = r.id;
+    perform wl_news_add(null, r.device, r.list_code, 'ask_remind', wl_ask_place(r.list_code) || jsonb_build_object(
+      'item', r.item_id, 'title', r.title, 'ask', r.id, 'auto', true, 'until', now() + interval '2 days'));
+  end loop;
+  for r in select res.list_code, res.item_id, res.device,
+                  coalesce(nullif(btrim(i.data->>'title'), ''), '') as title
+           from wl_reservations res
+           join wl_ask_auto au on au.device = res.device
+           join wl_items i on i.list_code = res.list_code and i.id = res.item_id
+           where res.bought_at is null
+             and greatest(res.created_at, au.since) <= now() - interval '30 days'
+             and coalesce(i.data->>'bin', '0') in ('0', '')
+             and coalesce(i.data->>'got', 'false') <> 'true'
+             and not exists (select 1 from wl_asks a join wl_ask_to t on t.ask_id = a.id
+               where a.list_code = res.list_code and a.item_id = res.item_id and t.device = res.device and a.auto
+                 and (a.state = 'open' or coalesce(a.answered_at, a.created_at) > now() - interval '30 days'))
+  loop
+    if wl_ask_passed(r.list_code) or wl_ask_gx_giver(r.device, r.list_code) then continue; end if;
+    insert into wl_asks (list_code, item_id, asker, title, auto) values (r.list_code, r.item_id, '', left(r.title, 120), true)
+      returning id into v_ask;
+    insert into wl_ask_to (ask_id, device) values (v_ask, r.device);
+    v_place := wl_ask_place(r.list_code) || jsonb_build_object('item', r.item_id, 'title', left(r.title, 120), 'ask', v_ask,
+      'auto', true, 'until', now() + interval '7 days');
+    perform wl_news_add(null, r.device, r.list_code, 'ask_auto', v_place);
+  end loop;
+  delete from wl_ask_auto a where not exists (select 1 from wl_reservations x where x.device = a.device)
+    and a.since < now() - interval '1 day';
+end $$;
+revoke execute on function wl_ask_auto_run() from public, anon;
 
 -- Every 10 minutes (pg_cron). Running this script again keeps one job.
 create extension if not exists pg_cron;
@@ -548,6 +654,8 @@ grant execute on function
   wl_ask(text, bigint, text, text, text),
   wl_ask_mine(text, text),
   wl_ask_answer(text, bigint, boolean),
+  wl_ask_reply(text, bigint, text),
+  wl_ask_auto_on(text),
   wl_news_web(text, text)
 to anon;
 
@@ -562,5 +670,5 @@ create or replace function public.wl_script_versions() returns jsonb
   language sql stable security definer set search_path = public
   as $$ select coalesce(jsonb_object_agg(script, version), '{}'::jsonb) from public.wl_versions $$;
 grant execute on function public.wl_script_versions() to anon;
-insert into public.wl_versions (script, version, run_at) values ('supabase-together.sql', 2, now())
+insert into public.wl_versions (script, version, run_at) values ('supabase-together.sql', 3, now())
   on conflict (script) do update set version = excluded.version, run_at = now();

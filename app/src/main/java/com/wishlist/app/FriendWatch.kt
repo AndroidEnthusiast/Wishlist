@@ -59,15 +59,16 @@ object FriendWatch {
     @Synchronized
     fun reserved(c: Context, code: String, w: Wish) {
         write(c, code, read(c, code) + (w.id to w.title))
+        Asks.clearBought(c, code, w.id)
         if (w.image.isNotBlank()) writeImages(c, code, images(c, code) + (w.id to w.image))
     }
 
     /** This phone took its reservation away again. */
     @Synchronized
-    fun unreserved(c: Context, code: String, id: Long) = write(c, code, read(c, code) - id)
+    fun unreserved(c: Context, code: String, id: Long) { write(c, code, read(c, code) - id); Asks.clearBought(c, code, id) }
 
     /** The friend's list was removed from this phone. */
-    fun forget(c: Context, code: String) = prefs(c).edit().remove(key(code)).remove("fresn_$code").remove("fresi_$code").remove("fress_$code").apply().also { GiverDrops.forget(c, code) }
+    fun forget(c: Context, code: String) = prefs(c).edit().remove(key(code)).remove("fresn_$code").remove("fresi_$code").remove("fress_$code").remove("resb_$code").apply().also { GiverDrops.forget(c, code) }
 
     /** Every list this phone reserved on: code -> (wish id -> title), for "Gifts I reserved" (2.129). */
     fun all(c: Context): Map<String, Map<Long, String>> =

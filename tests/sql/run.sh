@@ -53,6 +53,7 @@ check "setup shared friends chat features" features_test.sql
 check "setup shared friends chat features" views_test.sql
 check "net setup shared friends chat push groups features exchange" exchange_test.sql
 check "net setup shared friends chat push groups features exchange together" together_test.sql
+check "net setup shared friends chat push groups features exchange together" auto_asks_test.sql
 check "net setup shared friends chat push groups features exchange together collab" collab_test.sql
 check "net setup shared friends chat push groups features exchange together collab realtime sync" sync_test.sql
 check "net setup shared friends chat push groups features exchange together collab realtime sync limits" limits_test.sql

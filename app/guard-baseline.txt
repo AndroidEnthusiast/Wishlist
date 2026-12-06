@@ -8,7 +8,8 @@ catch Alerts.kt 1
 catch AlertsPrices.kt 1
 catch AppInfo.kt 4
 catch AppModel.kt 11
-catch Asks.kt 7
+catch AskBlock.kt 2
+catch Asks.kt 5
 catch Background.kt 3
 catch Backup.kt 2
 catch Bin.kt 18
