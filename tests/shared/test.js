@@ -40,6 +40,11 @@ for (const pg of cases.pages) {
   if (got && pg.sure !== undefined) check("page: " + pg.name + " sure = " + pg.sure + " (got " + got.currencySure + ")", got.currencySure === pg.sure);
   // Where on the page the price was read (owner, 23 November 2026: "same place on the page").
   if (got && pg.src !== undefined) check("page: " + pg.name + " src = " + pg.src + " (got " + got.src + ")", got.src === pg.src);
+  // Sold out (6 December 2026): "out" = the whole product, "in" = can be bought, "unsure" = not marked.
+  if (got && pg.stock !== undefined) {
+    const s = got.soldOut === true ? "out" : got.soldOut === false ? "in" : "unsure";
+    check("page: " + pg.name + " stock = " + pg.stock + " (got " + s + ")", s === pg.stock);
+  }
   if (got && pg.product !== undefined) check("page: " + pg.name + " product = " + pg.product + " (got " + got.product + ")", got.product === pg.product);
 }
 console.log((fails ? fails + " of " : "all ") + n + " shared checks " + (fails ? "FAILED" : "passed"));

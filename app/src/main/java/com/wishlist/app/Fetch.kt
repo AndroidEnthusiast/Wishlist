@@ -28,7 +28,10 @@ data class Meta(
     // price tags), "amazon", "data" (the shop's product data), "micro" (product microdata), "rawdata" (product data
     // that isn't valid), "shown" (an element that shows a price), "text" (the price in words); "" without a price.
     // A price check only believes a change read from the same place as before (PriceWatch).
-    val src: String = ""
+    val src: String = "",
+    // Sold out (owner, 30 November 2026): true when the shop's own product data says the whole product is sold out,
+    // false when it says it can be bought, null when unsure (no data, an error page). FetchProduct.ldStock.
+    val soldOut: Boolean? = null
 )
 
 private const val UA =

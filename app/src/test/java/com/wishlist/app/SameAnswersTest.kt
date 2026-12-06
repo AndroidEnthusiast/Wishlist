@@ -48,6 +48,8 @@ class SameAnswersTest {
             if (pg.has("sure")) assertEquals("$name: sure", pg.getBoolean("sure"), got?.currencySure)
             // Where on the page the price was read (owner, 23 November 2026: "same place on the page").
             if (pg.has("src")) assertEquals("$name: src", pg.getString("src"), got?.src)
+            // Sold out (6 December 2026): "out" = the whole product, "in" = can be bought, "unsure" = not marked.
+            if (pg.has("stock")) assertEquals("$name: stock", pg.getString("stock"), when (got?.soldOut) { true -> "out"; false -> "in"; else -> "unsure" })
             if (pg.has("product")) assertEquals("$name: product", pg.getBoolean("product"), got?.product)
             if (pg.has("image")) assertEquals("$name: image", pg.getString("image"), got?.image)
         }

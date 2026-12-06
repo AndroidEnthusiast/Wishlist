@@ -234,6 +234,24 @@
     if (v && typeof v === "object") return String(v.url || v.contentUrl || "");
     return "";
   }
+  // Sold out (owner, 30 November 2026): only from the shop's own product data (schema.org availability). true = the
+  // whole product is sold out, false = it can be bought, null = unsure. Same rules as ldStock in FetchProduct.kt.
+  var STOCK_OUT = ["outofstock", "soldout", "discontinued"];
+  var STOCK_IN = ["instock", "limitedavailability", "onlineonly", "instoreonly", "preorder", "presale", "backorder"];
+  function stockOfAll(all) {
+    if (all.some(function (x) { return x === false; })) return false;
+    if (all.length && all.every(function (x) { return x === true; })) return true;
+    return null;
+  }
+  function ldStock(offers) {
+    if (Array.isArray(offers)) return stockOfAll(offers.map(ldStock));
+    if (!offers || typeof offers !== "object") return null;
+    var a = String(offers.availability === undefined || offers.availability === null ? "" : offers.availability).trim();
+    a = a.slice(a.lastIndexOf("/") + 1).toLowerCase();
+    if (STOCK_OUT.indexOf(a) >= 0) return true;
+    if (STOCK_IN.indexOf(a) >= 0) return false;
+    return ldStock(offers.offers);
+  }
   function ldProduct(d, url) {
     var scripts = d.querySelectorAll('script[type="application/ld+json"]');
     for (var i = 0; i < scripts.length; i++) {
@@ -252,7 +270,11 @@
         else price = null;
       }
       var image = ldImage(p.image) || (variants && variants[0] ? ldImage(variants[0].image) : "");
-      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "" };
+      // The whole product: its own offers and every variant's (never one size or colour on its own).
+      var own = ldStock(p.offers);
+      var soldOut = !variants || !variants.length ? own
+        : stockOfAll(variants.map(function (x) { return ldStock(x.offers); }).concat(own === null ? [] : [own]));
+      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut };
     }
     return null;
   }
@@ -421,7 +443,8 @@
       title: cleanTitle(title, host).slice(0, 120),
       desc: m("og:description", "twitter:description", "description").slice(0, 200),
       image: secureImage(image), price: price, currency: cur || currencyOf("", host), blocked: false, product: product,
-      currencySure: sure && price !== null, src: price !== null ? src : ""
+      currencySure: sure && price !== null, src: price !== null ? src : "",
+      soldOut: gone || !ld ? null : ld.soldOut
     };
   }
 

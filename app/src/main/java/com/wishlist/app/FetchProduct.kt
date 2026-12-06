@@ -7,7 +7,36 @@ import org.jsoup.nodes.Document
 // since the data rebuild, owner 19 November 2026; nothing in it changed). Same rules as web/parse.js (Rule 2).
 
 /** What the shop's own product data (JSON-LD, schema.org) says: the product itself, never "related" products. */
-internal data class LdProduct(val name: String, val image: String, val price: Double?, val currency: String)
+internal data class LdProduct(val name: String, val image: String, val price: Double?, val currency: String, val soldOut: Boolean? = null)
+
+/**
+ * Sold out (owner, 30 November 2026): only from the shop's own product data (schema.org availability), never from words
+ * on the page. True = the whole product is sold out, false = it can be bought, null = unsure. Several offers (sellers,
+ * sizes, colours): sold out only when every one says so; one that can be bought is enough for "in stock". Same rules as
+ * ldStock in web/parse.js.
+ */
+private val STOCK_OUT = setOf("outofstock", "soldout", "discontinued")
+private val STOCK_IN = setOf("instock", "limitedavailability", "onlineonly", "instoreonly", "preorder", "presale", "backorder")
+
+internal fun ldStock(offers: Any?): Boolean? = when (offers) {
+    is org.json.JSONArray -> stockOfAll((0 until offers.length()).map { ldStock(offers.opt(it)) })
+    is org.json.JSONObject -> {
+        val a = offers.optString("availability").trim().substringAfterLast('/').lowercase()
+        when {
+            a in STOCK_OUT -> true
+            a in STOCK_IN -> false
+            else -> ldStock(offers.opt("offers"))
+        }
+    }
+    else -> null
+}
+
+/** Many answers as one: any "can be bought" wins; sold out only when every answer is sold out; else unsure. */
+internal fun stockOfAll(all: List<Boolean?>): Boolean? = when {
+    all.any { it == false } -> false
+    all.isNotEmpty() && all.all { it == true } -> true
+    else -> null
+}
 
 /** True for a JSON-LD @type of Product or ProductGroup (a string or a list). */
 private fun ldIsProduct(o: org.json.JSONObject): Boolean {
@@ -112,7 +141,11 @@ internal fun ldProduct(d: Document, url: String): LdProduct? {
             else null
         }
         val image = ldImage(p.opt("image")).ifEmpty { ldImage(variants?.optJSONObject(0)?.opt("image")) }
-        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty())
+        // The whole product: its own offers and every variant's (never one size or colour on its own).
+        val own = ldStock(p.opt("offers"))
+        val soldOut = if (variants == null || variants.length() == 0) own
+        else stockOfAll((0 until variants.length()).map { ldStock(variants.optJSONObject(it)?.opt("offers")) } + listOfNotNull(own))
+        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut)
     }
     return null
 }

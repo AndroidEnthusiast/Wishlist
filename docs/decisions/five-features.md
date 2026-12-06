@@ -21,6 +21,13 @@ Reservations run out, Shopping list by shop. Each its own version, each with che
   unsure = not marked; two readings like prices (`PriceWatch.judge` / `SharedPrices`). Not per size or colour.
   `Fetch*.kt` and `web/parse.js` together (Rule 2), with cases in `tests/parse`.
 
+- **Asked while building (owner, 6 December 2026):** the label in **both styles** (Gen Z chaos too, in its colours);
+  "Back in stock" **on, with its own switch** in App settings > Notifications; on a Co-op list **every phone on the
+  list** gets it; **price drop alerts pause** while sold out (the price still updates; "Back in stock" says the price);
+  **at most once a week** per wish (coming back again within 7 days changes only the label); a giver who reserved it
+  is **not notified** (only the label); a sold-out wish **stays where it is** in the list; the wish's page gets **one
+  grey line** "Sold out at example.com" under the price, "Open in shop" stays.
+
 ## 3. Price drop for givers
 - **A setting in App settings > Notifications, off by default** ("Price drops on gifts I reserved"), and **a second
   switch for rises** (owner: "drops and rises, but make it a setting"), also off. *(Superseded 30 November 2026: rise

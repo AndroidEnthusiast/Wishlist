@@ -1,5 +1,5 @@
 {
- "_about": "One list of questions, answered by both the app (app/src/test/.../SameAnswersTest.kt, plain JUnit) and the web pages (tests/shared/test.js). The app and web/ must give the same answer to each: add a case here when a rule changes in Fetch.kt/parse.js or Occasion.kt/occasion.js. \"cleanUrl\" (30 November 2026) is the link a pasted or shared text becomes. \"pages\" are whole product pages (2.178): the same page must give the same price, currency and 'did the page name the currency itself' (sure) in both readers; a shop that reads badly gets its page added here (ROADMAP S0.3).",
+ "_about": "One list of questions, answered by both the app (app/src/test/.../SameAnswersTest.kt, plain JUnit) and the web pages (tests/shared/test.js). The app and web/ must give the same answer to each: add a case here when a rule changes in Fetch.kt/parse.js or Occasion.kt/occasion.js. \"cleanUrl\" (30 November 2026) is the link a pasted or shared text becomes. \"pages\" are whole product pages (2.178): the same page must give the same price, currency and 'did the page name the currency itself' (sure) in both readers, and the same 'stock' ('out' = the whole product sold out, 'in', 'unsure'; 6 December 2026); a shop that reads badly gets its page added here (ROADMAP S0.3).",
  "toNum": [
   [
    "725.000",
@@ -573,6 +573,114 @@
    "currency": "EUR",
    "sure": true,
    "src": "shown"
+  },
+  {
+   "name": "sold out: one offer OutOfStock, the price still read",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "out"
+  },
+  {
+   "name": "sold out: SoldOut written short, http address",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"http://schema.org/SoldOut\"}}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "out"
+  },
+  {
+   "name": "in stock: InStock",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/InStock\"}}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "in"
+  },
+  {
+   "name": "in stock: PreOrder counts as can be bought",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"PreOrder\"}}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "in"
+  },
+  {
+   "name": "in stock: one seller out, another in",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": [{\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}, {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/InStock\"}]}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "in"
+  },
+  {
+   "name": "sold out: every seller out",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": [{\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}, {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/SoldOut\"}]}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "out"
+  },
+  {
+   "name": "unsure: no availability in the data",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\"}}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "unsure"
+  },
+  {
+   "name": "unsure: one seller out, one says nothing",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": [{\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}, {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\"}]}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "unsure"
+  },
+  {
+   "name": "unsure: only words on the page say sold out",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"x\"}</script></head><body><p class=\"stock\">Uitverkocht</p><p class=\"price\">€ 39,95</p></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1",
+   "price": 39.95,
+   "stock": "unsure"
+  },
+  {
+   "name": "unsure: an error page, even with sold-out data",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Desk lamp\", \"offers\": {\"@type\": \"Offer\", \"price\": 39.95, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 404,
+   "url": "https://shop.example/p/1",
+   "price": null,
+   "stock": "unsure"
+  },
+  {
+   "name": "sold out: every size and colour of a ProductGroup",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"ProductGroup\", \"name\": \"Jumper\", \"hasVariant\": [{\"@type\": \"Product\", \"url\": \"https://shop.example/p/1?size=s\", \"offers\": {\"@type\": \"Offer\", \"price\": 49, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}}, {\"@type\": \"Product\", \"url\": \"https://shop.example/p/1?size=m\", \"offers\": {\"@type\": \"Offer\", \"price\": 49, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}}]}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1?size=s",
+   "price": 49,
+   "stock": "out"
+  },
+  {
+   "name": "in stock: this size sold out but another can be bought (never per size)",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"ProductGroup\", \"name\": \"Jumper\", \"hasVariant\": [{\"@type\": \"Product\", \"url\": \"https://shop.example/p/1?size=s\", \"offers\": {\"@type\": \"Offer\", \"price\": 49, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/OutOfStock\"}}, {\"@type\": \"Product\", \"url\": \"https://shop.example/p/1?size=m\", \"offers\": {\"@type\": \"Offer\", \"price\": 49, \"priceCurrency\": \"EUR\", \"availability\": \"https://schema.org/InStock\"}}]}</script></head><body></body></html>",
+   "host": "shop.example",
+   "status": 200,
+   "url": "https://shop.example/p/1?size=s",
+   "price": 49,
+   "stock": "in"
   }
  ]
 }

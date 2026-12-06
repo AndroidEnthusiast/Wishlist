@@ -121,6 +121,6 @@ internal fun parsePage(d: Document, host: String, status: Int): Meta? {
         cleanTitle(title, host).take(120),
         m("og:description", "twitter:description", "description").take(200),
         secureImage(image), price, cur.ifEmpty { currencyOf("", host) }, product = product, currencySure = sure && price != null,
-        src = if (price != null) src else ""
+        src = if (price != null) src else "", soldOut = if (gone) null else ld?.soldOut
     )
 }
