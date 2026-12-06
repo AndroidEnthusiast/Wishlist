@@ -42,7 +42,10 @@ fun SaveToField(
 ) {
     var open by remember { mutableStateOf(false) }
     val current = targets.firstOrNull { it.key == selected } ?: targets.first()
-    Box(modifier) {
+    // Quiet: the same "Save to: My wishlist ▾" pill as Add a wish (picture sweep, 6 December 2026: Screenshot to
+    // wish still had the old drop-down box). Gen Z chaos keeps the box.
+    if (LocalLook.current.design == "quiet") Box(modifier) { SaveToChip(current.name) { open = true } }
+    else Box(modifier) {
         OutlinedTextField(
             value = current.name, onValueChange = {}, readOnly = true, singleLine = true,
             label = { Text(tr("Save to")) },
@@ -55,13 +58,13 @@ fun SaveToField(
             Modifier.matchParentSize()
                 .clickable(role = Role.DropdownList, onClickLabel = tr("Choose a wishlist")) { open = true }
         )
-        // A bottom sheet like Category (owner, 16 November 2026), with "+ New wishlist" below the lists.
-        if (open) PickSheet(
-            tr("Save to"), targets.map { it.key to it.name }, current.key,
-            onPick = { open = false; onPick(it) },
-            actions = if (onNew != null) listOf(Triple(AppIcons.Add, tr("New wishlist")) { open = false; onNew() }) else emptyList(),
-            onClose = { open = false },
-            icon = { k -> listKindIcon(targets.firstOrNull { it.key == k }?.code != null) }
-        )
     }
+    // A bottom sheet like Category (owner, 16 November 2026), with "+ New wishlist" below the lists.
+    if (open) PickSheet(
+        tr("Save to"), targets.map { it.key to it.name }, current.key,
+        onPick = { open = false; onPick(it) },
+        actions = if (onNew != null) listOf(Triple(AppIcons.Add, tr("New wishlist")) { open = false; onNew() }) else emptyList(),
+        onClose = { open = false },
+        icon = { k -> listKindIcon(targets.firstOrNull { it.key == k }?.code != null) }
+    )
 }

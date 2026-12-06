@@ -224,8 +224,12 @@ fun ShopIcon(s: Shop, sizeDp: Int) {
         at = 0
     }
     val list = tries
+    // Quiet: a grey shape while the icon is on its way (owner, 5 December 2026: grey shapes while waiting; the light
+    // tile flashed white in dark), the light tile only behind an icon that came. Gen Z chaos keeps the light tile.
+    var came by remember(s.url) { mutableStateOf(false) }
+    val waiting = !came && LocalLook.current.design == "quiet"
     Box(
-        Modifier.size(sizeDp.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFFEDEDF0)),
+        Modifier.size(sizeDp.dp).clip(RoundedCornerShape(14.dp)).then(if (waiting) Modifier.shimmer() else Modifier.background(Color(0xFFEDEDF0))),
         contentAlignment = Alignment.Center
     ) {
         if (list == null) {
@@ -238,6 +242,7 @@ fun ShopIcon(s: Shop, sizeDp: Int) {
             contentDescription = null, contentScale = ContentScale.Fit,
             onError = { if (at < list.size) at++ else bestSmall = null },
             onSuccess = { st ->
+                came = true
                 val url = if (at < list.size) list[at] else bestSmall.orEmpty()
                 // Any kind of picture (2.117: some weren't a plain bitmap, so an empty one slipped through).
                 val dr = st.result.drawable

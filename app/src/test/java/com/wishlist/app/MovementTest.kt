@@ -118,5 +118,7 @@ class MovementTest {
         assertTrue(src("ChatBubbles.kt").contains("if (card) Modifier.cardPress() else Modifier"))
         assertTrue(src("ExchangeRows.kt").contains("fillMaxWidth().cardPress().lookCard(look, 3L"))
         assertTrue(src("ShopsScreen.kt").contains("if (m.editing) Modifier else Modifier.cardPress()"))
+        // D5 (6 December 2026): a shop's tile is a grey shape while its icon comes (it flashed white in dark).
+        assertTrue(src("ShopsScreen.kt").contains("if (waiting) Modifier.shimmer() else Modifier.background(Color(0xFFEDEDF0))"))
     }
 }

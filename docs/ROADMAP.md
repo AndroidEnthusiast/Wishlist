@@ -239,7 +239,7 @@ Each step is its own version, with pictures before and after each screen (`-Pwl.
 - [x] *(2.318 built it; 5 December 2026, after 2.329: the last tappable cards got the press, `MovementTest.everyTappableCardGives` guards it)* **D4. The same movement everywhere** (once the movement part is built): screens slide in from the right, sheets
   rise, back follows the finger, buttons and cards give a little when pressed. No screen keeps the old movement; the
   guard check covers it too.
-- [ ] **D5. The picture sweep.** Every screen in Quiet light, Quiet dark, big text and Gen Z chaos, side by side; fix
+- [x] *(2.331, 6 December 2026: 465 pictures; dark shop tiles and Screenshot to wish's "Save to" fixed, `PictureSweepTest`)* **D5. The picture sweep.** Every screen in Quiet light, Quiet dark, big text and Gen Z chaos, side by side; fix
   whatever sticks out.
 - [ ] **D6. A polish pass through the owner's four journeys:** adding a wish, browsing my wishes, sharing, a friend
   reserving.
