@@ -12,7 +12,9 @@ internal fun listWishActions(ctx: Context, w: Wish, inShared: Boolean, model: Li
     if (inShared) WishActions(
         reserve = listReserving(w, model),
         onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, shareAsIdea = true,
-        chatAbout = chatOnShared(w), onDelete = { DeleteFlow.request(ctx, w) }, category = true
+        chatAbout = chatOnShared(w), onDelete = { DeleteFlow.request(ctx, w) }, category = true,
+        // Price history on Co-op lists too (owner, 6 December 2026; CoopHistory).
+        onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id })
     ) else WishActions(
         onEdit = { model.editing = w }, onMove = { MoveFlow.ask(setOf(w.id)) }, own = true,
         onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id }),

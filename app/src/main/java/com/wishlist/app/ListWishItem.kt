@@ -131,7 +131,7 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
             onPrivate = if (inShared) null else ({ PrivateFlow.set(ctx, w, false) }),
             onMove = { MoveFlow.ask(setOf(w.id)) },
             chatAbout = if (inShared) chatOnShared(w) else null,
-            onHistory = if (inShared || w.url.isBlank()) null else ({ model.historyId = w.id }),
+            onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id }),
             onOpen = open
         ) { model.editing = w }
         // The buttons of Rows. Quiet (design reset, owner 3 December 2026): only Reserve (on a shared list) and the ⋮;

@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.339 and 2.340:** paste or share any shop link (bol.com, Baracuta): name, photo and price fill in again?
+  A link that still can't be read: tap "Send the shop's page" and send the file. On a Co-op list: a wish's ⋮ › Price
+  history (also on its page), set a price alert, "Price is wrong?".
 - **Try 2.338 (the deep dive):** a list's ⋮ › Who can see it: "Only you", "Friends", "Anyone with the link". Turn on
   aeroplane mode: send a chat message (a small clock, then it goes by itself when you're back online), say "No thanks"
   to a group invitation (it goes and doesn't come back), delete a list that friends can see (friends stop seeing it
@@ -150,6 +153,7 @@ One line per app feature whose web part was skipped.
   Also once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a
   state that was created after the snapshot was taken": the test only reads a file, so it comes from the screen started
   before it (`NavigationBase`) on a busy machine. Passes here every time.
+- Price history of a Co-op wish stays on the phone after the wish or the list is deleted (small; 2.340, `CoopHistory`).
 - Two prices of one wish recorded within the same second are one row in the database (its key is the wish and the
   second): after a restart only one is left (found 19 November 2026; practically never happens).
 - Reports of abuse have no alert yet (owner: find a better way than a failing backup).

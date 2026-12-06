@@ -76,7 +76,7 @@ object Targets {
             told = told + w.id
             save(c)
             Notifications.targetReached(c, listKey, w, t)
-            notify(c, w, t, p)
+            notify(c, w, t, p, listKey)
         } else if (w.id in told) {
             told = told - w.id
             save(c)
@@ -84,13 +84,10 @@ object Targets {
     }
 
     /** "Target price reached": tapping it opens the wish's price history. */
-    private fun notify(c: Context, w: Wish, target: Double, now: Double) {
+    private fun notify(c: Context, w: Wish, target: Double, now: Double, listKey: String) {
         Alerts.ensureChannel(c)
         val id = w.id.toInt() + 17
-        val open = Intent(c, MainActivity::class.java)
-            .putExtra(MainActivity.HISTORY_ID, w.id)
-            .putExtra(Alerts.NOTE_KIND, "target").putExtra(Alerts.NOTE_ID, w.id)
-            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val open = openIntent(c, w.id, listKey)
         val pi = PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val text = tr("%1\$s is now %2\$s. Your price alert was %3\$s.", w.label, money(now, w.currency), money(target, w.currency))
         val n = NotificationCompat.Builder(c, Alerts.CHANNEL)
@@ -103,4 +100,17 @@ object Targets {
             .setAutoCancel(true)
         NotifyPace.post(c, id, n)
     }
+
+    /**
+     * Where a tap on "Price alert" goes: your own wish's price history; a Co-op wish's list, on that wish (owner,
+     * 6 December 2026: alerts on Co-op lists too, as their price drops open).
+     */
+    internal fun openIntent(c: Context, wishId: Long, listKey: String): Intent =
+        if (listKey.startsWith("s:")) Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, listKey)
+            .putExtra(Alerts.NOTE_KIND, "target").putExtra(Alerts.NOTE_LIST, listKey).putExtra(Alerts.NOTE_ID, wishId)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        else Intent(c, MainActivity::class.java)
+            .putExtra(MainActivity.HISTORY_ID, wishId)
+            .putExtra(Alerts.NOTE_KIND, "target").putExtra(Alerts.NOTE_ID, wishId)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 }

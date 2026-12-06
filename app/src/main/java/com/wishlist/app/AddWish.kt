@@ -166,6 +166,10 @@ fun WishFormPage(
         }
         status?.let { Text(it, fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp)) }
         if (st.err.isNotEmpty()) Text(st.err, fontSize = 13.sp, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp))
+        // The link couldn't be read (owner, 6 December 2026): its page as this phone sees it, to send to the app's maker.
+        if (st.cantRead && st.url.isNotBlank()) TextButton(
+            onClick = { st.askReport = true }, enabled = !st.reporting, modifier = Modifier.padding(top = 6.dp)
+        ) { Text(if (st.reporting) tr("Saving the shop’s page…") else tr("Send the shop’s page")) }
         dupOf?.let { Text(tr("This item is already on “%s”", it), fontSize = 13.sp, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)) }
         AddMoreDetails(
             st, private = Shared.active == null,
@@ -211,6 +215,7 @@ fun WishFormPage(
         onCreated = { id -> st.newListDlg = false; st.pickTarget(MyLists.saveKey(id, false)) },
         onClose = { st.newListDlg = false }
     )
+    if (st.askReport) ReportPageDialog(tr("Send the shop’s page"), onSave = { st.report() }) { st.askReport = false }
     // Category under More details (owner, 6 December 2026): New category and Edit categories, as before 2.319.
     if (st.newCatDlg) CategoryDialog(onAdded = { st.cat = it }) { st.newCatDlg = false }
     if (st.editCats) EditCategoriesScreen(onRenamed = { o, n -> if (st.cat == o) st.cat = n }) { st.editCats = false; if (st.cat.isNotEmpty() && st.cat !in Repo.cats) st.cat = "" }

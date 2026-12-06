@@ -108,7 +108,8 @@ fun NotificationsScreen(snack: SnackbarHostState, onOpen: (String) -> Unit) {
             NoteWhere.Open -> {}
         }
         // A reached price alert opens the wish's price history; anything else its list on that wish.
-        if (n.kind == "target") go(Deep.History(n.wishId))
+        // A Co-op wish's alert opens its list on the wish, as its price drops do.
+        if (n.kind == "target" && !n.listKey.startsWith("s:")) go(Deep.History(n.wishId))
         else {
             // News about a wish you want or reserved (2.142): the list opens on that wish.
             val ask = if (n.kind in listOf("ask_sent", "ask_yes", "ask_free", "ask_ended", "giver_drop") && n.listKey.length > 2 && n.wishId > 0L)

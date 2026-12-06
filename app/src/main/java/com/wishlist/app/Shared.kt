@@ -211,6 +211,8 @@ object Shared {
         val nc = SharedContent(r.list.name, r.list.cats, r.list.about, r.list.wishes.filter { it.bin == 0L }, r.list.occ)
         if (nc != content) content = nc
         writeCache(c, l.code, nc)
+        // Its price history and your price alert, on this phone (owner, 6 December 2026).
+        CoopHistory.note(c, l.code, nc.wishes)
         if (r.list.name != l.name) {
             lists = lists.map { if (it.code == l.code) it.copy(name = r.list.name) else it }
             saveLists(c)

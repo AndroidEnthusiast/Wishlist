@@ -95,7 +95,7 @@ catch Occasion.kt 2
 catch Opened.kt 2
 catch PeoplePhotos.kt 5
 catch PriceHistory.kt 1
-catch PriceReport.kt 8
+catch PriceReport.kt 6
 catch PriceWorker.kt 5
 catch Profile.kt 3
 catch ProfileEdit.kt 3

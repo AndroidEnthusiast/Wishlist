@@ -82,3 +82,13 @@ app as a user … what should be clear, better or removed". Every visible text w
 - "… was removed" for givers also stays on the Notifications page (not only as a push) and opens Gifts I reserved.
 - A chat message that couldn't go while there was a connection is not retried by itself (it says "Not sent"); one
   that waited for a connection goes by itself. Photos in chat still need a connection (they say so).
+
+## Co-op price history and "Send the shop's page" (6 December 2026, after 2.339)
+- After a Baracuta link (and then every link, 2.338's bug, fixed in 2.339) read nothing on the phone, the owner chose a
+  report button: when a link can't be read, Add a wish offers **"Send the shop's page"** (the same question and file as
+  "Price is wrong?"; the file now always says what each step did: the answer code, where the shop sent the phone, the
+  error, the hidden browser), so a shop's failure can be fixed for every shop that does the same.
+- **Co-op lists get the same price history as your own lists** (owner: "to avoid patchwork"), kept **on each phone**
+  (it starts the day this phone first sees the wish; someone who joins later sees a shorter history, accepted), with
+  **your own price alert** (just for you) and "Price is wrong?". Rule 4 in CLAUDE.md changed with it; before, it said:
+4. Reservations on **My wishlist** are fetched only by the friends' page and friends' devices; the owner's app never fetches its own list's reservations (surprise). A **shared wishlist** is only for the givers (the person the gifts are for is not on it), so everyone on it sees and makes reservations (app: `Shared.reserved` / `Shared.reserve`, editor: `loadRes` / `reserve`, both with the existing `wl_get_reservations` / `wl_reserve_item` and the device id). Shared lists have no "most wanted", no "got it" and no price history; they do get price-drop checks and alerts on every phone on the list (`SharedPrices.kt`).

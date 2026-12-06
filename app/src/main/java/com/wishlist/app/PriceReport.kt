@@ -18,10 +18,14 @@ import java.io.File
  * The page is read the way the price check reads it: the plain request first; the hidden browser only when that gave
  * no price. The hidden browser shares its sign-ins with the in-app shop, so such a page can show the person's name:
  * the question before saving says so.
+ *
+ * Also "Send the shop's page" in Add a wish when a link can't be read (owner, 6 December 2026, after a Baracuta link
+ * read nothing on the phone but everything here): then there may be no page at all, so the file is always written and
+ * says what each step did (the answer code, the address the shop sent the phone on to, the error, the hidden browser).
  */
 object PriceReport {
     /** The first lines of the file: what was asked and what the reader made of it. Kept free of "--" so it stays one comment. */
-    fun header(w: Wish, via: String, status: Int, m: Meta?, app: String, lang: String): String {
+    fun header(w: Wish, via: String, status: Int, m: Meta?, app: String, lang: String, steps: List<String> = emptyList()): String {
         fun clean(s: String) = s.replace("--", "- -").replace("\n", " ").take(500)
         val read = when {
             m == null -> "nothing (no title on the page)"
@@ -34,27 +38,36 @@ object PriceReport {
             "on the wish: ${w.price ?: "no price"} ${w.currency}\n" +
             "read from this page: $read\n" +
             "how: $via, status $status, languages asked: $lang\n" +
+            steps.joinToString("") { "step: ${clean(it)}\n" } +
             "app: $app\n" +
             "-->\n"
     }
 
-    /** Fetches the page as the price check does and writes the report file. Null when the page couldn't be fetched at all. */
+    /**
+     * Fetches the page as the price check does and writes the report file, also when no page could be loaded (then the
+     * file holds only what each step did). Null only when the file couldn't be written.
+     */
     suspend fun make(c: Context, w: Wish): File? = withContext(Dispatchers.IO) {
         val app = try { c.packageManager.getPackageInfo(c.packageName, 0).versionName.orEmpty() } catch (e: Exception) { "" }
         var html: String? = null
         var via = "plain request"
         var status = 0
         var meta: Meta? = null
+        val steps = ArrayList<String>()
         try {
             val res = shopRequest(w.url)
             status = res.statusCode()
             html = res.body()
+            steps += "plain request: status $status, ended at ${res.url()}, ${html.length} characters"
             meta = parsePage(Jsoup.parse(html, res.url().toString()), res.url().host.orEmpty(), status)
         } catch (e: Exception) {
+            // What went wrong is the point of the report (a timeout, a refused connection, a redirect loop).
+            steps += "plain request failed: ${e.javaClass.simpleName}: ${e.message.orEmpty()}"
         }
         val m = meta
         if (m == null || m.blocked || m.price == null) {
-            val shown = try { renderHtml(c, w.url) } catch (e: Exception) { null }
+            val shown = try { renderHtml(c, w.url) } catch (e: Exception) { steps += "hidden browser failed: ${e.javaClass.simpleName}"; null }
+            steps += if (shown != null) "hidden browser: a page of ${shown.length} characters" else "hidden browser: no page shown"
             if (shown != null) {
                 val host = try { java.net.URI(w.url).host.orEmpty() } catch (e: Exception) { "" }
                 val second = try { parsePage(Jsoup.parse(shown, w.url), host, 200) } catch (e: Exception) { null }
@@ -63,12 +76,12 @@ object PriceReport {
                 if (second != null && !second.blocked) { html = shown; via = "hidden browser"; status = 200; meta = second }
             }
         }
-        val page = html ?: return@withContext null
+        val page = html ?: "<!-- no page could be loaded -->\n"
         try {
             val dir = File(c.cacheDir, "share").apply { mkdirs() }
             val host = try { java.net.URI(w.url).host.orEmpty().removePrefix("www.").replace(Regex("[^a-z0-9.-]"), "") } catch (e: Exception) { "" }
             val f = File(dir, "price-report-" + host.ifEmpty { "shop" } + ".html")
-            f.writeText(header(w, via, status, meta, app, acceptLanguage()) + page)
+            f.writeText(header(w, via, status, meta, app, acceptLanguage(), steps) + page)
             f
         } catch (e: Exception) {
             null

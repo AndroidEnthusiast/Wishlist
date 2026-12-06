@@ -14,6 +14,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
+- **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
+  if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
   built all of it in one version, as the owner asked: "Build everything"). Ask how 2.338 works (TODO "Try 2.338"). The
   Co-op Shopping list is scratched (owner). Nothing else from the review is left; then Stage R / Stage 4 of the roadmap.
@@ -186,7 +188,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): the deep dive, 2.338
+### 6 December 2026 (latest): links fixed (2.339), Co-op price history (2.340)
+2.338 broke reading every link on phones: `(?U)` in `shopText` is not in Android's regex (passed here on the JVM); 2.339
+fixed it, `CodeHealthTest.noRegexThatAndroidCannotRun` guards it. 2.340 (owner's choices): "Send the shop's page" when a
+link can't be read (the report file says each step), Co-op price history and your alert on each phone (`CoopHistory`,
+Rule 4 changed; `CoopHistoryTest`). Not checkable here: a real phone, the Baracuta link on the phone (likely 2.338's bug).
+
+### 6 December 2026: the deep dive, 2.338
 Owner decided the wording (Only you / Friends / Anyone with the link, "Co-op wishlist", the groups line, lower-case
 friends, one friendly line for server errors; `WordingTest`), chaos frozen, the Co-op Shopping list scratched. Built:
 offline delete and "No thanks" sent later, chat sent later (clock, "Not sent"), "list removed" for givers, the shop's
@@ -197,9 +205,3 @@ Owner decided every finding (`experience-review.md`). Built: Theme stays open to
 "Import wishes" above gift exchange, Category in the form, Bought & received ("Bought myself" first, tabs and savings
 always, "saved €…" on Home's line), no dead ends (deleted list, friend's list gone, Co-op gone, Messages Try again, no
 browser). Checks: `ExperienceReviewTest`, `ThemeStaysTest`. Not checkable here: the real phone, Chrome missing.
-
-### 6 December 2026: Shopping list by shop, 2.336
-Owner chose: Mark as bought (not "Got it"), products open in the browser with "Next (2 of 3)" back in the app, in the
-side menu and a list's ⋮, no switch, Quiet only, none ticked, totals of prices only, short links to their shop. Found
-and fixed: Mark as bought told a reserving friend "Thank you" (new field `self`, Rule 1, database 6). Checks:
-`ShoppingListTest`, `SelfBoughtTest`. Not checkable here: Chrome and the shops on a phone, the look on a real phone.

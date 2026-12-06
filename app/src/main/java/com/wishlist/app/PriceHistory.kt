@@ -100,17 +100,7 @@ fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = t
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     // "Price is wrong?" and when the shop was last read (PriceDialogState in PriceModel.kt).
     val st = remember(w.id) { PriceDialogState(ctx, w, scope) }
-    if (st.askReport) AlertDialog(
-        onDismissRequest = { st.askReport = false },
-        title = { Text(tr("Report a wrong price")) },
-        text = {
-            Text(tr("This saves the shop’s page, as your phone reads it, to a file you can send to the app’s maker. Nothing is sent by itself. If you’re signed in to this shop inside Wishlist, the page can show your name."))
-        },
-        confirmButton = {
-            TextButton(onClick = { st.report() }) { Text(tr("Save and share")) }
-        },
-        dismissButton = { TextButton(onClick = { st.askReport = false }) { Text(tr("Cancel")) } }
-    )
+    if (st.askReport) ReportPageDialog(tr("Report a wrong price"), onSave = { st.report() }) { st.askReport = false }
     LaunchedEffect(w.id, w.price) { st.loadChecked() }
     // A tall bottom sheet (2.212, owner 15 November 2026: one screen with everything, a clear product photo, "View in
     // shop" the main button above a plain "Close"). It fits a 360 dp phone; only with very big text does it scroll.

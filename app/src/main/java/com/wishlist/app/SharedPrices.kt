@@ -112,6 +112,8 @@ object SharedPrices {
                 if (Repo.notifyDrops) Alerts.notifyDrop(c, id, w.label, start, now, w.currency, tr("Price drop on %s", r.list.name), w.id, "s:" + l.code)
             }
             writeSeen(c, l.code, seen)
+            // Its price history and your price alert, on this phone (owner, 6 December 2026).
+            CoopHistory.note(c, l.code, wishes)
         }
         return dropped
     }

@@ -29,7 +29,7 @@ internal object NoteCheck {
     fun where(c: Context, kind: String, listKey: String, wishId: Long): NoteWhere {
         val aboutWish = wishId > 0L && kind in WISH_KINDS
         return when {
-            listKey.startsWith("m:") || (kind == "target" && wishId > 0L) -> {
+            listKey.startsWith("m:") || (kind == "target" && wishId > 0L && !listKey.startsWith("s:")) -> {
                 val mine = Repo.allMine(c)
                 val list = mine.firstOrNull { "m:" + it.id == listKey }
                 if (!aboutWish) return if (list != null) NoteWhere.Open else NoteWhere.Gone(tr("That wishlist isn’t on this phone any more."))

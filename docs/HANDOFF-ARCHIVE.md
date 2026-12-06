@@ -1,3 +1,9 @@
+### 6 December 2026: Shopping list by shop, 2.336
+Owner chose: Mark as bought (not "Got it"), products open in the browser with "Next (2 of 3)" back in the app, in the
+side menu and a list's ⋮, no switch, Quiet only, none ticked, totals of prices only, short links to their shop. Found
+and fixed: Mark as bought told a reserving friend "Thank you" (new field `self`, Rule 1, database 6). Checks:
+`ShoppingListTest`, `SelfBoughtTest`. Not checkable here: Chrome and the shops on a phone, the look on a real phone.
+
 ### To-do item of 6 December 2026, done in 2.338 (moved here from `docs/TODO.md`)
 - **Experience review (owner, 6 December 2026; `docs/decisions/experience-review.md`), one version each:**
   built in 2.337: the theme, the + menu, Category in the form, Bought & received, the small fixes (Quiet only; ask the

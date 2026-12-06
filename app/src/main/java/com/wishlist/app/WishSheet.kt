@@ -91,7 +91,8 @@ fun wishSheetRows(w: Wish, a: WishActions): List<String> = buildList {
     if (a.onMove != null) add("move")
     if (a.category && a.onEdit != null) add("category")
     if (a.own) add("private")
-    if (a.own && a.onHistory != null) add("history")
+    // Your own lists and Co-op lists (owner, 6 December 2026; CoopHistory).
+    if (a.onHistory != null) add("history")
     // Someone else's wish (a friend's, a group member's, a gift exchange's or a collab wishlist's): copy it into one of
     // your own lists (owner, 18 November 2026).
     if (a.shareAsIdea) add("addmine")

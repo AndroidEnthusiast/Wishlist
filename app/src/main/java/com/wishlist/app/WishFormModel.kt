@@ -71,6 +71,20 @@ internal class WishFormState(
     // What the shop says about the product (6 December 2026): not in the form, kept for the wish's page.
     private var about = edit?.about.orEmpty()
 
+    // "Send the shop's page" when a link can't be read (owner, 6 December 2026; PriceReport.kt).
+    var askReport by mutableStateOf(false)
+    var reporting by mutableStateOf(false)
+
+    /** Saves the shop's page as this phone reads it (and what each step did) to a file, then Android's share sheet. */
+    fun report() {
+        askReport = false; reporting = true; err = ""
+        scope.launch {
+            val f = PriceReport.make(ctx, Wish(0L, url, title.trim(), "", "", null, null, cur, ""))
+            reporting = false
+            if (f == null || !PriceReport.share(ctx, f)) err = tr("Couldn’t save the shop’s page. Check your connection.")
+        }
+    }
+
     /** A photo taken or chosen (its copy on the phone, null when it couldn't be used): the crop comes next. */
     fun imported(p: String?) {
         if (p == null) err = tr("Couldn’t use that picture.") else { cropping = p; err = "" }

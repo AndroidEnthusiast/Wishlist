@@ -26,3 +26,7 @@ Replaced by shorter lines when `docs/TODO.md` was added; the full versions are a
   screens feel on a phone, App Links, real notifications. Details: MAP.
 - **Lists, wishes, Home, anything on screen:** MAP "Your lists and wishes" + `docs/decisions/screens.md` +
 - `docs/decisions/screens.md`: Screens, look, wishes and prices (Look and feel; Private wishes; Top wish; Wishes on screen and the wish form; Prices; App review; Premium identity; Owner's list of 3 November 2026; Settings review; Home tiles, Collab wishlists, moving wishes, notifications and web search).
+
+## Testing, in full: older lines (moved from MAP.md, 6 December 2026)
+- The jobs that install Playwright's browser (`web-checks` in `build.yml`, `import-check.yml`) run on `ubuntu-24.04` (28 November 2026: its setup failed on GitHub's new Ubuntu 26.04); move them up once Playwright supports it.
+- The app's checks run four test classes at a time (2.267, owner); `-Pwl.forks=1` runs them one by one (to find a check that disturbs another). A notes-only push starts no GitHub build (`paths-ignore` in `build.yml`).
