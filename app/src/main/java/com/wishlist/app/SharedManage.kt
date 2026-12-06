@@ -114,23 +114,18 @@ fun SharedManageDialog(confirm: String, onClose: () -> Unit, onGone: () -> Unit)
     }
 }
 
-/** Shown on a shared wishlist whose edit key no longer works. */
+/**
+ * Shown on a shared wishlist whose edit key no longer works, in place of its wishes: the calm empty state with the next
+ * step (owner, 6 December 2026; was a pink banner above wishes that could no longer be changed).
+ */
 @Composable
 fun SharedGoneNotice() {
     val model = rememberSharedList()
-    val cs = MaterialTheme.colorScheme
-    Surface(
-        color = cs.errorContainer, shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Text(
-                tr("This list was deleted or its link was renewed. Ask for the new invite link."),
-                color = cs.onErrorContainer, style = MaterialTheme.typography.bodyMedium
-            )
-            TextButton(onClick = { Shared.current?.let { model.leave(it.code) } }) { Text(tr("Remove from my menu")) }
-        }
-    }
+    EmptyState(
+        AppIcons.ListIcon, tr("This list was deleted or its link was renewed. Ask for the new invite link."),
+        tr("Remove from my menu"), { Shared.current?.let { model.leave(it.code) } },
+        Modifier.verticalScroll(rememberScrollState())
+    )
 }
 
 /**

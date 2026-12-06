@@ -42,9 +42,11 @@ class FriendWishesTest {
         assertTrue(cb.indexOf("reserve()") < cb.indexOf("icons()") && cb.indexOf("icons()") < cb.indexOf("more()"))
     }
 
-    @Test fun importIsLastInThePlusMenu() {
+    @Test fun importWishesAboveGiftExchangeInThePlusMenu() {
+        // Owner, 6 December 2026: "Import wishes" (was "Import a list") above "New gift exchange", which is last.
         val b = src("BottomBar.kt")
-        assertTrue(b.indexOf("tr(\"Import a list\")") > b.indexOf("tr(\"New gift exchange\")"))
+        assertTrue(b.indexOf("tr(\"Import wishes\")") in 0 until b.indexOf("tr(\"New gift exchange\")"))
+        assertTrue(!b.contains("Import a list"))
     }
 
     @Test fun reactHidesOnceYouReacted() {

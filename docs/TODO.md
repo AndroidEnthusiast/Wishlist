@@ -7,6 +7,16 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Experience review (owner, 6 December 2026; `docs/decisions/experience-review.md`), one version each:**
+  built in 2.337: the theme, the + menu, Category in the form, Bought & received, the small fixes (Quiet only; ask the
+  owner whether Gen Z chaos should get the + menu, Category and Bought & received changes too). Still to build: a
+  shared list deleted offline, "list removed" for givers, "No thanks" offline (2.338); chat sent later (2.339); the
+  shop's description (2.340); then interview the owner on a Co-op Shopping list.
+- **Try 2.337 (the experience review, part 1):** App settings › Theme: pick Gen Z chaos, then Lilac: you stay on Theme
+  both times? Tap +: "Import wishes" above "New gift exchange"? Add a wish › More details › Category (also New
+  category). Your photo › Bought & received: savings line at the top, "Bought myself" (tick, then what you paid) and
+  "Received as a gift", the three tabs. Home's grey line ends in "saved €…" once you saved something. Gen Z chaos keeps
+  its own + menu and Bought & received (as 2.312).
 - **Try 2.336 (Shopping list by shop):** tap your photo, then "Shopping list" (or a list's ⋮ > Shopping list). Tick two wishes from one shop, tap "Order at …": the first opens in Chrome; come back to the app and tap "Next (2 of 2)"; after the last, "Mark these 2 as bought?" shows the prices to check, then the piggy bank if you paid less. Also check: a friend who reserved one of them gets "already owned", not a thank-you.
 - **Try 2.335 (Reservations run out), after running `supabase-together.sql`:** nothing shows at first: questions only come 30 days after this version is installed. Then "Still buying “…”?" (several at once: "Still buying 4 gifts?") opens Gifts I reserved with Still buying / I bought it / Unreserve; I bought it shows a grey "Bought" line. Check Gen Z chaos too.
 - **Try 2.334 (Price drop for givers):** reserve a gift on a friend's list: a message "Get told when it gets cheaper?" with "Turn on" (only the first time). App settings > Notifications has "Price drops on gifts I reserved". When the friend's app finds a lower price (below the price when it was added): a notification, tapping it opens that list on the gift; Gifts I reserved shows "Now €X, was €Y" in red. Gen Z chaos: its settings now also have "Back in stock".

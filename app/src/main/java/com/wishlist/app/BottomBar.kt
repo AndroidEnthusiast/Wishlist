@@ -168,12 +168,10 @@ fun PlusMenuPage(onWish: () -> Unit, onNew: (String) -> Unit, onImport: () -> Un
         val more = mutableListOf<@Composable () -> Unit>(
             { SheetRow({ Icon(AppIcons.ListIcon, null, tint = cs.onSurfaceVariant) }, tr("New wishlist"), { onNew("mine") }, detail = tr("Your own wishes, or a co-op wishlist with others.")) }
         )
-        if (Config.enabled) {
-            more += { SheetRow({ Icon(AppIcons.Group, null, tint = cs.onSurfaceVariant) }, tr("New wishlist group"), { onNew("group") }, detail = tr("Everyone you invite can see each other’s wishlists.")) }
-            more += { SheetRow({ Icon(AppIcons.Exchange, null, tint = cs.onSurfaceVariant) }, tr("New gift exchange"), { onNew("exchange") }, detail = tr("Draw names and surprise each other.")) }
-        }
-        // Import last, under gift exchange (owner, 18 November 2026): a list from another app or your notes.
-        more += { SheetRow({ Icon(AppIcons.Swap, null, tint = cs.onSurfaceVariant) }, tr("Import a list"), onImport, detail = tr("From another wishlist app, your notes and more.")) }
+        if (Config.enabled) more += { SheetRow({ Icon(AppIcons.Group, null, tint = cs.onSurfaceVariant) }, tr("New wishlist group"), { onNew("group") }, detail = tr("Everyone you invite can see each other’s wishlists.")) }
+        // "Import wishes" above gift exchange, which goes last (owner, 6 December 2026; it was named after a list and came last).
+        more += { SheetRow({ Icon(AppIcons.Swap, null, tint = cs.onSurfaceVariant) }, tr("Import wishes"), onImport, detail = tr("From another wishlist app, your notes and more.")) }
+        if (Config.enabled) more += { SheetRow({ Icon(AppIcons.Exchange, null, tint = cs.onSurfaceVariant) }, tr("New gift exchange"), { onNew("exchange") }, detail = tr("Draw names and surprise each other.")) }
         SheetGroup(more)
     }
 }

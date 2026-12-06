@@ -3,6 +3,7 @@ package com.wishlist.app
 import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -175,7 +176,7 @@ fun ReceivedList(modifier: Modifier = Modifier) {
         if (items.isEmpty()) EmptyState(
             AppIcons.Gift,
             when (places.receivedShow) {
-                "bought" -> tr("Nothing bought yet. Tap ⋮ on a wish, then Mark as bought.")
+                "bought" -> tr("Nothing bought yet. Tap “Bought myself” above, or ⋮ on a wish, then Mark as bought.")
                 "received" -> tr("No received gifts yet. After a wishlist’s occasion you can mark the wishes you got, and they show up here.")
                 else -> tr("Nothing here yet. Tap ⋮ on a wish to mark it as bought or received.")
             },
@@ -225,8 +226,9 @@ private fun ReceivedRow(w: Wish, onMore: () -> Unit) {
 @Composable
 fun ReceivedScreen(onClose: () -> Unit) {
     // "Mark as received" at any time (owner, 2.129), not only after an occasion: pick a list, then tick.
-    var pickList by remember { mutableStateOf(false) }
+    var pickList by remember { mutableStateOf<String?>(null) }
     var askList by remember { mutableStateOf<String?>(null) }
+    var buyList by remember { mutableStateOf<String?>(null) }
     var nameGone by remember { mutableStateOf(false) }
     var barBottom by remember { mutableStateOf(0f) }
     val places = LocalPlaces.current
@@ -250,36 +252,50 @@ fun ReceivedScreen(onClose: () -> Unit) {
                     tr("Bought & received"), tr("Wishes you bought or got, newest first."), null, null, emptyList(), barBottom
                 ) { nameGone = it }
             }
-            // What you saved in all (owner, 1 December 2026), with the piggy, once above 0.
-            savedTotal(Repo.myBin)?.let { t ->
-                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PiggyIcon(40.dp)
-                    Text(tr("You saved %s", t), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 12.dp))
-                }
-            }
-            // All, Bought, Received: only once something was bought (before, everything here was received).
-            if (Repo.myBin.any { it.bought }) {
-                val tabs = listOf("all", "bought", "received")
-                UnderlineTabs(
-                    listOf(tr("All"), tr("Bought"), tr("Received")), tabs.indexOf(places.receivedShow).coerceAtLeast(0),
-                    { places.receivedShow = tabs[it] }, Modifier.padding(top = 8.dp)
+            // What you saved, always at the top (owner, 6 December 2026: also at €0, with what to do), with the piggy.
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                PiggyIcon(40.dp)
+                val t = savedTotal(Repo.myBin)
+                Text(
+                    if (t != null) tr("You saved %s", t) else tr("Mark wishes as bought to see what you saved."),
+                    style = if (t != null) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
+                    color = if (t != null) cs.onSurface else cs.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp)
                 )
             }
-            TextButton(
-                onClick = { if (Repo.mineIds.size == 1) askList = Repo.mineIds.first() else pickList = true },
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            // "Bought myself" first, then "Received as a gift" (owner, 6 December 2026): what you bought and saved vs
+            // what someone gave you. "Mark as received" at any time (owner, 2.129): pick a list, then tick.
+            FlowRow(
+                Modifier.padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(AppIcons.Add, null)
-                Text(tr("Mark as received"), modifier = Modifier.padding(start = 6.dp))
+                fun choose(kind: String) {
+                    if (Repo.mineIds.size == 1) { if (kind == "bought") buyList = Repo.mineIds.first() else askList = Repo.mineIds.first() }
+                    else pickList = kind
+                }
+                Button(onClick = { choose("bought") }) { Text(tr("Bought myself")) }
+                OutlinedButton(onClick = { choose("received") }) { Text(tr("Received as a gift")) }
             }
+            // All · Bought myself · Received as a gift, always (owner, 6 December 2026).
+            val tabs = listOf("all", "bought", "received")
+            UnderlineTabs(
+                listOf(tr("All"), tr("Bought myself"), tr("Received as a gift")), tabs.indexOf(places.receivedShow).coerceAtLeast(0),
+                { places.receivedShow = tabs[it] }, Modifier.padding(top = 8.dp)
+            )
             ReceivedList()
             Spacer(Modifier.height(24.dp))
         }
     }
-    if (pickList) PickSheet(tr("Which wishlist?"), onClose = { pickList = false }) {
-        SheetGroup(Repo.mineIds.map { id ->
-            { SheetRow({ Icon(listKindIcon(false), null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }, Repo.mineName(id), { pickList = false; askList = id }) }
-        })
+    pickList?.let { kind ->
+        PickSheet(tr("Which wishlist?"), onClose = { pickList = null }) {
+            SheetGroup(Repo.mineIds.map { id ->
+                {
+                    SheetRow({ Icon(listKindIcon(false), null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }, Repo.mineName(id), {
+                        pickList = null; if (kind == "bought") buyList = id else askList = id
+                    })
+                }
+            })
+        }
     }
     askList?.let { id -> ReceivedDialog(id) { askList = null } }
+    buyList?.let { id -> BoughtMyselfSheet(id) { buyList = null } }
 }

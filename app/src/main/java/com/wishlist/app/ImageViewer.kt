@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
@@ -55,7 +54,7 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun ImageViewer(w: Wish, bare: Boolean = false, onClose: () -> Unit) {
-    val ui = LocalUriHandler.current
+    val ui = rememberShopLinks()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     // Gen Z chaos: no fade in, as 2.312 (Chaos.kt).
@@ -139,7 +138,7 @@ fun ImageViewer(w: Wish, bare: Boolean = false, onClose: () -> Unit) {
                     maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center
                 )
                 if (w.url.isNotBlank()) {
-                    Button(onClick = { try { ui.openUri(w.url) } catch (e: Exception) { } }) { Text(tr("View in shop")) }
+                    Button(onClick = { ui.openUri(w.url) }) { Text(tr("View in shop")) }
                 }
             }
         }

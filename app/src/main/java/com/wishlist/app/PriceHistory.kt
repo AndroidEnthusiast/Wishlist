@@ -42,7 +42,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -91,7 +90,7 @@ fun targetGold(dark: Boolean): Color = if (dark) Color(0xFFFFC94D) else Color(0x
 fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = true, onClose: () -> Unit) {
     val go = LocalGo.current
     val ctx = LocalContext.current
-    val ui = LocalUriHandler.current
+    val ui = rememberShopLinks()
     val cs = MaterialTheme.colorScheme
     val nowSec = remember { System.currentTimeMillis() / 1000 }
     val points = History.of(w.id)
@@ -175,7 +174,7 @@ fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = t
             // "View in shop" is the main button, "Close" a plain one under it (owner).
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (w.url.isNotBlank()) Button(
-                    onClick = { try { ui.openUri(w.url) } catch (e: Exception) { } }, modifier = Modifier.fillMaxWidth()
+                    onClick = { ui.openUri(w.url) }, modifier = Modifier.fillMaxWidth()
                 ) { Text(tr("View in shop")) }
                 // The way out: plain words, the app's own (docs/STYLE.md; it was Android's own button until 22 November 2026).
                 LinkButton(onClick = onClose, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Close")) }

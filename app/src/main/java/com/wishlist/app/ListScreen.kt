@@ -264,7 +264,8 @@ fun HomeScreen(
     ) { pad ->
         // Behind the list: the blobs, glows or dots of the design (nothing in Material 3).
         Column(Modifier.padding(pad)) {
-            if (inShared && Shared.gone) SharedGoneNotice()
+            // Gone: only the way out, not wishes that can no longer change (owner, 6 December 2026).
+            if (inShared && Shared.gone) { SharedGoneNotice(); return@Column }
             // The category and sort choices and the view buttons. Since 2.89 they scroll with the list, under the
             // cover photo (when chosen) and the summary card.
             // [live]: this copy may open the category menu (the list's own copy is hidden under the pinned one while

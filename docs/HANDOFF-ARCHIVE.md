@@ -1,3 +1,14 @@
+### Next-session plan of 6 December 2026 (after 2.336), replaced after 2.337 (moved here)
+- **START HERE (6 December 2026, after 2.336): all five features are built** (`five-features.md`; Shopping list by
+  shop is 2.336). First ask whether the owner ran `supabase-together.sql` version 3 (TODO "Waiting on the owner"), then
+  how 2.333–2.336 work ("Try 2.333" … "Try 2.336"), then ask what's next (TODO "Owner's next projects").
+
+### 6 December 2026: Price drop for givers, 2.334
+Owner chose: own lists' drop rules, told as long as it is reserved (also after the occasion), one tip once, a red
+"Now €X, was €Y" line on Gifts I reserved in both styles. `GiverDrops.kt`, called by `FriendWatch.check`; switch
+"nt_giver" off by default. Found and fixed: chaos lacked 2.333's switch and called "Back in stock" a rise. Not
+checkable here: a real phone, the notification, a friend's phone checking prices over days.
+
 ### Next-session plan of 6 December 2026 (after 2.335), replaced after 2.336 (moved here)
 - **START HERE (6 December 2026, after 2.335): Reservations run out is built** (2.335, `five-features.md` part 4;
   `supabase-together.sql` version 3). First ask whether the owner ran that script (TODO "Waiting on the owner"), then

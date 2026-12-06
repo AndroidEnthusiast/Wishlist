@@ -135,6 +135,8 @@ fun ThemerScreen(onBack: () -> Unit) {
                     pair.forEach { (st, ac, name) ->
                         val chosen = st == style && (st == "chaos" || ac == accent)
                         ThemeCard(name, lookFor(st, ac, shownMode), chosen, Modifier.weight(1f)) {
+                            // To or from Gen Z chaos the whole app is swapped: open Theme again there (owner).
+                            if (st != style) (ctx.findActivity() as? MainActivity)?.deep = Deep.Theme
                             Repo.setLook(ctx, st, mode, ac)
                         }
                     }
@@ -361,4 +363,11 @@ private fun ThemePreview(modifier: Modifier) {
         }
         Box(Modifier.align(Alignment.BottomEnd).padding(14.dp)) { AddWishButton {} }
     }
+}
+
+/** The activity behind a Compose context (it can be wrapped, e.g. by a theme). */
+internal fun android.content.Context.findActivity(): android.app.Activity? {
+    var c: android.content.Context? = this
+    while (c is android.content.ContextWrapper) { if (c is android.app.Activity) return c; c = c.baseContext }
+    return null
 }

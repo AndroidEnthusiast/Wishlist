@@ -246,7 +246,10 @@ internal class AppState(
     fun openNote(key: String) {
         nav.backToMain()
         when {
-            key.startsWith("m:") -> key.removePrefix("m:").takeIf { it in Repo.mineIds }?.let { openMine(it) }
+            // A list deleted since says so instead of doing nothing (owner, 6 December 2026).
+            key.startsWith("m:") -> key.removePrefix("m:").let { id ->
+                if (id in Repo.mineIds) openMine(id) else scope.launch { snack.showToast(tr("That wishlist was deleted.")) }
+            }
             key.startsWith("s:") -> {
                 val code = key.removePrefix("s:")
                 if (Shared.lists.any { it.code == code }) openGroup(code)
@@ -283,6 +286,7 @@ internal class AppState(
             Deep.Notes -> nav.openOnTop(Route.NOTES)
             Deep.Prices -> nav.openOnTop(Route.PRICES)
             Deep.Levels -> nav.openOnTop(Route.LEVELS)
+            Deep.Theme -> nav.openOnTop(Route.THEME)
             Deep.Bought -> { places.receivedShow = "bought"; nav.openOnTop(Route.RECEIVED) }
             is Deep.Shopping -> { places.shoppingList = d.listId; nav.openOnTop(Route.SHOPPING) }
             Deep.IconicSettings -> { places.settingsPage = "iconic"; nav.openOnTop(Route.SETTINGS) }

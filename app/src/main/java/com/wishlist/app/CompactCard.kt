@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -70,7 +69,7 @@ fun CompactCard(
     // The text on the card: dark ink on the bright cards of neobrutalism Midnight, the theme's own text otherwise.
     val ink = look.cardInk(w.id)
     val muted = look.cardMuted(w.id)
-    val ui = LocalUriHandler.current
+    val ui = rememberShopLinks()
     // Tapping the picture shows it big (ImageViewer); tapping the words opens the shop page.
     var viewing by remember { mutableStateOf(false) }
     if (viewing) ImageViewer(w) { viewing = false }
@@ -95,7 +94,7 @@ fun CompactCard(
                     onClick = {
                         if (onOpen != null) onOpen()
                         else if (w.image.isNotEmpty()) viewing = true
-                        else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } }
+                        else if (w.url.isNotBlank()) { ui.openUri(w.url) }
                     },
                     onLongClick = onLongPress
                 ),
@@ -127,7 +126,7 @@ fun CompactCard(
                 Modifier.weight(1f).padding(top = 8.dp).clip(RoundedCornerShape(8.dp)).combinedClickable(
                     enabled = onOpen != null || w.url.isNotBlank() || onLongPress != null,
                     onClickLabel = if (onOpen != null) tr("Open") else if (w.url.isNotBlank()) tr("View in shop") else null,
-                    onClick = { if (onOpen != null) onOpen() else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } } },
+                    onClick = { if (onOpen != null) onOpen() else if (w.url.isNotBlank()) { ui.openUri(w.url) } },
                     onLongClick = onLongPress
                 )
             ) {

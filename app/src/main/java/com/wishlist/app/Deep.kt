@@ -20,6 +20,11 @@ sealed interface Deep {
     object Bought : Deep
     /** The Shopping list (owner, 6 December 2026): from the side menu (all your lists, null) or a list's ⋮ (that list). */
     data class Shopping(val listId: String?) : Deep
+    /**
+     * The Theme screen again after switching to or from Gen Z chaos (owner, 6 December 2026): the whole app is swapped
+     * then (MainActivity), so without this you'd land on Home instead of seeing the theme you just picked.
+     */
+    object Theme : Deep
     /** App settings › Iconic ("Choose what's on" in the "You're Iconic" pop-up). */
     object IconicSettings : Deep
     /** One price change (or a target price) of your own wish: its price page. */

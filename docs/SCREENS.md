@@ -22,7 +22,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 |---|---|---|
 | Home (top line, tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316) |
 | A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | done (checked in the big round (5 December 2026): the ⋮ sheet is rows in white groups with bare icons and the red row apart; Rename and Delete are the app's own pop-ups; pictured) |
-| The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt` | done (2.319) |
+| The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt`, `AddWishParts.kt` | done (2.319; 2.337: "Import wishes" above gift exchange, Category under More details) |
 | New wishlist sheet | `NewWishlist.kt` | done (big round: Privacy as rows with a tick, as wide as the fields; chaos keeps its round buttons) |
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
 | A list's tools (category chips, sort, view) | `ListTools.kt`, `Browse.kt` (`SortButton`), `ListScreen.kt`, `Friend.kt` | done (2.325: white pills, the category sheet like the sort sheet, the same on friends' lists) |
@@ -45,7 +45,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Price changes | `Prices.kt` | done (big round: one white group, biggest drops first, the alert only in the price sheet; chaos: `old/Prices.kt`) |
 | Price history sheet | `PriceHistory.kt`, `PriceChart.kt` | done (big round: clean step chart without grid, slide to read a price and let go for today, only lowest and highest; chaos: `old/PriceHistory.kt`, `old/PriceChart.kt`) |
 | Mark as bought, piggy bank | `Bought.kt`, `Piggy.kt` | done (big round: checked, already the app's own pop-ups; nothing changed) |
-| Bought & received | `Reminders.kt` | done (big round: the screen top, underline tabs, one white group, tap a row for Put back; chaos: `old/Reminders.kt`) |
+| Bought & received | `Reminders.kt`, `BoughtMyself.kt` | done (big round: the screen top, underline tabs, one white group, tap a row for Put back; chaos: `old/Reminders.kt`; 2.337: savings always on top, "Bought myself" / "Received as a gift" buttons, the tabs always) |
 | The Bin | `BinUi.kt` | done (big round: one white group, Restore on each row, tap for more, grey shapes while waiting; chaos: `old/BinUi.kt`) |
 | Value levels page, "You're Iconic" pop-up | `LevelsScreen.kt`, `IconicViews.kt` | done (big round: the app's screen top, still no title; the pop-up was already the app's own; chaos: `old/LevelsScreen.kt`) |
 | My shops | `ShopsScreen.kt` | done (checked in the big round (5 December 2026): a main tab with its one-line bar like Home (bell and you), shops as tiles, Add shop the app's own pop-up; pictured) |

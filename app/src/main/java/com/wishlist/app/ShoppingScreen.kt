@@ -162,7 +162,7 @@ private fun OrderBar(o: ShoppingList.Order, st: ShoppingState, say: (String?) ->
  * you paid; on a list friends can see, first the warning "A friend may be buying this for you."
  */
 @Composable
-private fun MarkSheet(st: ShoppingState, onSave: () -> Unit) {
+internal fun MarkSheet(st: ShoppingState, onSave: () -> Unit) {
     val ws = st.marking ?: return
     PickSheet(
         tr("What did you pay?"), onClose = { st.cancelMark() },

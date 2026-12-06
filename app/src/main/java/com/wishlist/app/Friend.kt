@@ -144,7 +144,13 @@ fun FriendScreen(
             }
             when {
                 st.state == "gone" -> around {
-                    EmptyState(AppIcons.ListIcon, tr("This list isn’t shared any more."), tr("Back"), { (onBack ?: onRemoved)() })
+                    // A next step (owner, 6 December 2026): ask its owner for the new link, in a message.
+                    val p = listOwner(f.code, owner)
+                    if (p != null) EmptyState(
+                        AppIcons.ListIcon, tr("This list isn’t shared any more. Ask %s for the new link.", p.name),
+                        tr("Message %s", p.name), { go(Deep.Chat(p.id)) }
+                    )
+                    else EmptyState(AppIcons.ListIcon, tr("This list isn’t shared any more. Ask its owner for the new link."), tr("Back"), { (onBack ?: onRemoved)() })
                 }
                 r0 != null -> {
                     // The list's cover photo, as its owner made it (2.105).
@@ -319,4 +325,11 @@ fun nameSaysOwner(listName: String, owner: String): Boolean {
     val o = owner.trim().lowercase()
     if (o.isEmpty()) return true
     return n.contains(o) || o.split(" ").first().let { it.length >= 2 && n.contains(it) }
+}
+
+/** The friend a list [code] belongs to (by their lists, else by the name [owner]); null when not a friend. */
+internal fun listOwner(code: String, owner: String?): Person? {
+    val fs = Friends.state?.friends.orEmpty()
+    return fs.firstOrNull { p -> p.lists.any { it.code == code } }
+        ?: owner?.takeIf { it.isNotBlank() }?.let { n -> fs.filter { it.name == n }.singleOrNull() }
 }

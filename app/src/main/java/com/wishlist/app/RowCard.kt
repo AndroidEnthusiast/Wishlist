@@ -33,7 +33,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -58,7 +57,7 @@ fun RowCard(
     val look = LocalLook.current
     val ink = look.cardInk(w.id)
     val muted = look.cardMuted(w.id)
-    val ui = LocalUriHandler.current
+    val ui = rememberShopLinks()
     var viewing by remember { mutableStateOf(false) }
     if (viewing) ImageViewer(w) { viewing = false }
     val label = listOf(host(w.url), w.category.takeIf { it.isNotBlank() && it != "All" })
@@ -78,7 +77,7 @@ fun RowCard(
                         onClick = {
                             if (onOpen != null) onOpen()
                             else if (w.image.isNotEmpty()) viewing = true
-                            else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } }
+                            else if (w.url.isNotBlank()) { ui.openUri(w.url) }
                         },
                         onLongClick = onLongPress
                     ),
@@ -105,7 +104,7 @@ fun RowCard(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).combinedClickable(
                         enabled = onOpen != null || w.url.isNotBlank() || onLongPress != null,
                         onClickLabel = if (onOpen != null) tr("Open") else if (w.url.isNotBlank()) tr("View in shop") else null,
-                        onClick = { if (onOpen != null) onOpen() else if (w.url.isNotBlank()) { try { ui.openUri(w.url) } catch (e: Exception) { } } },
+                        onClick = { if (onOpen != null) onOpen() else if (w.url.isNotBlank()) { ui.openUri(w.url) } },
                         onLongClick = onLongPress
                     )
                 ) {

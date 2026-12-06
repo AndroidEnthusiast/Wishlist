@@ -18,14 +18,13 @@ catch Browse.kt 1
 catch Browser.kt 3
 catch Calls.kt 3
 catch Chat.kt 4
-catch ChatBubbles.kt 2
+catch ChatBubbles.kt 1
 catch ChatCrypto.kt 1
 catch ChatModel.kt 6
 catch ChatPeople.kt 1
 catch ChatPhotos.kt 4
 catch ChatScreen.kt 1
 catch CollabPeople.kt 3
-catch CompactCard.kt 2
 catch CoverModel.kt 1
 catch Covers.kt 2
 catch Crash.kt 2
@@ -74,7 +73,6 @@ catch HeroEdit.kt 3
 catch History.kt 1
 catch HomeModel.kt 2
 catch ImageStore.kt 6
-catch ImageViewer.kt 1
 catch Import.kt 6
 catch ImportFill.kt 3
 catch ImportReaders.kt 6
@@ -97,7 +95,7 @@ catch NotifyPace.kt 3
 catch Occasion.kt 2
 catch Opened.kt 2
 catch PeoplePhotos.kt 5
-catch PriceHistory.kt 2
+catch PriceHistory.kt 1
 catch PriceReport.kt 8
 catch PriceWorker.kt 5
 catch Profile.kt 3
@@ -111,7 +109,6 @@ catch RepoPrefs.kt 1
 catch Rescue.kt 3
 catch Reserved.kt 3
 catch Restore.kt 7
-catch RowCard.kt 2
 catch SafeStore.kt 2
 catch Safety.kt 6
 catch Settings.kt 1

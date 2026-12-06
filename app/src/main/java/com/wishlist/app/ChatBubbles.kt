@@ -42,7 +42,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -169,7 +168,7 @@ private fun Bubble(m: ChatMessage, first: Boolean, last: Boolean, peerName: Stri
     val go = LocalGo.current
     val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
-    val uri = LocalUriHandler.current
+    val uri = rememberShopLinks()
     val ctx = LocalContext.current
     // A photo: this phone's copy, fetched and unlocked the first time (null while loading or when it is gone).
     var photo by remember(m.id) { mutableStateOf<File?>(null) }
@@ -198,7 +197,7 @@ private fun Bubble(m: ChatMessage, first: Boolean, last: Boolean, peerName: Stri
         // opens the shop (only an http(s) link: it comes from another phone).
         when (m.content.kind) {
             "wish" -> if (m.content.code.isNotEmpty() && m.content.wishId > 0L) go(Deep.WishIn(m.content.code, m.content.wishId))
-                else ChatWish.safeLink(m.content.url).takeIf { it.isNotEmpty() }?.let { u -> try { uri.openUri(u) } catch (e: Exception) {} }
+                else ChatWish.safeLink(m.content.url).takeIf { it.isNotEmpty() }?.let { u -> uri.openUri(u) }
             // A group invitation (2.108): the join screen, or the group when you are in it already.
             "group" -> go(Deep.Group(m.content.text, Groups.parseLink(m.content.url)))
             // A gift exchange invitation (2.129).

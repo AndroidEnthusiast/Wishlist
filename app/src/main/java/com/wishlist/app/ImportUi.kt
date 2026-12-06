@@ -348,6 +348,6 @@ fun ImportHomeCard(onImport: () -> Unit) {
             tr("Bring it over from GoWish, Giftful, Amazon, bol.com, Etsy, Pinterest or your notes."),
             style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant
         )
-        OutlinedButton(onClick = onImport) { Text(tr("Import a list")) }
+        OutlinedButton(onClick = onImport) { Text(tr("Import wishes")) }
     }
 }

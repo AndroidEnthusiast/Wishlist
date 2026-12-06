@@ -29,7 +29,7 @@ class AddWishSheetTest : NavigationBase() {
         compose.onAllNodes(hasText("New wishlist")).assertCountEquals(0)
         // ← goes back to the menu, without closing the sheet.
         tap("Back to the menu")
-        shows("New wishlist"); shows("Import a list")
+        shows("New wishlist"); shows("Import wishes")
     }
 
     @Test fun oneFieldForALinkOrAName() {
@@ -79,10 +79,14 @@ class AddWishSheetTest : NavigationBase() {
 
     @Test fun moreDetailsIsThePrototypes() {
         assertEquals("Size M · 2× · Note · Private", moreDetailsSummary("M", 2, "Black", true))
+        assertEquals("Books · Size M", moreDetailsSummary("M", 1, "", false, "Books"))
         val add = src("AddWishParts.kt")
-        for (t in listOf("Size, how many, a note, private", "SizeField(", "QuantityField(", "tr(\"Note\")", "PrivacyEye("))
+        for (t in listOf("Category, size, how many, a note, private", "SizeField(", "QuantityField(", "tr(\"Note\")", "PrivacyEye("))
             assertTrue(t, add.contains(t))
-        assertFalse("Category left the form", add.contains("CategoryField("))
+        // Category is back in the form, under More details (owner, 6 December 2026), with New / Edit categories.
+        assertTrue(add.contains("CategoryField(st.cat"))
+        val form = src("AddWish.kt")
+        assertTrue(form.contains("if (st.newCatDlg) CategoryDialog(") && form.contains("if (st.editCats) EditCategoriesScreen("))
     }
 
     @Test fun aCategoryFilterGivesItsCategory() {

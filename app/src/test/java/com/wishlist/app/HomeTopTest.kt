@@ -26,6 +26,9 @@ class HomeTopTest : NavigationBase() {
         assertEquals("1 wish", homeLine(listOf(w(1, null))))
         assertEquals("never €0.00", "2 wishes", homeLine(listOf(w(1, null), w(2, null))))
         assertEquals("2 wishes · €52.50", homeLine(listOf(w(1, 40.0), w(2, 12.5))))
+        // What you saved at the end, once above 0 (owner, 6 December 2026).
+        assertEquals("2 wishes · €52.50 · saved €65.00", homeLine(listOf(w(1, 40.0), w(2, 12.5)), "€65.00"))
+        assertEquals("1 wish · saved €5.00", homeLine(listOf(w(1, null)), "€5.00"))
     }
 
     @Test fun oneNoticeAtATime() {

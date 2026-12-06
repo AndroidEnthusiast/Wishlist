@@ -169,7 +169,7 @@ fun WishFormPage(
         dupOf?.let { Text(tr("This item is already on “%s”", it), fontSize = 13.sp, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)) }
         AddMoreDetails(
             st, private = Shared.active == null,
-            startOpen = edit != null && moreDetailsSummary(edit.size, edit.qty, edit.desc, edit.priv).isNotEmpty()
+            startOpen = edit != null && moreDetailsSummary(edit.size, edit.qty, edit.desc, edit.priv, edit.category).isNotEmpty()
         )
         if (chooseList && edit == null) SaveToChip(hereName) { pickList = true }
         // The main button: "Getting the price…" while the page is read, then "Add to My wishlist"; it waits for a name.
@@ -211,6 +211,9 @@ fun WishFormPage(
         onCreated = { id -> st.newListDlg = false; st.pickTarget(MyLists.saveKey(id, false)) },
         onClose = { st.newListDlg = false }
     )
+    // Category under More details (owner, 6 December 2026): New category and Edit categories, as before 2.319.
+    if (st.newCatDlg) CategoryDialog(onAdded = { st.cat = it }) { st.newCatDlg = false }
+    if (st.editCats) EditCategoriesScreen(onRenamed = { o, n -> if (st.cat == o) st.cat = n }) { st.editCats = false; if (st.cat.isNotEmpty() && st.cat !in Repo.cats) st.cat = "" }
 }
 
 /** A product link copied in another app ("https://…" in the clipboard's text), or null. */

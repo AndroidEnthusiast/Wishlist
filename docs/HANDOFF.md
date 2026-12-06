@@ -13,9 +13,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   journeys polish), decision in `design-reset.md` (last section), every screen's status in `docs/SCREENS.md`. Stage D
   starts once the prototype's parts below are built; until then every screen you touch uses the new parts and gets
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
-- **START HERE (6 December 2026, after 2.336): all five features are built** (`five-features.md`; Shopping list by
-  shop is 2.336). First ask whether the owner ran `supabase-together.sql` version 3 (TODO "Waiting on the owner"), then
-  how 2.333–2.336 work ("Try 2.333" … "Try 2.336"), then ask what's next (TODO "Owner's next projects").
+- **START HERE (6 December 2026, after 2.337): the experience review is decided** (`experience-review.md`); 2.337
+  built its first part. Ask how 2.337 works (TODO "Try 2.337"), then build the rest in order, one version each (TODO
+  "Now", first line): a shared list deleted offline, "list removed" for givers and "No thanks" offline (2.338), chat
+  sent later (2.339), the shop's description (2.340, Rule 1 everywhere), then interview the owner on a Co-op Shopping
+  list. Ask "chaos too?" for each one that touches a screen.
 - **2.312 (1 December 2026), read first.** Built: one wish menu for every list, Mark as bought / received, the pink
   piggy bank, Home's "Saved", "Bought & received" (`prices.md`, last section). Ask how it feels (TODO "Try 2.312"),
   then go on with Sold out / back in stock (below).
@@ -183,7 +185,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): Shopping list by shop, 2.336
+### 6 December 2026 (latest): the experience review, 2.337
+Owner decided every finding (`experience-review.md`). Built: Theme stays open to/from Gen Z chaos (`Deep.Theme`), + menu
+"Import wishes" above gift exchange, Category in the form, Bought & received ("Bought myself" first, tabs and savings
+always, "saved €…" on Home's line), no dead ends (deleted list, friend's list gone, Co-op gone, Messages Try again, no
+browser). Checks: `ExperienceReviewTest`, `ThemeStaysTest`. Not checkable here: the real phone, Chrome missing.
+
+### 6 December 2026: Shopping list by shop, 2.336
 Owner chose: Mark as bought (not "Got it"), products open in the browser with "Next (2 of 3)" back in the app, in the
 side menu and a list's ⋮, no switch, Quiet only, none ticked, totals of prices only, short links to their shop. Found
 and fixed: Mark as bought told a reserving friend "Thank you" (new field `self`, Rule 1, database 6). Checks:
@@ -194,9 +202,3 @@ Owner chose: not after the list's own occasion, many at once as one notification
 “AirPods”?". Server: `wl_ask_auto_run` in the 10-minute timer, `wl_ask_reply`, `wl_ask_auto_on` (only phones that can
 answer), checks `tests/sql/auto_asks_test.sql`. App: `AutoAsksTest`, `AskBlock.kt` split out. Not checkable here: the
 real server, real pushes, 30 days passing on a phone.
-
-### 6 December 2026: Price drop for givers, 2.334
-Owner chose: own lists' drop rules, told as long as it is reserved (also after the occasion), one tip once, a red
-"Now €X, was €Y" line on Gifts I reserved in both styles. `GiverDrops.kt`, called by `FriendWatch.check`; switch
-"nt_giver" off by default. Found and fixed: chaos lacked 2.333's switch and called "Back in stock" a rise. Not
-checkable here: a real phone, the notification, a friend's phone checking prices over days.

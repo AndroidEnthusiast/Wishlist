@@ -28,12 +28,16 @@ import androidx.compose.ui.unit.dp
 internal fun homeWishes(lists: List<MineData>): List<Wish> =
     lists.flatMap { it.wishes }.filter { it.bin == 0L && it.recv == 0L }.distinctBy { it.id }
 
-/** "8 wishes · €388.39"; only the count when nothing has a price; "No wishes yet" when there are none. */
-internal fun homeLine(all: List<Wish>): String {
-    if (all.isEmpty()) return tr("No wishes yet")
+/**
+ * "8 wishes · €388.39"; only the count when nothing has a price; "No wishes yet" when there are none. [saved]: what you
+ * saved on wishes you bought (savedTotal), at the end once above 0 ("· saved €65", owner 6 December 2026).
+ */
+internal fun homeLine(all: List<Wish>, saved: String? = null): String {
+    val tail = saved?.let { " · " + tr("saved %s", it) }.orEmpty()
+    if (all.isEmpty()) return tr("No wishes yet") + tail
     val count = if (all.size == 1) tr("1 wish") else tr("%d wishes", all.size)
-    if (homeSums(all).isEmpty()) return count
-    return "$count · ${homeTotal(all)}"
+    if (homeSums(all).isEmpty()) return count + tail
+    return "$count · ${homeTotal(all)}$tail"
 }
 
 /** The grey line and the level's tag; the whole line opens the levels page (owner, 27 November 2026: serendipity). */
@@ -53,7 +57,8 @@ internal fun HomeLine(modifier: Modifier = Modifier) {
             .heightIn(min = 40.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(homeLine(all), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
+        val saved = remember(Repo.myBin) { savedTotal(Repo.myBin) }
+        Text(homeLine(all, saved), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
         if (level != null) ValueLevelTag(level, small = true, modifier = Modifier.padding(bottom = 4.dp))
     }
 }

@@ -1,5 +1,6 @@
 package com.wishlist.app
 
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -139,16 +140,12 @@ private fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
     // 8 seconds, as before.
     LaunchedEffect(Unit) {
         Live.follow(Chat.liveTopic(ctx), 8000) {
-            problem = try {
-                Chat.refresh(ctx)
-                false
-            } catch (e: Exception) {
-                true
-            }
+            problem = !refreshed(ctx)
             loaded = true
         }
     }
     val list = Chat.conversations
+    val retry = androidx.compose.runtime.rememberCoroutineScope()
     Scaffold(
         containerColor = cs.background,
         topBar = {
@@ -175,7 +172,14 @@ private fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
                     }
                 }
                 list.isEmpty() && !loaded -> item(key = "waiting") { WaitingRows() }
-                list.isEmpty() && problem -> item(key = "problem") { Empty(tr("Couldn’t reach the server. Check your connection."), fill = false) }
+                // With a next step (owner, 6 December 2026): Try again asks the server at once.
+                list.isEmpty() && problem -> item(key = "problem") {
+                    Empty(tr("Couldn’t reach the server. Check your connection."), fill = false) {
+                        EmptyAction(tr("Try again")) {
+                            retry.launch { problem = !refreshed(ctx) }
+                        }
+                    }
+                }
                 list.isEmpty() -> item(key = "empty") {
                     Empty(tr("No chats yet. Say hello to a friend."), fill = false) { EmptyAction(tr("Start a chat")) { picking = true } }
                 }
@@ -218,6 +222,14 @@ internal fun FriendPicker(onPick: (String) -> Unit, onClose: () -> Unit) {
             })
         }
     }
+}
+
+/** Asks the server for the conversations; false when it couldn't be reached (the last list stays on screen). */
+private suspend fun refreshed(ctx: android.content.Context): Boolean = try {
+    Chat.refresh(ctx)
+    true
+} catch (e: Exception) {
+    false
 }
 
 @Composable

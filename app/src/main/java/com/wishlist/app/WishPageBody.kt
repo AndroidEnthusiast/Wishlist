@@ -181,7 +181,7 @@ internal fun WishPageBody(w: Wish, src: WishPageSource, model: WishPageModel, sn
                 // Offline it says so instead of opening a blank page (owner, 4 December 2026).
                 val open = {
                     if (!isOnline(ctx)) scope.launch { snack.currentSnackbarData?.dismiss(); snack.showToast(tr("You’re offline")) }
-                    else try { ui.openUri(shop) } catch (e: android.content.ActivityNotFoundException) { scope.launch { snack.showToast(tr("Couldn’t open the shop")) } }
+                    else try { ui.openUri(shop) } catch (e: IllegalArgumentException) { Crash.report(e); scope.launch { snack.showToast(tr("Couldn’t open the shop. Is there a browser on this phone?")) } }
                     Unit
                 }
                 if (rs != null && reserve != null) OutlinedButton(open, Modifier.weight(1f)) { Text(tr("Open in shop"), maxLines = 1) }

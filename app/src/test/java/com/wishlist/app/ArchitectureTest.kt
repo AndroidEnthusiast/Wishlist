@@ -74,7 +74,9 @@ class ArchitectureTest {
             // Screenshot to wish (20 November 2026): its state holder is ShotsModel.kt; the editor's mini cards.
             "ShotsFlow.kt", "HeroEditorPreview.kt",
             // The Shopping list (6 December 2026): its state holder is ShoppingModel.kt.
-            "ShoppingScreen.kt"
+            "ShoppingScreen.kt",
+            // "Bought myself" on Bought & received (6 December 2026): the Shopping list's state holder too.
+            "BoughtMyself.kt"
         )
 
         /** A store's data set straight away ("Exchanges.list = …"; only the checks' pretend data may). */

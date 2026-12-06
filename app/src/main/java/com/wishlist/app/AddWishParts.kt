@@ -193,8 +193,9 @@ fun PasteLinkChip(link: String, onPaste: () -> Unit) {
     }
 }
 
-/** What is set under More details, in one short line ("Size M · 2× · Note · Private"), or "". */
-fun moreDetailsSummary(size: String, qty: Int, note: String, priv: Boolean): String = listOfNotNull(
+/** What is set under More details, in one short line ("Books · Size M · 2× · Note · Private"), or "". */
+fun moreDetailsSummary(size: String, qty: Int, note: String, priv: Boolean, cat: String = ""): String = listOfNotNull(
+    cat.takeIf { it.isNotBlank() }?.let { catLabel(it) },
     size.takeIf { it.isNotBlank() }?.let { tr("Size %s", it) },
     if (qty > 1) "${qty}×" else null,
     if (note.isNotBlank()) tr("Note") else null,
@@ -202,7 +203,8 @@ fun moreDetailsSummary(size: String, qty: Int, note: String, priv: Boolean): Str
 ).joinToString(" · ")
 
 /**
- * More details (the prototype's: size, how many, a note, private), folded in a grey row; open on Edit when one of them
+ * More details (the prototype's: size, how many, a note, private; a category first since 6 December 2026, owner: "how
+ * is someone supposed to add a category to their wish now?"), folded in a grey row; open on Edit when one of them
  * is filled in. [private]: own lists only (a shared list is for the givers).
  */
 @Composable
@@ -210,7 +212,7 @@ internal fun AddMoreDetails(st: WishFormState, private: Boolean, startOpen: Bool
     var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(startOpen) }
     val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
-    val summary = moreDetailsSummary(st.sizeSel, st.qty, st.desc, st.priv && private)
+    val summary = moreDetailsSummary(st.sizeSel, st.qty, st.desc, st.priv && private, st.cat)
     Column(Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(look.groupFill())) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 56.dp)
@@ -222,7 +224,7 @@ internal fun AddMoreDetails(st: WishFormState, private: Boolean, startOpen: Bool
             Column(Modifier.weight(1f)) {
                 Text(tr("More details"), fontSize = 15.sp, color = cs.onSurface)
                 Text(
-                    summary.ifEmpty { if (private) tr("Size, how many, a note, private") else tr("Size, how many, a note") },
+                    summary.ifEmpty { if (private) tr("Category, size, how many, a note, private") else tr("Category, size, how many, a note") },
                     fontSize = 13.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 2.dp)
                 )
@@ -237,6 +239,8 @@ internal fun AddMoreDetails(st: WishFormState, private: Boolean, startOpen: Bool
 
 @Composable
 private fun ColumnScope.MoreDetailsFields(st: WishFormState, private: Boolean) {
+    // The same picker as before 2.319: the list's categories, New category, Edit categories (AddWish.kt opens those).
+    CategoryField(st.cat, Repo.cats, onPick = { st.cat = it }, onNew = { st.newCatDlg = true }, onEdit = { st.editCats = true }, modifier = Modifier.fillMaxWidth())
     SizeField(st.sizeSel, { st.sizeSel = it }, Modifier.fillMaxWidth())
     QuantityField(st.qty) { st.qty = it }
     // "Note" is the wish's description, renamed (owner, 4 December 2026): your own words about the wish.
