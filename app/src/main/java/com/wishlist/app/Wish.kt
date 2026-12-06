@@ -61,7 +61,13 @@ data class Wish(
      * Like "priv" it stays on this phone and in your backup: [Cloud.listItems] and [Cloud.shPut] leave it out, so
      * friends never see what you paid. Set together with [recv] (the wish is then in "Bought & received").
      */
-    val paid: Double? = null
+    val paid: Double? = null,
+    /**
+     * Sold out since (ms), else 0 (owner, 30 November 2026; `docs/decisions/five-features.md` part 2): set only by the
+     * price check when two readings of the shop's own product data agree the whole product is sold out ([StockWatch]),
+     * cleared when it is back. Own lists and Co-op lists; friends see it too. Stored as "sold".
+     */
+    val sold: Long = 0L
 )
 
 /** A wishlist that someone else shared with you. */
@@ -85,6 +91,7 @@ fun wishToJson(w: Wish): JSONObject = JSONObject().apply {
     if (w.exact.isNotBlank()) put("exact", w.exact)
     if (w.recv > 0L) put("recv", w.recv)
     if (w.paid != null) put("paid", w.paid)
+    if (w.sold > 0L) put("sold", w.sold)
 }
 
 fun wishFromJson(o: JSONObject): Wish = Wish(
@@ -97,7 +104,8 @@ fun wishFromJson(o: JSONObject): Wish = Wish(
     o.optLong("bin", 0L), o.optString("binBy", ""), o.optLong("chk", 0L), o.optBoolean("priv"),
     o.optInt("qty", 1).coerceIn(1, 99), o.optString("exact", "").takeIf { it == "exact" || it == "similar" }.orEmpty(),
     o.optLong("recv", 0L),
-    if (o.has("paid") && !o.isNull("paid")) o.optDouble("paid").takeIf { !it.isNaN() && it >= 0.0 } else null
+    if (o.has("paid") && !o.isNull("paid")) o.optDouble("paid").takeIf { !it.isNaN() && it >= 0.0 } else null,
+    o.optLong("sold", 0L).coerceAtLeast(0L)
 )
 
 fun money(p: Double, cur: String): String = try {

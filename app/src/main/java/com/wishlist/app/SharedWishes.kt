@@ -38,6 +38,8 @@ internal fun Shared.changedFields(a: Wish, b: Wish): List<String> {
     if (a.size != b.size) f.add("size")
     if (a.qty != b.qty) f.add("qty")
     if (a.exact != b.exact) f.add("exact")
+    // Sold out (6 December 2026): written by the price check, and cleared when a wish gets another link.
+    if (a.sold != b.sold) f.add("sold")
     return f
 }
 
@@ -60,6 +62,7 @@ internal fun Shared.applyFields(into: Wish, from: Wish, fields: List<String>): W
             "size" -> w.copy(size = from.size)
             "qty" -> w.copy(qty = from.qty)
             "exact" -> w.copy(exact = from.exact)
+            "sold" -> w.copy(sold = from.sold)
             else -> w
         }
     }

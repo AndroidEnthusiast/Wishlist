@@ -248,7 +248,9 @@
       size: String(o.size || ""), by: String(o.by || ""),
       bin: num(o.bin) || 0, binBy: String(o.binBy || ""), chk: num(o.chk) || 0,
       // How many, and "Exactly this" / "Similar is fine" (2.128).
-      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : ""
+      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : "",
+      // Sold out since (ms), else 0 (6 December 2026): set by the app's price check, kept as it is here.
+      sold: num(o.sold) || 0
     };
   }
 
@@ -268,10 +270,11 @@
     if (w.chk) o.chk = w.chk;
     if (w.qty > 1) o.qty = w.qty;
     if (w.exact) o.exact = w.exact;
+    if (w.sold) o.sold = w.sold;
     return o;
   }
 
-  var FIELDS = ["url", "title", "desc", "image", "price", "old", "cur", "cat", "got", "star", "note", "size", "qty", "exact"];
+  var FIELDS = ["url", "title", "desc", "image", "price", "old", "cur", "cat", "got", "star", "note", "size", "qty", "exact", "sold"];
 
   // The names of the fields that differ between two versions of a wish. ("by" is only set when a wish is made; "bin"
   // and "binBy" only when a wish goes to the bin or comes back; "chk" only by the app's price check.)
@@ -1516,13 +1519,15 @@
       if (!edit) {
         mine = {
           id: newId(), url: u, title: title, desc: f.desc, image: f.image, price: p, old: null, cur: f.cur,
-          cat: f.cat, got: false, star: false, note: f.note.trim(), size: f.size, by: me, qty: f.qty, exact: f.exact
+          cat: f.cat, got: false, star: false, note: f.note.trim(), size: f.size, by: me, qty: f.qty, exact: f.exact, sold: 0
         };
       } else {
         mine = copyWish(edit, {
           url: u, title: title, desc: f.desc, image: f.image, price: p,
           old: p === edit.price ? edit.old : null, cur: f.cur, cat: f.cat, note: f.note.trim(), size: f.size,
-          qty: f.qty, exact: f.exact
+          qty: f.qty, exact: f.exact,
+          // Another link is another product: "Sold out" was about the old one (same as the app, 6 December 2026).
+          sold: u === edit.url ? edit.sold : 0
         });
       }
       if (picked && f.image === picked) picked = ""; // now owned by the save (uploaded there)

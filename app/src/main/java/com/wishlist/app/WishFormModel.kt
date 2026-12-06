@@ -246,7 +246,9 @@ internal class WishFormState(
                     url = u, title = title.trim(), desc = desc, image = image, price = p,
                     oldPrice = if (p == edit.price) edit.oldPrice else null,
                     currency = cur, category = cat, star = star && Shared.active == null, note = note.trim(), size = sizeSel,
-                    priv = priv && Shared.active == null, qty = qty, exact = exact
+                    priv = priv && Shared.active == null, qty = qty, exact = exact,
+                    // Another link is another product: "Sold out" was about the old one (6 December 2026).
+                    sold = if (u == edit.url) edit.sold else 0L
                 ),
                 base = edit
             )

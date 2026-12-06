@@ -59,7 +59,9 @@ data class WishCols(
     val exact: String,
     val recv: Long,
     /** What you paid ("Mark as bought", 1 December 2026); null when not bought. Added in database version 4. */
-    val paid: Double? = null
+    val paid: Double? = null,
+    /** Sold out since (ms), 0 when not (Wish.sold, 6 December 2026). Added in database version 5. */
+    @ColumnInfo(defaultValue = "0") val sold: Long = 0L
 )
 
 /** A wish on one of your lists, in its place on that list. Deleting a list deletes its wishes. */
@@ -142,7 +144,14 @@ data class PriceWatchRow(
      * Where on the page [read] was found (Meta.src: "data", "tags", "shown", …; "" = not known yet, notes from before
      * 2.282). Owner, 23 November 2026: a reading from another place never counts as a price change.
      */
-    @ColumnInfo(name = "src", defaultValue = "") val src: String = ""
+    @ColumnInfo(name = "src", defaultValue = "") val src: String = "",
+    /**
+     * Sold out (owner, 30 November 2026; [StockWatch]): a stock reading that differs from the wish and waits for a
+     * second one to agree: 1 = sold out, 0 = can be bought, null = none waiting. Added in database version 5.
+     */
+    @ColumnInfo(name = "stock_cand") val stockCand: Int? = null,
+    /** When "Back in stock" was last told for this wish (ms; at most once a week, owner 6 December 2026). Version 5. */
+    @ColumnInfo(name = "back_at", defaultValue = "0") val backAt: Long = 0L
 )
 
 /** Small facts about the database itself, such as when the data was moved in and how much (S2.3). */
@@ -151,12 +160,12 @@ data class MetaRow(@PrimaryKey val key: String, val value: String)
 
 fun Wish.cols() = WishCols(
     url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked, priv,
-    qty, exact, recv, paid
+    qty, exact, recv, paid, sold
 )
 
 fun WishCols.toWish(id: Long) = Wish(
     id, url, title, desc, image, price, oldPrice, currency, category, got, star, note, size, by, bin, binBy, checked,
-    priv, qty, exact, recv, paid
+    priv, qty, exact, recv, paid, sold
 )
 
 fun PriceNote.toRow(position: Int) = NoteRow(
@@ -222,7 +231,7 @@ interface WishlistDao {
         ListRow::class, WishRow::class, BinRow::class, CategoryRow::class, PricePointRow::class,
         FriendListRow::class, NoteRow::class, MetaRow::class, PriceWatchRow::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class WishlistDb : RoomDatabase() {
@@ -268,6 +277,16 @@ abstract class WishlistDb : RoomDatabase() {
                 override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                     db.execSQL("ALTER TABLE `wishes` ADD COLUMN `paid` REAL")
                     db.execSQL("ALTER TABLE `bin` ADD COLUMN `paid` REAL")
+                }
+            },
+            // 5 (owner, 6 December 2026, "Sold out / back in stock"): sold out since, on wishes and in the bin (0 for
+            // all), and the price check's notes on stock (a reading waiting for a second, when "Back in stock" was told).
+            object : androidx.room.migration.Migration(4, 5) {
+                override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE `wishes` ADD COLUMN `sold` INTEGER NOT NULL DEFAULT 0")
+                    db.execSQL("ALTER TABLE `bin` ADD COLUMN `sold` INTEGER NOT NULL DEFAULT 0")
+                    db.execSQL("ALTER TABLE `price_watch` ADD COLUMN `stock_cand` INTEGER")
+                    db.execSQL("ALTER TABLE `price_watch` ADD COLUMN `back_at` INTEGER NOT NULL DEFAULT 0")
                 }
             }
         )

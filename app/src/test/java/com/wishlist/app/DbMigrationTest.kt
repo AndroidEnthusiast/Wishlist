@@ -63,11 +63,16 @@ class DbMigrationTest {
                 assertTrue(w.w.star)
                 // 4 (1 December 2026): what you paid, empty for every wish that was there.
                 assertNull(w.w.paid)
+                // 5 (6 December 2026): not sold out, for every wish that was there.
+                assertEquals(0L, w.w.sold)
                 assertEquals(1, dao.countPricePoints())
                 // The new table is there and works.
                 assertNull(dao.watch(7))
                 dao.putWatch(PriceWatchRow(7, "https://shop.example/x", 34.95, "EUR", 34.95, false, null, 1L, 0L))
                 assertEquals(34.95, dao.watch(7)!!.read!!, 0.0)
+                // 5: the stock notes start empty.
+                assertNull(dao.watch(7)!!.stockCand)
+                assertEquals(0L, dao.watch(7)!!.backAt)
             } finally {
                 db.close()
             }
