@@ -1,7 +1,9 @@
 const { JSDOM } = require("jsdom");
 const fs = require("fs");
 const dom = new JSDOM("<!doctype html><html></html>", { runScripts: "outside-only" });
-dom.window.eval(fs.readFileSync(process.argv[2] || require("path").join(__dirname, "..", "..", "web", "parse.js"), "utf8"));
+const parseFile = process.argv[2] || require("path").join(__dirname, "..", "..", "web", "parse.js");
+dom.window.eval(fs.readFileSync(require("path").join(require("path").dirname(parseFile), "parse-product.js"), "utf8"));
+dom.window.eval(fs.readFileSync(parseFile, "utf8"));
 const P = dom.window.WLParse;
 let fails = 0, n = 0;
 function check(name, cond) { n++; if (!cond) { fails++; console.log("FAIL " + name); } }

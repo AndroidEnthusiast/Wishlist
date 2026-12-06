@@ -9,6 +9,7 @@ const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "same-answers.json
 const dom = new JSDOM("<!doctype html><html><body></body></html>", { runScripts: "outside-only" });
 const w = dom.window;
 w.eval(web("i18n.js"));
+w.eval(web("parse-product.js"));
 w.eval(web("parse.js"));
 w.eval(web("occasion.js"));
 let fails = 0, n = 0;

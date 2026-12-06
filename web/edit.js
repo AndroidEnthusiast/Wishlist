@@ -247,10 +247,8 @@
       cat: String(o.cat || ""), got: !!o.got, star: !!o.star, note: String(o.note || ""),
       size: String(o.size || ""), by: String(o.by || ""),
       bin: num(o.bin) || 0, binBy: String(o.binBy || ""), chk: num(o.chk) || 0,
-      // How many, and "Exactly this" / "Similar is fine" (2.128).
-      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : "",
-      // Sold out since (ms), else 0 (6 December 2026): set by the app's price check, kept as it is here.
-      sold: num(o.sold) || 0
+      // How many, "Exactly this" / "Similar is fine" (2.128); sold out since (ms, set by the app's price check, 2.333).
+      qty: WLRes.qty(o), exact: o.exact === "exact" || o.exact === "similar" ? o.exact : "", sold: num(o.sold) || 0
     };
   }
 
@@ -269,8 +267,7 @@
     if (w.binBy) o.binBy = w.binBy;
     if (w.chk) o.chk = w.chk;
     if (w.qty > 1) o.qty = w.qty;
-    if (w.exact) o.exact = w.exact;
-    if (w.sold) o.sold = w.sold;
+    if (w.exact) o.exact = w.exact; if (w.sold) o.sold = w.sold;
     return o;
   }
 
@@ -1525,9 +1522,7 @@
         mine = copyWish(edit, {
           url: u, title: title, desc: f.desc, image: f.image, price: p,
           old: p === edit.price ? edit.old : null, cur: f.cur, cat: f.cat, note: f.note.trim(), size: f.size,
-          qty: f.qty, exact: f.exact,
-          // Another link is another product: "Sold out" was about the old one (same as the app, 6 December 2026).
-          sold: u === edit.url ? edit.sold : 0
+          qty: f.qty, exact: f.exact, sold: u === edit.url ? edit.sold : 0 // another link: not the sold-out product
         });
       }
       if (picked && f.image === picked) picked = ""; // now owned by the save (uploaded there)

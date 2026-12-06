@@ -12,7 +12,6 @@ const ALLOWED = {
   'friends.js': 922,
   'exchange.js': 777,
   'together.js': 456,
-  'parse.js': 443,
 };
 
 const web = path.join(__dirname, '..', '..', 'web');
