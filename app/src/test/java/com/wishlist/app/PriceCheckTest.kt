@@ -149,4 +149,66 @@ class PriceCheckTest {
         shop(29.95); assertEquals(1, check())
         assertEquals(34.95, teapot().oldPrice!!, 0.0)
     }
+
+    // Sold out / back in stock (owner, 30 November and 6 December 2026; StockWatch).
+    private fun stock(vararg r: Pair<Double, Boolean?>) {
+        answers.clear(); r.forEach { (p, out) -> answers.add(PriceWatch.Reading(p, "EUR", true, soldOut = out)) }; asked = 0
+    }
+    private fun back() = Notifications.all.firstOrNull { it.wishId == 7L && it.kind == "stock" }
+
+    @Test fun soldOutAfterTwoReadingsQuietlyThenBackIsToldOnceAWeek() {
+        Notifications.forget(c) { true }
+        stock(34.95 to false); check()
+        // One reading says sold out, the second (in the same check) agrees: marked, nothing told.
+        stock(34.95 to true)
+        check()
+        assertEquals(2, asked)
+        assertTrue(teapot().sold > 0L)
+        assertNull(back())
+        // Back: told once with the price ("Back in stock at €34.95").
+        stock(34.95 to false)
+        check()
+        assertEquals(0L, teapot().sold)
+        assertEquals(34.95, back()!!.amount, 0.0)
+        // Sold out and back again within the week: the label changes, no second notification.
+        Notifications.forget(c) { true }
+        stock(34.95 to true); check()
+        assertTrue(teapot().sold > 0L)
+        stock(34.95 to false); check()
+        assertEquals(0L, teapot().sold)
+        assertNull(back())
+    }
+
+    @Test fun oneSoldOutReadingOrAnUnsureOneChangesNothing() {
+        stock(34.95 to false); check()
+        stock(34.95 to true, 34.95 to false)
+        check()
+        assertEquals(0L, teapot().sold)
+        stock(34.95 to null); check()
+        assertEquals(0L, teapot().sold)
+    }
+
+    @Test fun aSoldOutProductWithoutAPriceIsStillMarked() {
+        stock(34.95 to false); check()
+        answers.clear(); answers.add(PriceWatch.Reading(0.0, "EUR", false, soldOut = true, noPrice = true)); asked = 0
+        check()
+        assertTrue(teapot().sold > 0L)
+        // Its price is left alone.
+        assertEquals(34.95, teapot().price!!, 0.0)
+    }
+
+    @Test fun noPriceDropIsToldWhileSoldOut() {
+        Notifications.forget(c) { true }
+        stock(34.95 to false); check()
+        stock(34.95 to true); check()
+        // The price drops while it is sold out: the wish follows, nothing is told.
+        stock(29.95 to true)
+        assertEquals(0, check())
+        assertEquals(29.95, teapot().price!!, 0.0)
+        assertNull(note())
+        // Back: "Back in stock at €29.95".
+        stock(29.95 to false); check()
+        assertEquals(29.95, back()!!.amount, 0.0)
+    }
 }
+

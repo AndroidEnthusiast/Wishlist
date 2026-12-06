@@ -64,6 +64,8 @@ internal fun NotificationsPage() {
         SettingSwitch(tr("New messages"), null, Show["nt_msg"]) { model.setShown("nt_msg", it) }
         SettingSwitch(tr("Reactions"), tr("Once a day, in the evening"), Show["nt_react"]) { model.setShown("nt_react", it) }
         SettingSwitch(tr("Price drops"), null, Repo.notifyDrops) { model.setPriceDrops(it) }
+        // Owner, 6 December 2026: on, with its own switch.
+        SettingSwitch(tr("Back in stock"), null, Show["nt_stock"]) { model.setShown("nt_stock", it) }
     }
 }
 

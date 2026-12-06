@@ -22,7 +22,7 @@ internal sealed interface NoteWhere {
 
 internal object NoteCheck {
     /** The kinds that are about one of your own wishes (or a shared wishlist's wish) and open it. */
-    private val WISH_KINDS = setOf("price", "target")
+    private val WISH_KINDS = setOf("price", "target", "stock")
 
     fun where(c: Context, n: PriceNote): NoteWhere = where(c, n.kind, n.listKey, n.wishId)
 

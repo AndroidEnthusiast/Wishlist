@@ -37,13 +37,17 @@ object SharedPrices {
             var wishes = r.list.wishes.filter { it.bin == 0L }
             // A different price waits for a second reading that agrees (2.178, PriceWatch rule 1).
             val again = ArrayList<Pair<Wish, Double>>()
+            // Sold out or back (StockWatch): also only when a second reading agrees, in this check.
+            val stockAgain = ArrayList<Pair<Wish, Boolean>>()
             for (w in wishes.toList()) {
                 if (w.url.isBlank()) continue
                 if (System.currentTimeMillis() - w.checked < fresh) continue
                 // A shop that couldn't be read is not marked: another phone may have more luck.
                 val r = PriceCheck.reader(c, w.url, w.price != null) ?: continue
-                // A page in another currency than the wish is not a price change (2.178).
-                if (otherCurrency(w, r)) continue
+                val sj = StockWatch.judge(w.sold > 0L, null, r.soldOut)
+                if (sj.verdict == StockWatch.Verdict.AGAIN) stockAgain.add(w to (sj.cand == true))
+                // A page without a price only answered about stock; one in another currency is not a price change (2.178).
+                if (r.noPrice || otherCurrency(w, r)) continue
                 val np = r.price
                 // The first check with the better reader of 2.145 is quiet: no old price, so no alert anywhere.
                 val quiet = ReaderUpgrade.quiet(c, w.id)
@@ -59,7 +63,20 @@ object SharedPrices {
                 } catch (e: Exception) {
                 }
             }
-            if (again.isNotEmpty()) kotlinx.coroutines.delay(PriceCheck.againAfterMs)
+            if (again.isNotEmpty() || stockAgain.isNotEmpty()) kotlinx.coroutines.delay(PriceCheck.againAfterMs)
+            for ((w0, out) in stockAgain) {
+                // The second reading must say the same; then only "sold" (and "chk") is written, so nobody's edit is undone.
+                val r2 = PriceCheck.reader(c, w0.url, true) ?: continue
+                if (r2.soldOut != out) continue
+                val w = wishes.firstOrNull { it.id == w0.id } ?: continue
+                if ((w.sold > 0L) == out) continue
+                val upd = w.copy(sold = if (out) System.currentTimeMillis() else 0L, checked = System.currentTimeMillis())
+                try {
+                    Cloud.shPut(l.key, upd, listOf("sold", "chk"))
+                    wishes = wishes.map { if (it.id == w.id) upd else it }
+                } catch (e: Exception) {
+                }
+            }
             for ((w, np) in again) {
                 // No second reading, or another price: nothing is believed and nothing is marked, so the next check
                 // (this phone's or someone else's) looks again.
@@ -72,6 +89,17 @@ object SharedPrices {
                 } catch (e: Exception) {
                 }
             }
+            // Back in stock: every phone on the list hears it once (owner, 6 December 2026), at most once a week per wish.
+            val stock = backs(readStock(c, l.code), wishes)
+            val told = readTold(c, l.code).toMutableMap()
+            val nowMs = System.currentTimeMillis()
+            for (w in stock.first) {
+                if (!StockWatch.tellBack(told[w.id] ?: 0L, nowMs) || !Show.on(c, "nt_stock")) continue
+                Alerts.notifyBack(c, w, w.price ?: 0.0, "s:" + l.code)
+                told[w.id] = nowMs
+            }
+            writeStock(c, l.code, stock.second)
+            writeTold(c, l.code, told.filterKeys { k -> wishes.any { it.id == k } })
             val (alerts, seen) = drops(readSeen(c, l.code), wishes)
             dropped += alerts.size
             // "was" is the starting price, as on the card (owner, 30 November 2026); no rise notifications.
@@ -113,9 +141,39 @@ object SharedPrices {
             next[w.id] = p
             val was = seen[w.id] ?: continue
             val old = w.oldPrice ?: continue
+            // Not while it is sold out (owner, 6 December 2026): "Back in stock" says the price instead.
+            if (w.sold > 0L) continue
             if (tellDrop(was, p, old)) alerts.add(w to old)
         }
         return alerts to next
+    }
+
+    /**
+     * Which wishes are back in stock since this phone last looked (it saw them sold out, now they aren't), and the
+     * stock to remember now. A wish seen for the first time gives nothing.
+     */
+    fun backs(seen: Map<Long, Boolean>, wishes: List<Wish>): Pair<List<Wish>, Map<Long, Boolean>> {
+        val next = wishes.associate { it.id to (it.sold > 0L) }
+        return wishes.filter { seen[it.id] == true && it.sold == 0L } to next
+    }
+
+    private fun readStock(c: Context, code: String): Map<Long, Boolean> = readMap(c, "shs_$code").mapValues { it.value != 0L }
+    private fun writeStock(c: Context, code: String, m: Map<Long, Boolean>) = writeMap(c, "shs_$code", m.mapValues { if (it.value) 1L else 0L })
+    /** When this phone last told "Back in stock" per wish (at most once a week). */
+    private fun readTold(c: Context, code: String): Map<Long, Long> = readMap(c, "shb_$code")
+    private fun writeTold(c: Context, code: String, m: Map<Long, Long>) = writeMap(c, "shb_$code", m)
+
+    private fun readMap(c: Context, key: String): Map<Long, Long> = try {
+        val o = JSONObject(prefs(c).getString(key, null) ?: "{}")
+        o.keys().asSequence().associate { it.toLong() to o.getLong(it) }
+    } catch (e: Exception) {
+        emptyMap()
+    }
+
+    private fun writeMap(c: Context, key: String, m: Map<Long, Long>) {
+        val o = JSONObject()
+        m.forEach { (k, v) -> o.put(k.toString(), v) }
+        prefs(c).edit().putString(key, o.toString()).apply()
     }
 
     private fun readSeen(c: Context, code: String): Map<Long, Double> = try {

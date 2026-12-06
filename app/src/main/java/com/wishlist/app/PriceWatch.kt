@@ -33,8 +33,15 @@ import kotlin.math.abs
  * ([SharedPrices]).
  */
 object PriceWatch {
-    /** What a shop's page said now. [sure]: the page named the currency itself. */
-    data class Reading(val price: Double, val cur: String, val sure: Boolean, val src: String = "")
+    /**
+     * What a shop's page said now. [sure]: the page named the currency itself. [soldOut]: what the shop's own product
+     * data says about stock (null = unsure, [StockWatch]). [noPrice]: the page had no price, only a stock answer (a
+     * sold-out product often shows none): its [price] means nothing and the price rules leave it alone.
+     */
+    data class Reading(
+        val price: Double, val cur: String, val sure: Boolean, val src: String = "",
+        val soldOut: Boolean? = null, val noPrice: Boolean = false
+    )
 
     enum class Verdict {
         /** Nothing changes on the wish. */
@@ -115,8 +122,10 @@ object PriceWatch {
     suspend fun read(c: Context, url: String, browser: Boolean): Reading? {
         val m = fetchMeta(url, c, browser) ?: return null
         if (m.blocked) return null
-        val p = m.price ?: return null
-        return if (p > 0) Reading(p, m.currency, m.currencySure, m.src) else null
+        val p = m.price
+        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut)
+        // No price, but the shop's data says whether it can be bought: only the stock counts.
+        return if (m.soldOut != null) Reading(0.0, m.currency, false, "", m.soldOut, noPrice = true) else null
     }
 
     // The notes in the database. A database that can't be used never stops a price check: the check then behaves as

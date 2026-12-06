@@ -39,6 +39,15 @@ class PriceWatchTest {
     /** Notes of a wish that has been checked before: the shop showed [read], the wish shows the same. */
     private fun settled(read: Double) = PriceWatchRow(7, url, read, "EUR", read, false, null, 500L, 0L)
 
+    /** Sold out (6 December 2026): the stock answer is judged by StockWatch only, never changes how a price is judged. */
+    @Test fun theStockAnswerNeverChangesThePriceRules() {
+        for (out in listOf(true, false, null)) {
+            val a = PriceWatch.judge(w(34.95), settled(34.95), eur(29.95), 1000L)
+            val b = PriceWatch.judge(w(34.95), settled(34.95), Reading(29.95, "EUR", true, soldOut = out), 1000L)
+            assertEquals(a, b)
+        }
+    }
+
     @Test fun theSamePriceIsBelievedAtOnce() {
         val (v, st) = run(w(34.95), null, eur(34.95))
         assertEquals(listOf(Verdict.NOTHING), v)

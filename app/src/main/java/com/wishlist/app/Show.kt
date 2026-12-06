@@ -27,6 +27,7 @@ object Show {
         "nt_msg" to true,        // new messages
         "nt_group" to true,      // wishlist groups (2.108): invites, "No thanks", removed from a group
         "nt_react" to true,      // reactions on your wishes (2.142): one summary a day at most, in the evening
+        "nt_stock" to true,      // "Back in stock" (owner, 6 December 2026): on, with its own switch
         "one_tap_delete" to false, // App settings: delete wishes without "Delete wish?" first (owner, 27 November 2026)
         "value_levels" to true,  // App settings > Display: the level on your own Total value (owner, 27 November 2026)
         "ic_ring" to true,       // App settings > Iconic: the holo ring round your photo (Iconic.kt)
@@ -74,6 +75,7 @@ object Show {
         "friend_req" -> "nt_req"
         "birthday" -> "nt_bday"
         "reacts" -> "nt_react"
+        "stock" -> "nt_stock"
         else -> null
     }
 }

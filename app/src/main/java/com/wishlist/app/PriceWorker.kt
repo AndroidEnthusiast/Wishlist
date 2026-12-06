@@ -90,52 +90,91 @@ object PriceCheck {
                     if (!second) PriceWatch.put(c, PriceWatch.failed(w, st, now))
                     continue
                 }
-                val j = PriceWatch.judge(w, st, r, now)
-                when (j.verdict) {
-                    PriceWatch.Verdict.UNREADABLE -> PriceWatch.put(c, PriceWatch.failed(w, st, now))
-                    PriceWatch.Verdict.NOTHING -> PriceWatch.put(c, j.row)
-                    PriceWatch.Verdict.AGAIN -> { PriceWatch.put(c, j.row); if (!second) again.add(id) }
-                    PriceWatch.Verdict.QUIET -> {
-                        val np = j.price ?: continue
-                        change(c, id) { it.copy(price = np, oldPrice = null, currency = j.currency.ifBlank { it.currency }) }
-                        PriceWatch.put(c, j.row)
-                        // A wish that had no price starts its history (and may already be at its price alert).
-                        if (w.price == null) {
-                            Targets.check(c, "m:$listId", w.copy(price = np))
-                            History.record(c, id, np)
-                        } else if (j.row.src.isNotEmpty() && st != null && st.src.isEmpty() && st.read != null) {
-                            // A quiet correction of notes from before "same place on the page" (owner, 23 November
-                            // 2026): the history ends at the shop's real price, not at the wrong reading.
-                            History.record(c, id, np)
-                        }
-                    }
-                    PriceWatch.Verdict.CHANGED -> {
-                        val np = j.price ?: continue
-                        val cur = w.price
-                        // The old price is the starting price (owner, 30 November 2026): the price when the wish was
-                        // added, kept through every later change; only the first change sets it (startPrice).
-                        val start = startPrice(w)
-                        val nw = w.copy(price = np, oldPrice = start)
-                        change(c, id) { it.copy(price = np, oldPrice = startPrice(it)) }
-                        PriceWatch.put(c, j.row)
-                        // Came down to your price alert? (see Targets.kt)
-                        Targets.check(c, "m:$listId", nw)
-                        // A changed price becomes a point in the price history.
-                        History.record(c, id, np)
-                        if (cur == null || start == null) continue
-                        // Every drop that ends below the starting price is told, with "was" = the starting price and
-                        // its percentage, as on the card (owner, 30 November 2026). No rise notifications.
-                        if (tellDrop(cur, np, start)) {
-                            Notifications.priceChanged(c, "m:$listId", w, start, np)
-                            if (Repo.notifyDrops) Alerts.notifyDrop(c, id.toInt(), w.label, start, np, w.currency, wishId = id, listKey = "m:$listId", low = HistoricLow.isLow(History.of(id), np))
-                            dropped++
-                        }
+                // Sold out or back (StockWatch), before the price: a sold-out wish's drops aren't told.
+                val sameLink = st != null && st.url == w.url
+                val sj = StockWatch.judge(w.sold > 0L, if (sameLink) StockWatch.candOf(st!!.stockCand) else null, r.soldOut)
+                var backAt = if (sameLink) st!!.backAt else 0L
+                var soldNow = w.sold > 0L
+                var back = false
+                when (sj.verdict) {
+                    StockWatch.Verdict.SOLD_OUT -> { change(c, id) { it.copy(sold = now) }; soldNow = true }
+                    StockWatch.Verdict.BACK -> { change(c, id) { it.copy(sold = 0L) }; soldNow = false; back = true }
+                    StockWatch.Verdict.AGAIN -> if (!second && id !in again) again.add(id)
+                    StockWatch.Verdict.NOTHING -> {}
+                }
+                // Every note written below keeps the stock notes.
+                fun keep(row: PriceWatchRow) = row.copy(stockCand = StockWatch.candTo(sj.cand), backAt = backAt)
+                if (!r.noPrice) dropped += priceStep(c, listId, w, st, r, now, second, soldNow, again, ::keep)
+                else PriceWatch.put(c, keep(if (sameLink) st!! else PriceWatchRow(w.id, w.url, null, "", w.price, false, null, 0L, 0L)))
+                if (back && StockWatch.tellBack(backAt, now)) {
+                    // Told with the price as it is now (owner: "Back in stock at €39"), at most once a week.
+                    val nowW = holder(c, id)?.second ?: w
+                    if (Show.on(c, "nt_stock")) {
+                        Alerts.notifyBack(c, nowW, nowW.price ?: 0.0, "m:$listId")
+                        backAt = now
+                        PriceWatch.get(c, id)?.let { PriceWatch.put(c, it.copy(backAt = now)) }
                     }
                 }
             }
         }
         PriceWatch.prune(c, onLists)
         dropped
+    }
+
+    /**
+     * The price rules ([PriceWatch.judge]) for one reading of wish [w]. [soldOut]: drops and price alerts aren't told
+     * while it is sold out (owner, 6 December 2026). [keep] adds the stock notes to every note written. Returns 1 when
+     * a drop was told.
+     */
+    private suspend fun priceStep(
+        c: Context, listId: String, w: Wish, st: PriceWatchRow?, r: PriceWatch.Reading, now: Long, second: Boolean,
+        soldOut: Boolean, again: ArrayList<Long>, keep: (PriceWatchRow) -> PriceWatchRow
+    ): Int {
+        val id = w.id
+        val j = PriceWatch.judge(w, st, r, now)
+        when (j.verdict) {
+            PriceWatch.Verdict.UNREADABLE -> PriceWatch.put(c, keep(PriceWatch.failed(w, st, now)))
+            PriceWatch.Verdict.NOTHING -> PriceWatch.put(c, keep(j.row))
+            PriceWatch.Verdict.AGAIN -> { PriceWatch.put(c, keep(j.row)); if (!second && id !in again) again.add(id) }
+            PriceWatch.Verdict.QUIET -> {
+                val np = j.price ?: return 0
+                change(c, id) { it.copy(price = np, oldPrice = null, currency = j.currency.ifBlank { it.currency }) }
+                PriceWatch.put(c, keep(j.row))
+                // A wish that had no price starts its history (and may already be at its price alert).
+                if (w.price == null) {
+                    if (!soldOut) Targets.check(c, "m:$listId", w.copy(price = np))
+                    History.record(c, id, np)
+                } else if (j.row.src.isNotEmpty() && st != null && st.src.isEmpty() && st.read != null) {
+                    // A quiet correction of notes from before "same place on the page" (owner, 23 November
+                    // 2026): the history ends at the shop's real price, not at the wrong reading.
+                    History.record(c, id, np)
+                }
+            }
+            PriceWatch.Verdict.CHANGED -> {
+                val np = j.price ?: return 0
+                val cur = w.price
+                // The old price is the starting price (owner, 30 November 2026): the price when the wish was
+                // added, kept through every later change; only the first change sets it (startPrice).
+                val start = startPrice(w)
+                val nw = w.copy(price = np, oldPrice = start)
+                change(c, id) { it.copy(price = np, oldPrice = startPrice(it)) }
+                PriceWatch.put(c, keep(j.row))
+                // Came down to your price alert? (see Targets.kt) Not while it is sold out (6 December 2026).
+                if (!soldOut) Targets.check(c, "m:$listId", nw)
+                // A changed price becomes a point in the price history.
+                History.record(c, id, np)
+                if (cur == null || start == null) return 0
+                // Every drop that ends below the starting price is told, with "was" = the starting price and
+                // its percentage, as on the card (owner, 30 November 2026). No rise notifications. Not while it is
+                // sold out (owner, 6 December 2026): "Back in stock" says the price instead.
+                if (tellDrop(cur, np, start) && !soldOut) {
+                    Notifications.priceChanged(c, "m:$listId", w, start, np)
+                    if (Repo.notifyDrops) Alerts.notifyDrop(c, id.toInt(), w.label, start, np, w.currency, wishId = id, listKey = "m:$listId", low = HistoricLow.isLow(History.of(id), np))
+                    return 1
+                }
+            }
+        }
+        return 0
     }
 
     /** The first of your lists that holds wish [id], with the wish as it is now. */

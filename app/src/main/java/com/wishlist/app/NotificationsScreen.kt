@@ -177,6 +177,8 @@ fun noteLine(n: PriceNote): String = when (n.kind) {
     "recv_ask" -> tr("Did your wishes come true? ✨") + " " + n.currency
     "owner" -> tr("You can renew the link and delete the list.")
     "target" -> tr("reached your price alert")
+    // Sold out / back in stock (6 December 2026): the price it is back at, when known.
+    "stock" -> if (n.amount > 0.0) tr("is back in stock at %s", money(n.amount, n.currency)) else tr("is back in stock")
     "friend_req" -> tr("wants to be your friend")
     "friend_ok" -> tr("approved your friend request")
     "gift_binned" -> tr("Your reserved gift was moved to the bin")

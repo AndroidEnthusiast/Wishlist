@@ -126,3 +126,26 @@ internal fun Alerts.postDrop(c: Context, id: Int, item: String, old: Double, now
     NotifyPace.post(c, id, n)
 }
 
+
+/**
+ * "Back in stock" (owner, 30 November and 6 December 2026; [StockWatch]): one notification per wish, at most once a
+ * week, only with the switch on (App settings > Notifications); a line on the Notifications page too. Tapping it opens
+ * the wish like a price drop. [price] 0 = not known.
+ */
+fun Alerts.notifyBack(c: Context, w: Wish, price: Double, listKey: String) {
+    if (!Show.on(c, "nt_stock")) return
+    Notifications.add(c, "stock", listKey, w.label, w.image, w.id, amount = price, extra = w.currency)
+    ensureChannel(c)
+    val id = 7_300_000 + ((listKey + w.id).hashCode() and 0xFFFFF)
+    val text = if (price > 0.0) tr("%1\$s is back in stock at %2\$s", w.label, money(price, w.currency)) else tr("%s is back in stock", w.label)
+    val pi = PendingIntent.getActivity(c, id, priceIntent(c, w.id, listKey).note("stock", listKey, w.id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    val n = NotificationCompat.Builder(c, CHANNEL)
+        .setSmallIcon(R.drawable.ic_stat)
+        .setContentTitle(tr("Back in stock"))
+        .setContentText(text)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+        .setPriority(NotificationCompat.PRIORITY_HIGH)
+        .setContentIntent(pi)
+        .setAutoCancel(true)
+    NotifyPace.post(c, id, n)
+}
