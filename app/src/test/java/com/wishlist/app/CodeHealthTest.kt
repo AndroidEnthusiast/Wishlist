@@ -27,6 +27,17 @@ class CodeHealthTest {
         .map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }
         .map { it.split(Regex("\\s+")) }.filter { it[0] == kind }
 
+    /**
+     * Regex features the computer's Java knows but Android's doesn't (owner, 6 December 2026: in 2.338 "(?U)" in
+     * shopText threw on every phone, so no link could be read at all, while every check here passed).
+     */
+    @Test fun noRegexThatAndroidCannotRun() {
+        val bad = listOf("(?U)", "UNICODE_CHARACTER_CLASS")
+        val hits = (files() + File(dir, "old").listFiles()!!.filter { it.name.endsWith(".kt") })
+            .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> if (bad.any { l.contains(it) } && !l.trimStart().startsWith("//")) "${f.name}:${i + 1}" else null } }
+        assertTrue("Android can't run these regex features: $hits", hits.isEmpty())
+    }
+
     @Test fun silentCatchesOnlyGoDown() {
         val was = baseline("catch").associate { it[1] to it[2].toInt() }
         val now = files().associate { it.name to KtScan.silentCatches(it.readText()) }.filterValues { it.isNotEmpty() }

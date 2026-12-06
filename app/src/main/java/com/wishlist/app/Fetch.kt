@@ -50,7 +50,9 @@ fun shopText(raw: String): String {
     var s = raw.replace(Regex("<[^>]*>"), " ")
     s = s.replace("&nbsp;", " ").replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
         .replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
-    s = s.replace(Regex("(?U)\\s+"), " ").trim()
+    // Spaces of every kind, written out: Android's regex doesn't know the "(?U)" flag and threw here, so in 2.338 no
+    // link could be read on a phone at all (owner, 6 December 2026). Never use "(?U)" (CodeHealthTest).
+    s = s.replace(Regex("[\\s\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+"), " ").trim()
     // A tag before a full stop or comma left a space: "mug</b>." reads "mug." again.
     s = s.replace(Regex(" ([.,;:!?])"), "$1")
     if (s.length <= SHOP_TEXT_MAX) return s
