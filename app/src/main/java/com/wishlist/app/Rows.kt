@@ -7,6 +7,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -103,15 +104,17 @@ fun ValueRow(
             // Quiet: bare, as in the sheets (owner, 5 December 2026, big round: "Bare icons, like the sheets").
             if (look.design == "quiet") BareIcon(icon = icon) else Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) { icon() }
         }
+        // With an icon, the name keeps its words whole and a long value ("Anyone with the link") takes what is left,
+        // whole, on up to three lines (2.338: at a big font size "New wishlists" broke over two lines).
         Text(
             label, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface,
-            modifier = if (icon != null) Modifier.padding(start = 14.dp).weight(1f) else Modifier
+            modifier = if (icon != null) Modifier.padding(start = 14.dp) else Modifier
         )
         if (value != null) Text(
             value, style = MaterialTheme.typography.bodyMedium, color = if (warn) cs.error else cs.onSurfaceVariant,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End,
-            modifier = if (icon != null) Modifier.padding(start = 8.dp) else Modifier.weight(1f).padding(start = 16.dp)
-        )
+            maxLines = if (icon != null) 3 else 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End,
+            modifier = if (icon != null) Modifier.weight(1f).padding(start = 12.dp) else Modifier.weight(1f).padding(start = 16.dp)
+        ) else if (icon != null) Spacer(Modifier.weight(1f))
         Icon(AppIcons.Chevron, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp).size(20.dp))
     }
 }
