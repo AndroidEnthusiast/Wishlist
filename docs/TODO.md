@@ -123,6 +123,7 @@ One line per app feature whose web part was skipped.
    closed test with 12 testers for 14 days, a test channel, maybe a robot test on real phones.
 
 ## Known gaps (small, no date)
+- **A flaky check:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten` failed once in the full run (6 December 2026, 2.332, "expected [Teapot] but was []") and passed twice alone: a timing race in the check (or the background save). Look into it before it blocks a GitHub build.
 - **A check that sometimes fails on GitHub only:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten`
   (30 November and 5 December 2026, "expected [Teapot] but was []"; always passes here). Find the race (`ListStore.flush`
   / `finishBackground` on a busy machine) and fix it; until then a re-run of the failed job is enough.
