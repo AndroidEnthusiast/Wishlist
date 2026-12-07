@@ -202,7 +202,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 All five parts in one build (owner): greyed "Not checked since …" / "Choose size" (`PriceTrust`), the cross-check by
 the product's name + learn each shop (`nameCheck`, `ShopPlaces`; doubted = never changes a wish), reports sent online
 (`PriceReport.send`, `supabase-reports.sql`), shop health counts (`ShopHealth`), daily shop watch (`shop-watch.yml`).
-Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background.
+Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background; 2.354 "Report wrong price".
 
 ### 7 December 2026: sizes with their own price (2.351)
 Second Zalando report (blazer, sizes at two prices) + "pull down didn't fix it". Rule 5 let a wrong first reading from

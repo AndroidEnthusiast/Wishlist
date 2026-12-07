@@ -205,6 +205,7 @@ notifications: "Since added" (last section).
   reads the reports and the health list; 10 wrong guesses an hour per internet address.
 - **Owner: "After clicking price is wrong I want to continue using the app without interrupting the sending" (2.353).**
   `PriceReport.sendInBackground`: the app's own scope, not the screen's; "Sending the shop's page. You can carry on."
-  first, then "Sent. Thank you!" or the error, as a short message wherever you are. Not after the app is closed. Why safer: the service key
+  first, then "Sent. Thank you!" or the error, as a short message wherever you are. Not after the app is closed.
+- **Owner: "change Price is wrong? to Report wrong price" (2.354)** on the price page (both styles). Why safer: the service key
   opens and changes the whole database, this password only reads two tables with nothing about people.
 

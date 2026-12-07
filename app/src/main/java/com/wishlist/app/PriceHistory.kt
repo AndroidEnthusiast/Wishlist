@@ -146,7 +146,7 @@ fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = t
             // "Price is wrong?" (owner, 10 November 2026; PriceReport.kt) and "All price changes" as two small links.
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (w.url.isNotBlank()) Text(
-                    if (st.reporting) tr("Sending the shop’s page…") else tr("Price is wrong?"),
+                    if (st.reporting) tr("Sending the shop’s page…") else tr("Report wrong price"),
                     style = MaterialTheme.typography.labelLarge, color = cs.primary,
                     modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = !st.reporting) { st.askReport = true }
                         .padding(vertical = 12.dp, horizontal = 2.dp)

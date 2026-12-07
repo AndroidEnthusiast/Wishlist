@@ -69,4 +69,12 @@ class PriceReportTest {
             assertTrue("$f never sends from its screen", !t.contains("PriceReport.send("))
         }
     }
+
+    /** Owner, 7 December 2026: the link on a price page is "Report wrong price" (was "Price is wrong?"). */
+    @Test fun theLinkSaysReportWrongPrice() {
+        for (f in listOf("PriceHistory.kt", "old/PriceHistory.kt")) {
+            val t = java.io.File("src/main/java/com/wishlist/app/$f").readText()
+            assertTrue(f, t.contains("tr(\"Report wrong price\")") && !t.contains("tr(\"Price is wrong?\")"))
+        }
+    }
 }

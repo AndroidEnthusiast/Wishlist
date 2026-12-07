@@ -536,3 +536,7 @@ were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is 
   long code under the editor, tell Claude "done", paste it into the secure form Claude opens (never the chat).
 - **After 2.352 (never wrong silently, `prices.md` last section):** check the owner ran `supabase-reports.sql` (v2) and
   saved the reports password (MAP "Price reports and shop health"; never the service key); then `node tests/watch/reports.js health` and `list`, fix the
+
+### COPY.md row before 2.354 (moved)
+| P6 | Price page, report (2.182) | Price is wrong? (Saving the shop’s page…) · **Report a wrong price** This saves the shop’s page, as your phone reads it, to a file you can send to the app’s maker. Nothing is sent by itself. If you’re signed in to this shop inside Wishlist, the page can show your name. · Save and share · Couldn’t save the shop’s page. Check your connection. · Share sheet title: Send the shop’s page |
+Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background.
