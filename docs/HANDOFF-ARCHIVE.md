@@ -1,3 +1,15 @@
+### 7 December 2026: done after the owner said "Looks good" (moved from TODO and HANDOFF)
+- **Try 2.348 (rounded corners):** switch Rows ↔ Grid a few times: do the photos keep their rounded corners while
+  they fly, with no flicker?
+- **Try 2.347 (no more Moodboard):** the view button only switches Rows ↔ Grid, with the same smooth morph; if your
+  phone was on the Moodboard, your lists open in Grid.
+- **Try 2.346 (view switching):** tap the view button on your list, a Co-op list and a friend's list: does it change
+  every time? Do the photos fly smoothly, any stutter (it can't be measured here)? 2.344's button often did nothing.
+  2.346 makes the app ready-to-run when installed: give it a minute after installing; if still stuttery, say so (the
+  next step would be shrinking the app, R8, which needs its own careful check).
+- **NEXT (after 2.348):** ask whether the flying photos look right now (rounded corners) and how the Rows ↔ Grid switch
+  feels (TODO "Try 2.348"). Then Stage 6 (Google Play) when the owner wants.
+
 ### 7 December 2026: before 2.348 (moved from HANDOFF)
 - **NEXT (after 2.347):** the Moodboard is removed (owner); ask how the Rows ↔ Grid switch feels on the phone (TODO
   "Try 2.346", "Try 2.347"). Then Stage 6 (Google Play) when the owner wants.

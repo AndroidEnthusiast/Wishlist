@@ -16,8 +16,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT (after 2.348):** ask whether the flying photos look right now (rounded corners) and how the Rows ↔ Grid switch
-  feels (TODO "Try 2.348"). Then Stage 6 (Google Play) when the owner wants.
+- **NEXT (after 2.348):** the owner tried the view switch: "Looks good" (7 December 2026); Try 2.346–2.348 are done.
+  Ask what to do next from TODO (recommended: the two flaky checks, then the app's final name).
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338

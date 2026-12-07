@@ -7,14 +7,6 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Try 2.348 (rounded corners):** switch Rows ↔ Grid a few times: do the photos keep their rounded corners while
-  they fly, with no flicker?
-- **Try 2.347 (no more Moodboard):** the view button only switches Rows ↔ Grid, with the same smooth morph; if your
-  phone was on the Moodboard, your lists open in Grid.
-- **Try 2.346 (view switching):** tap the view button on your list, a Co-op list and a friend's list: does it change
-  every time? Do the photos fly smoothly, any stutter (it can't be measured here)? 2.344's button often did nothing.
-  2.346 makes the app ready-to-run when installed: give it a minute after installing; if still stuttery, say so (the
-  next step would be shrinking the app, R8, which needs its own careful check).
 - **Try 2.341:** open an older wish a day after updating (or pull down on its list first): "About this product" shows
   the shop's text (4 lines, then More)? The Note fields are gone everywhere; tell me if you miss one (a gift exchange
   wish without a link now has only its name).
