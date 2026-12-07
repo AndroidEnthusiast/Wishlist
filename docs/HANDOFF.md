@@ -16,7 +16,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT (after 2.345):** ask how the Moodboard and the view switch feel on the phone (TODO "Try 2.343", "Try 2.345"), and
+- **NEXT (after 2.346):** ask how the Moodboard and the view switch feel on the phone (TODO "Try 2.343", "Try 2.346"), and
   whether "+ React" / Reserve under each Moodboard tile is too busy. Then Stage 6 (Google Play) when the owner wants.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
@@ -192,7 +192,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): the view button fixed, a lighter morph (2.345)
+### 7 December 2026 (latest): light on the phone (2.346)
+Owner: "smooth without being heavy on a phone". The release APK had Compose's own speed-up file but none for the app's
+code: `app/src/main/baseline-prof.txt` now has the whole app compiled ahead at install. Morph: scopes kept, one clip
+path per photo (no garbage per frame). R8 shrinking stays off (risky: Room, Crashlytics); ask the owner if still slow.
+Checks: `MorphTest.theMorphStaysLight`. Not checkable here: real frame times on a phone.
+
+### 7 December 2026: the view button fixed, a lighter morph (2.345)
 Owner's recording: the button did nothing (Co-op and friend's lists) and the switch wasn't smooth. Cause: `ListScroll`
 wrote screen state during composition, so the screen never passed the new view down; no check had tapped the button
 (`ViewButtonTest` now does). The real screen's frames (`ViewMorphScreenshotTest`) showed whole cards jumbling: now only
@@ -203,9 +209,3 @@ Views switch with a morph (`ListMorph.kt`: `SharedTransitionLayout` + `AnimatedC
 each card, each view its own lazy state in `ListScroll`). Owner chose: Remove animations = at once, fade where they
 stand, taps never held. Frame check found and fixed: old view drew new cards, photos covering the title, a blink.
 Checks: `MorphTest`, `viewChangeMorphs`. Not checkable here: smoothness on a real phone.
-
-### 7 December 2026: the Moodboard (2.343)
-A third view: two packed columns (`LazyVerticalStaggeredGrid` in `ListLayout.kt`, `WishLazy`/`WishCells`/`ListScroll`
-shared by own, Co-op and friends' lists), `BoardCard.kt` (photo whole in its shape 2:3–3:2, shape kept in
-`PhotoShapes`). Button cycles Rows → Grid → Moodboard. Checks: `MoodboardTest`, board in the card stress pictures.
-Asked the owner (TODO "Try 2.343") whether "+ React"/Reserve under each tile is too busy. Next: the morph.

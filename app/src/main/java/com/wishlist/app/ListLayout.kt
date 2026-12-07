@@ -148,7 +148,9 @@ fun WishLazy(
             transitionSpec = { EnterTransition.None togetherWith ExitTransition.None using null },
             contentAlignment = Alignment.TopStart, label = "views"
         ) { v ->
-            CompositionLocalProvider(LocalMorph provides Morph(this@SharedTransitionLayout, this) { area }) {
+            // One Morph per view, kept: a new one on every redraw would make every card redraw too.
+            val morph = remember(this) { Morph(this@SharedTransitionLayout, this) { area } }
+            CompositionLocalProvider(LocalMorph provides morph) {
                 ViewList(v, scroll, Modifier, pad.value, space.value, latest.value)
             }
         }

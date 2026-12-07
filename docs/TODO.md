@@ -7,8 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Try 2.345 (view switching):** tap the view button on your list, a Co-op list and a friend's list: does it change
+- **Try 2.346 (view switching):** tap the view button on your list, a Co-op list and a friend's list: does it change
   every time? Do the photos fly smoothly, any stutter (it can't be measured here)? 2.344's button often did nothing.
+  2.346 makes the app ready-to-run when installed: give it a minute after installing; if still stuttery, say so (the
+  next step would be shrinking the app, R8, which needs its own careful check).
 - **Try 2.343:** tap the view button until the Moodboard shows (Rows → Grid → Moodboard), on your list, a Co-op list
   and a friend's list: is every photo whole, do tiles jump while scrolling, does hold and drag still work? Tell
   Claude whether "+ React" and the Reserve button under each tile on a friend's Moodboard feel too busy.

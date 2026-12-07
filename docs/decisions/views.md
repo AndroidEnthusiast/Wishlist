@@ -47,3 +47,8 @@ button switches Grid ↔ Rows, 3 December 2026; the fade-through of 25 November 
   way); the cards' frames and words fade out and in where they belong. Whole cards laid out on every frame jumbled in
   the real screen's frames and is heavy work for a phone. The button bug: `ListScroll.view` was screen state written
   while the screen was put together, which held up the screen's next update; now a plain value (`ViewButtonTest`).
+- **Light on the phone (owner, 7 December 2026: "make sure the desired smoothness is achieved without it being heavy on
+  a phone"; 2.346):** the app's own code is compiled ahead when the update is installed (`app/src/main/baseline-prof.txt`,
+  the whole app; Compose's own file came with the libraries already), instead of running slowly for its first days.
+  The morph keeps its scopes (no redraw of every card) and reuses one clip path per photo. Only photos are laid out on
+  the way. Not done: R8 shrinking (risk to Room, Crashlytics and other parts; ask first). Check: `MorphTest.theMorphStaysLight`.

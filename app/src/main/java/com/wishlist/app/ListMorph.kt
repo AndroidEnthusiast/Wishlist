@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -45,10 +46,12 @@ private val glide = BoundsTransform { _, _ -> tween(MORPH_MS, easing = FastOutSl
  * in-between size never spills over its neighbours or the title) and inside the list's own area.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
-private fun inside(m: Morph) = object : SharedTransitionScope.OverlayClip {
+private class Inside(val m: Morph) : SharedTransitionScope.OverlayClip {
+    // One path per photo, reused on every frame (light on the phone: nothing new to tidy away while the photos fly).
+    private val path = Path()
     override fun getClipPath(
         sharedContentState: SharedTransitionScope.SharedContentState, bounds: Rect, layoutDirection: LayoutDirection, density: Density
-    ): Path = Path().apply { addRect(bounds.intersect(Rect(androidx.compose.ui.geometry.Offset.Zero, m.area()))) }
+    ): Path = path.apply { reset(); addRect(bounds.intersect(Rect(androidx.compose.ui.geometry.Offset.Zero, m.area()))) }
 }
 
 /**
@@ -82,7 +85,7 @@ fun Modifier.morphPhoto(id: Long): Modifier {
             rememberSharedContentState("photo-$id"), m.scope,
             enter = EnterTransition.None, exit = fadeOut(tween(MORPH_MS / 4)), boundsTransform = glide,
             resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds, zIndexInOverlay = 1f,
-            clipInOverlayDuringTransition = inside(m)
+            clipInOverlayDuringTransition = remember(m) { Inside(m) }
         )
     }
 }

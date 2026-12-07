@@ -1,0 +1,7 @@
+# Which of the app's own code the phone prepares in advance (owner, 7 December 2026: "smooth without being heavy").
+# Android normally runs new code slowly at first and only speeds it up after days of use; a list in this file is
+# compiled ahead when the update is installed (profileinstaller, already part of Compose), so the first view changes,
+# scrolls and screens run at full speed straight away. Compose's own list comes with the libraries.
+# The whole app: it is small, so this costs only a little room on the phone.
+HSPLcom/wishlist/app/**;->**(**)**
+Lcom/wishlist/app/**;

@@ -91,4 +91,22 @@ class MorphTest : NavigationBase() {
         assertTrue(File(dir, "ListScreen.kt").readText().contains("wishes(list) { w, place, v -> ListWishItem(w, res[w.id], v,"))
         assertTrue(File(dir, "Friend.kt").readText().contains("FriendWishCell(w, f, st, deco, chatWith, overBudget, place, v)"))
     }
+
+    /**
+     * Light on the phone (owner, 7 December 2026: "smooth without being heavy"): the app's own code is prepared ahead
+     * when the update is installed (baseline-prof.txt), the morph's scopes are kept rather than made anew on every
+     * redraw, and each photo's clip reuses one path instead of a new one on every frame.
+     */
+    @Test fun theMorphStaysLight() {
+        val prof = File("src/main/baseline-prof.txt").readText()
+        assertTrue(prof.contains("HSPLcom/wishlist/app/**;->**(**)**"))
+        val dir = File("src/main/java/com/wishlist/app")
+        assertTrue(File(dir, "ListLayout.kt").readText().contains("remember(this) { Morph(this@SharedTransitionLayout, this) { area } }"))
+        val morph = File(dir, "ListMorph.kt").readText()
+        assertTrue(morph.contains("clipInOverlayDuringTransition = remember(m) { Inside(m) }"))
+        assertTrue(morph.contains("path.apply { reset();"))
+        // Only the photo is laid out again on the way; frames and words only fade (drawing, not laying out).
+        assertTrue(morph.contains("resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds"))
+        assertEquals(1, Regex("sharedBounds\\(").findAll(morph).count())
+    }
 }
