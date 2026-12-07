@@ -129,3 +129,23 @@
   on the right in grey (no "From …" line), so each card is a line shorter; that space went back into the gaps and
   padding (14 dp between cards, 14–16 dp inside). Still one screen.
 
+
+## Levels by what you saved, not by wish value (owner, 7 December 2026; not built yet)
+- Owner: "the reward system based on how much money you saved instead of the value of your wishes"; the badge only on
+  Home, at the grey line, under the profile photo. Replaces the counting of "Value levels on Total value" above.
+- **Amounts:** Rising €50 → Main character €200 → Big wish energy €500 → Iconic €1,000 (same conversion for far-off
+  currencies as now, `ValueLevels.perEuro`). Not chosen: €25–€500 (Claude's pick), €10–€300, keeping €1,000–€10,000.
+- **Names, colours and icons stay**; the page's line becomes **"Your savings add up to the next level."** (owner:
+  "every deal you catch moves you up a level" is wrong, savings build up). The other one-liners and the Iconic pop-up
+  ("Your wishlist just hit €10,000…") are rewritten about saving; their wording to be shown to the owner before building.
+- **Only drops the app saw count** (owner, over Claude's "at most half the price"): per bought wish, the starting
+  price (crossed-out old price; none = no saving) minus the last price the app checked, and never more than starting
+  price minus what you paid. A typed €0 can't jump a level; "Bought myself" wishes and drops at the till count €0.
+- **One number everywhere:** the grey line's "· saved €…", the badge and the levels page all use this counted saving
+  (Bought & received still shows what you paid on each wish). **Wishes bought before the update count** at once.
+- **Place:** the badge at the **right end** of Home's grey line, straight under the profile photo, the words on the
+  left; a tap on the line or the badge opens the levels page. Nowhere else (lists already have none). Gen Z chaos
+  (frozen): the same counting, its own old place.
+- **Everyone is reset** (owner, over Claude's "keep the prize"): the new app clears your Iconic mark and prizes on the
+  phone and online the first time it opens; no server script (owner's pick: fewest moving parts; someone on an old
+  version keeps their ring until they update). The prize comes back when you reach Iconic by saving.
