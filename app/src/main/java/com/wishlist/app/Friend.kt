@@ -244,13 +244,13 @@ fun FriendScreen(
                         ) {
                         WishLazy(
                             Repo.view, scroll,
-                            modifier = Modifier.fadeThroughOn(Repo.view),
+                            modifier = Modifier,
                             contentPadding = PaddingValues(16.dp, if (pre == 0) 12.dp else 0.dp, 16.dp, 32.dp)
                         ) {
                             if (hasCover) full("cover") { cover(Modifier) }
                             full("top") { top() }
                             if (page == null) full("cats") { catRow(PaddingValues(0.dp), !pinned) }
-                            wishes(shown) { w, place -> FriendWishCell(w, f, st, deco, chatWith, overBudget, place) }
+                            wishes(shown) { w, place, v -> FriendWishCell(w, f, st, deco, chatWith, overBudget, place, v) }
                         }
                         }
                         // The pinned copy of the categories once the list's own row scrolls away under it.

@@ -16,9 +16,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT: the morph of `docs/decisions/views.md`** (owner, 7 December 2026; the Moodboard is built, 2.343): the morph (`SharedTransitionLayout` + `AnimatedContent` over the
-  views, each view its own lazy state, scroll position carried over, title and pills still; replaces `fadeThroughOn`).
-  Each view already has its own lazy state (`ListScroll`, `ListLayout.kt`). Screenshots before and after.
+- **NEXT (after 2.344):** ask how the Moodboard and the morph feel on the phone (TODO "Try 2.343", "Try 2.344"), and
+  whether "+ React" / Reserve under each Moodboard tile is too busy. Then Stage 6 (Google Play) when the owner wants.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
@@ -193,7 +192,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): the Moodboard (2.343)
+### 7 December 2026 (latest): the morph (2.344)
+Views switch with a morph (`ListMorph.kt`: `SharedTransitionLayout` + `AnimatedContent` in `WishLazy`, `morphCard` on
+each card, each view its own lazy state in `ListScroll`). Owner chose: Remove animations = at once, fade where they
+stand, taps never held. Frame check found and fixed: old view drew new cards, photos covering the title, a blink.
+Checks: `MorphTest`, `viewChangeMorphs`. Not checkable here: smoothness on a real phone.
+
+### 7 December 2026: the Moodboard (2.343)
 A third view: two packed columns (`LazyVerticalStaggeredGrid` in `ListLayout.kt`, `WishLazy`/`WishCells`/`ListScroll`
 shared by own, Co-op and friends' lists), `BoardCard.kt` (photo whole in its shape 2:3–3:2, shape kept in
 `PhotoShapes`). Button cycles Rows → Grid → Moodboard. Checks: `MoodboardTest`, board in the card stress pictures.
@@ -204,9 +209,3 @@ Asked the owner (TODO "Try 2.343") whether "+ React"/Reserve under each tile is 
 so `ListStore.flush` now always waits its turn on the screen's thread; `RecoveryKey` state made at app start. Owner
 decided smooth view switching (cards morph) and a third view, Moodboard (`docs/decisions/views.md`): not built yet.
 Owner: links work again on 2.339; `supabase-together.sql` was run.
-
-### 6 December 2026: notes gone, the shop's text for older wishes (2.341)
-Owner asked why a wish had no description: only new wishes got the shop's text. Owner chose: the price check fills it in
-(Co-op too, only `info`), and Note and Note for givers dropped everywhere, old ones let go (against Claude's advice;
-Rule 1 changed, `experience-review.md` last section). Checks: `NotesGoneTest`, `PriceCheckTest`, web e2e updated. Not
-checkable here: a real phone, the real price check on shops.

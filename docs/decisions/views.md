@@ -31,3 +31,14 @@ button switches Grid ↔ Rows, 3 December 2026; the fade-through of 25 November 
   to reorder works there too. Quiet only (Gen Z chaos is frozen). Web pages later (on hold, `docs/TODO.md`).
 - Claude's plan to avoid jumping: the shape of each photo is remembered on the phone once it has loaded, so tiles don't
   jump while scrolling (only the first time a photo is seen).
+
+## The morph, its edge cases (owner, 7 December 2026)
+- **The phone's "Remove animations" setting on:** the view switches at once (as the padlock and piggy bank do).
+- **Wishes in sight in only one of the two views** (Rows shows fewer than Grid or the Moodboard): they gently fade
+  in or out where they stand; only wishes in sight in both glide.
+- **A tap during the morph** (about a third of a second) opens the wish in the new view at once; taps are never held.
+- **How it was built (2.344, `ListMorph.kt`):** the old and the new view are both there for 0.35 s; each card's frame
+  glides (photo and all, laid out at each size on the way, kept inside its own frame); the new card fades in on top in
+  the first 40 % while the old one stays solid under it (a fade-through made the whole list blink in the frame check;
+  a photo gliding on its own stuck out over the title); the title and pills are not animated at all. Gen Z chaos keeps
+  its fade-through.

@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun FriendWishCell(
     w: Wish, f: Friend, st: FriendListState, deco: WishDeco, chatWith: String?, overBudget: ((Wish) -> Boolean)?,
-    place: Modifier = Modifier
+    place: Modifier = Modifier, view: String = Repo.view
 ) {
     val go = LocalGo.current
     val ctx = LocalContext.current
@@ -66,14 +66,14 @@ internal fun FriendWishCell(
     // "1 of 3 reserved" and "Over budget".
     val label = if (w.got) tr("Owned") else reserveLine(w, c)
         ?: if (overBudget?.invoke(w) == true) tr("Over budget") else null
-    val ico = cardIcon(Repo.view)
+    val ico = cardIcon(view)
     // A tap opens the wish's own page (design reset part 2; WishPage.kt).
     val lover = LocalLover.current
     val open = rememberWishOpener(w.id) { friendPageSource(f.code, w.id, st, deco, lover) }
     val actions: @Composable RowScope.() -> Unit = {
         // Reserve left, share, then the ⋮ last (owner, 18 November 2026; CardButtons).
         CardButtons(
-            spread = Repo.view == "rows",
+            spread = view == "rows",
             // "Unreserve" says exactly what it does (owner: "Undo" could be forgotten).
             reserve = rs?.let { state -> {
                 ReserveButton(w, state, reserveButtonText(w, c, state), { on -> st.toggle(w, on) }, onTaken = deco.onBadge?.let { b -> { b(w) } })
@@ -99,10 +99,10 @@ internal fun FriendWishCell(
     }
     // Glides to its new place when the order changes, like your own lists (owner, 25 November
     // 2026); "Add to my wishlist" peels a copy off it (CardMotion.kt).
-    Box(place) {
-    GlowBox(w.id, small = Repo.view != "rows") {
+    Box(place.morphCard(w.id)) {
+    GlowBox(w.id, small = view != "rows") {
     Box(Modifier.motionCard(w.id)) {
-    when (Repo.view) {
+    when (view) {
         "board" -> BoardCard(
             w, readOnly = true,
             reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },
@@ -118,7 +118,7 @@ internal fun FriendWishCell(
         else -> RowCard(w, badge = label, dim = w.got || rs == "taken", onOpen = open, actions = actions)
     }
     // New since you last opened this list (owner, 23 November 2026).
-    if (w.id in st.fresh) NewRibbon(LocalLook.current.cardShape(w.id, Repo.view != "rows"))
+    if (w.id in st.fresh) NewRibbon(LocalLook.current.cardShape(w.id, view != "rows"))
     }
     }
     }

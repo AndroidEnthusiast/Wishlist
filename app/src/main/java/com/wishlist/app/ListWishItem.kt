@@ -104,12 +104,15 @@ internal fun ListWishItem(
     val lover = LocalLover.current
     val open = rememberWishOpener(w.id) { listPageSource(ctx, w.id, inShared, model, deco, lover) }
     // Where each card is (for the drag), then the dragged one follows the finger, lifted a little.
+    // While the view morphs (ListMorph.kt), only the new view's card says where it is.
+    val leaving = rememberLeaving()
     Box(
         Modifier.zIndex(if (dragged) 1f else 0f)
             .then(if (dragged) Modifier else place)
+            .morphCard(w.id)
             // It can fly to the bin or the Home icon, come back on Undo and drop in when new (CardMotion.kt).
             .motionCard(w.id)
-            .onGloballyPositioned { drag.cardBounds[w.id] = androidx.compose.ui.geometry.Rect(it.positionInRoot(), it.size.toSize()) }
+            .onGloballyPositioned { if (!leaving()) drag.cardBounds[w.id] = androidx.compose.ui.geometry.Rect(it.positionInRoot(), it.size.toSize()) }
             .graphicsLayer {
                 if (dragged) {
                     val at = drag.cardBounds[w.id]?.topLeft ?: drag.dragPointer

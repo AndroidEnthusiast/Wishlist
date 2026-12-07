@@ -7,8 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Smooth view switching** (owner, 7 December 2026; `docs/decisions/views.md`): the cards morph between views,
-  title and pills still. Next to build (the Moodboard came in 2.343).
+- **Try 2.344 (smooth view switching):** tap the view button on a long list, at the top and halfway down: do the
+  cards glide smoothly to their new place, does the title stay still, do you stay at the same wishes? Any stutter on
+  your phone (it can't be measured here)?
 - **Try 2.343:** tap the view button until the Moodboard shows (Rows → Grid → Moodboard), on your list, a Co-op list
   and a friend's list: is every photo whole, do tiles jump while scrolling, does hold and drag still work? Tell
   Claude whether "+ React" and the Reserve button under each tile on a friend's Moodboard feel too busy.
@@ -156,6 +157,9 @@ One line per app feature whose web part was skipped.
   once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a
   state that was created after the snapshot was taken": the test only reads a file, so it comes from the screen started
   before it (`NavigationBase`) on a busy machine. Passes here every time.
+  Once more (7 December 2026, 2.344, full run with pictures): `FriendChatMenuTest.rows`, the screen was changed from a
+  background thread ("Only the original thread that created a view hierarchy"), likely the same cause; passed 3 times
+  on its own and in the next full run.
 - Price history of a Co-op wish stays on the phone after the wish or the list is deleted (small; 2.340, `CoopHistory`).
 - Two prices of one wish recorded within the same second are one row in the database (its key is the wish and the
   second): after a restart only one is left (found 19 November 2026; practically never happens).

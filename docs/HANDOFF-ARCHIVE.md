@@ -1,3 +1,14 @@
+### 6 December 2026: notes gone, the shop's text for older wishes (2.341)
+Owner asked why a wish had no description: only new wishes got the shop's text. Owner chose: the price check fills it in
+(Co-op too, only `info`), and Note and Note for givers dropped everywhere, old ones let go (against Claude's advice;
+Rule 1 changed, `experience-review.md` last section). Checks: `NotesGoneTest`, `PriceCheckTest`, web e2e updated. Not
+checkable here: a real phone, the real price check on shops.
+
+### 7 December 2026: the plan for the morph, as it stood before 2.344 (moved from "Next session")
+- **NEXT: the morph of `docs/decisions/views.md`** (owner, 7 December 2026; the Moodboard is built, 2.343): the morph (`SharedTransitionLayout` + `AnimatedContent` over the
+  views, each view its own lazy state, scroll position carried over, title and pills still; replaces `fadeThroughOn`).
+  Each view already has its own lazy state (`ListScroll`, `ListLayout.kt`). Screenshots before and after.
+
 ### 7 December 2026: the plan for views.md, as it stood before 2.343 (moved from "Next session")
 - **NEXT: build `docs/decisions/views.md`** (owner, 7 December 2026), one part per version: first the Moodboard (a
   `LazyVerticalStaggeredGrid`, photo shapes remembered on the phone, `reorderGesture` on `ScrollableState`, cycle in

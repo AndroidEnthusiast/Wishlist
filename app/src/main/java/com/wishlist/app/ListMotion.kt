@@ -17,7 +17,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.delay
 
-/* The list as a whole when its view or order changes (owner, 25 November 2026); a card's own motion is CardMotion.kt. */
+/* The list as a whole when its view or order changes (owner, 25 November 2026); a card's own motion is CardMotion.kt.
+ * Quiet morphs the cards instead since 2.344 (ListMorph.kt); the fade-through stays for Gen Z chaos (frozen). */
 
 /**
  * Changing the view (Rows, Two per row, Large cards): the new layout fades in with a small settle (owner, 25 November

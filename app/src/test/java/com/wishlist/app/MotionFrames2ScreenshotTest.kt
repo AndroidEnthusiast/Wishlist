@@ -23,7 +23,7 @@ import org.junit.Test
 /**
  * The rest of the animations of 25 November 2026, frame by frame (see MotionFramesScreenshotTest): the eye's lid, the
  * heart filling, the old price's line, someone else's reservation while you look, two friends' pictures meeting, and
- * cards gliding when the view or the order changes. Pictures in app/build/outputs/roborazzi/motion_<name>_<ms>.png.
+ * cards gliding when the order changes and morphing when the view changes. Pictures in app/build/outputs/roborazzi/motion_<name>_<ms>.png.
  */
 class MotionFrames2ScreenshotTest : NavigationBase() {
     private val app get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
@@ -89,20 +89,57 @@ class MotionFrames2ScreenshotTest : NavigationBase() {
 
     private val many = (1..4).map { i -> old.copy(id = 1_000L + i, title = "Wish number $i", price = 10.0 * i) }
 
-    @Test fun viewChangeFadesThrough() {
-        var view by mutableStateOf("grid")
+    private fun photo(name: String, wide: Int, high: Int, col: Int): String {
+        val bmp = android.graphics.Bitmap.createBitmap(wide, high, android.graphics.Bitmap.Config.ARGB_8888)
+        val cv = android.graphics.Canvas(bmp)
+        cv.drawColor(0xFFFFFFFF.toInt())
+        cv.drawRoundRect(wide * 0.2f, high * 0.1f, wide * 0.8f, high * 0.9f, 24f, 24f, android.graphics.Paint().apply { color = col })
+        val f = java.io.File(app.cacheDir, "$name.png")
+        f.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        return "file://" + f.absolutePath
+    }
+
+    /**
+     * The cards morph between the views (owner, 7 December 2026; ListMorph.kt): every wish in sight glides to its new
+     * place and size, the photo flying on top; the title stays exactly where it is (checked pixel by pixel).
+     */
+    @Test fun viewChangeMorphs() {
+        val ws = listOf(
+            old.copy(id = 2_001, title = "Barbour dress", image = photo("m1", 400, 600, 0xFF1F3A68.toInt())),
+            old.copy(id = 2_002, title = "Crossbody bag", image = photo("m2", 600, 450, 0xFF7A1F35.toInt())),
+            old.copy(id = 2_003, title = "Wool socks", image = ""),
+            old.copy(id = 2_004, title = "Weathered jacket", image = photo("m3", 500, 500, 0xFF2B3550.toInt()))
+        )
+        var view by mutableStateOf("rows")
         show {
-            LazyVerticalGrid(
-                columns = if (view == "grid") GridCells.Fixed(2) else GridCells.Adaptive(300.dp),
-                modifier = Modifier.fadeThroughOn(view),
-                contentPadding = PaddingValues(4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(many, key = { it.id }) { w ->
-                    Box(Modifier.animateItem(placementSpec = glideUnless(view))) { if (view == "grid") CompactCard(w, readOnly = true) {} else RowCard(w) {} }
+            val scroll = rememberListScroll(view)
+            WishLazy(view, scroll, Modifier, PaddingValues(4.dp)) {
+                full("header") { androidx.compose.material3.Text("My wishlist", style = androidx.compose.material3.MaterialTheme.typography.headlineLarge) }
+                wishes(ws) { w, place, v ->
+                    Box(place.morphCard(w.id)) {
+                        when (v) {
+                            "board" -> BoardCard(w, readOnly = true) {}
+                            "grid" -> CompactCard(w, readOnly = true) {}
+                            else -> RowCard(w) {}
+                        }
+                    }
                 }
             }
         }
-        frames("view", listOf(0, 60, 120, 200, 300, 500)) { view = "rows" }
+        repeat(10) { compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+        fun top(name: String): IntArray {
+            val f = "build/outputs/roborazzi/motion_still_$name.png"
+            captureScreenRoboImage(f)
+            val b = android.graphics.BitmapFactory.decodeFile(f)
+            val h = (b.height * 0.06f).toInt()
+            return IntArray(b.width * h).also { b.getPixels(it, 0, b.width, 0, 0, b.width, h) }
+        }
+        val before = top("before")
+        frames("morph_rows_grid", listOf(0, 40, 80, 120, 180, 260, 400)) { view = "grid" }
+        frames("morph_grid_board", listOf(0, 40, 80, 120, 180, 260, 400)) { view = "board" }
+        compose.runOnUiThread { view = "rows" }
+        compose.mainClock.advanceTimeBy(120); org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        org.junit.Assert.assertArrayEquals("the title stays still while the cards morph", before, top("during"))
     }
 
     @Test fun sortSlides() {

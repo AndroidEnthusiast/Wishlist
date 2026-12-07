@@ -346,7 +346,7 @@ fun HomeScreen(
                 }
                 WishLazy(
                     view, scroll,
-                    modifier = Modifier.fadeThroughOn(view).onGloballyPositioned { drag.gridBox = it }
+                    modifier = Modifier.onGloballyPositioned { drag.gridBox = it }
                         .reorderGesture(
                             drag, arrayOf(listKey, view), { !selectingNow.value }, { listNow.value }, scroll.scrollable, scope,
                             // A drag starts: the tick of the hold goes away again.
@@ -359,7 +359,7 @@ fun HomeScreen(
                     full("filters") { stickyTop(!pinned) }
                     // The one-time tips, one at a time (MoreTip.kt, LoveTip.kt).
                     listTips(ctx, Repo.wishes, look.design, own = !inShared)
-                    wishes(list) { w, place -> ListWishItem(w, res[w.id], view, inShared, model, drag, holdSelect, place) }
+                    wishes(list) { w, place, v -> ListWishItem(w, res[w.id], v, inShared, model, drag, holdSelect, place) }
                 }
                 }
             }

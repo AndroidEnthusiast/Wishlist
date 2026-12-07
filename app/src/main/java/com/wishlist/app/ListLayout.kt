@@ -20,6 +20,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.grid.items as gridItems
@@ -41,34 +53,52 @@ fun nextView(view: String): String = VIEWS[(VIEWS.indexOf(view).coerceAtLeast(0)
 interface WishCells {
     /** Something across the whole width (the top, the filters, a tip). */
     fun full(key: Any, content: @Composable () -> Unit)
-    /** The wishes; [place] makes a wish glide to its new place when the order changes. */
-    fun wishes(list: List<Wish>, content: @Composable (w: Wish, place: Modifier) -> Unit)
+    /**
+     * The wishes; [place] makes a wish glide to its new place when the order changes. [view] is this list's own view:
+     * during the morph the old view's list is still there for a moment, drawing its own cards.
+     */
+    fun wishes(list: List<Wish>, content: @Composable (w: Wish, place: Modifier, view: String) -> Unit)
 }
 
 /**
- * Where the list is scrolled to, in whichever view shows. Each layout keeps its own state; on a switch the new one
- * starts at the item the old one showed first, so you stay at the same wishes.
+ * Where the list is scrolled to, in whichever view shows. Each view keeps its own state (during the morph the old and
+ * the new view are both there for a moment); on a switch the new one starts at the item the old one showed first, so
+ * you stay at the same wishes.
  */
 @Stable
 class ListScroll {
-    val grid = LazyGridState()
+    private val rows = LazyGridState()
+    private val grid = LazyGridState()
     val board = LazyStaggeredGridState()
-    var onBoard by mutableStateOf(false)
+    var view by mutableStateOf("rows")
         internal set
+    val onBoard: Boolean get() = view == "board"
 
-    val firstIndex: Int get() = if (onBoard) board.firstVisibleItemIndex else grid.firstVisibleItemIndex
-    val firstOffset: Int get() = if (onBoard) board.firstVisibleItemScrollOffset else grid.firstVisibleItemScrollOffset
+    /** The state of [v]'s list. */
+    fun gridFor(v: String): LazyGridState = if (v == "grid") grid else rows
+
+    val firstIndex: Int get() = if (onBoard) board.firstVisibleItemIndex else gridFor(view).firstVisibleItemIndex
+    val firstOffset: Int get() = if (onBoard) board.firstVisibleItemScrollOffset else gridFor(view).firstVisibleItemScrollOffset
     /** For the drag, which scrolls along near the edges. */
-    val scrollable: ScrollableState get() = if (onBoard) board else grid
+    val scrollable: ScrollableState get() = if (onBoard) board else gridFor(view)
 
     /** The height of item [index] while it is in sight, or null. */
     fun heightOf(index: Int): Int? =
         if (onBoard) board.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size?.height
-        else grid.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size?.height
+        else gridFor(view).layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size?.height
+
+    /** Goes to [v], starting at the item the old view showed first. */
+    internal fun switchTo(v: String) {
+        if (v == view) return
+        val i = firstIndex
+        val o = firstOffset
+        view = v
+        if (onBoard) board.requestScrollToItem(i, o) else gridFor(v).requestScrollToItem(i, o)
+    }
 
     /** Scrolls item [index] fully into sight below [cover] (the pinned top), in any view (FocusScroll.kt). */
     suspend fun showWhole(index: Int, cover: () -> Int, margin: Int) {
-        if (!onBoard) { grid.showWhole(index, cover, margin); return }
+        if (!onBoard) { gridFor(view).showWhole(index, cover, margin); return }
         if (board.layoutInfo.visibleItemsInfo.none { it.index == index }) board.animateScrollToItem(index, -(cover() + margin))
         repeat(3) {
             withFrameNanos { }; withFrameNanos { }
@@ -83,29 +113,45 @@ class ListScroll {
 
 /**
  * The list's scroll position; follows [view] and keeps your place when it changes. The switch happens while the screen
- * is put together, so not a single frame shows the new view in the wrong layout (the flash in the owner's recording).
+ * is put together, so the new view's first frame already shows the same wishes.
  */
 @Composable
 fun rememberListScroll(view: String): ListScroll {
-    val s = remember { ListScroll() }
-    val toBoard = view == "board"
-    if (s.onBoard != toBoard) {
-        val i = s.firstIndex
-        val o = s.firstOffset
-        s.onBoard = toBoard
-        if (toBoard) s.board.requestScrollToItem(i, o) else s.grid.requestScrollToItem(i, o)
-    }
+    val s = remember { ListScroll().also { it.view = view } }
+    if (s.view != view) s.switchTo(view)
     return s
 }
 
-/** The list in [view]: Rows, Grid or the Moodboard, with the same items ([content]). */
+/**
+ * The list in [view]: Rows, Grid or the Moodboard, with the same items ([content]). A change of view morphs the cards
+ * (ListMorph.kt); with the phone's "Remove animations" on it switches at once.
+ */
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun WishLazy(
     view: String, scroll: ListScroll, modifier: Modifier, contentPadding: PaddingValues, gap: Dp = 12.dp,
     content: WishCells.() -> Unit
 ) {
-    if (scroll.onBoard) LazyVerticalStaggeredGrid(
-        columns = StaggeredGridCells.Fixed(2), state = scroll.board, modifier = modifier, contentPadding = contentPadding,
+    if (animationsOff(LocalContext.current)) { ViewList(view, scroll, modifier, contentPadding, gap, content); return }
+    var area by remember { mutableStateOf(Size.Zero) }
+    SharedTransitionLayout(modifier.onSizeChanged { area = Size(it.width.toFloat(), it.height.toFloat()) }) {
+        AnimatedContent(
+            view, // Nothing fades as a whole: the cards fade or glide themselves (ListMorph.kt), the top stays put.
+            transitionSpec = { EnterTransition.None togetherWith ExitTransition.None using null },
+            contentAlignment = Alignment.TopStart, label = "views"
+        ) { v ->
+            CompositionLocalProvider(LocalMorph provides Morph(this@SharedTransitionLayout, this) { area }) {
+                ViewList(v, scroll, Modifier, contentPadding, gap, content)
+            }
+        }
+    }
+}
+
+/** One view's list. */
+@Composable
+private fun ViewList(view: String, scroll: ListScroll, modifier: Modifier, contentPadding: PaddingValues, gap: Dp, content: WishCells.() -> Unit) {
+    if (view == "board") LazyVerticalStaggeredGrid(
+        columns = StaggeredGridCells.Fixed(2), state = scroll.board, modifier = modifier.fillMaxSize(), contentPadding = contentPadding,
         // The Moodboard sits closer together than the cards (no card box around a wish).
         verticalItemSpacing = BOARD_GAP, horizontalArrangement = Arrangement.spacedBy(BOARD_GAP)
     ) {
@@ -114,13 +160,13 @@ fun WishLazy(
             override fun full(key: Any, content: @Composable () -> Unit) {
                 scope.item(key = key, span = StaggeredGridItemSpan.FullLine) { content() }
             }
-            override fun wishes(list: List<Wish>, content: @Composable (Wish, Modifier) -> Unit) {
-                scope.boardItems(list, key = { it.id }) { w -> content(w, Modifier.animateItem(placementSpec = glideUnless(view))) }
+            override fun wishes(list: List<Wish>, content: @Composable (Wish, Modifier, String) -> Unit) {
+                scope.boardItems(list, key = { it.id }) { w -> content(w, Modifier.animateItem(placementSpec = glideUnless(view)), view) }
             }
         }.content()
     } else LazyVerticalGrid(
-        columns = if (view == "grid") GridCells.Fixed(2) else GridCells.Adaptive(300.dp), state = scroll.grid,
-        modifier = modifier, contentPadding = contentPadding,
+        columns = if (view == "grid") GridCells.Fixed(2) else GridCells.Adaptive(300.dp), state = scroll.gridFor(view),
+        modifier = modifier.fillMaxSize(), contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)
     ) {
         val scope = this
@@ -128,8 +174,8 @@ fun WishLazy(
             override fun full(key: Any, content: @Composable () -> Unit) {
                 scope.item(key = key, span = { GridItemSpan(maxLineSpan) }) { content() }
             }
-            override fun wishes(list: List<Wish>, content: @Composable (Wish, Modifier) -> Unit) {
-                scope.gridItems(list, key = { it.id }) { w -> content(w, Modifier.animateItem(placementSpec = glideUnless(view))) }
+            override fun wishes(list: List<Wish>, content: @Composable (Wish, Modifier, String) -> Unit) {
+                scope.gridItems(list, key = { it.id }) { w -> content(w, Modifier.animateItem(placementSpec = glideUnless(view)), view) }
             }
         }.content()
     }
