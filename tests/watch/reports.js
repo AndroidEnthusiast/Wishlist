@@ -2,7 +2,8 @@
 // the shop health list through wl_reports_read (supabase-reports.sql), a read-only function with its own password
 // (owner: "Don't use the service key"). The password is never in this project (it is public): in a Claude Code
 // session it is a network secret of the environment for the Supabase host, header x-reports-key, which the session's
-// network adds to each request, so this script sends a stand-in. Elsewhere set WL_REPORTS_KEY.
+// network adds to each request, so this script sends a stand-in. Elsewhere set WL_REPORTS_KEY. In a Claude Code
+// session Node's fetch only uses that network with NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt.
 //   node tests/watch/reports.js health          the last 14 days per shop, the worst first
 //   node tests/watch/reports.js list            the newest 30 reports (no pages)
 //   node tests/watch/reports.js page <id> <dir> one report's page, saved to <dir>/report-<id>.html

@@ -5,8 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **After 2.352 (never wrong silently, `prices.md` last section):** check the owner ran `supabase-reports.sql` (v2) and
-  saved the reports password (MAP "Price reports and shop health"; never the service key); then `node tests/watch/reports.js health` and `list`, fix the
+- **After 2.352 (never wrong silently, `prices.md` last section):** the owner ran `supabase-reports.sql` (v2) and saved
+  the reports password (works, 7 December; MAP "Price reports and shop health"; never the service key); then `node tests/watch/reports.js health` and `list`, fix the
   worst shops in both readers (a hand-made page in `same-answers.json`), add their links to `tests/watch/links.json`.
 - **After 2.351:** ask how levels by saving feel (TODO "Try 2.350") and the sizes (TODO "Try 2.351"): did the jacket
   reach €63.99 and does a shared Zalando link fill in the size? If a link has no size, ask for a shared link to see

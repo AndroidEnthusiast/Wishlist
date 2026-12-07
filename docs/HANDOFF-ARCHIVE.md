@@ -529,3 +529,8 @@ were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is 
 - Claude reads them: `node tests/watch/reports.js health | list | page <id> <dir>` (pages in the scratchpad only: the
   repo is public). The SECRET key (Supabase: Project Settings, API Keys) is the environment's network secret for
   `aspnmvmsvwbezdltykgx.supabase.co`, header `apikey`, no prefix (request_credential); never in chat or the repo.
+
+### 7 December 2026: done the same evening (moved from TODO)
+- **Run `supabase-reports.sql`** (2.352) in Supabase, then install 2.352: without it "Price is wrong?" can't send.
+- **Save the reports password for Claude** (owner: no service key): run `supabase-reports.sql` (version 2), copy the
+  long code under the editor, tell Claude "done", paste it into the secure form Claude opens (never the chat).
