@@ -534,3 +534,5 @@ were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is 
 - **Run `supabase-reports.sql`** (2.352) in Supabase, then install 2.352: without it "Price is wrong?" can't send.
 - **Save the reports password for Claude** (owner: no service key): run `supabase-reports.sql` (version 2), copy the
   long code under the editor, tell Claude "done", paste it into the secure form Claude opens (never the chat).
+- **After 2.352 (never wrong silently, `prices.md` last section):** check the owner ran `supabase-reports.sql` (v2) and
+  saved the reports password (MAP "Price reports and shop health"; never the service key); then `node tests/watch/reports.js health` and `list`, fix the
