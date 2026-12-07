@@ -8,8 +8,8 @@ Details of each item are in the doc named after it.
 
 ## Now
 - **Run `supabase-reports.sql`** (2.352) in Supabase, then install 2.352: without it "Price is wrong?" can't send.
-- **Save the Supabase secret key for Claude** (2.352): when Claude asks, paste the project's Secret key (Supabase:
-  Project Settings, API Keys) into the secure form, never into the chat. Then Claude can read reports and shop health.
+- **Save the reports password for Claude** (owner: no service key): run `supabase-reports.sql` (version 2), copy the
+  long code under the editor, tell Claude "done", paste it into the secure form Claude opens (never the chat).
 - **Try 2.352 (never wrong silently):** a wish whose shop couldn't be read for a day: its price greyed with "Not
   checked since …" on the card and its page. The LEANNE blazer without a size: price greyed. Open a wish's price page,
   "Price is wrong?", Send: "Sent. Thank you!" (no file). Tell Claude, who then reads the report and fixes the shop.

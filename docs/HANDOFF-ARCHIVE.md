@@ -520,3 +520,12 @@ were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is 
 - **Build: a price checker that is never wrong silently** (owner, 7 December 2026; `prices.md`, last section), one
   session each, in this order: (1) unconfirmed prices marked on card and page, (2) learn each shop + cross-checks,
   (3) reports without files, (4) shop health list, (5) watch shops daily.
+
+### 7 December 2026: lines replaced when the service key gave way to a reports password (owner)
+- **After 2.352 (never wrong silently, `prices.md` last section):** check the owner ran `supabase-reports.sql` and saved
+  the secret key (MAP "Price reports and shop health"); then `node tests/watch/reports.js health` and `list`, fix the
+- **Save the Supabase secret key for Claude** (2.352): when Claude asks, paste the project's Secret key (Supabase:
+  Project Settings, API Keys) into the secure form, never into the chat. Then Claude can read reports and shop health.
+- Claude reads them: `node tests/watch/reports.js health | list | page <id> <dir>` (pages in the scratchpad only: the
+  repo is public). The SECRET key (Supabase: Project Settings, API Keys) is the environment's network secret for
+  `aspnmvmsvwbezdltykgx.supabase.co`, header `apikey`, no prefix (request_credential); never in chat or the repo.

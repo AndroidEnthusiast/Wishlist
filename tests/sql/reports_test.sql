@@ -81,4 +81,60 @@ begin
   if exists (select 1 from wl_price_reports where url = 'https://shop.com/p2') then raise exception 'a report over 60 days old goes'; end if;
   if exists (select 1 from wl_shop_health where host = 'old.nl') then raise exception 'health over 60 days old goes'; end if;
 end $$;
+-- Reading: only with the reports password, only reading, 10 wrong guesses an hour.
+create temp table pw as select wl_reports_pass_new() as v;
+grant select on pw to anon;
+do $$
+begin
+  if (select length(v) from pw) <> 64 then raise exception 'a long random password'; end if;
+  if exists (select 1 from wl_reports_pass where hash = (select v from pw)) then raise exception 'only its scrambled form is kept'; end if;
+end $$;
+select set_config('request.headers', '{"x-forwarded-for": "10.5.5.5"}', false);
+set role anon;
+do $$
+declare i int; r jsonb;
+begin
+  begin
+    perform wl_reports_pass_new();
+    raise exception 'anon must not make a password';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform 1 from wl_reports_pass;
+    raise exception 'anon must not read the password table';
+  exception when insufficient_privilege then null;
+  end;
+  -- No password, then a wrong one: nothing.
+  if wl_reports_read('list') <> '{"error": "wrong_password"}'::jsonb then raise exception 'no password, no reports'; end if;
+  perform set_config('request.headers', '{"x-forwarded-for": "10.5.5.5", "x-reports-key": "guess"}', false);
+  if wl_reports_read('health') <> '{"error": "wrong_password"}'::jsonb then raise exception 'a wrong password reads nothing'; end if;
+  -- The right one reads.
+  perform set_config('request.headers', json_build_object('x-forwarded-for', '10.6.6.6', 'x-reports-key', (select v from pw))::text, false);
+  r := wl_reports_read('list');
+  if jsonb_array_length(r) < 1 or r->0 ? 'page' or (r->0->>'url') is null then raise exception 'the list, without pages: %', r; end if;
+  if (wl_reports_read('page', (r->0->>'id')::bigint)->>'page') is null then raise exception 'one report''s page'; end if;
+  if jsonb_typeof(wl_reports_read('health')) <> 'array' then raise exception 'the health list'; end if;
+  -- 10 wrong guesses an hour from one address, then even the right password waits.
+  -- Two wrong ones above, eight more here.
+  for i in 1..8 loop
+    perform set_config('request.headers', '{"x-forwarded-for": "10.5.5.5", "x-reports-key": "guess"}', false);
+    perform wl_reports_read('list');
+  end loop;
+  perform set_config('request.headers', json_build_object('x-forwarded-for', '10.5.5.5', 'x-reports-key', (select v from pw))::text, false);
+  begin
+    perform wl_reports_read('list');
+    raise exception 'after 10 wrong guesses the address must wait';
+  exception when others then if sqlerrm <> 'rate_limited' then raise; end if;
+  end;
+end $$;
+reset role;
+-- A new password: the old one stops working.
+select set_config('request.headers', json_build_object('x-forwarded-for', '10.7.7.7', 'x-reports-key', (select v from pw))::text, false);
+select wl_reports_pass_new();
+set role anon;
+do $$
+begin
+  if wl_reports_read('list') <> '{"error": "wrong_password"}'::jsonb then raise exception 'the old password stops working'; end if;
+end $$;
+reset role;
 select 'ALL REPORT CHECKS OK';

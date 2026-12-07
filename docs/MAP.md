@@ -207,12 +207,13 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
 
 ## Price reports and shop health (owner, 7 December 2026; 2.352)
 - `supabase-reports.sql`: `wl_price_report` (trimmed page, link, prices, app version; 300 KB, 10 a day per internet
-  address, 200 in all, 60 days) and `wl_shop_health_add` (per shop and day; 60 days). Locked tables, read by nobody.
-- Claude reads them: `node tests/watch/reports.js health | list | page <id> <dir>` (pages in the scratchpad only: the
-  repo is public). The SECRET key (Supabase: Project Settings, API Keys) is the environment's network secret for
-  `aspnmvmsvwbezdltykgx.supabase.co`, header `apikey`, no prefix (request_credential); never in chat or the repo.
-- Daily watch: `.github/workflows/shop-watch.yml` runs `tests/watch/watch.js` on `tests/watch/links.json` (links
-  only), issue "Shop pages that read wrong". A fix: a hand-made page in `same-answers.json`, both readers (Rule 2).
+  address, 200 in all, 60 days) and `wl_shop_health_add` (per shop and day; 60 days). Locked tables.
+- Claude reads them only through `wl_reports_read` (read-only, own password; no service key, owner):
+  `node tests/watch/reports.js health | list | page <id> <dir>` (pages: scratchpad only, the repo is public).
+  The password is the environment's network secret for `aspnmvmsvwbezdltykgx.supabase.co`, header `x-reports-key`,
+  no prefix (request_credential); never in chat or repo. New one: `select wl_reports_pass_new();`.
+- Daily watch: `shop-watch.yml` runs `tests/watch/watch.js` on `tests/watch/links.json` (links only), issue "Shop
+  pages that read wrong". A fix: a hand-made page in `same-answers.json`, both readers (Rule 2).
 
 ## Server helpers
 - `supabase/functions/fetch-page/index.ts`: the helper that loads a shop page for the browser editor and the group page (the browser may not load other sites itself; it accepts a gift list's edit key or a group link). `supabase/functions/push/index.ts`: wakes a friend's phone for a new message, and (2.129) for an anonymous gift-exchange message (`{gx: id}`) (needs the secret `FCM_SERVICE_ACCOUNT`, Verify JWT off).
@@ -222,8 +223,7 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
 
 ## The notes themselves
 - `docs/SCREENS.md`: every screen and sheet and how far it matches the design reset (ROADMAP Stage D).
-- "Put back the notes from before the tidy-up": MAP "Undoing the notes tidy-up" (commit `ef02546`).
-  (Moved here from CLAUDE.md on 18 November 2026 for its size limit.)
+- Undoing the notes tidy-up: `docs/MAP-ARCHIVE.md` (moved 7 December 2026).
 - Moved from CLAUDE.md "Which doc for which task" (14 November 2026, to make room for the challenge rule):
 - **Texts:** `docs/COPY.md`. **Backups:** `docs/BACKUPS.md`.
 - `tests/notes/limits.sh`: the notes' size limits (`CLAUDE.md` "Keeping the notes small"); `.claude/settings.json` runs it as the session's stop hook (`--hook`: exit 2 keeps the session from finishing while a limit is passed or the notes are not pushed to `main`).
