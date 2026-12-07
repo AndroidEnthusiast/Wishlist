@@ -231,7 +231,7 @@
     return null;
   }
 
-  function parsePage(d, host, status, base) {
+  function parsePage(d, host, status, base, size) {
     var isAmazon = String(host).indexOf("amazon.") >= 0;
     var pageTitle = String(d.title || "").replace(/\s+/g, " ").trim();
     var blocked = status === 403 || status === 429 || status === 503 ||
@@ -265,7 +265,8 @@
       if (li) image = li.getAttribute("data-old-hires") || absUrl(String(li.getAttribute("src") || ""), base);
     }
 
-    var ld = ldProduct(d, base || "");
+    // [size]: the wish's own size, whose price is the price (owner, 7 December 2026; parse-product.js).
+    var ld = ldProduct(d, base || "", size || "");
     // An error page (404 "not found", 410, 500…) is not the product (2.178): the prices on it belong to the shop's
     // suggestions, so none is read. The name and picture are still read, as before. Same as Fetch.kt.
     var gone = status >= 400;
@@ -347,7 +348,8 @@
       image: secureImage(image), price: price, currency: cur || currencyOf("", host), blocked: false, product: product,
       currencySure: sure && price !== null, src: price !== null ? src : "",
       soldOut: gone || !ld ? null : ld.soldOut,
-      about: shopText((ld && ld.desc && ld.desc.trim()) ? ld.desc : m("og:description", "twitter:description", "description"))
+      about: shopText((ld && ld.desc && ld.desc.trim()) ? ld.desc : m("og:description", "twitter:description", "description")),
+      sizes: gone || !ld ? [] : ld.sizes, size: ld ? ld.linkSize : ""
     };
   }
 

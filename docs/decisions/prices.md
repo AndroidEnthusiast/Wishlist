@@ -33,7 +33,7 @@ notifications: "Since added" (last section).
   every time) still needs "Price is wrong?"; shops change their pages without warning, so 100% doesn't exist; the aim
   is no false alerts.
 
-## Sizes with their own price, two readings in one check, an old-price note (owner, 23 November 2026; planned, not built)
+## Sizes with their own price, two readings in one check, an old-price note (owner, 23 November 2026; (1) built in 2.351, see the last section)
 - Found: Zalando perfumes (30/50/100 ml) whose link names no size: since 2.282 no "from" price is taken, so the check
   read nothing and the old €79.95 stayed silently while the shop said "Vanaf €59,95" (the co-op list "Ola, Paulina,
   Zuza": La Vie est Belle, Alien, My Way). Zalando's page lists every size with its own price (JSON-LD
@@ -134,4 +134,27 @@ notifications: "Since added" (last section).
   `parse_test.js`.
 - **Saved** (see "Bought and saved" above) counts only a drop the app saw since 7 December 2026: `home-and-kinds.md`,
   last section.
+
+## Sizes with their own price, built (owner, 7 December 2026, after a second Zalando report; built in 2.351)
+- Report 2: Pepe Jeans LEANNE blazer, XS €103.95, S–XL €129.90, link without a size: 2.350 read no price (right: no
+  guess), the wish kept an old €89.95. Report 1 again: after a pull down the jacket still showed €39.99.
+- **Why the pull down didn't help:** rule 5 ("same place on the page") kept the wrong first reading from the page's
+  words and called the shop's data "couldn't be read". **Fix:** the shop's own data (`PriceWatch.OWN_DATA`: data, tags,
+  amazon, micro) may replace a price learnt from the page's words, after two agreeing readings, quietly.
+- **Owner's choices (pop-ups):** "Which size?" offers **the shop's own sizes** (XXL, 38, 50 ml…), each with its price;
+  it is asked **only on the wish's page** ("The price depends on the size, from €103.95." + "Choose size"; with a
+  size: "Price for size S" + "Change size"); **a size already on the wish is matched** (any case); on Co-op lists
+  **anyone** may choose; "Choose size" uses **the sizes from the last check** (kept on the phone, `ShopSizes`, so it
+  works offline). The card keeps the price of the wish's size; **a size in the shared link fills in the wish's size by
+  itself** (owner: "when I share a link from Zalando it should have the size in the link").
+- **How:** the wish's size picks its variant first, then the link's own variant, then a price all sizes share, then the
+  sizes named in the link (`ldProduct(d, url, size)`, `parse-product.js` the same); `Meta.sizes` / `Meta.size` (the
+  one shop size the link names). Checks pass the wish's size (`PriceCheck.reader`); own lists fill an empty size from
+  the link; the add form fills it too and says "The price depends on the size. Choose a size on the wish's page after
+  saving." Picking a size: the wish gets that size and price, no crossed-out price; own lists note it as read from the
+  shop's data (`PriceWatch.noteRead`). Files: `ShopSizes.kt`, `WishPageSize.kt`. Checks: `ShopSizesTest`,
+  `PriceCheckTest`, `PriceWatchTest`, `same-answers.json` (the blazer page, trimmed), screenshots `wishpage_choose_size`,
+  `wishpage_which_size`. Not built: the web editor's size picker (web pages on hold).
+- Claude's choices (tell the owner): the add form's own Size field still offers XS–XL (a size from the link shows in
+  it as it is); a check never changes a size someone set.
 

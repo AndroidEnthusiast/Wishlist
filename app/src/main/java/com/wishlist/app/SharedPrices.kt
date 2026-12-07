@@ -43,7 +43,9 @@ object SharedPrices {
                 if (w0.url.isBlank()) continue
                 if (System.currentTimeMillis() - w0.checked < fresh) continue
                 // A shop that couldn't be read is not marked: another phone may have more luck.
-                val r = PriceCheck.reader(c, w0.url, w0.price != null) ?: continue
+                val r = PriceCheck.reader(c, w0.url, w0.price != null, w0.size) ?: continue
+                // The shop's sizes and prices, for "Which size?" on the wish's page (owner, 7 December 2026).
+                ShopSizes.note(c, w0.url, r)
                 // No shop description yet (added before 2.339): saved for everyone on the list, only that field
                 // (owner, 6 December 2026).
                 var w = w0
@@ -80,7 +82,7 @@ object SharedPrices {
             if (again.isNotEmpty() || stockAgain.isNotEmpty()) kotlinx.coroutines.delay(PriceCheck.againAfterMs)
             for ((w0, out) in stockAgain) {
                 // The second reading must say the same; then only "sold" (and "chk") is written, so nobody's edit is undone.
-                val r2 = PriceCheck.reader(c, w0.url, true) ?: continue
+                val r2 = PriceCheck.reader(c, w0.url, true, w0.size) ?: continue
                 if (r2.soldOut != out) continue
                 val w = wishes.firstOrNull { it.id == w0.id } ?: continue
                 if ((w.sold > 0L) == out) continue
@@ -96,7 +98,7 @@ object SharedPrices {
             for ((w, np) in again) {
                 // No second reading, or another price: nothing is believed and nothing is marked, so the next check
                 // (this phone's or someone else's) looks again.
-                val r2 = PriceCheck.reader(c, w.url, true) ?: continue
+                val r2 = PriceCheck.reader(c, w.url, true, w.size) ?: continue
                 if (!PriceWatch.same(r2.price, np) || otherCurrency(w, r2)) continue
                 val upd = (newPrice(w, np) ?: continue).copy(checked = System.currentTimeMillis())
                 try {

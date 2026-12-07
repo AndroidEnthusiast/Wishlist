@@ -11,6 +11,9 @@ Details of each item are in the doc named after it.
   saved €50 on wishes the app saw drop). Tap it: "You saved", "Your savings add up to the next level.", the new
   one-liners. Mark a wish as bought at a lower price than the app shows: the saving counts only the drop the app saw.
   Your Iconic ring is gone (reset). Open your Zalando jacket: €63.99?
+- **Try 2.351 (sizes):** pull down on the TOM TAILOR jacket's list twice (a few minutes apart): €63.99? Open the LEANNE
+  blazer: "The price depends on the size, from €103.95", tap "Choose size", pick yours: its price shows. Share a
+  Zalando link with a size chosen: the size fills in by itself? Also on a Co-op list.
 - **Flaky web check:** `tests/e2e/t4.js` "note change keeps the occasion" failed now and then on 7 December 2026 (also
   without that day's changes); passed on a second run. Find the timing and fix it.
 - **Try 2.341:** open an older wish a day after updating (or pull down on its list first): "About this product" shows

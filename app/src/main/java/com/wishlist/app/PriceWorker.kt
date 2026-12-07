@@ -50,7 +50,8 @@ object PriceCheck {
     internal var againAfterMs = 2000L
 
     /** How a shop's page is read; the checks put their own pages here. */
-    internal var reader: suspend (Context, String, Boolean) -> PriceWatch.Reading? = { c, url, browser -> PriceWatch.read(c, url, browser) }
+    /** [size]: the wish's own size, whose price is read (owner, 7 December 2026: sizes with their own price). */
+    internal var reader: suspend (Context, String, Boolean, String) -> PriceWatch.Reading? = { c, url, browser, size -> PriceWatch.read(c, url, browser, size) }
 
     /**
      * Asks every shop for its price now, for every wishlist of your own (open or not). Returns how many prices
@@ -79,11 +80,17 @@ object PriceCheck {
                 val url = todo[id] ?: continue
                 val before = holder(c, id)?.second ?: continue
                 // Items that already have a price may use the slower hidden-browser read; priceless ones are skipped cheaply.
-                val r = reader(c, url, before.price != null)
+                val r = reader(c, url, before.price != null, before.size)
                 // Re-read the wish: it may have been edited (or its list deleted) while the page was loading.
                 val (listId, w) = holder(c, id) ?: continue
                 if (w.url != url || w.got) continue
+                // A size changed while the page was loading: this reading is another size's.
+                if (w.size != before.size) continue
                 val now = System.currentTimeMillis()
+                // The shop's sizes and prices, for "Which size?" on the wish's page (owner, 7 December 2026).
+                if (r != null) ShopSizes.note(c, url, r)
+                // The link names one of the shop's sizes and the wish has none: it becomes the wish's size (owner).
+                if (r != null && w.size.isBlank() && r.linkSize.isNotBlank()) change(c, id) { if (it.size.isBlank()) it.copy(size = r.linkSize) else it }
                 val st = PriceWatch.get(c, id)
                 if (r == null) {
                     // A second reading that fails leaves the first one waiting for the next check.

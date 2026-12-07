@@ -73,15 +73,21 @@
   }
   // The sizes a link names (owner, 7 December 2026: Zalando's "?selectedsizes=S,M,36,38"): the variants whose size is
   // one of the link's details; their price when they all share one. Same rules as sizesPrice in FetchProduct.kt.
-  function sizesPrice(variants, url) {
+  // A variant's size as the shop writes it ("" when it has none).
+  function sizeOf(v) { return typeof v.size === "string" ? v.size.trim() : ""; }
+  // The variants whose size is one of the link's details (any detail, split at commas, any case).
+  function linkSizeHits(variants, url) {
     var named = [];
     linkParts(url).q.forEach(function (x) {
       var i = x.indexOf("="), v = i >= 0 ? x.slice(i + 1) : "";
       try { v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { }
       v.split(",").forEach(function (y) { y = y.trim().toLowerCase(); if (y) named.push(y); });
     });
-    if (!named.length) return null;
-    var hits = variants.filter(function (x) { return typeof x.size === "string" && named.indexOf(x.size.trim().toLowerCase()) >= 0; });
+    if (!named.length) return [];
+    return variants.filter(function (x) { return named.indexOf(sizeOf(x).toLowerCase()) >= 0; });
+  }
+  function sizesPrice(variants, url) {
+    var hits = linkSizeHits(variants, url);
     if (!hits.length) return null;
     var prices = hits.map(function (x) { return ldPrice(x.offers); });
     if (prices.some(function (x) { return !x; })) return null;
@@ -117,23 +123,41 @@
     if (STOCK_IN.indexOf(a) >= 0) return false;
     return ldStock(offers.offers);
   }
-  function ldProduct(d, url) {
+  function ldProduct(d, url, size) {
     var scripts = d.querySelectorAll('script[type="application/ld+json"]');
     for (var i = 0; i < scripts.length; i++) {
       var v;
       try { v = JSON.parse(String(scripts[i].textContent || "").trim()); } catch (e) { continue; }
       var p = ldNodes(v).filter(function (o) { return o && typeof o === "object" && ldIsProduct(o); })[0];
       if (!p) continue;
-      var price = ldPrice(p.offers), listed = [];
+      var price = ldPrice(p.offers), listed = [], sizes = [], linkSize = "";
       var variants = Array.isArray(p.hasVariant) ? p.hasVariant.filter(function (x) { return x && typeof x === "object"; }) : null;
       if (variants) {
-        // This page's own variant; else only a price every variant shares (never the family's "from" price).
+        // The wish's own size first (owner, 7 December 2026); then this page's own variant; else only a price every
+        // variant shares, or the one the sizes in the link share (never the family's "from" price).
+        var want = String(size || "").trim().toLowerCase();
+        var mine = want ? variants.filter(function (x) { return sizeOf(x).toLowerCase() === want; })[0] : null;
         var here = variantOf(variants, url);
         var prices = variants.map(function (x) { return ldPrice(x.offers); }).filter(function (x) { return x; });
-        if (here) price = ldPrice(here.offers);
+        if (mine) price = ldPrice(mine.offers);
+        else if (here) price = ldPrice(here.offers);
         else if (prices.length && prices.length === variants.length && prices.every(function (x) { return Math.abs(x.price - prices[0].price) <= 0.005; })) price = prices[0];
         else price = sizesPrice(variants, url);
         if (!price) prices.forEach(function (x) { if (listed.indexOf(x.price) < 0) listed.push(x.price); });
+        // Every size with its own price, when they don't all cost the same (what "Which size?" offers).
+        var seen = {};
+        variants.forEach(function (x) {
+          var sz = sizeOf(x), pr = ldPrice(x.offers);
+          if (sz && pr && !Object.prototype.hasOwnProperty.call(seen, sz)) { seen[sz] = true; sizes.push([sz, pr.price]); }
+        });
+        if (!sizes.some(function (x) { return Math.abs(x[1] - sizes[0][1]) > 0.005; })) sizes = [];
+        // The one shop size the link names (it fills in the wish's size, owner).
+        if (here && sizeOf(here)) linkSize = sizeOf(here);
+        else {
+          var named = [];
+          linkSizeHits(variants, url).forEach(function (x) { if (named.indexOf(sizeOf(x)) < 0) named.push(sizeOf(x)); });
+          if (named.length === 1) linkSize = named[0];
+        }
       }
       var image = ldImage(p.image) || (variants && variants[0] ? ldImage(variants[0].image) : "");
       // The whole product: its own offers and every variant's (never one size or colour on its own).
@@ -142,7 +166,7 @@
         : stockOfAll(variants.map(function (x) { return ldStock(x.offers); }).concat(own === null ? [] : [own]));
       // The shop's own words about the product (6 December 2026: "About this product" in the app).
       var desc = typeof p.description === "string" ? p.description : "";
-      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut, desc: desc, prices: listed };
+      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut, desc: desc, prices: listed, sizes: sizes, linkSize: linkSize };
     }
     return null;
   }

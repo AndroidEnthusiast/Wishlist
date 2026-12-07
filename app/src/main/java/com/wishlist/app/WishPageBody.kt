@@ -135,6 +135,8 @@ internal fun WishPageBody(w: Wish, src: WishPageSource, model: WishPageModel, sn
                             .padding(horizontal = 10.dp, vertical = 5.dp)
                     )
                 }
+                // Sizes with their own price (owner, 7 December 2026): which size the price is for, or "Choose size".
+                if (own || src.kind == "coop") WishSizeLine(w, own, ink, muted, Modifier.padding(top = 4.dp))
                 // Sold out (owner, 6 December 2026): one grey line under the price; "Open in shop" stays.
                 soldLine(w)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp)) }
                 // The reactions, under the price, the same row as on the card (owner, 4 December 2026).

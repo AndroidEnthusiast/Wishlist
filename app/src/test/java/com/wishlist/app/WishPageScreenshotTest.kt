@@ -2,6 +2,7 @@ package com.wishlist.app
 
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Test
@@ -49,6 +50,21 @@ class WishPageScreenshotTest : NavigationBase() {
             "Switches off by itself when it is empty or lifted from its base. Two-year guarantee.")
         compose.runOnUiThread { Repo.addMine(app, k) }
         ownPage(k, "quiet", "light", "about")
+    }
+
+    /** Sizes with their own price (7 December 2026): "The price depends on the size, from …" and "Choose size". */
+    @Test fun chooseSize() {
+        val blazer = board.copy(id = 9406, url = "https://www.zalando.nl/leanne-blazer.html", title = "LEANNE blazer", oldPrice = null, price = 89.95)
+        compose.runOnUiThread {
+            Repo.addMine(app, blazer)
+            ShopSizes.note(app, blazer.url, PriceWatch.Reading(0.0, "EUR", false, noPrice = true,
+                sizes = listOf("XS" to 103.95, "S" to 129.9, "M" to 129.9, "L" to 129.9, "XL" to 129.9)))
+        }
+        ownPage(blazer, "quiet", "light", "choose_size")
+        compose.onNodeWithText("Choose size").performClick()
+        settle()
+        val file = "build/outputs/roborazzi/wishpage_which_size.png"
+        compose.guard(file); captureScreenRoboImage(file)
     }
 
     @Test fun coopWish() {

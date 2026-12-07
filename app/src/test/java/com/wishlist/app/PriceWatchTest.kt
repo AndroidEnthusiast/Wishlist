@@ -237,4 +237,18 @@ class PriceWatchTest {
         val (v2, _) = run(w(8.09), st, at(7.0, "data"), at(7.0, "data"))
         assertEquals(listOf(Verdict.AGAIN, Verdict.CHANGED), v2)
     }
+
+    @Test fun theShopsOwnDataCorrectsAWrongReadingFromThePagesWords() {
+        // Owner, 7 December 2026: the Zalando jacket's first reading was another product's €39.99 from the page's words;
+        // the shop's data says €63.99. A pull down must fix it, quietly (no alert, no crossed-out price).
+        val (v, st) = run(w(39.99), settledAt(39.99, "text"), at(63.99, "data"), at(63.99, "data"))
+        assertEquals(listOf(Verdict.AGAIN, Verdict.QUIET), v)
+        assertEquals(63.99, st.read!!, 0.0)
+        assertEquals("data", st.src)
+        // One odd reading is still not enough, and the page's words never replace the shop's data.
+        val (v2, _) = run(w(39.99), settledAt(39.99, "text"), at(63.99, "data"), at(59.0, "data"))
+        assertEquals(listOf(Verdict.AGAIN, Verdict.AGAIN), v2)
+        val (v3, _) = run(w(63.99), settledAt(63.99, "data"), at(39.99, "text"), at(39.99, "text"))
+        assertEquals(listOf(Verdict.UNREADABLE, Verdict.UNREADABLE), v3)
+    }
 }

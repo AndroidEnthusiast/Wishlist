@@ -1,3 +1,9 @@
+### 7 December 2026: rounded corners while the photos fly (2.348)
+Owner's recording: the cards "flicker as though they have rectangle corners". Frames showed it: a flying photo is drawn
+outside its card, which gave it its rounding. `ListMorph.kt` `Inside` now clips each photo with the card's squircle,
+corners moving from the old view's shape to the new (`photoCorners`, in step with the glide). Check:
+`MorphTest.flyingPhotosKeepRoundedCorners`, frames re-checked. Not checkable here: the feel on a phone.
+
 ### 7 December 2026: done in 2.349 (moved from TODO and HANDOFF)
 - **A check that sometimes fails on GitHub only** (the `ListStoreTest` and `DialogInkTest` ones were fixed in 2.342):
   once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a

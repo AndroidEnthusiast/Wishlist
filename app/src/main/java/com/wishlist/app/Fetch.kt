@@ -34,7 +34,11 @@ data class Meta(
     val soldOut: Boolean? = null,
     // The shop's description of the product (owner, 6 December 2026): its product data's, else the page's own summary;
     // plain text, at most [SHOP_TEXT_MAX] characters (shopText). Shown as "About this product" on a wish's page only.
-    val about: String = ""
+    val about: String = "",
+    // Sizes with their own price (owner, 7 December 2026; LdProduct.sizes): the shop's sizes and prices when they
+    // differ, and [size], the one size the link names (it fills in the wish's size).
+    val sizes: List<Pair<String, Double>> = emptyList(),
+    val size: String = ""
 )
 
 /** The longest shop description kept with a wish (owner: about 2,000 characters). */
@@ -84,11 +88,11 @@ internal fun shopRequest(url: String, waitMs: Int = 15000): org.jsoup.Connection
 const val QUICK_WAIT_MS = 8000
 
 /** The plain read found everything: a real page with a price. Otherwise the hidden browser has a go. */
-internal fun complete(m: Meta?): Boolean = m != null && !m.blocked && m.price != null
+internal fun complete(m: Meta?): Boolean = m != null && !m.blocked && (m.price != null || m.sizes.isNotEmpty())
 
 /** The hidden browser can stop early: the page's own product data has a price (owner, 21 November 2026). */
-internal fun hasProductPrice(html: String, url: String): Boolean =
-    html.contains("ld+json") && try { ldProduct(Jsoup.parse(html, url), url)?.price != null } catch (e: Exception) { false }
+internal fun hasProductPrice(html: String, url: String, size: String = ""): Boolean =
+    html.contains("ld+json") && try { ldProduct(Jsoup.parse(html, url), url, size)?.let { it.price != null || it.sizes.isNotEmpty() } == true } catch (e: Exception) { false }
 
 internal fun shopHost(url: String): String = try { java.net.URI(url).host.orEmpty().removePrefix("www.") } catch (e: Exception) { "" }
 
@@ -103,17 +107,18 @@ internal fun shopHost(url: String): String = try { java.net.URI(url).host.orEmpt
  * only) gets both reads at the same time.
  */
 suspend fun fetchMeta(
-    url: String, ctx: Context? = null, browser: Boolean = true, quick: Boolean = false, onFirst: (suspend (Meta) -> Unit)? = null
+    url: String, ctx: Context? = null, browser: Boolean = true, quick: Boolean = false, onFirst: (suspend (Meta) -> Unit)? = null,
+    size: String = ""
 ): Meta? = coroutineScope {
     val host = shopHost(url)
     val c = if (browser) ctx else null
     val known = c != null && SlowShops.has(c, host)
     // A shop known to need the hidden browser: it starts at once, next to the plain read.
-    val early = if (c != null && known) async { rendered(c, url) } else null
+    val early = if (c != null && known) async { rendered(c, url, size) } else null
     val first = withContext(Dispatchers.IO) {
         try {
             val res = shopRequest(url, if (quick) QUICK_WAIT_MS else 15000)
-            parsePage(res.parse(), res.url().host.orEmpty(), res.statusCode())
+            parsePage(res.parse(), res.url().host.orEmpty(), res.statusCode(), size)
         } catch (e: Exception) { null }
     }
     if (c == null || complete(first)) {
@@ -123,21 +128,21 @@ suspend fun fetchMeta(
         return@coroutineScope first
     }
     if (first != null && !first.blocked && onFirst != null) onFirst(first)
-    val second = early?.await() ?: rendered(c, url)
+    val second = early?.await() ?: rendered(c, url, size)
     if (second != null) {
-        if (second.price != null) SlowShops.remember(c, host)
+        if (second.price != null || second.sizes.isNotEmpty()) SlowShops.remember(c, host)
         return@coroutineScope second
     }
     first
 }
 
 /** The page read in the hidden browser, or null when it never showed a real page. */
-private suspend fun rendered(ctx: Context, url: String): Meta? {
+private suspend fun rendered(ctx: Context, url: String, size: String = ""): Meta? {
     val html = try {
-        renderHtml(ctx, url, done = { withContext(Dispatchers.Default) { hasProductPrice(it, url) } })
+        renderHtml(ctx, url, done = { withContext(Dispatchers.Default) { hasProductPrice(it, url, size) } })
     } catch (e: Exception) { null } ?: return null
     val host = try { java.net.URI(url).host.orEmpty() } catch (e: Exception) { "" }
-    val m = withContext(Dispatchers.Default) { try { parsePage(Jsoup.parse(html, url), host, 200) } catch (e: Exception) { null } }
+    val m = withContext(Dispatchers.Default) { try { parsePage(Jsoup.parse(html, url), host, 200, size) } catch (e: Exception) { null } }
     return m?.takeIf { !it.blocked }
 }
 

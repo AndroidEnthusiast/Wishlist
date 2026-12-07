@@ -5,7 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **After 2.350:** ask how levels by saving feel (TODO "Try 2.350") and whether the Zalando jacket reads €63.99.
+- **After 2.351:** ask how levels by saving feel (TODO "Try 2.350") and the sizes (TODO "Try 2.351"): did the jacket
+  reach €63.99 and does a shared Zalando link fill in the size? If a link has no size, ask for a shared link to see
+  whether Zalando's share puts the size in it.
 - **GEN Z CHAOS IS THE 2.312 APP (owner, 4 December 2026; `design-reset.md` last section).** Quiet keeps the design
   reset; chaos looks and works as 2.312 on every screen 2.313–2.320 changed. A feature touching those screens: ask the
   owner each time, chaos too or Quiet only? Stage D is for Quiet only.
@@ -193,7 +195,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): levels by what you saved + Zalando's sizes (2.350)
+### 7 December 2026 (latest): sizes with their own price (2.351)
+Second Zalando report (blazer, sizes at two prices) + "pull down didn't fix it". Rule 5 let a wrong first reading from
+the page's words lock in: the shop's own data now replaces it (`PriceWatch.OWN_DATA`). Sizes: the wish's size picks
+its price, the link's size fills it in, "Choose size" on the wish's page (`ShopSizes`, `WishPageSize.kt`). `prices.md`.
+
+### 7 December 2026: levels by what you saved + Zalando's sizes (2.350)
 Levels count `savedFor` (only drops the app saw, capped by what you paid): €50/€200/€500/€1,000, one number for the line,
 piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconic.resetForSavings`). Zalando's report:
 `sizesPrice` + `mayBe` in app and web (`prices.md`, last section). Web flake t4 noted in TODO.
@@ -203,9 +210,3 @@ piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconi
 ones); file-only check moved out of the app (`AddWishOrderTest`); `FriendChatMenuTest` waits for the app's start.
 `CoopHistory.forget`: history and alert go on leave/delete/deleted for good, unless the wish is elsewhere. Copy slips
 were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is lost: not reproduced in 4 busy runs.
-
-### 7 December 2026: rounded corners while the photos fly (2.348)
-Owner's recording: the cards "flicker as though they have rectangle corners". Frames showed it: a flying photo is drawn
-outside its card, which gave it its rounding. `ListMorph.kt` `Inside` now clips each photo with the card's squircle,
-corners moving from the old view's shape to the new (`photoCorners`, in step with the glide). Check:
-`MorphTest.flyingPhotosKeepRoundedCorners`, frames re-checked. Not checkable here: the feel on a phone.

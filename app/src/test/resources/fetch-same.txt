@@ -1,204 +1,224 @@
 ## the saved pages
 page 'price in the page's own tags, with its currency' https://shop.example/p/1 200
-  meta=Meta(title=Teapot, desc=, image=, price=34.95, currency=EUR, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=)
+  meta=Meta(title=Teapot, desc=, image=, price=34.95, currency=EUR, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'product data with its currency, a related product is skipped' https://www.rituals.com/p/1 200
-  meta=Meta(title=Gift set, desc=, image=, price=39.9, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=)
-  product=LdProduct(name=Gift set, image=, price=39.9, currency=EUR, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Gift set, desc=, image=, price=39.9, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Gift set, image=, price=39.9, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'product data without a currency: the currency is a guess' https://shop.nl/p/1 200
-  meta=Meta(title=Mug, desc=, image=, price=12.5, currency=EUR, blocked=false, product=true, currencySure=false, src=data, soldOut=null, about=)
-  product=LdProduct(name=Mug, image=, price=12.5, currency=, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Mug, desc=, image=, price=12.5, currency=EUR, blocked=false, product=true, currencySure=false, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Mug, image=, price=12.5, currency=, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'a 'not found' page: the suggestions' prices are not this product's' https://shop.example/p/1 404
-  meta=Meta(title=Page not found, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=Page not found, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=(19.99, EUR)
   foreign=0
 page 'a product that is gone (410) with product data left on the page' https://shop.example/p/1 410
-  meta=Meta(title=No longer available, desc=, image=, price=null, currency=USD, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=)
-  product=LdProduct(name=Old, image=, price=59.0, currency=EUR, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=No longer available, desc=, image=, price=null, currency=USD, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Old, image=, price=59.0, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'the price shown on the page, next to its symbol' https://shop.com/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.9, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=)
+  meta=Meta(title=Lamp, desc=, image=, price=39.9, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=, sizes=[], size=)
   product=null shown=(39.9, EUR)
   foreign=0
 page 'an old (crossed-out) price is never the price' https://shop.com/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.9, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=)
+  meta=Meta(title=Lamp, desc=, image=, price=39.9, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=, sizes=[], size=)
   product=null shown=(39.9, EUR)
   foreign=0
 page 'a sponsored tile above the product is skipped' https://www.zalando.nl/p/1 200
-  meta=Meta(title=Jacket, desc=, image=, price=89.95, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=)
+  meta=Meta(title=Jacket, desc=, image=, price=89.95, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=, sizes=[], size=)
   product=null shown=(89.95, EUR)
   foreign=1
 page 'a price inside a link to another product is skipped' https://shop.example/p/1 200
-  meta=Meta(title=Jacket, desc=, image=, price=20.0, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=)
+  meta=Meta(title=Jacket, desc=, image=, price=20.0, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=, sizes=[], size=)
   product=null shown=(20.0, EUR)
   foreign=1
 page 'Amazon: the price to pay, with its symbol' https://www.amazon.de/dp/B0ABCDEFGH 200
-  meta=Meta(title=Gadget, desc=, image=, price=1299.0, currency=EUR, blocked=false, product=true, currencySure=true, src=amazon, soldOut=null, about=)
+  meta=Meta(title=Gadget, desc=, image=, price=1299.0, currency=EUR, blocked=false, product=true, currencySure=true, src=amazon, soldOut=null, about=, sizes=[], size=)
   product=null shown=(1499.0, EUR)
   foreign=0
 page 'sizes and colours: the variant of this page' https://shop.example/jacket?size=m 200
-  meta=Meta(title=Jacket, desc=, image=, price=110.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=)
-  product=LdProduct(name=Jacket, image=, price=110.0, currency=EUR, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Jacket, desc=, image=, price=110.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Jacket, image=, price=110.0, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'several sellers with different prices: no price, never the lowest (owner, 23 November 2026)' https://shop.co.uk/p/1 200
-  meta=Meta(title=Book, desc=, image=, price=null, currency=GBP, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=)
-  product=LdProduct(name=Book, image=, price=null, currency=, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Book, desc=, image=, price=null, currency=GBP, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Book, image=, price=null, currency=, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'a price in words with its symbol' https://shop.example/p/1 200
-  meta=Meta(title=Mug, desc=, image=, price=19.99, currency=USD, blocked=false, product=true, currencySure=true, src=text, soldOut=null, about=)
+  meta=Meta(title=Mug, desc=, image=, price=19.99, currency=USD, blocked=false, product=true, currencySure=true, src=text, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'a page without any price' https://shop.example/p/1 200
-  meta=Meta(title=Mug, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=Mug, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'Shopify picture as http:// (Baracuta, 16 November 2026): the https one is used' https://www.baracuta.com/products/g9 200
-  meta=Meta(title=Mackinaw Wool G9, desc=, image=https://www.baracuta.com/cdn/shop/files/g9.jpg?v=1, price=470.0, currency=EUR, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=)
+  meta=Meta(title=Mackinaw Wool G9, desc=, image=https://www.baracuta.com/cdn/shop/files/g9.jpg?v=1, price=470.0, currency=EUR, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'only an http:// picture: upgraded to https://' https://shop.example/lamp 200
-  meta=Meta(title=Lamp, desc=, image=https://cdn.shop.example/lamp.jpg, price=40.0, currency=EUR, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=)
+  meta=Meta(title=Lamp, desc=, image=https://cdn.shop.example/lamp.jpg, price=40.0, currency=EUR, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'bol.com, 23 November 2026: a family of 13 sizes and colours, the link ends in ?cid=…: this pot's own €8.09, not the family's cheapest €6.01 (another product)' https://www.bol.com/nl/nl/p/elho-vibes-fold-rond-mini-11-bloempot-voor-binnen-o-11-1-x-h-10-5-cm-groen-sorbet-groen/9300000113627674/?cid=1795290617564-8065686376035 200
-  meta=Meta(title=Elho Vibes Fold Rond Mini 11 - Bloempot voor Binnen, desc=, image=https://media.s-bol.com/wWAy94QWrgYz/Qng7y89/1128x1200.jpg, price=8.09, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=)
-  product=LdProduct(name=Elho Vibes Fold Rond Mini - Bloempot voor Binnen - 100% Gerecycled Plastic - Ø H, image=https://media.s-bol.com/wWAy94QWrgYz/Qng7y89/1128x1200.jpg, price=8.09, currency=EUR, soldOut=false, desc=, prices=[]) shown=null
+  meta=Meta(title=Elho Vibes Fold Rond Mini 11 - Bloempot voor Binnen, desc=, image=https://media.s-bol.com/wWAy94QWrgYz/Qng7y89/1128x1200.jpg, price=8.09, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=, sizes=[], size=)
+  product=LdProduct(name=Elho Vibes Fold Rond Mini - Bloempot voor Binnen - 100% Gerecycled Plastic - Ø H, image=https://media.s-bol.com/wWAy94QWrgYz/Qng7y89/1128x1200.jpg, price=8.09, currency=EUR, soldOut=false, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'one seller in an AggregateOffer (lowest = highest): that is the price' https://shop.co.uk/p/1 200
-  meta=Meta(title=Book, desc=, image=, price=12.5, currency=GBP, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=)
-  product=LdProduct(name=Book, image=, price=12.5, currency=GBP, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Book, desc=, image=, price=12.5, currency=GBP, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Book, image=, price=12.5, currency=GBP, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'sizes and colours with a tracking bit in the link (?size=m&utm_source=x): still size m' https://shop.example/jacket?size=m&utm_source=newsletter 200
-  meta=Meta(title=Jacket, desc=, image=, price=110.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=)
-  product=LdProduct(name=Jacket, image=, price=110.0, currency=EUR, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Jacket, desc=, image=, price=110.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Jacket, image=, price=110.0, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'sizes and colours, the link names none of them and their prices differ: no price, never the first or cheapest' https://shop.example/jacket 200
-  meta=Meta(title=Jacket, desc=, image=, price=null, currency=USD, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=)
-  product=LdProduct(name=Jacket, image=, price=null, currency=, soldOut=null, desc=, prices=[100.0, 110.0]) shown=null
+  meta=Meta(title=Jacket, desc=, image=, price=null, currency=USD, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Jacket, image=, price=null, currency=, soldOut=null, desc=, prices=[100.0, 110.0], sizes=[], linkSize=) shown=null
   foreign=0
 page 'sizes and colours that all cost the same: that price, whichever the link' https://shop.example/mug 200
-  meta=Meta(title=Mug, desc=, image=, price=15.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=)
-  product=LdProduct(name=Mug, image=, price=15.0, currency=EUR, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Mug, desc=, image=, price=15.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Mug, image=, price=15.0, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'a price per kilo next to the price: the product's own price' https://shop.nl/p/1 200
-  meta=Meta(title=Coffee beans, desc=, image=, price=9.99, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=)
+  meta=Meta(title=Coffee beans, desc=, image=, price=9.99, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=, sizes=[], size=)
   product=null shown=(9.99, EUR)
   foreign=0
 page 'the price shown, with 'per kg' in its own words first: skipped' https://shop.nl/p/1 200
-  meta=Meta(title=Coffee beans, desc=, image=, price=9.99, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=)
+  meta=Meta(title=Coffee beans, desc=, image=, price=9.99, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=, sizes=[], size=)
   product=null shown=(9.99, EUR)
   foreign=0
 page 'sold out: one offer OutOfStock, the price still read' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'sold out: SoldOut written short, http address' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'in stock: InStock' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=false, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=false, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'in stock: PreOrder counts as can be bought' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=false, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=false, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'in stock: one seller out, another in' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=false, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=false, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'sold out: every seller out' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'unsure: no availability in the data' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'unsure: one seller out, one says nothing' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=null, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'unsure: only words on the page say sold out' https://shop.example/p/1 200
-  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=)
+  meta=Meta(title=Lamp, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=shown, soldOut=null, about=, sizes=[], size=)
   product=null shown=(39.95, EUR)
   foreign=0
 page 'unsure: an error page, even with sold-out data' https://shop.example/p/1 404
-  meta=Meta(title=Lamp, desc=, image=, price=null, currency=USD, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=)
-  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=null, currency=USD, blocked=false, product=true, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
+  product=LdProduct(name=Desk lamp, image=, price=39.95, currency=EUR, soldOut=true, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'sold out: every size and colour of a ProductGroup' https://shop.example/p/1?size=s 200
-  meta=Meta(title=Lamp, desc=, image=, price=49.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=)
-  product=LdProduct(name=Jumper, image=, price=49.0, currency=EUR, soldOut=true, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=49.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=true, about=, sizes=[], size=)
+  product=LdProduct(name=Jumper, image=, price=49.0, currency=EUR, soldOut=true, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'in stock: this size sold out but another can be bought (never per size)' https://shop.example/p/1?size=s 200
-  meta=Meta(title=Lamp, desc=, image=, price=49.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=)
-  product=LdProduct(name=Jumper, image=, price=49.0, currency=EUR, soldOut=false, desc=, prices=[]) shown=null
+  meta=Meta(title=Lamp, desc=, image=, price=49.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=, sizes=[], size=)
+  product=LdProduct(name=Jumper, image=, price=49.0, currency=EUR, soldOut=false, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'the shop's description from its product data, as plain text' https://shop.example/p/9 200
-  meta=Meta(title=Kettle, desc=Not this one, image=, price=49.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=A quiet kettle, 1.7 litres. Fast & safe Tom's pick)
+  meta=Meta(title=Kettle, desc=Not this one, image=, price=49.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=A quiet kettle, 1.7 litres. Fast & safe Tom's pick, sizes=[], size=)
   product=LdProduct(name=Kettle, image=, price=49.0, currency=EUR, soldOut=null, desc=<p>A quiet kettle,&nbsp;1.7 litres.</p>
-<ul><li>Fast &amp; safe</li><li>Tom&#39;s pick</li></ul>, prices=[]) shown=null
+<ul><li>Fast &amp; safe</li><li>Tom&#39;s pick</li></ul>, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
 page 'no product data: the description from the page's own tags' https://shop.example/p/10 200
-  meta=Meta(title=Lamp, desc=A warm   desk lamp., image=, price=20.0, currency=GBP, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=A warm desk lamp.)
+  meta=Meta(title=Lamp, desc=A warm   desk lamp., image=, price=20.0, currency=GBP, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=A warm desk lamp., sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'a very long description is cut at a word, with …' https://shop.example/p/11 200
-  meta=Meta(title=Book, desc=word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 , image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51 word52 word53 word54 word55 word56 word57 word58 word59 word60 word61 word62 word63 word64 word65 word66 word67 word68 word69 word70 word71 word72 word73 word74 word75 word76 word77 word78 word79 word80 word81 word82 word83 word84 word85 word86 word87 word88 word89 word90 word91 word92 word93 word94 word95 word96 word97 word98 word99 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149 word150 word151 word152 word153 word154 word155 word156 word157 word158 word159 word160 word161 word162 word163 word164 word165 word166 word167 word168 word169 word170 word171 word172 word173 word174 word175 word176 word177 word178 word179 word180 word181 word182 word183 word184 word185 word186 word187 word188 word189 word190 word191 word192 word193 word194 word195 word196 word197 word198 word199 word200 word201 word202 word203 word204 word205 word206 word207 word208 word209 word210 word211 word212 word213 word214 word215 word216 word217 word218 word219 word220 word221 word222 word223 word224 word225 word226 word227 word228 word229 word230 word231 word232 word233 word234 word235 word236 word237 word238 word239 word240 word241 word242 word243 word244 word245 word246 word247 word248 word249 word250 word251 word252 word253 word254 word255 word256 word257 word258 word259 word260 word261 word262…)
+  meta=Meta(title=Book, desc=word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 , image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51 word52 word53 word54 word55 word56 word57 word58 word59 word60 word61 word62 word63 word64 word65 word66 word67 word68 word69 word70 word71 word72 word73 word74 word75 word76 word77 word78 word79 word80 word81 word82 word83 word84 word85 word86 word87 word88 word89 word90 word91 word92 word93 word94 word95 word96 word97 word98 word99 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149 word150 word151 word152 word153 word154 word155 word156 word157 word158 word159 word160 word161 word162 word163 word164 word165 word166 word167 word168 word169 word170 word171 word172 word173 word174 word175 word176 word177 word178 word179 word180 word181 word182 word183 word184 word185 word186 word187 word188 word189 word190 word191 word192 word193 word194 word195 word196 word197 word198 word199 word200 word201 word202 word203 word204 word205 word206 word207 word208 word209 word210 word211 word212 word213 word214 word215 word216 word217 word218 word219 word220 word221 word222 word223 word224 word225 word226 word227 word228 word229 word230 word231 word232 word233 word234 word235 word236 word237 word238 word239 word240 word241 word242 word243 word244 word245 word246 word247 word248 word249 word250 word251 word252 word253 word254 word255 word256 word257 word258 word259 word260 word261 word262…, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'Zalando: the sizes in the link pick their price from the shop's data, never another product's (owner, 7 December 2026)' https://www.zalando.nl/tom-tailor-bomberjacks-sky-captain-blue-to221u0e0-k11.html?selectedsizes=S,M,36,38 200
-  meta=Meta(title=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue/donkerblauw, desc=, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=63.99, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*)
-  product=LdProduct(name=BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=63.99, currency=EUR, soldOut=false, desc= TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[]) shown=null
+  meta=Meta(title=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue/donkerblauw, desc=, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=63.99, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*, sizes=[(XS, 63.99), (S, 63.99), (M, 63.99), (L, 63.99), (XL, 63.99), (XXL, 59.99), (3XL, 63.99)], size=)
+  product=LdProduct(name=BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=63.99, currency=EUR, soldOut=false, desc= TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[], sizes=[(XS, 63.99), (S, 63.99), (M, 63.99), (L, 63.99), (XL, 63.99), (XXL, 59.99), (3XL, 63.99)], linkSize=) shown=null
   foreign=1
 page 'Zalando without sizes: sizes with different prices, so only one of the shop's own prices may be read from the page' https://www.zalando.nl/tom-tailor-bomberjacks-sky-captain-blue-to221u0e0-k11.html 200
-  meta=Meta(title=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue/donkerblauw, desc=, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=null, currency=EUR, blocked=false, product=true, currencySure=false, src=, soldOut=false, about=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*)
-  product=LdProduct(name=BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=null, currency=, soldOut=false, desc= TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[63.99, 59.99]) shown=null
+  meta=Meta(title=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue/donkerblauw, desc=, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=null, currency=EUR, blocked=false, product=true, currencySure=false, src=, soldOut=false, about=TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*, sizes=[(XS, 63.99), (S, 63.99), (M, 63.99), (L, 63.99), (XL, 63.99), (XXL, 59.99), (3XL, 63.99)], size=)
+  product=LdProduct(name=BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue, image=https://img01.ztat.net/article/spp-media-p1/c34104fa0e564c1fb3bc823c0181ec55/4b2ca036404640e796c3424807447e2f.jpg?imwidth=200, price=null, currency=, soldOut=false, desc= TOM TAILOR BLAZER COSY CORD BOMBER - Bomberjacks - sky captain blue voor € 59,99 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[63.99, 59.99], sizes=[(XS, 63.99), (S, 63.99), (M, 63.99), (L, 63.99), (XL, 63.99), (XXL, 59.99), (3XL, 63.99)], linkSize=) shown=null
+  foreign=1
+page 'Zalando blazer, no size anywhere: no price, but every size with its own price for "Which size?" (owner, 7 December 2026)' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html 200
+  meta=Meta(title=Pepe Jeans LEANNE - Blazer - black/zwart, desc=, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=null, currency=EUR, blocked=false, product=true, currencySure=false, src=, soldOut=false, about=Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], size=)
+  product=LdProduct(name=LEANNE - Blazer - black, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=null, currency=, soldOut=false, desc= Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[103.95, 129.9], sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], linkSize=) shown=null
+  foreign=1
+page 'Zalando blazer, the wish's size S: that size's price' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html 200
+  meta=Meta(title=Pepe Jeans LEANNE - Blazer - black/zwart, desc=, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=null, currency=EUR, blocked=false, product=true, currencySure=false, src=, soldOut=false, about=Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], size=)
+  product=LdProduct(name=LEANNE - Blazer - black, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=null, currency=, soldOut=false, desc= Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[103.95, 129.9], sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], linkSize=) shown=null
+  foreign=1
+page 'Zalando blazer, a link with ?size=XS: that size's price, and XS fills in the wish's size' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html?size=XS 200
+  meta=Meta(title=Pepe Jeans LEANNE - Blazer - black/zwart, desc=, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=103.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], size=XS)
+  product=LdProduct(name=LEANNE - Blazer - black, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=103.95, currency=EUR, soldOut=false, desc= Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[], sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], linkSize=XS) shown=null
+  foreign=1
+page 'Zalando blazer, the wish's size wins over the link's' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html?size=XS 200
+  meta=Meta(title=Pepe Jeans LEANNE - Blazer - black/zwart, desc=, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=103.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=false, about=Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], size=XS)
+  product=LdProduct(name=LEANNE - Blazer - black, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=103.95, currency=EUR, soldOut=false, desc= Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[], sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], linkSize=XS) shown=null
+  foreign=1
+page 'Zalando blazer, a size the shop doesn't sell: no price, never another size's' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html 200
+  meta=Meta(title=Pepe Jeans LEANNE - Blazer - black/zwart, desc=, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=null, currency=EUR, blocked=false, product=true, currencySure=false, src=, soldOut=false, about=Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], size=)
+  product=LdProduct(name=LEANNE - Blazer - black, image=https://img01.ztat.net/article/spp-media-p1/908c5eb7283245fe8afc620c2c94ca27/96e7e49a573e48caa70be492a82aab6e.jpg?imwidth=200, price=null, currency=, soldOut=false, desc= Pepe Jeans LEANNE - Blazer - black voor € 103,95 (2026-12-07). Gratis verzending voor de meeste bestellingen*, prices=[103.95, 129.9], sizes=[(XS, 103.95), (S, 129.9), (M, 129.9), (L, 129.9), (XL, 129.9)], linkSize=) shown=null
   foreign=1
 ## extra pages
 page 'robot check' https://www.amazon.nl/dp/B01 200
-  meta=Meta(title=, desc=, image=, price=null, currency=USD, blocked=true, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=, desc=, image=, price=null, currency=USD, blocked=true, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'captcha with a price' https://shop.example/p 200
-  meta=Meta(title=, desc=, image=, price=null, currency=USD, blocked=true, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=, desc=, image=, price=null, currency=USD, blocked=true, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'not found' https://shop.example/x 404
-  meta=Meta(title=Page not found, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=Page not found, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=1
 page 'amazon deal' https://www.amazon.nl/dp/B0ABC12345 200
-  meta=Meta(title=Lamp, desc=, image=https://m.media-amazon.com/images/I/x.jpg, price=24.99, currency=EUR, blocked=false, product=true, currencySure=true, src=amazon, soldOut=null, about=)
+  meta=Meta(title=Lamp, desc=, image=https://m.media-amazon.com/images/I/x.jpg, price=24.99, currency=EUR, blocked=false, product=true, currencySure=true, src=amazon, soldOut=null, about=, sizes=[], size=)
   product=null shown=(24.99, EUR)
   foreign=0
 page 'price in words' https://www.funda.nl/koop/x/ 200
-  meta=Meta(title=House, desc=, image=, price=725000.0, currency=EUR, blocked=false, product=true, currencySure=true, src=text, soldOut=null, about=)
+  meta=Meta(title=House, desc=, image=, price=725000.0, currency=EUR, blocked=false, product=true, currencySure=true, src=text, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'euro thousands' https://www.funda.nl/koop/y/ 200
-  meta=Meta(title=Flat, desc=, image=, price=1250000.0, currency=EUR, blocked=false, product=true, currencySure=true, src=text, soldOut=null, about=)
+  meta=Meta(title=Flat, desc=, image=, price=1250000.0, currency=EUR, blocked=false, product=true, currencySure=true, src=text, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'name with shop and number' https://link.marktplaats.nl/m2434550716 200
-  meta=Meta(title=Fiets, desc=, image=https://img.example/f.jpg, price=null, currency=EUR, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=Fiets, desc=, image=https://img.example/f.jpg, price=null, currency=EUR, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'bol name first' https://www.bol.com/nl/nl/p/lamp/1/ 200
-  meta=Meta(title=Mooie lamp, desc=, image=, price=39.0, currency=USD, blocked=false, product=true, currencySure=false, src=tags, soldOut=null, about=)
+  meta=Meta(title=Mooie lamp, desc=, image=, price=39.0, currency=USD, blocked=false, product=true, currencySure=false, src=tags, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'kronor' https://shop.se/p/1 200
-  meta=Meta(title=Ljus, desc=, image=, price=null, currency=SEK, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=Ljus, desc=, image=, price=null, currency=SEK, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'zloty' https://shop.pl/p/1 200
-  meta=Meta(title=Świeca, desc=, image=, price=null, currency=PLN, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=)
+  meta=Meta(title=Świeca, desc=, image=, price=null, currency=PLN, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=)
   product=null shown=null
   foreign=0
 page 'empty' https://shop.example/empty 200

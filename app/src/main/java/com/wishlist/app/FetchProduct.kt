@@ -10,7 +10,14 @@ import org.jsoup.nodes.Document
 internal data class LdProduct(
     val name: String, val image: String, val price: Double?, val currency: String, val soldOut: Boolean? = null, val desc: String = "",
     /** Every price the shop's data lists for its sizes or colours, when none of them could be chosen as this page's. */
-    val prices: List<Double> = emptyList()
+    val prices: List<Double> = emptyList(),
+    /**
+     * The shop's sizes with their own price, in the shop's order, only when they don't all cost the same (owner,
+     * 7 December 2026, "sizes with their own price"; prices.md): what "Which size?" offers.
+     */
+    val sizes: List<Pair<String, Double>> = emptyList(),
+    /** The one shop size the link names (Zalando "?size=XS" or one size in "selectedsizes"), else "". */
+    val linkSize: String = ""
 )
 
 /**
@@ -124,17 +131,25 @@ internal fun variantOf(variants: List<org.json.JSONObject>, url: String): org.js
     return if (top.size == 1) top[0].first else null
 }
 
+/** The variants whose size is one of the link's details (any detail, split at commas, any case). */
+private fun linkSizeHits(variants: List<org.json.JSONObject>, url: String): List<org.json.JSONObject> {
+    val named = linkParts(url).second.flatMap { x ->
+        val v = try { java.net.URLDecoder.decode(x.substringAfter('=', ""), "UTF-8") } catch (e: IllegalArgumentException) { x.substringAfter('=', "") }
+        v.split(',')
+    }.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
+    if (named.isEmpty()) return emptyList()
+    return variants.filter { sizeOf(it).lowercase() in named }
+}
+
+/** A variant's size as the shop writes it ("" when it has none). */
+private fun sizeOf(v: org.json.JSONObject): String = (v.opt("size") as? String)?.trim().orEmpty()
+
 /**
  * The sizes a link names (owner, 7 December 2026: Zalando's "?selectedsizes=S,M,36,38"): the variants whose size is one
  * of the link's details. Their price, when they all share one; else null. Same rules as sizesPrice in web/parse-product.js.
  */
 internal fun sizesPrice(variants: List<org.json.JSONObject>, url: String): Pair<Double, String>? {
-    val named = linkParts(url).second.flatMap { x ->
-        val v = try { java.net.URLDecoder.decode(x.substringAfter('=', ""), "UTF-8") } catch (e: IllegalArgumentException) { x.substringAfter('=', "") }
-        v.split(',')
-    }.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
-    if (named.isEmpty()) return null
-    val hits = variants.filter { it.opt("size") is String && it.optString("size").trim().lowercase() in named }
+    val hits = linkSizeHits(variants, url)
     if (hits.isEmpty()) return null
     val prices = hits.map { ldPrice(it.opt("offers")) ?: return null }
     return if (prices.all { abs(it.first - prices[0].first) <= 0.005 }) prices[0] else null
@@ -152,23 +167,35 @@ private fun ldImage(v: Any?): String = when (v) {
  * A ProductGroup (sizes, colours) takes the variant whose web address is the page's [url], else its own offers, else
  * its first variant's. Null when the page has no product data.
  */
-internal fun ldProduct(d: Document, url: String): LdProduct? {
+internal fun ldProduct(d: Document, url: String, size: String = ""): LdProduct? {
     for (sc in d.select("script[type=application/ld+json]")) {
         val v = try { org.json.JSONTokener(sc.data().trim()).nextValue() } catch (e: Exception) { continue }
         val p = ldNodes(v).firstOrNull { ldIsProduct(it) } ?: continue
         var price = ldPrice(p.opt("offers"))
         var listed = emptyList<Double>()
+        var sizes = emptyList<Pair<String, Double>>()
+        var linkSize = ""
         val variants = p.optJSONArray("hasVariant")
         if (variants != null) {
             val list = (0 until variants.length()).mapNotNull { variants.optJSONObject(it) }
-            // This page's own variant; else only a price every variant shares. Never the family's "from" price or
-            // the first variant's (another size or colour).
+            // The wish's own size first (owner, 7 December 2026: "keep the price that's attached to the size"); then
+            // this page's own variant; else only a price every variant shares, or the one the sizes in the link share.
+            // Never the family's "from" price or the first variant's (another size or colour).
+            val mine = if (size.isBlank()) null else list.firstOrNull { sizeOf(it).equals(size.trim(), ignoreCase = true) }
             val here = variantOf(list, url)
             val prices = list.mapNotNull { ldPrice(it.opt("offers")) }
-            price = if (here != null) ldPrice(here.opt("offers"))
+            price = if (mine != null) ldPrice(mine.opt("offers"))
+            else if (here != null) ldPrice(here.opt("offers"))
             else if (prices.isNotEmpty() && prices.size == list.size && prices.all { abs(it.first - prices[0].first) <= 0.005 }) prices[0]
             else sizesPrice(list, url)
             if (price == null) listed = prices.map { it.first }.distinct()
+            // Every size with its own price, when they don't all cost the same (what "Which size?" offers).
+            val all = LinkedHashMap<String, Double>()
+            for (v in list) { val s = sizeOf(v); val pr = ldPrice(v.opt("offers")) ?: continue; if (s.isNotEmpty() && s !in all) all[s] = pr.first }
+            if (all.values.any { abs(it - all.values.first()) > 0.005 }) sizes = all.map { it.key to it.value }
+            // The one shop size the link names (it fills in the wish's size, owner).
+            linkSize = here?.let { sizeOf(it) }?.takeIf { it.isNotEmpty() }
+                ?: linkSizeHits(list, url).map { sizeOf(it) }.distinct().singleOrNull().orEmpty()
         }
         val image = ldImage(p.opt("image")).ifEmpty { ldImage(variants?.optJSONObject(0)?.opt("image")) }
         // The whole product: its own offers and every variant's (never one size or colour on its own).
@@ -177,7 +204,7 @@ internal fun ldProduct(d: Document, url: String): LdProduct? {
         else stockOfAll((0 until variants.length()).map { ldStock(variants.optJSONObject(it)?.opt("offers")) } + listOfNotNull(own))
         // The shop's own words about the product (owner, 6 December 2026: "About this product" on a wish's page).
         val desc = p.opt("description").let { if (it is String) it else "" }
-        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut, desc, listed)
+        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut, desc, listed, sizes, linkSize)
     }
     return null
 }

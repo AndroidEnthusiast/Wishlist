@@ -26,6 +26,8 @@ class PriceCheckTest {
     /** What the pretend shop answers, reading after reading (the last answer repeats); null = couldn't be read. */
     private val answers = ArrayDeque<PriceWatch.Reading?>()
     private var asked = 0
+    /** The wish size each reading was asked for. */
+    private val sizes = mutableListOf<String>()
     private val oldReader = PriceCheck.reader
     private val oldWait = PriceCheck.againAfterMs
 
@@ -38,7 +40,7 @@ class PriceCheckTest {
         for (id in Repo.mineIds.toList()) Repo.updateMine(c, id) { if (id == MAIN_LIST) listOf(teapot) else emptyList() }
         runBlocking { PriceWatch.prune(c, emptySet()) }
         PriceCheck.againAfterMs = 0L
-        PriceCheck.reader = { _, _, _ -> asked++; if (answers.size > 1) answers.removeFirst() else answers.firstOrNull() }
+        PriceCheck.reader = { _, _, _, size -> asked++; sizes += size; if (answers.size > 1) answers.removeFirst() else answers.firstOrNull() }
     }
 
     @After fun stop() { PriceCheck.reader = oldReader; PriceCheck.againAfterMs = oldWait }
@@ -220,4 +222,22 @@ class PriceCheckTest {
         check()
         assertEquals("A round teapot.", teapot().about)
     }
+
+    /** Sizes with their own price (owner, 7 December 2026): the wish's size is read; the link's one size fills it in. */
+    @Test fun theWishsSizeIsReadAndTheLinksSizeFillsItIn() {
+        val sz = listOf("XS" to 103.95, "S" to 129.9)
+        answers.clear(); answers.add(PriceWatch.Reading(129.9, "EUR", true, "data", sizes = sz, linkSize = "S")); asked = 0; sizes.clear()
+        check()
+        assertEquals("the wish had no size", "", sizes.first())
+        assertEquals("the link's size became the wish's", "S", teapot().size)
+        // The sizes are kept for "Which size?" on the wish's page.
+        assertEquals(sz, ShopSizes.of(c, url)!!.sizes)
+        sizes.clear(); check()
+        assertEquals("S", sizes.first())
+        // A size typed by hand is never replaced by the link's.
+        Repo.updateMine(c, MAIN_LIST) { l -> l.map { it.copy(size = "XS") } }
+        check()
+        assertEquals("XS", teapot().size)
+    }
 }
+

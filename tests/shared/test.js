@@ -34,7 +34,7 @@ for (const [o, today, want] of cases.occasion) {
 // Whole product pages (2.178): the same page, the same price, currency and "the page named the currency itself".
 for (const pg of cases.pages) {
   const d = new w.DOMParser().parseFromString(pg.html, "text/html");
-  const got = w.WLParse.parsePage(d, pg.host, pg.status, pg.url);
+  const got = w.WLParse.parsePage(d, pg.host, pg.status, pg.url, pg.size || "");
   check("page: " + pg.name + " price = " + pg.price + " (got " + (got && got.price) + ")", !!got && got.price === pg.price);
   if (got && pg.image !== undefined) check("page: " + pg.name + " image = " + pg.image + " (got " + got.image + ")", got.image === pg.image);
   if (got && pg.currency !== undefined) check("page: " + pg.name + " currency = " + pg.currency + " (got " + got.currency + ")", got.currency === pg.currency);
@@ -48,6 +48,9 @@ for (const pg of cases.pages) {
   }
   // The shop's description (6 December 2026): the same plain text, cut at the same place.
   if (got && pg.about !== undefined) check("page: " + pg.name + " about (got " + JSON.stringify(got.about) + ")", got.about === pg.about);
+  // Sizes with their own price (owner, 7 December 2026): the shop's sizes and the one size the link names.
+  if (got && pg.sizes !== undefined) check("page: " + pg.name + " sizes (got " + JSON.stringify(got.sizes) + ")", JSON.stringify(got.sizes) === JSON.stringify(pg.sizes));
+  if (got && pg.linkSize !== undefined) check("page: " + pg.name + " linkSize = " + pg.linkSize + " (got " + got.size + ")", got.size === pg.linkSize);
   if (got && pg.product !== undefined) check("page: " + pg.name + " product = " + pg.product + " (got " + got.product + ")", got.product === pg.product);
 }
 console.log((fails ? fails + " of " : "all ") + n + " shared checks " + (fails ? "FAILED" : "passed"));

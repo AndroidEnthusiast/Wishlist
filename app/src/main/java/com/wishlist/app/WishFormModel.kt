@@ -113,6 +113,12 @@ internal class WishFormState(
      */
     fun useMeta(m: Meta?, shown: Meta? = null) {
         lookingForPrice = false
+        if (m != null && !m.blocked) {
+            // Sizes with their own price (owner, 7 December 2026): the size in the shared link fills in the wish's
+            // size; the shop's sizes are kept for "Which size?" on the wish's page.
+            if (sizeSel.isBlank() && m.size.isNotBlank()) sizeSel = m.size
+            if (url.isNotBlank()) ShopSizes.note(ctx, url, m)
+        }
         if (shown != null && m != null && !m.blocked) {
             title = keepTyped(title, shown.title, m.title)
             if (m.about.isNotBlank()) about = m.about
@@ -122,7 +128,7 @@ internal class WishFormState(
                 cur = m.currency
                 price = m.price?.let { "%.2f".format(Locale.US, it) }.orEmpty(); readPrice = price
             }
-            if (m.price == null && price.isBlank()) err = tr("No price found on that page. Add it to track price drops.")
+            if (m.price == null && price.isBlank()) err = noPriceSaid(m)
             return
         }
         if (m == null || m.blocked) {
@@ -135,9 +141,14 @@ internal class WishFormState(
             // A picture you chose yourself is kept. Otherwise the image comes from the link.
             if (!ImageStore.isLocal(image)) image = if (m.image.isNotEmpty() || edit == null) m.image else image
             if (m.price != null || edit == null) { price = m.price?.let { "%.2f".format(Locale.US, it) }.orEmpty(); readPrice = price }
-            if (m.price == null) err = tr("No price found on that page. Add it to track price drops.")
+            if (m.price == null) err = noPriceSaid(m)
         }
     }
+
+    /** Why there is no price: the price depends on the size (chosen on the wish's page, owner), or none was found. */
+    private fun noPriceSaid(m: Meta): String =
+        if (m.sizes.isNotEmpty()) tr("The price depends on the size. Choose a size on the wish’s page after saving.")
+        else tr("No price found on that page. Add it to track price drops.")
 
     /** Reads the product page of link [raw] and fills the form. */
     fun go(raw: String) {
@@ -149,7 +160,7 @@ internal class WishFormState(
         reading?.cancel()
         reading = scope.launch {
             var shown: Meta? = null
-            val m = fetchMeta(u, ctx, quick = true, onFirst = { shown = it; useFirst(it) })
+            val m = fetchMeta(u, ctx, quick = true, onFirst = { shown = it; useFirst(it) }, size = sizeSel)
             useMeta(m, shown)
             busy = false
         }

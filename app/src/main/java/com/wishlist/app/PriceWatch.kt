@@ -25,7 +25,8 @@ import kotlin.math.abs
  * 5. **Same place on the page** (owner, 23 November 2026, after bol.com read the price of another size twice and told
  *    "−20%" while the price went up): the place a price was read from is remembered ([Reading.src], [PriceWatchRow.src]).
  *    A reading from another place only counts when it agrees with the believed price (then that place is learnt);
- *    otherwise it is "couldn't be read", never a change. Notes from before this rule have no place: their first
+ *    otherwise it is "couldn't be read", never a change. Since 7 December 2026 the shop's own data ([OWN_DATA]) may
+ *    correct a price learnt from the page's words, quietly, after two readings. Notes from before this rule have no place: their first
  *    different price is taken quietly (the old notes may hold exactly such a wrong reading).
  *
  * The rules are plain logic ([judge], checked by PriceWatchTest); the notes per wish live in the database
@@ -41,7 +42,9 @@ object PriceWatch {
      */
     data class Reading(
         val price: Double, val cur: String, val sure: Boolean, val src: String = "",
-        val soldOut: Boolean? = null, val noPrice: Boolean = false, val about: String = ""
+        val soldOut: Boolean? = null, val noPrice: Boolean = false, val about: String = "",
+        /** The shop's sizes with their own price (Meta.sizes) and the one size the link names (Meta.size). */
+        val sizes: List<Pair<String, Double>> = emptyList(), val linkSize: String = ""
     )
 
     enum class Verdict {
@@ -62,6 +65,9 @@ object PriceWatch {
 
     /** The shop's description for a wish that has none yet; never over one it already has. Null: nothing to change. */
     fun aboutFor(w: Wish, r: Reading): String? = if (w.about.isBlank() && r.about.isNotBlank()) r.about else null
+
+    /** Places that are the shop's own product data (Meta.src): they win over a price found in the page's words. */
+    val OWN_DATA = setOf("data", "tags", "amazon", "micro")
 
     /** Two prices are the same price (also both empty). */
     fun same(a: Double?, b: Double?): Boolean = if (a == null || b == null) a == b else abs(a - b) <= 0.005
@@ -103,12 +109,16 @@ object PriceWatch {
         val keepCur = base.cur.ifEmpty { readCur }
         // The same price: all is well, and the place it was read from is (re)learnt.
         if (same(base.read, r.price)) return Judged(Verdict.NOTHING, seen.copy(cur = keepCur, cand = null, src = r.src.ifEmpty { base.src }))
-        // Rule 5: a different price from another place on the page is not this product's price change.
-        if (base.src.isNotEmpty() && r.src.isNotEmpty() && r.src != base.src) return Judged(Verdict.UNREADABLE, base)
+        // Rule 5: a different price from another place on the page is not this product's price change. Except (owner,
+        // 7 December 2026: a Zalando jacket stayed at another product's €39.99 after a pull down) when the new place is
+        // the shop's own product data and the learnt one only the page's words: the first reading was the wrong one.
+        val better = r.src in OWN_DATA && base.src !in OWN_DATA
+        if (base.src.isNotEmpty() && r.src.isNotEmpty() && r.src != base.src && !better) return Judged(Verdict.UNREADABLE, base)
         if (!same(base.cand, r.price)) return Judged(Verdict.AGAIN, seen.copy(cur = keepCur, cand = r.price))
         val next = seen.copy(read = r.price, cur = keepCur, own = r.price, typed = false, cand = null, src = r.src)
-        // Notes from before rule 5 don't know their place, and may hold a wrong reading: taken quietly, no alert.
-        if (base.src.isEmpty() && r.src.isNotEmpty() && !same(w.price, r.price))
+        // Notes from before rule 5 don't know their place, and may hold a wrong reading: taken quietly, no alert. The
+        // same for a wrong reading from the page's words that the shop's data now corrects.
+        if ((base.src.isEmpty() || (better && base.src != r.src)) && r.src.isNotEmpty() && !same(w.price, r.price))
             return Judged(Verdict.QUIET, next, r.price, w.currency)
         // The wish already shows the new price (it was typed in): nothing to tell.
         if (same(w.price, r.price)) return Judged(Verdict.NOTHING, next)
@@ -123,14 +133,17 @@ object PriceWatch {
     }
 
     /** Reads the price a shop shows now, or null when the page couldn't be read or has no price. */
-    suspend fun read(c: Context, url: String, browser: Boolean): Reading? {
-        val m = fetchMeta(url, c, browser) ?: return null
+    suspend fun read(c: Context, url: String, browser: Boolean, size: String = ""): Reading? {
+        val m = fetchMeta(url, c, browser, size = size) ?: return null
         if (m.blocked) return null
         val p = m.price
         val about = if (m.product) m.about else ""
-        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut, about = about)
-        // No price, but the shop's data says whether it can be bought: only the stock counts.
-        return if (m.soldOut != null) Reading(0.0, m.currency, false, "", m.soldOut, noPrice = true, about = about) else null
+        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut, about = about, sizes = m.sizes, linkSize = m.size)
+        // No price, but the shop's data says whether it can be bought, or lists its sizes with their own price (no size
+        // chosen yet): only the stock and the sizes count.
+        return if (m.soldOut != null || m.sizes.isNotEmpty())
+            Reading(0.0, m.currency, false, "", m.soldOut, noPrice = true, about = about, sizes = m.sizes, linkSize = m.size)
+        else null
     }
 
     // The notes in the database. A database that can't be used never stops a price check: the check then behaves as
@@ -160,6 +173,22 @@ object PriceWatch {
         put(c, PriceWatchRow(id, url, null, "", price, true, null, 0L, 0L))
 
     private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * A size was chosen on the wish's page (owner, 7 December 2026: "Which size?"): its price comes from the shop's own
+     * data, so the check believes it (the same place, not typed) and only a later change at the shop counts.
+     */
+    fun noteRead(c: Context, id: Long, url: String, price: Double, cur: String) {
+        val app = c.applicationContext
+        scope.launch {
+            val now = System.currentTimeMillis()
+            // The stock notes stay (they are about the same product).
+            val row = get(app, id)?.takeIf { it.url == url }
+                ?.copy(read = price, cur = cur, own = price, typed = false, cand = null, okAt = now, failSince = 0L, src = "data")
+                ?: PriceWatchRow(id, url, price, cur, price, false, null, now, 0L, src = "data")
+            put(app, row)
+        }
+    }
 
     /** [typed], from a screen: written in the background so saving a wish never waits for it. */
     fun noteTyped(c: Context, id: Long, url: String, price: Double) {

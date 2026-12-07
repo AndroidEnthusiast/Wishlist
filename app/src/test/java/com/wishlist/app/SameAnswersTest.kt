@@ -42,7 +42,8 @@ class SameAnswersTest {
         for (i in 0 until a.length()) {
             val pg = a.getJSONObject(i)
             val name = pg.getString("name")
-            val got = parsePage(org.jsoup.Jsoup.parse(pg.getString("html"), pg.getString("url")), pg.getString("host"), pg.getInt("status"))
+            // "size": the wish's own size (owner, 7 December 2026: sizes with their own price).
+            val got = parsePage(org.jsoup.Jsoup.parse(pg.getString("html"), pg.getString("url")), pg.getString("host"), pg.getInt("status"), pg.optString("size"))
             assertEquals("$name: price", if (pg.isNull("price")) null else pg.getDouble("price"), got?.price)
             if (pg.has("currency")) assertEquals("$name: currency", pg.getString("currency"), got?.currency)
             if (pg.has("sure")) assertEquals("$name: sure", pg.getBoolean("sure"), got?.currencySure)
@@ -54,6 +55,12 @@ class SameAnswersTest {
             if (pg.has("about")) assertEquals("$name: about", pg.getString("about"), got?.about)
             if (pg.has("product")) assertEquals("$name: product", pg.getBoolean("product"), got?.product)
             if (pg.has("image")) assertEquals("$name: image", pg.getString("image"), got?.image)
+            // The shop's sizes with their own price, and the one size the link names.
+            if (pg.has("sizes")) {
+                val want = pg.getJSONArray("sizes").let { z -> (0 until z.length()).map { z.getJSONArray(it).let { p -> p.getString(0) to p.getDouble(1) } } }
+                assertEquals("$name: sizes", want, got?.sizes)
+            }
+            if (pg.has("linkSize")) assertEquals("$name: linkSize", pg.getString("linkSize"), got?.size)
         }
     }
 

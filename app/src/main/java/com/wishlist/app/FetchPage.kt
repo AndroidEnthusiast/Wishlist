@@ -25,7 +25,7 @@ private val PRICE_WORD = Regex(
 private val EURO_THOUSANDS = Regex("€\\s?([0-9]{1,3}(?:\\.[0-9]{3})+)")
 
 /** Reads title, image, description and price out of a loaded page. Returns blocked=true for anti-bot pages. */
-internal fun parsePage(d: Document, host: String, status: Int): Meta? {
+internal fun parsePage(d: Document, host: String, status: Int, size: String = ""): Meta? {
     val isAmazon = host.contains("amazon.")
     val blocked = status in listOf(403, 429, 503) ||
         d.selectFirst("form[action*=validateCaptcha]") != null ||
@@ -58,7 +58,8 @@ internal fun parsePage(d: Document, host: String, status: Int): Meta? {
         }.orEmpty()
     }
 
-    val ld = ldProduct(d, d.location())
+    // [size]: the wish's own size, whose price is the price (owner, 7 December 2026; FetchProduct.ldProduct).
+    val ld = ldProduct(d, d.location(), size)
     // An error page (404 "not found", 410, 500…) is not the product (2.178): the prices on it belong to the shop's
     // suggestions, so none is read. The name and picture are still read, as before.
     val gone = status >= 400
@@ -124,6 +125,7 @@ internal fun parsePage(d: Document, host: String, status: Int): Meta? {
         m("og:description", "twitter:description", "description").take(200),
         secureImage(image), price, cur.ifEmpty { currencyOf("", host) }, product = product, currencySure = sure && price != null,
         src = if (price != null) src else "", soldOut = if (gone) null else ld?.soldOut,
-        about = shopText(ld?.desc.orEmpty().ifBlank { m("og:description", "twitter:description", "description") })
+        about = shopText(ld?.desc.orEmpty().ifBlank { m("og:description", "twitter:description", "description") }),
+        sizes = if (gone) emptyList() else ld?.sizes.orEmpty(), size = ld?.linkSize.orEmpty()
     )
 }
