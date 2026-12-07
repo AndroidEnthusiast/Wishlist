@@ -7,9 +7,14 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Build: a price checker that is never wrong silently** (owner, 7 December 2026; `prices.md`, last section), one
-  session each, in this order: (1) unconfirmed prices marked on card and page, (2) learn each shop + cross-checks,
-  (3) reports without files, (4) shop health list, (5) watch shops daily.
+- **Run `supabase-reports.sql`** (2.352) in Supabase, then install 2.352: without it "Price is wrong?" can't send.
+- **Save the Supabase secret key for Claude** (2.352): when Claude asks, paste the project's Secret key (Supabase:
+  Project Settings, API Keys) into the secure form, never into the chat. Then Claude can read reports and shop health.
+- **Try 2.352 (never wrong silently):** a wish whose shop couldn't be read for a day: its price greyed with "Not
+  checked since …" on the card and its page. The LEANNE blazer without a size: price greyed. Open a wish's price page,
+  "Price is wrong?", Send: "Sent. Thank you!" (no file). Tell Claude, who then reads the report and fixes the shop.
+- **Watch more shops** (2.352): Claude adds real product links of the shops people use to `tests/watch/links.json`
+  from the reports and the health list (links only). Check the issue "Shop pages that read wrong" when it comes.
 - **Try 2.350 (levels by what you saved):** Home's grey line: the badge at the right end under your photo (once you
   saved €50 on wishes the app saw drop). Tap it: "You saved", "Your savings add up to the next level.", the new
   one-liners. Mark a wish as bought at a lower price than the app shows: the saving counts only the drop the app saw.

@@ -1,0 +1,47 @@
+name: Shop watch
+# Every day (owner, 7 December 2026, "never wrong silently"; docs/MAP.md "Price reports and shop health"): reads the
+# shop pages in tests/watch/links.json with the same reader as the app (web/parse.js) and fails when one reads wrong.
+# A shop that refuses GitHub's computers is only "blocked" (the phones still read it). On a failure it opens (or
+# updates) the GitHub issue "Shop pages that read wrong" so the owner gets an e-mail and Claude fixes the reader; it
+# closes the issue once every page reads right. Free on GitHub; no Claude tokens.
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the page reader's helper (jsdom)
+        run: cd tests && npm install --no-save jsdom@30
+      - name: Read every watched shop page
+        run: node tests/watch/watch.js
+      - name: Tell the owner (a GitHub issue)
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const title = 'Shop pages that read wrong';
+            const body = fs.existsSync('shops-wrong.md') ? fs.readFileSync('shops-wrong.md', 'utf8') : 'The shop watch failed: see the run.';
+            const full = body + `\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100 });
+            const same = open.data.find(i => i.title === title && !i.pull_request);
+            if (same) await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: same.number, body: full });
+            else await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body: full });
+      - name: Close the issue once every page reads right
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100 });
+            for (const i of open.data.filter(i => i.title === 'Shop pages that read wrong' && !i.pull_request))
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: 'closed', state_reason: 'completed' });

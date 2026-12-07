@@ -818,6 +818,44 @@
    "url": "https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html",
    "size": "XXL",
    "price": null
+  },
+  {
+   "name": "cross-check (owner, 7 December 2026): the price right after the product's name agrees with the shop's data",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"Lamp\",\"offers\":{\"@type\":\"Offer\",\"price\":\"63.99\",\"priceCurrency\":\"EUR\"}}</script></head><body><nav>Home</nav><div class=\"pdp\"><h1><a href=\"/brand/\">TOM</a> <span>Lamp - blue</span></h1><p><span>€&nbsp;63,99</span> incl. btw</p><p>Gemiddelde prijs: €&nbsp;79,99</p></div></body></html>",
+   "host": "shop.com",
+   "status": 200,
+   "url": "https://shop.com/p/1",
+   "price": 63.99,
+   "src": "data",
+   "check": "ok"
+  },
+  {
+   "name": "cross-check: the shop's data says another price than the one printed by the product's name, so it is marked",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"Lamp\",\"offers\":{\"@type\":\"Offer\",\"price\":\"39.99\",\"priceCurrency\":\"EUR\"}}</script></head><body><div class=\"pdp\"><h1>Lamp - blue</h1><div><div>€ 63,99</div></div></div><div class=\"tile\">Other lamp € 39,99</div></body></html>",
+   "host": "shop.com",
+   "status": 200,
+   "url": "https://shop.com/p/1",
+   "price": 39.99,
+   "src": "data",
+   "check": "differs"
+  },
+  {
+   "name": "cross-check: no price printed by the product's name, so nothing to check",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"Lamp\",\"offers\":{\"@type\":\"Offer\",\"price\":\"20\",\"priceCurrency\":\"EUR\"}}</script></head><body><h1>Lamp</h1><p>A nice lamp</p></body></html>",
+   "host": "shop.com",
+   "status": 200,
+   "url": "https://shop.com/p/1",
+   "price": 20,
+   "check": ""
+  },
+  {
+   "name": "cross-check: a sponsored heading's price is not this product's name",
+   "html": "<html><head><title>Lamp</title><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"Lamp\",\"offers\":{\"@type\":\"Offer\",\"price\":\"25\",\"priceCurrency\":\"EUR\"}}</script></head><body><div class=\"sponsored\"><h1>Other</h1><b>€ 9,99</b></div><main><section><h1>Lamp</h1><span>€ 25,00</span></section></main></body></html>",
+   "host": "shop.com",
+   "status": 200,
+   "url": "https://shop.com/p/1",
+   "price": 25,
+   "check": "ok"
   }
  ]
 }

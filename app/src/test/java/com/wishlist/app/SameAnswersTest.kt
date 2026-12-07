@@ -60,6 +60,8 @@ class SameAnswersTest {
                 val want = pg.getJSONArray("sizes").let { z -> (0 until z.length()).map { z.getJSONArray(it).let { p -> p.getString(0) to p.getDouble(1) } } }
                 assertEquals("$name: sizes", want, got?.sizes)
             }
+            // The cross-check (owner, 7 December 2026): the price printed right after the product's name.
+            if (pg.has("check")) assertEquals("$name: check", pg.getString("check"), got?.check)
             if (pg.has("linkSize")) assertEquals("$name: linkSize", pg.getString("linkSize"), got?.size)
         }
     }

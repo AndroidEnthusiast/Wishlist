@@ -34,6 +34,7 @@ class PriceCheckTest {
     @Before fun start() {
         val prefs = c.getSharedPreferences("wishlist", Context.MODE_PRIVATE)
         val teapot = Wish(7, url, "Teapot", "", "", 34.95, null, "EUR", "Home")
+        ShopSizes.reset(); PriceTrust.reset()
         prefs.edit().clear().putString("wishes", JSONArray().put(wishToJson(teapot)).toString()).putString("cats", "Home").commit()
         // Repo loads once per process (the tests of this class share one): every test starts from the same wish again.
         Repo.load(c)

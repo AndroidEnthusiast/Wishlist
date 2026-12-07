@@ -1,6 +1,7 @@
 package com.wishlist.app
 
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -61,10 +62,34 @@ class WishPageScreenshotTest : NavigationBase() {
                 sizes = listOf("XS" to 103.95, "S" to 129.9, "M" to 129.9, "L" to 129.9, "XL" to 129.9)))
         }
         ownPage(blazer, "quiet", "light", "choose_size")
-        compose.onNodeWithText("Choose size").performClick()
+        // The card behind says "Choose size" too (2.352): the button on the page is the last one.
+        compose.onAllNodes(hasText("Choose size")).onLast().performClick()
         settle()
         val file = "build/outputs/roborazzi/wishpage_which_size.png"
         compose.guard(file); captureScreenRoboImage(file)
+    }
+
+    /** Never wrong silently (7 December 2026): a price not confirmed for a day is greyed with "Not checked since …". */
+    @Test fun notChecked() {
+        val lamp = board.copy(id = 9407, url = "https://shop.example/lamp", title = "Desk lamp", oldPrice = 59.0, price = 49.0)
+        val now = System.currentTimeMillis()
+        compose.runOnUiThread {
+            Repo.setLook(app, "quiet", "light", Repo.palette); Repo.setView(app, "grid"); MoreTip.finish(app)
+            Repo.addMine(app, lamp)
+            PriceTrust.update(app, listOf(PriceWatchRow(lamp.id, lamp.url, 49.0, "EUR", 49.0, false, null, now - 3 * 86_400_000L, now - 2 * 86_400_000L)), now)
+        }
+        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
+        compose.mainClock.autoAdvance = false
+        settle()
+        val cards = "build/outputs/roborazzi/wishpage_not_checked_cards.png"
+        compose.guard(cards); captureScreenRoboImage(cards)
+        compose.mainClock.autoAdvance = true
+        compose.onAllNodes(hasText(lamp.title)).onFirst().performClick()
+        compose.mainClock.autoAdvance = false
+        settle()
+        val file = "build/outputs/roborazzi/wishpage_not_checked.png"
+        compose.guard(file); captureScreenRoboImage(file)
+        compose.runOnUiThread { PriceTrust.update(app, emptyList(), now) }
     }
 
     @Test fun coopWish() {

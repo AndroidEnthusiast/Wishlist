@@ -50,6 +50,8 @@ for (const pg of cases.pages) {
   if (got && pg.about !== undefined) check("page: " + pg.name + " about (got " + JSON.stringify(got.about) + ")", got.about === pg.about);
   // Sizes with their own price (owner, 7 December 2026): the shop's sizes and the one size the link names.
   if (got && pg.sizes !== undefined) check("page: " + pg.name + " sizes (got " + JSON.stringify(got.sizes) + ")", JSON.stringify(got.sizes) === JSON.stringify(pg.sizes));
+  // The cross-check (owner, 7 December 2026): the price printed right after the product's name.
+  if (got && pg.check !== undefined) check("page: " + pg.name + " check = " + pg.check + " (got " + got.check + ")", got.check === pg.check);
   if (got && pg.linkSize !== undefined) check("page: " + pg.name + " linkSize = " + pg.linkSize + " (got " + got.size + ")", got.size === pg.linkSize);
   if (got && pg.product !== undefined) check("page: " + pg.name + " product = " + pg.product + " (got " + got.product + ")", got.product === pg.product);
 }

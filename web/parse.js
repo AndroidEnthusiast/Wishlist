@@ -349,7 +349,8 @@
       currencySure: sure && price !== null, src: price !== null ? src : "",
       soldOut: gone || !ld ? null : ld.soldOut,
       about: shopText((ld && ld.desc && ld.desc.trim()) ? ld.desc : m("og:description", "twitter:description", "description")),
-      sizes: gone || !ld ? [] : ld.sizes, size: ld ? ld.linkSize : ""
+      sizes: gone || !ld ? [] : ld.sizes, size: ld ? ld.linkSize : "",
+      check: gone ? "" : product_.nameCheck(d, base, price, ld, foreign, SHOWN_PRICE)
     };
   }
 

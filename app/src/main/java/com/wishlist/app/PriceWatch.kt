@@ -44,7 +44,9 @@ object PriceWatch {
         val price: Double, val cur: String, val sure: Boolean, val src: String = "",
         val soldOut: Boolean? = null, val noPrice: Boolean = false, val about: String = "",
         /** The shop's sizes with their own price (Meta.sizes) and the one size the link names (Meta.size). */
-        val sizes: List<Pair<String, Double>> = emptyList(), val linkSize: String = ""
+        val sizes: List<Pair<String, Double>> = emptyList(), val linkSize: String = "",
+        /** The price can't be believed (ShopPlaces.doubtful: the cross-check differs): it never changes a wish. */
+        val doubt: Boolean = false
     )
 
     enum class Verdict {
@@ -85,6 +87,8 @@ object PriceWatch {
             typed = st != null && st.url == w.url && w.price != null && (if (same(st.own, w.price)) st.typed else true),
             cand = null, okAt = 0L, failSince = 0L
         )
+        // Never wrong silently (owner, 7 December 2026): a doubted reading is "couldn't be read", marked after a day.
+        if (r.doubt) return Judged(Verdict.UNREADABLE, base)
         val seen = base.copy(okAt = now, failSince = 0L)
         val readCur = if (r.sure) r.cur else ""
 
@@ -134,11 +138,14 @@ object PriceWatch {
 
     /** Reads the price a shop shows now, or null when the page couldn't be read or has no price. */
     suspend fun read(c: Context, url: String, browser: Boolean, size: String = ""): Reading? {
-        val m = fetchMeta(url, c, browser, size = size) ?: return null
-        if (m.blocked) return null
+        val m = fetchMeta(url, c, browser, size = size)
+        if (m == null || m.blocked) { ShopHealth.note(c, url, if (m == null) ShopHealth.FAIL else ShopHealth.BLOCKED); return null }
         val p = m.price
         val about = if (m.product) m.about else ""
-        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut, about = about, sizes = m.sizes, linkSize = m.size)
+        // Learn each shop and the cross-check (ShopPlaces); every reading is counted for the shop health list (ShopHealth).
+        val doubt = ShopPlaces.doubtful(c, url, m)
+        ShopHealth.note(c, url, if (doubt) ShopHealth.DOUBT else if (p != null && p > 0) ShopHealth.OK else ShopHealth.NONE)
+        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut, about = about, sizes = m.sizes, linkSize = m.size, doubt = doubt)
         // No price, but the shop's data says whether it can be bought, or lists its sizes with their own price (no size
         // chosen yet): only the stock and the sizes count.
         return if (m.soldOut != null || m.sizes.isNotEmpty())

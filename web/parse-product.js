@@ -170,7 +170,51 @@
     }
     return null;
   }
-    return { ldProduct: ldProduct, mayBe: mayBe };
+    // The cross-check (owner, 7 December 2026, "never wrong silently"): the prices printed right after the product's
+    // name (its h1), where a person reads the price. "ok" when the reading is among them (or, when the reading is one of
+    // the prices the shop's data lists for its sizes or colours, one of those is, as "from €103,95"), "differs" when
+    // not, "" when the page prints no price there. Same rules as nameCheck in FetchProduct.kt (Rule 2).
+    var NEAR = 160, SKIP_TEXT = { script: 1, style: 1, noscript: 1, template: 1 }, SPACES = /[\s\u00a0\u2009\u202f]+/g;
+    function words(e) {
+      var out = [];
+      (function walk(n) {
+        for (var c = n.firstChild; c; c = c.nextSibling) {
+          if (c.nodeType === 3) { var t = String(c.nodeValue || "").replace(SPACES, " ").trim(); if (t) out.push(t); }
+          else if (c.nodeType === 1 && !SKIP_TEXT[String(c.tagName).toLowerCase()]) walk(c);
+        }
+      })(e);
+      return out.join(" ");
+    }
+    function pricesNearName(d, base, foreign, SHOWN_PRICE) {
+      var hs = d.querySelectorAll("h1"), h = null;
+      for (var i = 0; i < hs.length && !h; i++) if (!foreign(hs[i], base) && words(hs[i])) h = hs[i];
+      if (!h) return [];
+      var name = words(h), a = h;
+      for (var k = 0; k < 4; k++) {
+        a = a.parentElement;
+        if (!a) return [];
+        var tag = String(a.tagName).toLowerCase();
+        if (tag === "body" || tag === "html") return [];
+        var t = words(a), at = t.indexOf(name);
+        if (at >= 0) {
+          var rest = t.substring(at + name.length).slice(0, NEAR), re = new RegExp(SHOWN_PRICE.source, "g"), mm, found = [];
+          while ((mm = re.exec(rest))) { var n = toNum(mm[2] || mm[3]); if (n !== null && n > 0) found.push(n); }
+          if (found.length) return found;
+        }
+      }
+      return [];
+    }
+    function nameCheck(d, base, price, ld, foreign, SHOWN_PRICE) {
+      if (price === null) return "";
+      var near = pricesNearName(d, base, foreign, SHOWN_PRICE);
+      if (!near.length) return "";
+      var known = (ld ? ld.prices : []).concat(ld ? ld.sizes.map(function (x) { return x[1]; }) : []);
+      function eq(a, b) { return Math.abs(a - b) <= 0.005; }
+      function listed(x) { return known.some(function (k) { return eq(k, x); }); }
+      // The reading itself, or (sizes or colours with their own price) a price of the shop's list next to a reading of that list.
+      return near.some(function (n) { return eq(n, price); }) || (listed(price) && near.some(listed)) ? "ok" : "differs";
+    }
+    return { ldProduct: ldProduct, mayBe: mayBe, nameCheck: nameCheck };
   }
   root.WLProduct = make;
   if (typeof module !== "undefined" && module.exports) module.exports = make;

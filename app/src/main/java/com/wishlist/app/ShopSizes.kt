@@ -14,6 +14,9 @@ import org.json.JSONObject
  * kept; a link that reads one price again is forgotten. No screens here (ShopSizesTest).
  */
 object ShopSizes {
+    /** A new pretend phone in the checks. */
+    @Synchronized internal fun reset() { cache = HashMap() }
+
     private const val KEY = "shop_sizes"
     private const val MAX = 300
 
@@ -32,13 +35,23 @@ object ShopSizes {
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("wishlist", Context.MODE_PRIVATE)
 
+    /** What [of] answered per link, read once from the phone's settings (cards ask for every wish). */
+    private var cache: MutableMap<String, Sizes?> = HashMap()
+
     private fun all(c: Context): JSONObject = try {
         JSONObject(prefs(c).getString(KEY, null) ?: "{}")
     } catch (e: org.json.JSONException) { JSONObject() }
 
     /** The sizes last read for [url], or null when it has none (or they all cost the same). */
-    fun of(c: Context, url: String): Sizes? {
-        val o = all(c).optJSONObject(url.trim()) ?: return null
+    @Synchronized fun of(c: Context, url: String): Sizes? {
+        val k = url.trim()
+        if (k.isEmpty()) return null
+        if (!cache.containsKey(k)) cache[k] = read(c, k)
+        return cache[k]
+    }
+
+    private fun read(c: Context, url: String): Sizes? {
+        val o = all(c).optJSONObject(url) ?: return null
         val a = o.optJSONArray("s") ?: return null
         val list = (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { it.optString(0) to it.optDouble(1) } }
             .filter { it.first.isNotEmpty() && !it.second.isNaN() && it.second > 0 }
@@ -65,6 +78,7 @@ object ShopSizes {
             o.put(key, JSONObject().put("c", cur).put("s", JSONArray(sizes.map { JSONArray().put(it.first).put(it.second) })))
         }
         prefs(c).edit().putString(KEY, o.toString()).apply()
+        cache = HashMap()
         version++
     }
 }

@@ -7,7 +7,7 @@ const path = require("path");
 const root = path.join(__dirname, "..", "..");
 // The order the owner runs them in (as tests/sql/run.sh); a script not in this list comes last.
 const ORDER = ["setup", "photos", "shared", "friends", "chat", "push", "groups", "features", "exchange", "together", "collab",
-  "sync", "limits", "cleanup", "vault", "privacy", "sizes-off"].map(n => `supabase-${n}.sql`);
+  "sync", "limits", "cleanup", "vault", "privacy", "sizes-off", "reports"].map(n => `supabase-${n}.sql`);
 const rank = f => { const i = ORDER.indexOf(f); return i < 0 ? 999 : i; };
 const files = fs.readdirSync(root).filter(f => /^supabase-.*\.sql$/.test(f)).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 const want = {};

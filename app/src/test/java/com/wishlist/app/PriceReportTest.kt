@@ -4,7 +4,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The first lines of a "Price is wrong?" file (PriceReport.header, ROADMAP R4). */
+/**
+ * "Price is wrong?" (PriceReport, ROADMAP R4): the first lines of a report, and since 7 December 2026 (owner: reports
+ * sent online, no files) the page trimmed, never over 300 KB, at most 10 a day from a phone.
+ */
+@org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
+@org.robolectric.annotation.Config(sdk = [34])
 class PriceReportTest {
     private val w = wish(7, price = 89.95, url = "https://shop.example/jacket?size=m")
 
@@ -13,7 +18,7 @@ class PriceReportTest {
         assertTrue(h.startsWith("<!-- Wishlist price report\n"))
         assertTrue(h.contains("link: https://shop.example/jacket?size=m\n"))
         assertTrue(h.contains("on the wish: 89.95 EUR\n"))
-        assertTrue(h.contains("read from this page: 79.95 EUR (the page named the currency)\n"))
+        assertTrue(h.contains("read from this page: 79.95 EUR (the page named the currency) from ?, cross-check none\n"))
         assertTrue(h.contains("how: plain request, status 200, languages asked: nl-NL"))
         assertTrue(h.contains("app: 2.182\n"))
         assertTrue(h.endsWith("-->\n"))
@@ -29,5 +34,27 @@ class PriceReportTest {
         val h = PriceReport.header(w.copy(url = "https://shop.example/a-->b<script>"), "plain request", 200, null, "", "")
         // One comment only: its end is the last thing in the header.
         assertEquals(h.length - "-->\n".length, h.indexOf("-->"))
+    }
+
+    @Test fun thePageIsSentTrimmedWithTheShopsDataKept() {
+        val html = """<html><head><title>Jacket</title><style>.a{color:red}</style><script>track("me")</script>
+            <script type="application/ld+json">{"@type":"Product","offers":{"price":"63.99"}}</script></head>
+            <body onload="x()"><h1 style="color:red">Jacket</h1><svg><path d="M0"/></svg><span>€ 63,99</span></body></html>"""
+        val t = PriceReport.trim(html, "https://shop.example/jacket")
+        assertTrue(t.contains("application/ld+json") && t.contains("63.99") && t.contains("€ 63,99") && t.contains("<h1>Jacket</h1>"))
+        listOf("track(", "color:red", "onload", "<svg", "<style").forEach { assertTrue(it, !t.contains(it)) }
+        // Never over the server's limit, the first lines first.
+        val big = PriceReport.page("<!-- h -->\n", "<html><body>" + "x".repeat(400_000) + "</body></html>", "https://shop.example/a")
+        assertEquals(PriceReport.MAX, big.length)
+        assertTrue(big.startsWith("<!-- h -->\n"))
+    }
+
+    @Test fun tenADayFromAPhone() {
+        val c = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        c.getSharedPreferences("wishlist", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        repeat(10) { PriceReport.counted(c, "2026-12-07") }
+        assertEquals(10, PriceReport.sentOn(c, "2026-12-07"))
+        // A new day starts again.
+        assertEquals(0, PriceReport.sentOn(c, "2026-12-08"))
     }
 }

@@ -23,7 +23,7 @@ class ShopSizesTest {
     private val sz = listOf("XS" to 103.95, "S" to 129.9, "M" to 129.9)
     private val blazer = Wish(41, url, "LEANNE", "", "", 89.95, 99.0, "EUR", "")
 
-    @Before fun fresh() { c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit().clear().commit() }
+    @Before fun fresh() { c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit().clear().commit(); ShopSizes.reset() }
 
     @Test fun keptPerLinkAndForgottenWhenTheShopHasOnePrice() {
         assertNull(ShopSizes.of(c, url))

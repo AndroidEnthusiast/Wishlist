@@ -30,18 +30,24 @@ fun PriceLine(
     val ink = look.cardInk(w.id)
     val oldP = w.oldPrice
     val newP = w.price
-    val drop = priceDropped(w)
+    // A price that couldn't be confirmed is greyed with why (owner, 7 December 2026; PriceTrust.kt): never a wrong
+    // price that looks certain. It takes the place of a drop's red and its crossed-out price.
+    val doubt = priceDoubt(w)
+    val drop = priceDropped(w) && doubt == null
+    val priceInk = if (doubt != null) look.cardMuted(w.id) else if (drop) look.drop else ink
     if (stacked) {
         androidx.compose.foundation.layout.Column(modifier) {
             Text(
                 if (newP != null) money(newP, w.currency) else tr("No price"),
                 style = style, fontWeight = look.priceWeight, fontFamily = look.display, maxLines = 1,
-                color = if (drop) look.drop else ink
+                color = priceInk
             )
             val was = if (drop && oldP != null) money(oldP, w.currency) else null
             // No old price: an empty line of the same height (no strike-through, or it drew a small dash). A historic
             // low takes this line instead (owner, 30 November 2026): side by side cards keep the same height.
-            if (HistoricLow.of(w)) HistoricLowLabel(w)
+            if (doubt != null) Text(doubt, style = MaterialTheme.typography.bodySmall, maxLines = 2, color = look.cardMuted(w.id),
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            else if (HistoricLow.of(w)) HistoricLowLabel(w)
             else if (was != null) OldPrice(w, was, Modifier) else Text(" ", style = MaterialTheme.typography.bodySmall, maxLines = 1)
         }
         return
@@ -50,13 +56,22 @@ fun PriceLine(
         Text(
             if (newP != null) money(newP, w.currency) else tr("No price"),
             style = style, fontWeight = look.priceWeight, fontFamily = look.display, maxLines = 1,
-            color = if (drop) look.drop else ink,
+            color = priceInk,
             modifier = Modifier.alignByBaseline()
         )
+        if (doubt != null) Text(doubt, style = MaterialTheme.typography.bodySmall, maxLines = 1, color = look.cardMuted(w.id), modifier = Modifier.alignByBaseline())
         if (drop && oldP != null) OldPrice(w, money(oldP, w.currency), Modifier.alignByBaseline())
         // Historic low (owner, 30 November 2026): beside the price, or on the next line when it doesn't fit.
         HistoricLowLabel(w, Modifier.alignByBaseline())
     }
+}
+
+/** Why a wish's price isn't confirmed ("Not checked since 5 Dec", "Choose size"), or null (PriceTrust.kt). */
+@Composable
+internal fun priceDoubt(w: Wish): String? {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val sizes = androidx.compose.runtime.remember(w.url, ShopSizes.version) { ShopSizes.of(ctx, w.url) }
+    return PriceTrust.doubt(w, sizes, PriceTrust.since[w.id])
 }
 
 /**

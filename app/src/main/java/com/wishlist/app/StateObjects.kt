@@ -15,7 +15,7 @@ internal object StateObjects {
         listOf<Any>(
             AppInfo, AppPrefs, Bin, Calls, Celebrate, CurrencyChoice, DeleteFlow, FriendAbout, FriendLists,
             FriendNews, FriendPhotos, Groups, Iconic, ListCovers, ListOrder, ListStore, ListVisibility,
-            LoveTip, MoreTip, MoveFlow, Moved, NameGate, Notifications, Occasions, OwnBin, OwnLists, Reactions,
+            LoveTip, MoreTip, PriceTrust, MoveFlow, Moved, NameGate, Notifications, Occasions, OwnBin, OwnLists, Reactions,
             RecoveryKey, Shared, SharedReservations, ShopIcons, ShopSizes, Shops, Show, Sync, Targets
         )
     }

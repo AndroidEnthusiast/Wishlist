@@ -1,0 +1,8 @@
+{
+  "about": "The shop pages the daily shop watch reads (owner, 7 December 2026; tests/watch/watch.js). Links only: this project is public, so never names, notes or anything from a report but the shop's link. Claude picks them from price reports and the shop health list (docs/MAP.md \"Price reports and shop health\"). want: \"price\" (one price) or \"sizes\" (sizes with their own price).",
+  "links": [
+    { "url": "https://www.zalando.nl/tom-tailor-bomberjacks-sky-captain-blue-to221u0e0-k11.html?selectedsizes=S", "want": "price" },
+    { "url": "https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html", "want": "sizes" },
+    { "url": "https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html?size=XS", "want": "price" }
+  ]
+}

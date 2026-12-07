@@ -158,7 +158,7 @@ notifications: "Since added" (last section).
 - Claude's choices (tell the owner): the add form's own Size field still offers XS–XL (a size from the link shows in
   it as it is); a check never changes a size someone set.
 
-## A price checker that is never wrong silently (owner, 7 December 2026; planned, not built)
+## A price checker that is never wrong silently (owner, 7 December 2026; built in 2.352)
 - Owner: "if no price at all is read why does it show a price at all" (the blazer kept an old €89.95) and "how can I
   make sure the price checker will always get the correct price … our app should adapt to those changes". Claude's
   push-back: "always" can't be promised when a page has no single price (no size chosen); what can be promised is
@@ -174,4 +174,29 @@ notifications: "Since added" (last section).
   if a shop blocks GitHub); a break fails the same day.
 - Not chosen: the "Is this price right?" tap, official shop feeds. Each build is its own session; interview the risks
   first (privacy of reports, storage limits, shops blocking, old app versions).
+- **Owner, later the same day: "Do everything in one session one build"**, with the risk answers: Claude reads the
+  reports and the health list with the project's secret key (saved as a session network secret, never in chat or the
+  repo); a report sends the shop's page trimmed (no scripts or styles, the shop's data kept), at most 300 KB, its link,
+  the wish's price, what the app read and the app's version, nothing about the person, at most 10 a day per phone,
+  deleted after 60 days; the watch links are picked by Claude from reports and the health list (links only, the
+  project is public), plus the two Zalando pages, and a shop that blocks GitHub is "blocked", not broken; when the
+  cross-check disagrees the price is marked and not changed, and the shop goes on the health list.
+- **How (2.352):** (1) `PriceTrust.kt`: "Not checked since 5 Dec" when your own wish's notes say reading failed for a
+  day (kept after every check, so cards don't read the database) or a Co-op wish's `chk` is over a day old; "Choose
+  size" when the shop sells sizes with their own price and the wish has none it sells; the price is greyed, never a
+  drop colour (`WishPriceLine.kt`, `WishPageBody.kt`). (2) The cross-check `nameCheck` (`FetchProduct.kt`, `parse-product.js`
+  the same): the prices printed right after the product's name (h1, up to 4 blocks up, 160 characters); `Meta.check`
+  "ok" / "differs" / "". `ShopPlaces.kt` learns per shop where a confirmed price sits; a reading that differs, or one
+  from the page's words when the shop gives it in its own data, is doubted: `PriceWatch.judge` says UNREADABLE (marked
+  after a day), Co-op lists don't write it, the add form doesn't fill it in. (3) `PriceReport.send` (no files any
+  more; both "Price is wrong?" and "Send the shop's page"), `supabase-reports.sql` (`wl_price_report`,
+  `wl_shop_health_add`, locked tables). (4) `ShopHealth.kt` counts per shop and day, sends the earlier days once a day.
+  (5) `.github/workflows/shop-watch.yml` + `tests/watch/` (issue "Shop pages that read wrong"); Claude reads with
+  `tests/watch/reports.js`. Checks: `PriceTrustTest`, `ShopPlacesTest`, `ShopHealthTest`, `PriceReportTest`,
+  `same-answers.json` (cross-check pages), `tests/sql/reports_test.sql`, `tests/watch/test.js`.
+- Claude's choices (tell the owner): the server limit is per internet address (scrambled, as all limits), not per
+  phone, since no phone id is sent, plus 200 reports a day in all; the hidden browser's page is never sent (it can
+  show your name when you're signed in to the shop), only what it read; the add form says "We couldn't be sure of the
+  price on that page" instead of filling a doubted price; the watch only marks a link "wrong" when what it should read
+  (a price, or sizes) is missing or the cross-check differs.
 

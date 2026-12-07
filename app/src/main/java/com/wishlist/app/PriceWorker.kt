@@ -126,6 +126,10 @@ object PriceCheck {
                 }
             }
         }
+        // Which prices couldn't be confirmed for more than a day: greyed on cards (owner, 7 December 2026; PriceTrust).
+        PriceTrust.update(c, todo.keys.mapNotNull { PriceWatch.get(c, it) })
+        // How the checks went per shop, the earlier days sent once a day (ShopHealth, owner 7 December 2026).
+        ShopHealth.send(c)
         PriceWatch.prune(c, onLists)
         dropped
     }

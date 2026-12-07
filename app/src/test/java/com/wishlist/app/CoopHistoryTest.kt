@@ -78,7 +78,7 @@ class CoopHistoryTest {
             listOf("plain request failed: SocketTimeoutException: Read timed out", "hidden browser: no page shown"))
         assertTrue(h.contains("step: plain request failed: SocketTimeoutException: Read timed out\n"))
         assertTrue(h.contains("step: hidden browser: no page shown\n"))
-        assertTrue(File(src, "PriceReport.kt").readText().contains("val page = html ?: \"<!-- no page could be loaded -->\\n\""))
+        assertTrue(PriceReport.page(h, null, "https://shop.example/a").endsWith("<!-- no page could be loaded -->\n"))
         assertNull(Targets.of(86))
     }
 

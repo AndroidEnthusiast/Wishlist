@@ -114,12 +114,15 @@ internal fun WishPageBody(w: Wish, src: WishPageSource, model: WishPageModel, sn
                     w.label, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                     color = if (w.title.isBlank()) muted else ink, modifier = Modifier.padding(top = 4.dp)
                 )
+                // Not confirmed (owner, 7 December 2026; PriceTrust.kt): greyed, and the size line or "Not checked since"
+                // says why; no red drop for a price that may be wrong.
+                val doubt = priceDoubt(w)
                 w.price?.let { p ->
-                    val drop = priceDropped(w)
+                    val drop = priceDropped(w) && doubt == null
                     Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             money(p, w.currency), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                            fontFamily = look.display, color = if (drop) look.drop else ink, modifier = Modifier.alignByBaseline()
+                            fontFamily = look.display, color = if (doubt != null) muted else if (drop) look.drop else ink, modifier = Modifier.alignByBaseline()
                         )
                         val o = w.oldPrice
                         if (drop && o != null) Text(
@@ -137,6 +140,7 @@ internal fun WishPageBody(w: Wish, src: WishPageSource, model: WishPageModel, sn
                 }
                 // Sizes with their own price (owner, 7 December 2026): which size the price is for, or "Choose size".
                 if (own || src.kind == "coop") WishSizeLine(w, own, ink, muted, Modifier.padding(top = 4.dp))
+                if (doubt != null && doubt != tr("Choose size")) Text(doubt, style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.padding(top = 4.dp))
                 // Sold out (owner, 6 December 2026): one grey line under the price; "Open in shop" stays.
                 soldLine(w)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp)) }
                 // The reactions, under the price, the same row as on the card (owner, 4 December 2026).

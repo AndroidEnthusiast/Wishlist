@@ -14,8 +14,8 @@ class WishlistApp : Application() {
         RecoveryKey.cardShown
         // And every other object with screen state, for the same reason (StateObjects.kt).
         StateObjects.make()
-        // And every other object with screen state, for the same reason (StateObjects.kt).
-        StateObjects.make()
+        // Which prices couldn't be confirmed (PriceTrust.kt), read before any card is drawn.
+        PriceTrust.load(this)
         // Live updates follow the whole app being in front, not one window (AppForeground.kt).
         registerActivityLifecycleCallbacks(AppForeground { Live.foreground(it) }.callbacks())
     }

@@ -506,3 +506,17 @@ The plan before 2.317 (moved from the handoff's Next session):
 
 ### SCREENS.md row before 2.347 (moved)
 | A wish card (grid, rows, compact, Moodboard) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt`, `BoardCard.kt`, `ListLayout.kt` | done (2.313; Moodboard 2.343) |
+
+### 7 December 2026: flaky checks, Co-op history tidy (2.349) (moved from HANDOFF on 7 December 2026, 2.352)
+`StateObjects.kt`: all 35 objects with screen state made in `WishlistApp.onCreate` (`StateObjectsTest` finds new
+ones); file-only check moved out of the app (`AddWishOrderTest`); `FriendChatMenuTest` waits for the app's start.
+`CoopHistory.forget`: history and alert go on leave/delete/deleted for good, unless the wish is elsewhere. Copy slips
+were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is lost: not reproduced in 4 busy runs.
+
+### 7 December 2026: before 2.352 (moved from HANDOFF and prices.md)
+- **BUILD NEXT (owner, 7 December 2026): a price checker that is never wrong silently** (`prices.md`, last section;
+  TODO "Build"): start with (1) unconfirmed prices marked, then (2) learn each shop. Interview the risks first.
+## A price checker that is never wrong silently (owner, 7 December 2026; planned, not built)
+- **Build: a price checker that is never wrong silently** (owner, 7 December 2026; `prices.md`, last section), one
+  session each, in this order: (1) unconfirmed prices marked on card and page, (2) learn each shop + cross-checks,
+  (3) reports without files, (4) shop health list, (5) watch shops daily.

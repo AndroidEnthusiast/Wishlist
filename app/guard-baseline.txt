@@ -95,7 +95,7 @@ catch Occasion.kt 2
 catch Opened.kt 2
 catch PeoplePhotos.kt 5
 catch PriceHistory.kt 1
-catch PriceReport.kt 6
+catch PriceReport.kt 2
 catch PriceWorker.kt 5
 catch Profile.kt 3
 catch ProfileEdit.kt 3
@@ -208,6 +208,10 @@ state SharedReservations
 state ShopIcons
 # ShopSizes (7 December 2026, sizes with their own price): a data service for the shop's sizes per link; saves them in the phone's settings (works offline).
 state ShopSizes
+# ShopPlaces (7 December 2026, learn each shop): where each shop's price was confirmed, kept in the phone's settings with a copy in memory.
+state ShopPlaces
+# PriceTrust (7 December 2026, never wrong silently): which of your own prices could not be confirmed for a day; kept in the phone's settings so cards don't read the database.
+state PriceTrust
 state Shops
 state Show
 state StillSpinners

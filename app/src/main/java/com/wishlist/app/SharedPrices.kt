@@ -63,7 +63,9 @@ object SharedPrices {
                 val sj = StockWatch.judge(w.sold > 0L, null, r.soldOut)
                 if (sj.verdict == StockWatch.Verdict.AGAIN) stockAgain.add(w to (sj.cand == true))
                 // A page without a price only answered about stock; one in another currency is not a price change (2.178).
-                if (r.noPrice || otherCurrency(w, r)) continue
+                // A doubted price (the cross-check differs, ShopPlaces) isn't believed either: the wish's "chk" stays,
+                // so after a day everyone sees "Not checked since …" (PriceTrust, owner 7 December 2026).
+                if (r.noPrice || r.doubt || otherCurrency(w, r)) continue
                 val np = r.price
                 // The first check with the better reader of 2.145 is quiet: no old price, so no alert anywhere.
                 val quiet = ReaderUpgrade.quiet(c, w.id)
@@ -99,7 +101,7 @@ object SharedPrices {
                 // No second reading, or another price: nothing is believed and nothing is marked, so the next check
                 // (this phone's or someone else's) looks again.
                 val r2 = PriceCheck.reader(c, w.url, true, w.size) ?: continue
-                if (!PriceWatch.same(r2.price, np) || otherCurrency(w, r2)) continue
+                if (r2.doubt || !PriceWatch.same(r2.price, np) || otherCurrency(w, r2)) continue
                 val upd = (newPrice(w, np) ?: continue).copy(checked = System.currentTimeMillis())
                 try {
                     Cloud.shPut(l.key, upd, listOf("price", "old", "chk"))

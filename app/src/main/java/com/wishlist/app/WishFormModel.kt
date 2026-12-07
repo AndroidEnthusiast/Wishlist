@@ -73,13 +73,13 @@ internal class WishFormState(
     var askReport by mutableStateOf(false)
     var reporting by mutableStateOf(false)
 
-    /** Saves the shop's page as this phone reads it (and what each step did) to a file, then Android's share sheet. */
+    /** Sends the shop's page as this phone reads it (and what each step did), after the question (PriceReport.kt). */
     fun report() {
         askReport = false; reporting = true; err = ""
         scope.launch {
-            val f = PriceReport.make(ctx, Wish(0L, url, title.trim(), "", "", null, null, cur, ""))
+            val e = PriceReport.send(ctx, Wish(0L, url, title.trim(), "", "", null, null, cur, "", size = sizeSel))
             reporting = false
-            if (f == null || !PriceReport.share(ctx, f)) err = tr("Couldn’t save the shop’s page. Check your connection.")
+            if (e == null) toast(ctx, tr("Sent. Thank you!")) else err = e
         }
     }
 
@@ -111,8 +111,10 @@ internal class WishFormState(
      * Fills the form from what was read from a page (a link, or the shop page on screen in Find a gift). [shown]: what
      * the quick read already put in the form; whatever was typed over it since is kept.
      */
-    fun useMeta(m: Meta?, shown: Meta? = null) {
+    fun useMeta(read: Meta?, shown: Meta? = null) {
         lookingForPrice = false
+        // Never wrong silently (owner, 7 December 2026): a price the cross-check doubts isn't filled in (ShopPlaces).
+        val m = if (read != null && url.isNotBlank() && ShopPlaces.doubtful(ctx, url, read)) read.copy(price = null, src = "", check = "differs") else read
         if (m != null && !m.blocked) {
             // Sizes with their own price (owner, 7 December 2026): the size in the shared link fills in the wish's
             // size; the shop's sizes are kept for "Which size?" on the wish's page.
@@ -147,7 +149,8 @@ internal class WishFormState(
 
     /** Why there is no price: the price depends on the size (chosen on the wish's page, owner), or none was found. */
     private fun noPriceSaid(m: Meta): String =
-        if (m.sizes.isNotEmpty()) tr("The price depends on the size. Choose a size on the wish’s page after saving.")
+        if (m.check == "differs") tr("We couldn’t be sure of the price on that page, so it wasn’t filled in. Check the shop’s page and type it in.")
+        else if (m.sizes.isNotEmpty()) tr("The price depends on the size. Choose a size on the wish’s page after saving.")
         else tr("No price found on that page. Add it to track price drops.")
 
     /** Reads the product page of link [raw] and fills the form. */

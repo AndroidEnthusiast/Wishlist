@@ -126,6 +126,7 @@ internal fun parsePage(d: Document, host: String, status: Int, size: String = ""
         secureImage(image), price, cur.ifEmpty { currencyOf("", host) }, product = product, currencySure = sure && price != null,
         src = if (price != null) src else "", soldOut = if (gone) null else ld?.soldOut,
         about = shopText(ld?.desc.orEmpty().ifBlank { m("og:description", "twitter:description", "description") }),
-        sizes = if (gone) emptyList() else ld?.sizes.orEmpty(), size = ld?.linkSize.orEmpty()
+        sizes = if (gone) emptyList() else ld?.sizes.orEmpty(), size = ld?.linkSize.orEmpty(),
+        check = if (gone) "" else nameCheck(d, price, ld)
     )
 }

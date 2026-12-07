@@ -5,8 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **BUILD NEXT (owner, 7 December 2026): a price checker that is never wrong silently** (`prices.md`, last section;
-  TODO "Build"): start with (1) unconfirmed prices marked, then (2) learn each shop. Interview the risks first.
+- **After 2.352 (never wrong silently, `prices.md` last section):** check the owner ran `supabase-reports.sql` and saved
+  the secret key (MAP "Price reports and shop health"); then `node tests/watch/reports.js health` and `list`, fix the
+  worst shops in both readers (a hand-made page in `same-answers.json`), add their links to `tests/watch/links.json`.
 - **After 2.351:** ask how levels by saving feel (TODO "Try 2.350") and the sizes (TODO "Try 2.351"): did the jacket
   reach €63.99 and does a shared Zalando link fill in the size? If a link has no size, ask for a shared link to see
   whether Zalando's share puts the size in it.
@@ -197,7 +198,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): sizes with their own price (2.351)
+### 7 December 2026 (latest): a price checker that is never wrong silently (2.352)
+All five parts in one build (owner): greyed "Not checked since …" / "Choose size" (`PriceTrust`), the cross-check by
+the product's name + learn each shop (`nameCheck`, `ShopPlaces`; doubted = never changes a wish), reports sent online
+(`PriceReport.send`, `supabase-reports.sql`), shop health counts (`ShopHealth`), daily shop watch (`shop-watch.yml`).
+
+### 7 December 2026: sizes with their own price (2.351)
 Second Zalando report (blazer, sizes at two prices) + "pull down didn't fix it". Rule 5 let a wrong first reading from
 the page's words lock in: the shop's own data now replaces it (`PriceWatch.OWN_DATA`). Sizes: the wish's size picks
 its price, the link's size fills it in, "Choose size" on the wish's page (`ShopSizes`, `WishPageSize.kt`). `prices.md`.
@@ -206,9 +212,3 @@ its price, the link's size fills it in, "Choose size" on the wish's page (`ShopS
 Levels count `savedFor` (only drops the app saw, capped by what you paid): €50/€200/€500/€1,000, one number for the line,
 piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconic.resetForSavings`). Zalando's report:
 `sizesPrice` + `mayBe` in app and web (`prices.md`, last section). Web flake t4 noted in TODO.
-
-### 7 December 2026: flaky checks, Co-op history tidy (2.349)
-`StateObjects.kt`: all 35 objects with screen state made in `WishlistApp.onCreate` (`StateObjectsTest` finds new
-ones); file-only check moved out of the app (`AddWishOrderTest`); `FriendChatMenuTest` waits for the app's start.
-`CoopHistory.forget`: history and alert go on leave/delete/deleted for good, unless the wish is elsewhere. Copy slips
-were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is lost: not reproduced in 4 busy runs.

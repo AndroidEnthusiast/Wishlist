@@ -38,7 +38,10 @@ data class Meta(
     // Sizes with their own price (owner, 7 December 2026; LdProduct.sizes): the shop's sizes and prices when they
     // differ, and [size], the one size the link names (it fills in the wish's size).
     val sizes: List<Pair<String, Double>> = emptyList(),
-    val size: String = ""
+    val size: String = "",
+    // The cross-check (owner, 7 December 2026; nameCheck): "ok" when the price printed right after the product's name
+    // agrees, "differs" when it doesn't (the price is then marked, never changed), "" when the page prints none there.
+    val check: String = ""
 )
 
 /** The longest shop description kept with a wish (owner: about 2,000 characters). */

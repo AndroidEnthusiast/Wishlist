@@ -26,13 +26,13 @@ internal class PriceDialogState(private val ctx: Context, private val w: Wish, p
         checkedLine = if (w.url.isBlank()) null else PriceWatch.line(PriceWatch.get(ctx, w.id), System.currentTimeMillis())
     }
 
-    /** "Price is wrong?" (PriceReport.kt): the shop's page saved to a file to share; nothing is sent by itself. */
+    /** "Price is wrong?" (PriceReport.kt): the shop's page sent online, after the question (owner, 7 December 2026). */
     fun report() {
         askReport = false; reporting = true; reportErr = ""
         scope.launch {
-            val f = PriceReport.make(ctx, w)
+            val e = PriceReport.send(ctx, w)
             reporting = false
-            if (f == null || !PriceReport.share(ctx, f)) reportErr = tr("Couldn’t save the shop’s page. Check your connection.")
+            if (e == null) toast(ctx, tr("Sent. Thank you!")) else reportErr = e
         }
     }
 }

@@ -269,3 +269,58 @@ private val OLD_PRICE = Regex("old|was|strike|compare|before|previous|original|c
 /** Amounts that aren't the price: delivery, shipping, free shipping thresholds. */
 // Since 23 November 2026 also prices per unit ("€ 2,50 per kg", "/l", "per stuk"): never the product's own price.
 private val NOT_A_PRICE = Regex("verzend|bezorg|shipping|delivery|versand|livraison|vanaf|from|per maand|/mnd|p/m|per kg|/kg|per liter|per litre|/l\\b|/ltr|per stuk|/st\\b|p\\.st|per 100|/100")
+
+/*
+ * The cross-check (owner, 7 December 2026, "never wrong silently"; prices.md, last section): the prices printed right
+ * after the product's name (its h1), where a person reads the price. "ok" when the reading is among them (or, when the
+ * reading is one of the prices the shop's data lists for its sizes or colours, one of those is, as "from €103,95"),
+ * "differs" when not, "" when the
+ * page prints no price there (nothing to check). A reading that differs is marked and never changes a wish. Same rules
+ * as nameCheck in web/parse-product.js (Rule 2).
+ */
+internal fun nameCheck(d: Document, price: Double?, ld: LdProduct?): String {
+    if (price == null) return ""
+    val near = pricesNearName(d)
+    if (near.isEmpty()) return ""
+    val known = ld?.prices.orEmpty() + ld?.sizes.orEmpty().map { it.second }
+    fun listed(x: Double) = known.any { abs(it - x) <= 0.005 }
+    // The reading itself, or (sizes or colours with their own price) a price of the shop's list next to a reading of that list.
+    return if (near.any { abs(it - price) <= 0.005 } || (listed(price) && near.any { listed(it) })) "ok" else "differs"
+}
+
+/** How many characters after the name count as "right after" it. */
+private const val NEAR = 160
+private val SKIP_TEXT = setOf("script", "style", "noscript", "template")
+private val SPACES = Regex("[\\s\\u00a0\\u2009\\u202f]+")
+
+/** An element's words, each piece of text with one space between (also between elements), scripts left out. */
+internal fun words(e: org.jsoup.nodes.Element): String {
+    val out = ArrayList<String>()
+    fun walk(n: org.jsoup.nodes.Node) {
+        for (c in n.childNodes()) when (c) {
+            is org.jsoup.nodes.TextNode -> c.wholeText.replace(SPACES, " ").trim().let { if (it.isNotEmpty()) out.add(it) }
+            is org.jsoup.nodes.Element -> if (c.tagName().lowercase() !in SKIP_TEXT) walk(c)
+        }
+    }
+    walk(e)
+    return out.joinToString(" ")
+}
+
+/** The prices in the first [NEAR] characters after the product's name, in the nearest block (up to 4 levels up) that has any. */
+internal fun pricesNearName(d: Document): List<Double> {
+    val h = d.select("h1").firstOrNull { !foreign(it, d.location()) && words(it).isNotEmpty() } ?: return emptyList()
+    val name = words(h)
+    var a: org.jsoup.nodes.Element = h
+    repeat(4) {
+        a = a.parent() ?: return emptyList()
+        if (a.tagName().lowercase() in listOf("body", "html")) return emptyList()
+        val t = words(a)
+        val at = t.indexOf(name)
+        if (at >= 0) {
+            val found = SHOWN_PRICE.findAll(t.substring(at + name.length).take(NEAR))
+                .mapNotNull { (it.groupValues[2].ifEmpty { it.groupValues[3] }).toNum() }.filter { it > 0 }.toList()
+            if (found.isNotEmpty()) return found
+        }
+    }
+    return emptyList()
+}
