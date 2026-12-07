@@ -1,7 +1,10 @@
 package com.wishlist.app
 
 import android.content.Context
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jsoup.Jsoup
 import org.json.JSONObject
@@ -64,6 +67,27 @@ object PriceReport {
     /** One more sent [today] (only a report that reached the server counts). */
     @Synchronized internal fun counted(c: Context, today: String) {
         prefs(c).edit().putString("report_day", today).putInt("report_n", sentOn(c, today) + 1).apply()
+    }
+
+    // The app's own, not a screen's: closing the screen never stops a report on its way (owner, 7 December 2026).
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    /**
+     * Sends in the background (owner, 7 December 2026: "continue using the app without interrupting the sending"): the
+     * person can close the screen and go on; the answer comes as a short message wherever they are. [done]: the
+     * screen's "Sending…" ends (harmless when the screen is gone).
+     */
+    fun sendInBackground(c: Context, w: Wish, done: () -> Unit = {}) {
+        val app = c.applicationContext
+        toast(app, tr("Sending the shop’s page. You can carry on."))
+        scope.launch {
+            val e = try { send(app, w) } catch (x: Exception) {
+                Crash.report(x)
+                tr("Couldn’t send the shop’s page. Check your connection and try again.")
+            }
+            done()
+            toast(app, e ?: tr("Sent. Thank you!"), long = e != null)
+        }
     }
 
     /**

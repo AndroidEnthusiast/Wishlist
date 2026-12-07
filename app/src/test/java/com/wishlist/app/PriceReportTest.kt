@@ -57,4 +57,16 @@ class PriceReportTest {
         // A new day starts again.
         assertEquals(0, PriceReport.sentOn(c, "2026-12-08"))
     }
+
+    /** Owner, 7 December 2026: "continue using the app without interrupting the sending": never a screen's scope. */
+    @Test fun sendingGoesOnAfterTheScreenCloses() {
+        val src = java.io.File("src/main/java/com/wishlist/app")
+        val report = java.io.File(src, "PriceReport.kt").readText()
+        assertTrue(report.contains("private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)"))
+        for (f in listOf("PriceModel.kt", "WishFormModel.kt")) {
+            val t = java.io.File(src, f).readText()
+            assertTrue("$f sends in the background", t.contains("PriceReport.sendInBackground("))
+            assertTrue("$f never sends from its screen", !t.contains("PriceReport.send("))
+        }
+    }
 }

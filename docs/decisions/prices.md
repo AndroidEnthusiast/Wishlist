@@ -202,6 +202,9 @@ notifications: "Since added" (last section).
 - **Owner, after 2.352: "Don't use the service key: make a read-only reports function with its own password."** The
   server makes the password (a long random code) when `supabase-reports.sql` runs (version 2) and shows it once; only
   its sha256 is kept; the owner saves it as Claude's network secret (header `x-reports-key`). `wl_reports_read` only
-  reads the reports and the health list; 10 wrong guesses an hour per internet address. Why safer: the service key
+  reads the reports and the health list; 10 wrong guesses an hour per internet address.
+- **Owner: "After clicking price is wrong I want to continue using the app without interrupting the sending" (2.353).**
+  `PriceReport.sendInBackground`: the app's own scope, not the screen's; "Sending the shop's page. You can carry on."
+  first, then "Sent. Thank you!" or the error, as a short message wherever you are. Not after the app is closed. Why safer: the service key
   opens and changes the whole database, this password only reads two tables with nothing about people.
 

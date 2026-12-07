@@ -76,11 +76,8 @@ internal class WishFormState(
     /** Sends the shop's page as this phone reads it (and what each step did), after the question (PriceReport.kt). */
     fun report() {
         askReport = false; reporting = true; err = ""
-        scope.launch {
-            val e = PriceReport.send(ctx, Wish(0L, url, title.trim(), "", "", null, null, cur, "", size = sizeSel))
-            reporting = false
-            if (e == null) toast(ctx, tr("Sent. Thank you!")) else err = e
-        }
+        // In the background: leaving the form doesn't stop it (owner, 7 December 2026).
+        PriceReport.sendInBackground(ctx, Wish(0L, url, title.trim(), "", "", null, null, cur, "", size = sizeSel)) { reporting = false }
     }
 
     /** A photo taken or chosen (its copy on the phone, null when it couldn't be used): the crop comes next. */

@@ -70,9 +70,8 @@ fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = t
     val target = Targets.all[w.id]
     val reached = Targets.reached(w)
     val gold = targetGold(LocalLook.current.dark)
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // "Price is wrong?" and when the shop was last read (PriceDialogState in PriceModel.kt).
-    val st = remember(w.id) { PriceDialogState(ctx, w, scope) }
+    val st = remember(w.id) { PriceDialogState(ctx, w) }
     if (st.askReport) AlertDialog(
         onDismissRequest = { st.askReport = false },
         title = { Text(tr("Report a wrong price")) },
@@ -143,7 +142,6 @@ fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = t
                         .padding(vertical = 12.dp, horizontal = 2.dp)
                 )
             }
-            if (st.reportErr.isNotEmpty()) Text(st.reportErr, style = MaterialTheme.typography.bodySmall, color = cs.error)
             // "View in shop" is the main button, "Close" a plain one under it (owner).
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (w.url.isNotBlank()) Button(

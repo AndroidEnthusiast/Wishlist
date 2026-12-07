@@ -97,9 +97,8 @@ fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = t
     val target = Targets.all[w.id]
     val reached = Targets.reached(w)
     val gold = targetGold(LocalLook.current.dark)
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // "Price is wrong?" and when the shop was last read (PriceDialogState in PriceModel.kt).
-    val st = remember(w.id) { PriceDialogState(ctx, w, scope) }
+    val st = remember(w.id) { PriceDialogState(ctx, w) }
     if (st.askReport) ReportPageDialog(tr("Report a wrong price"), onSave = { st.report() }) { st.askReport = false }
     LaunchedEffect(w.id, w.price) { st.loadChecked() }
     // A tall bottom sheet (2.212, owner 15 November 2026: one screen with everything, a clear product photo, "View in
@@ -160,7 +159,6 @@ fun PriceHistoryDialog(w: Wish, highlight: Boolean = false, showAll: Boolean = t
                         .padding(vertical = 12.dp, horizontal = 2.dp)
                 )
             }
-            if (st.reportErr.isNotEmpty()) Text(st.reportErr, style = MaterialTheme.typography.bodySmall, color = cs.error)
             // "View in shop" is the main button, "Close" a plain one under it (owner).
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (w.url.isNotBlank()) Button(

@@ -5,8 +5,6 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import java.util.Locale
 
 /*
@@ -15,25 +13,23 @@ import java.util.Locale
  * alert. The page (PriceHistory.kt, PriceChart.kt) only draws; the history is kept by History, alerts by Targets.
  */
 @Stable
-internal class PriceDialogState(private val ctx: Context, private val w: Wish, private val scope: CoroutineScope) {
+internal class PriceDialogState(private val ctx: Context, private val w: Wish) {
     // "Checked 2 hours ago" (owner, 10 November 2026; PriceWatch), or null for a wish without a link.
     var checkedLine by mutableStateOf<String?>(null)
     var askReport by mutableStateOf(false)
     var reporting by mutableStateOf(false)
-    var reportErr by mutableStateOf("")
 
     suspend fun loadChecked() {
         checkedLine = if (w.url.isBlank()) null else PriceWatch.line(PriceWatch.get(ctx, w.id), System.currentTimeMillis())
     }
 
-    /** "Price is wrong?" (PriceReport.kt): the shop's page sent online, after the question (owner, 7 December 2026). */
+    /**
+     * "Price is wrong?" (PriceReport.kt): the shop's page sent online, after the question, in the background: closing
+     * this page doesn't stop it (owner, 7 December 2026). Sent or not, a short message says so wherever you are.
+     */
     fun report() {
-        askReport = false; reporting = true; reportErr = ""
-        scope.launch {
-            val e = PriceReport.send(ctx, w)
-            reporting = false
-            if (e == null) toast(ctx, tr("Sent. Thank you!")) else reportErr = e
-        }
+        askReport = false; reporting = true
+        PriceReport.sendInBackground(ctx, w) { reporting = false }
     }
 }
 
