@@ -84,7 +84,9 @@ class AlertsSameTest {
     @Test fun notificationsAreExactlyTheSame() {
         prefs.edit().clear().commit()
         ListStore.reset(); WishlistDb.reset(); c.deleteDatabase("wishlist.db")
-        WorkManagerTestInitHelper.initializeTestWorkManager(c, Configuration.Builder().build())
+        // The background work is only looked at here, never run: a price check started by "check now" could otherwise run
+        // just as the test's drops are posted and gather them into its summary (failed once on GitHub, 7 December 2026).
+        WorkManagerTestInitHelper.initializeTestWorkManager(c, Configuration.Builder().setExecutor { }.build())
         shadowOf(c).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
         Repo::class.java.getDeclaredField("loaded").apply { isAccessible = true }.setBoolean(Repo, false)
         Repo.load(c)
