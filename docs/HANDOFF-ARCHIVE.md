@@ -1,3 +1,16 @@
+### 7 December 2026: "Next session" and the to-do note before 2.345 (moved)
+- **NEXT (after 2.344):** ask how the Moodboard and the morph feel on the phone (TODO "Try 2.343", "Try 2.344"), and
+  whether "+ React" / Reserve under each Moodboard tile is too busy. Then Stage 6 (Google Play) when the owner wants.
+- **Try 2.344 (smooth view switching):** tap the view button on a long list, at the top and halfway down: do the
+  cards glide smoothly to their new place, does the title stay still, do you stay at the same wishes? Any stutter on
+  your phone (it can't be measured here)?
+
+### 7 December 2026: the flaky checks fixed (2.342); views planned
+`ListStoreTest` failed ~1 in 200: a background job ended just as a save started (the flag lowered, nothing queued yet),
+so `ListStore.flush` now always waits its turn on the screen's thread; `RecoveryKey` state made at app start. Owner
+decided smooth view switching (cards morph) and a third view, Moodboard (`docs/decisions/views.md`): not built yet.
+Owner: links work again on 2.339; `supabase-together.sql` was run.
+
 ### 6 December 2026: notes gone, the shop's text for older wishes (2.341)
 Owner asked why a wish had no description: only new wishes got the shop's text. Owner chose: the price check fills it in
 (Co-op too, only `info`), and Note and Note for givers dropped everywhere, old ones let go (against Claude's advice;

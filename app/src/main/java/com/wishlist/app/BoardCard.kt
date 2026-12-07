@@ -101,7 +101,7 @@ fun BoardCard(
             if (w.image.isNotEmpty() && !BrokenPhotos.isBroken(w.image)) BoardPhoto(ctx, w, tile)
             else Box(
                 // No photo: a soft square in a calm shade of the list's colour, the gift and the name (owner).
-                Modifier.fillMaxWidth().aspectRatio(1f).clip(tile).background(cs.primary.copy(alpha = if (look.dark) 0.22f else 0.10f)),
+                Modifier.morphPhoto(w.id).fillMaxWidth().aspectRatio(1f).clip(tile).background(cs.primary.copy(alpha = if (look.dark) 0.22f else 0.10f)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -178,7 +178,7 @@ private fun BoardPhoto(ctx: Context, w: Wish, tile: androidx.compose.ui.graphics
     LaunchedEffect(w.image, loaded) { loaded?.let { PhotoShapes.keep(ctx, w.image, it) } }
     val ratio = loaded ?: PhotoShapes.of(ctx, w.image)
     val surface = look.photoSurface(0)
-    Box(Modifier.fillMaxWidth().aspectRatio(boardRatio(ratio)).clip(tile).background(surface), contentAlignment = Alignment.Center) {
+    Box(Modifier.morphPhoto(w.id).fillMaxWidth().aspectRatio(boardRatio(ratio)).clip(tile).background(surface), contentAlignment = Alignment.Center) {
         Image(
             painter, w.label, contentScale = ContentScale.Fit,
             colorFilter = ColorFilter.tint(surface, BlendMode.Multiply),

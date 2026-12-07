@@ -16,7 +16,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT (after 2.344):** ask how the Moodboard and the morph feel on the phone (TODO "Try 2.343", "Try 2.344"), and
+- **NEXT (after 2.345):** ask how the Moodboard and the view switch feel on the phone (TODO "Try 2.343", "Try 2.345"), and
   whether "+ React" / Reserve under each Moodboard tile is too busy. Then Stage 6 (Google Play) when the owner wants.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
@@ -192,7 +192,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): the morph (2.344)
+### 7 December 2026 (latest): the view button fixed, a lighter morph (2.345)
+Owner's recording: the button did nothing (Co-op and friend's lists) and the switch wasn't smooth. Cause: `ListScroll`
+wrote screen state during composition, so the screen never passed the new view down; no check had tapped the button
+(`ViewButtonTest` now does). The real screen's frames (`ViewMorphScreenshotTest`) showed whole cards jumbling: now only
+photos fly (`morphPhoto`), the rest fades. Not checkable here: smoothness on a phone.
+
+### 7 December 2026: the morph (2.344)
 Views switch with a morph (`ListMorph.kt`: `SharedTransitionLayout` + `AnimatedContent` in `WishLazy`, `morphCard` on
 each card, each view its own lazy state in `ListScroll`). Owner chose: Remove animations = at once, fade where they
 stand, taps never held. Frame check found and fixed: old view drew new cards, photos covering the title, a blink.
@@ -203,9 +209,3 @@ A third view: two packed columns (`LazyVerticalStaggeredGrid` in `ListLayout.kt`
 shared by own, Co-op and friends' lists), `BoardCard.kt` (photo whole in its shape 2:3–3:2, shape kept in
 `PhotoShapes`). Button cycles Rows → Grid → Moodboard. Checks: `MoodboardTest`, board in the card stress pictures.
 Asked the owner (TODO "Try 2.343") whether "+ React"/Reserve under each tile is too busy. Next: the morph.
-
-### 7 December 2026: the flaky checks fixed (2.342); views planned
-`ListStoreTest` failed ~1 in 200: a background job ended just as a save started (the flag lowered, nothing queued yet),
-so `ListStore.flush` now always waits its turn on the screen's thread; `RecoveryKey` state made at app start. Owner
-decided smooth view switching (cards morph) and a third view, Moodboard (`docs/decisions/views.md`): not built yet.
-Owner: links work again on 2.339; `supabase-together.sql` was run.

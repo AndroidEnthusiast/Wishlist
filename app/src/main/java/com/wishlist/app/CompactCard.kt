@@ -86,7 +86,7 @@ fun CompactCard(
     ) {
         CompositionLocalProvider(LocalContentColor provides ink) {
         Box(
-            Modifier.padding(look.inset(small = true)).fillMaxWidth().aspectRatio(1f)
+            Modifier.padding(look.inset(small = true)).morphPhoto(w.id).fillMaxWidth().aspectRatio(1f)
                 .lookMat(look, look.pictureShape(w.id, small = true), look.photoSurface(w.id), over = true)
                 .combinedClickable(
                     enabled = onOpen != null || w.image.isNotEmpty() || w.url.isNotBlank() || onLongPress != null,

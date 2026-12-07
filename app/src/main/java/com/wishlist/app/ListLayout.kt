@@ -17,6 +17,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -70,7 +71,9 @@ class ListScroll {
     private val rows = LazyGridState()
     private val grid = LazyGridState()
     val board = LazyStaggeredGridState()
-    var view by mutableStateOf("rows")
+    // A plain value, not screen state: it is set while the screen is put together ([rememberListScroll]), and a change
+    // to watched state there held up the screen's next update (2.344: the view button seemed to do nothing).
+    var view = "rows"
         internal set
     val onBoard: Boolean get() = view == "board"
 
@@ -134,6 +137,11 @@ fun WishLazy(
 ) {
     if (animationsOff(LocalContext.current)) { ViewList(view, scroll, modifier, contentPadding, gap, content); return }
     var area by remember { mutableStateOf(Size.Zero) }
+    // The morph keeps each view's list for a moment, and its content from when that view first showed; read the
+    // newest items through a state, or the list (and its view button) stays as it was (2.344: the button seemed dead).
+    val latest = rememberUpdatedState(content)
+    val pad = rememberUpdatedState(contentPadding)
+    val space = rememberUpdatedState(gap)
     SharedTransitionLayout(modifier.onSizeChanged { area = Size(it.width.toFloat(), it.height.toFloat()) }) {
         AnimatedContent(
             view, // Nothing fades as a whole: the cards fade or glide themselves (ListMorph.kt), the top stays put.
@@ -141,7 +149,7 @@ fun WishLazy(
             contentAlignment = Alignment.TopStart, label = "views"
         ) { v ->
             CompositionLocalProvider(LocalMorph provides Morph(this@SharedTransitionLayout, this) { area }) {
-                ViewList(v, scroll, Modifier, contentPadding, gap, content)
+                ViewList(v, scroll, Modifier, pad.value, space.value, latest.value)
             }
         }
     }

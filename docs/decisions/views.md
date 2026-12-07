@@ -42,3 +42,8 @@ button switches Grid ↔ Rows, 3 December 2026; the fade-through of 25 November 
   the first 40 % while the old one stays solid under it (a fade-through made the whole list blink in the frame check;
   a photo gliding on its own stuck out over the title); the title and pills are not animated at all. Gen Z chaos keeps
   its fade-through.
+- **Changed in 2.345 (owner's recording, 7 December 2026: the button did nothing on a Co-op and a friend's list, and
+  "the transit between each view is not smoothly and seamless"):** only the photos fly (laid out at each size on the
+  way); the cards' frames and words fade out and in where they belong. Whole cards laid out on every frame jumbled in
+  the real screen's frames and is heavy work for a phone. The button bug: `ListScroll.view` was screen state written
+  while the screen was put together, which held up the screen's next update; now a plain value (`ViewButtonTest`).

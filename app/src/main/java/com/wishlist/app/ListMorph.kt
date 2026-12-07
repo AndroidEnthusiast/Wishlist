@@ -3,6 +3,7 @@ package com.wishlist.app
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -21,9 +22,10 @@ import androidx.compose.ui.unit.LayoutDirection
 
 /*
  * The cards morph when the view changes (owner, 7 December 2026; docs/decisions/views.md): every wish in sight in both
- * views glides from its old place and size to the new one, photo and all, all at the same time; the title and the
- * pills stay still (the old and new copy lie exactly on top of each other); wishes in sight in only one view fade where
- * they stand. With the phone's "Remove animations" on, the view switches at once. A tap during the morph opens the wish in the new view straight away.
+ * views has its photo fly from its old place and size to the new one, all at the same time, the cards' frames and words
+ * fading across; the title and the pills stay still (the old and new copy lie exactly on top of each other); wishes in
+ * sight in only one view fade where they stand. With the phone's "Remove animations" on, the view switches at once. A
+ * tap during the morph opens the wish in the new view straight away.
  */
 
 /** How long the morph takes: about a third of a second (owner). */
@@ -50,29 +52,38 @@ private fun inside(m: Morph) = object : SharedTransitionScope.OverlayClip {
 }
 
 /**
- * A wish's card: its frame glides to the new place and size, laid out at each size on the way (never stretched), the
- * old card fading into the new one. A card in sight in only one of the views fades where it stands (owner).
+ * A wish's card: its frame and words fade out where they were and fade in where they go (the old ones are gone in the
+ * first third, the new ones come in just after), while its photo flies across ([morphPhoto]). A card in sight in only one
+ * of the views simply fades where it stands (owner).
+ */
+@Composable
+fun Modifier.morphCard(@Suppress("UNUSED_PARAMETER") id: Long): Modifier {
+    val m = LocalMorph.current ?: return this
+    return with(m.scope) {
+        this@morphCard.animateEnterExit(
+            enter = fadeIn(tween(MORPH_MS * 60 / 100, delayMillis = MORPH_MS * 25 / 100)),
+            exit = fadeOut(tween(MORPH_MS * 30 / 100))
+        )
+    }
+}
+
+/**
+ * A wish's photo (or its no-photo tile): flies from its old place and size to the new one, above everything, laid out
+ * at each size on the way so the whole photo always fits its frame. Only the photo is laid out again on the way, which
+ * keeps the morph light (whole cards laid out on every frame made it stutter and jumble). The new photo is there from
+ * the start; the old one only fades quickly out from under it.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun Modifier.morphCard(id: Long): Modifier {
+fun Modifier.morphPhoto(id: Long): Modifier {
     val m = LocalMorph.current ?: return this
-    val leaving = m.scope.transition.targetState != EnterExitState.Visible
-    return with(m.scope) {
-        this@morphCard.animateEnterExit(enter = fadeIn(tween(MORPH_MS)), exit = fadeOut(tween(MORPH_MS)))
-    }.let { faded ->
-        with(m.shared) {
-            faded.sharedBounds(
-                rememberSharedContentState("card-$id"), m.scope,
-                // The new card comes in on top within the first 40 %, the old one stays solid under it until then, so
-                // the list never dims (a fade-through blinked) and the double exposure is short.
-                enter = fadeIn(tween(MORPH_MS * 40 / 100)),
-                exit = fadeOut(tween(1, delayMillis = MORPH_MS * 40 / 100)), boundsTransform = glide,
-                zIndexInOverlay = if (leaving) 0f else 1f,
-                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
-                clipInOverlayDuringTransition = inside(m)
-            )
-        }
+    return with(m.shared) {
+        this@morphPhoto.sharedBounds(
+            rememberSharedContentState("photo-$id"), m.scope,
+            enter = EnterTransition.None, exit = fadeOut(tween(MORPH_MS / 4)), boundsTransform = glide,
+            resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds, zIndexInOverlay = 1f,
+            clipInOverlayDuringTransition = inside(m)
+        )
     }
 }
 

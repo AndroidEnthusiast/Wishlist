@@ -69,7 +69,7 @@ fun RowCard(
     // The picture, in [box]: the photo surface with the star, the status and the private eye.
     val picture: @Composable (Modifier) -> Unit = { box ->
             Box(
-                box
+                box.morphPhoto(w.id)
                     .lookMat(look, look.pictureShape(w.id, small = true), look.photoSurface(w.id), over = true)
                     .combinedClickable(
                         enabled = onOpen != null || w.image.isNotEmpty() || w.url.isNotBlank() || onLongPress != null,

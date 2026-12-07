@@ -7,9 +7,8 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Try 2.344 (smooth view switching):** tap the view button on a long list, at the top and halfway down: do the
-  cards glide smoothly to their new place, does the title stay still, do you stay at the same wishes? Any stutter on
-  your phone (it can't be measured here)?
+- **Try 2.345 (view switching):** tap the view button on your list, a Co-op list and a friend's list: does it change
+  every time? Do the photos fly smoothly, any stutter (it can't be measured here)? 2.344's button often did nothing.
 - **Try 2.343:** tap the view button until the Moodboard shows (Rows → Grid → Moodboard), on your list, a Co-op list
   and a friend's list: is every photo whole, do tiles jump while scrolling, does hold and drag still work? Tell
   Claude whether "+ React" and the Reserve button under each tile on a friend's Moodboard feel too busy.
