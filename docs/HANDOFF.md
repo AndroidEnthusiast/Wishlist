@@ -16,6 +16,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
+- **NEXT: build `docs/decisions/views.md`** (owner, 7 December 2026), one part per version: first the Moodboard (a
+  `LazyVerticalStaggeredGrid`, photo shapes remembered on the phone, `reorderGesture` on `ScrollableState`, cycle in
+  `ViewMenuButton`, `RepoPrefs` view "board"), then the morph (`SharedTransitionLayout` + `AnimatedContent` over the
+  views, each view its own lazy state, scroll position carried over, title and pills still; replaces `fadeThroughOn`).
+  `ListScreen.kt` is at 386 lines: move the grid out first. Screenshots before and after.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
@@ -190,20 +195,14 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 6 December 2026 (latest): notes gone, the shop's text for older wishes (2.341)
+### 7 December 2026 (latest): the flaky checks fixed (2.342); views planned
+`ListStoreTest` failed ~1 in 200: a background job ended just as a save started (the flag lowered, nothing queued yet),
+so `ListStore.flush` now always waits its turn on the screen's thread; `RecoveryKey` state made at app start. Owner
+decided smooth view switching (cards morph) and a third view, Moodboard (`docs/decisions/views.md`): not built yet.
+Owner: links work again on 2.339; `supabase-together.sql` was run.
+
+### 6 December 2026: notes gone, the shop's text for older wishes (2.341)
 Owner asked why a wish had no description: only new wishes got the shop's text. Owner chose: the price check fills it in
 (Co-op too, only `info`), and Note and Note for givers dropped everywhere, old ones let go (against Claude's advice;
 Rule 1 changed, `experience-review.md` last section). Checks: `NotesGoneTest`, `PriceCheckTest`, web e2e updated. Not
 checkable here: a real phone, the real price check on shops.
-
-### 6 December 2026: links fixed (2.339), Co-op price history (2.340)
-2.338 broke reading every link on phones: `(?U)` in `shopText` is not in Android's regex (passed here on the JVM); 2.339
-fixed it, `CodeHealthTest.noRegexThatAndroidCannotRun` guards it. 2.340 (owner's choices): "Send the shop's page" when a
-link can't be read (the report file says each step), Co-op price history and your alert on each phone (`CoopHistory`,
-Rule 4 changed; `CoopHistoryTest`). Not checkable here: a real phone, the Baracuta link on the phone (likely 2.338's bug).
-
-### 6 December 2026: the deep dive, 2.338
-Owner decided the wording (Only you / Friends / Anyone with the link, "Co-op wishlist", the groups line, lower-case
-friends, one friendly line for server errors; `WordingTest`), chaos frozen, the Co-op Shopping list scratched. Built:
-offline delete and "No thanks" sent later, chat sent later (clock, "Not sent"), "list removed" for givers, the shop's
-description (`about`, Rule 1/2, database 7; `LaterTest`). Not checkable here: the real server, the look on a phone.

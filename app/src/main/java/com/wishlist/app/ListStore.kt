@@ -273,9 +273,16 @@ object ListStore {
 
     /** Waits until every save asked for so far is written (Export; the checks). */
     fun flush() {
-        if (building.getAndSet(false)) {
-            if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) save()
-            else java.util.concurrent.CountDownLatch(1).also { l -> main.post { save(); l.countDown() } }.await()
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            if (building.getAndSet(false)) save()
+        } else {
+            // Always through the screen's thread, also when nothing seems to wait: a save that has just started there
+            // has already lowered [building] but not yet handed its work to the database's thread, and this job would
+            // end before it is written (the check that failed now and then, 7 December 2026). Waiting our turn behind
+            // it is enough. Never longer than 10 s, so a busy screen can't hold a background job for ever.
+            java.util.concurrent.CountDownLatch(1).also { l ->
+                main.post { if (building.getAndSet(false)) save(); l.countDown() }
+            }.await(10, java.util.concurrent.TimeUnit.SECONDS)
         }
         io.submit {}.get()
     }

@@ -189,9 +189,39 @@ class ListStoreTest {
         assertEquals(listOf("Teapot"), db { dao.notes() }.map { it.title })
     }
 
+    /**
+     * The race behind the check above failing now and then (7 December 2026, about 1 in 200 on a busy machine): the
+     * job ends just as a save starts on the screen's thread, after it lowered its flag but before it handed its work to
+     * the database's thread. Here the save is held in that moment on purpose; the job must still wait for it.
+     */
+    @Test fun aBackgroundJobWaitsForASaveAlreadyUnderWay() {
+        ListStore.flush(); ListStore.reset(); WishlistDb.reset(); c.deleteDatabase("wishlist.db")
+        prefs.edit().clear().putString("wishes", arr(w(1, "Teapot"))).putString("cats", "Home").commit()
+        start()
+        val note = PriceNote(1L, "m:" + MAIN_LIST, "Teapot", "", -20.0, 1_000L, false)
+        memory = ListStore.same(Snapshot(listOf(ListStore.get(MAIN_LIST)!!), emptyList(), listOf("Home"), emptyMap(), emptyList(), listOf(note)))
+        val saving = java.util.concurrent.CountDownLatch(1)
+        ListStore.source = { saving.countDown(); Thread.sleep(300); memory!! }
+        org.robolectric.shadows.ShadowLooper.pauseMainLooper()
+        ListStore.changed()
+        // The job ends while the save is under way (its flag already lowered, nothing handed on yet).
+        // What the database holds the moment the job says it is done (Android may close the app right then).
+        val job = java.util.concurrent.Executors.newSingleThreadExecutor().submit(java.util.concurrent.Callable {
+            saving.await(); ListStore.finishBackground(); dao.notes().map { it.title }
+        })
+        while (!job.isDone) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(5) }
+        assertEquals(listOf("Teapot"), job.get())
+    }
+
     @Test fun everyBackgroundJobEndsByWritingItsChanges() {
         val dir = java.io.File("src/main/java/com/wishlist/app")
         for (f in listOf("PriceWorker.kt", "Bin.kt", "Push.kt"))
             assertTrue("$f ends its background job with ListStore.finishBackground()", java.io.File(dir, f).readText().contains("ListStore.finishBackground()"))
+    }
+
+    @Test fun homesStateIsMadeBeforeAnyScreen() {
+        // The recovery key card's state is made at the app's start, not while Home is drawn (7 December 2026).
+        assertTrue(java.io.File("src/main/java/com/wishlist/app/WishlistApp.kt").readText().contains("RecoveryKey.cardShown"))
+        assertTrue(c is WishlistApp)
     }
 }

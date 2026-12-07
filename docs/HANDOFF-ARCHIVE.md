@@ -1,3 +1,15 @@
+### 6 December 2026: links fixed (2.339), Co-op price history (2.340)
+2.338 broke reading every link on phones: `(?U)` in `shopText` is not in Android's regex (passed here on the JVM); 2.339
+fixed it, `CodeHealthTest.noRegexThatAndroidCannotRun` guards it. 2.340 (owner's choices): "Send the shop's page" when a
+link can't be read (the report file says each step), Co-op price history and your alert on each phone (`CoopHistory`,
+Rule 4 changed; `CoopHistoryTest`). Not checkable here: a real phone, the Baracuta link on the phone (likely 2.338's bug).
+
+### 6 December 2026: the deep dive, 2.338
+Owner decided the wording (Only you / Friends / Anyone with the link, "Co-op wishlist", the groups line, lower-case
+friends, one friendly line for server errors; `WordingTest`), chaos frozen, the Co-op Shopping list scratched. Built:
+offline delete and "No thanks" sent later, chat sent later (clock, "Not sent"), "list removed" for givers, the shop's
+description (`about`, Rule 1/2, database 7; `LaterTest`). Not checkable here: the real server, the look on a phone.
+
 ### 6 December 2026: the experience review, 2.337
 Owner decided every finding (`experience-review.md`). Built: Theme stays open to/from Gen Z chaos (`Deep.Theme`), + menu
 "Import wishes" above gift exchange, Category in the form, Bought & received ("Bought myself" first, tabs and savings

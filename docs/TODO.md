@@ -7,11 +7,12 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Smooth view switching and the Moodboard** (owner, 7 December 2026; `docs/decisions/views.md`): the cards morph
+  between views; a third view, Moodboard, after Grid (one button: Rows → Grid → Moodboard). Being built.
 - **Try 2.341:** open an older wish a day after updating (or pull down on its list first): "About this product" shows
   the shop's text (4 lines, then More)? The Note fields are gone everywhere; tell me if you miss one (a gift exchange
   wish without a link now has only its name).
-- **Try 2.339 and 2.340:** paste or share any shop link (bol.com, Baracuta): name, photo and price fill in again?
-  A link that still can't be read: tap "Send the shop's page" and send the file. On a Co-op list: a wish's ⋮ › Price
+- **Try 2.340** (links fill in again, owner 7 December 2026): on a Co-op list: a wish's ⋮ › Price
   history (also on its page), set a price alert, "Price is wrong?".
 - **Try 2.338 (the deep dive):** a list's ⋮ › Who can see it: "Only you", "Friends", "Anyone with the link". Turn on
   aeroplane mode: send a chat message (a small clock, then it goes by itself when you're back online), say "No thanks"
@@ -95,7 +96,6 @@ Details of each item are in the doc named after it.
   2026: after the four ideas, these areas): Friends, chat and groups; Lists and wishes; Settings and profile.
 
 ## Waiting on the owner (things only the owner can do)
-- **Run `supabase-together.sql` (version 3, Reservations run out, 2.335)** in Supabase: SQL Editor, paste, Run. Safe to run again.
 - **Crashlytics:** check that version 2.194 shows up (it said "Latest release 2.182" on 12 November); if not, crash
   reports may have stopped after 2.191. Close the two old 2.154 issues ("issues" = the crash groups listed on
   Crashlytics' page; owner asked "What issues?" on 30 November 2026: steps given in the chat).
@@ -148,12 +148,8 @@ One line per app feature whose web part was skipped.
    closed test with 12 testers for 14 days, a test channel, maybe a robot test on real phones.
 
 ## Known gaps (small, no date)
-- **A flaky check:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten` failed once in the full run (6 December 2026, 2.332, "expected [Teapot] but was []") and passed twice alone: a timing race in the check (or the background save). Look into it before it blocks a GitHub build.
-- **A second flaky check:** `DialogInkTest.dialogTextIsLightInDark` failed once on GitHub (6 December 2026, 2.332; passed on the re-run): "Reading a state that was created after the snapshot was taken" in `RecoveryKey.cardShown` (Home's recovery key card). Likely cause: the `RecoveryKey` object (and its state) is first created during drawing; fix by creating it before the first screen is drawn, with a check. Could rarely touch a real phone too.
-- **A check that sometimes fails on GitHub only:** `ListStoreTest.aBackgroundJobWaitsUntilItsChangesAreWritten`
-  (30 November and 5 December 2026, "expected [Teapot] but was []"; always passes here). Find the race (`ListStore.flush`
-  / `finishBackground` on a busy machine) and fix it; until then a re-run of the failed job is enough.
-  Also once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a
+- **A check that sometimes fails on GitHub only** (the `ListStoreTest` and `DialogInkTest` ones were fixed in 2.342):
+  once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a
   state that was created after the snapshot was taken": the test only reads a file, so it comes from the screen started
   before it (`NavigationBase`) on a busy machine. Passes here every time.
 - Price history of a Co-op wish stays on the phone after the wish or the list is deleted (small; 2.340, `CoopHistory`).

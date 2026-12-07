@@ -8,6 +8,10 @@ class WishlistApp : Application() {
         super.onCreate()
         Crash.start(this)
         Calls.attach(this)
+        // Objects whose state Home reads are made here, before any screen is drawn: made for the first time while a
+        // screen was being drawn, Compose could refuse to read their state ("created after the snapshot was taken";
+        // a check failed on it now and then, 7 December 2026).
+        RecoveryKey.cardShown
         // Live updates follow the whole app being in front, not one window (AppForeground.kt).
         registerActivityLifecycleCallbacks(AppForeground { Live.foreground(it) }.callbacks())
     }
