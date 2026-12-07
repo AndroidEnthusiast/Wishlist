@@ -75,7 +75,8 @@ fun ListSummaryCard(wishes: List<Wish>, modifier: Modifier = Modifier, occasion:
     val id = 11L
     val total = totalValue(wishes)
     // The level of your own list's total ([levels]: your own list, and App settings > Display > Value levels on).
-    val level = if (levels && counts) ValueLevels.ofList(wishes) else null
+    // No level on a list any more (owner, 7 December 2026: levels count what you saved and show only on Home).
+    val level: ValueLevel? = null
     val count = wishes.size
     val pulse = remember { Animatable(1f) }
     var last by remember { mutableIntStateOf(count) }

@@ -173,7 +173,8 @@
    * Returns {title, desc, image, price, currency, blocked} or null when there is no title at all.
    */
   // The shop's own product data: web/parse-product.js (loaded before this file).
-  var ldProduct = (root.WLProduct || require("./parse-product.js"))(toNum, endsWith).ldProduct;
+  var product_ = (root.WLProduct || require("./parse-product.js"))(toNum, endsWith);
+  var ldProduct = product_.ldProduct, mayBe = product_.mayBe;
 
   var SHOWN_PRICE = /([€$£])\s?([0-9][0-9.,]*)|([0-9][0-9.,]*)\s?(?:€|EUR|£|GBP|USD)/;
   var OLD_PRICE = /old|was|strike|compare|before|previous|original|crossed|rrp|msrp|list-price|from-price|unit-price|unitprice|price-per|priceper|base-price|baseprice|grundpreis/;
@@ -202,7 +203,7 @@
     return false;
   }
 
-  function shownPrice(d, host, base) {
+  function shownPrice(d, host, base, ok) {
     var els = d.querySelectorAll('[class*="price" i], [id*="price" i]');
     for (var i = 0; i < els.length && i < 400; i++) {
       var e = els[i];
@@ -224,7 +225,7 @@
       var mm = SHOWN_PRICE.exec(t);
       if (!mm) continue;
       var amount = toNum(mm[2] || mm[3]);
-      if (amount === null || amount <= 0) continue;
+      if (amount === null || amount <= 0 || (ok && !ok(amount))) continue;
       return { price: amount, currency: currencyOf(t, host) };
     }
     return null;
@@ -290,8 +291,11 @@
     }
     if (price === null && !gone) {
       var ips = d.querySelectorAll("[itemprop=price]");
+      // Only a price the shop's own data allows (mayBe, owner 7 December 2026), as for every try below.
       for (var q = 0; q < ips.length && price === null; q++) {
-        if (!foreign(ips[q], base)) { price = toNum(ips[q].getAttribute("content") || ips[q].textContent); if (price !== null) src = "micro"; }
+        if (foreign(ips[q], base)) continue;
+        var ipn = toNum(ips[q].getAttribute("content") || ips[q].textContent);
+        if (ipn !== null && mayBe(ld, ipn)) { price = ipn; src = "micro"; }
       }
     }
     if (price === null && !ld && !gone) {
@@ -309,7 +313,7 @@
     }
     if (price === null && !gone) {
       // The price the page shows (2.145; the owner chose this last try knowing it can now and then pick a wrong one).
-      var sp = shownPrice(d, host, base);
+      var sp = shownPrice(d, host, base, function (n) { return mayBe(ld, n); });
       if (sp) { price = sp.price; src = "shown"; if (!cur) { cur = sp.currency; sure = true; } }
     }
     if (price === null && d.body && !gone) {
@@ -317,13 +321,15 @@
       var copy = d.body.cloneNode(true);
       Array.prototype.forEach.call(copy.querySelectorAll("script, style, noscript, template"), function (x) { x.remove(); });
       var text = String(copy.textContent || "").replace(/\s+/g, " ");
-      var hit = PRICE_WORD.exec(text);
+      var hit = null, all = new RegExp(PRICE_WORD.source, "gi"), h;
+      while (!hit && (h = all.exec(text))) { var hn = toNum(h[3]); if (hn !== null && mayBe(ld, hn)) hit = h; }
       if (hit) {
         price = toNum(hit[3]);
         if (price !== null) src = "text";
         if (price !== null) { cur = currencyOf(hit[2], host); sure = true; }
       } else if (String(host).indexOf("funda.") >= 0) {
-        var e = EURO_THOUSANDS.exec(text);
+        var e = null, et = new RegExp(EURO_THOUSANDS.source, "g"), eh;
+        while (!e && (eh = et.exec(text))) { var en = toNum(eh[1]); if (en !== null && mayBe(ld, en)) e = eh; }
         if (e) {
           price = toNum(e[1]);
           if (price !== null) { cur = "EUR"; sure = true; src = "text"; }

@@ -5,8 +5,7 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **BUILD NEXT (owner, 7 December 2026): levels by what you saved** (`home-and-kinds.md`, last section). First show
-  the owner the rewritten one-liners and the Iconic pop-up text (pop-up options); old buys count; checks in `ValueLevelsTest`.
+- **After 2.350:** ask how levels by saving feel (TODO "Try 2.350") and whether the Zalando jacket reads €63.99.
 - **GEN Z CHAOS IS THE 2.312 APP (owner, 4 December 2026; `design-reset.md` last section).** Quiet keeps the design
   reset; chaos looks and works as 2.312 on every screen 2.313–2.320 changed. A feature touching those screens: ask the
   owner each time, chaos too or Quiet only? Stage D is for Quiet only.
@@ -194,10 +193,10 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): levels by what you saved, planned (no build)
-Interview only: levels count the saving the app saw (start price − last checked price, capped by what you paid),
-€50/€200/€500/€1,000, one saved number everywhere, badge at the right end of Home's grey line, everyone's Iconic
-reset by the new app. All in `home-and-kinds.md` (last section) and TODO "Build: levels by what you saved".
+### 7 December 2026 (latest): levels by what you saved + Zalando's sizes (2.350)
+Levels count `savedFor` (only drops the app saw, capped by what you paid): €50/€200/€500/€1,000, one number for the line,
+piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconic.resetForSavings`). Zalando's report:
+`sizesPrice` + `mayBe` in app and web (`prices.md`, last section). Web flake t4 noted in TODO.
 
 ### 7 December 2026: flaky checks, Co-op history tidy (2.349)
 `StateObjects.kt`: all 35 objects with screen state made in `WishlistApp.onCreate` (`StateObjectsTest` finds new

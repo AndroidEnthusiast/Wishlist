@@ -51,7 +51,7 @@ class HomeTopTest : NavigationBase() {
         assertEquals("no numbers block", 0, compose.onAllNodes(hasText("Total value")).fetchSemanticsNodes().size)
         compose.onAllNodes(hasText(line) and hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
-        shows(levelHeadline(ValueLevels.ofHome(all)))
+        shows(levelHeadline(ValueLevels.ofSaved(Repo.myBin)))
     }
 
     @Test fun whatWentAndWhatMoved() {

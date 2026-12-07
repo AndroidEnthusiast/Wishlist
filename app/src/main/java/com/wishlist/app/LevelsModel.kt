@@ -1,8 +1,8 @@
 package com.wishlist.app
 
 /*
- * The state of the levels page (LevelsScreen.kt; owner, 27 November 2026): your Home total, its level, the next one
- * and how far to go. No screens here (LevelsModelTest).
+ * The state of the levels page (LevelsScreen.kt; owner, 27 November 2026): what you saved (since 7 December 2026, was
+ * your Home total), its level, the next one and how far to go. No screens here (LevelsModelTest).
  */
 internal class LevelsState(val amount: Double, val cur: String, val total: String, val level: ValueLevel?) {
     /** Euros count as euros when the currency is unknown, so the page still reads. */
@@ -23,11 +23,12 @@ internal class LevelsState(val amount: Double, val cur: String, val total: Strin
     } ?: 1f
 
     companion object {
-        /** From your own wishes, as Home's Total value counts them. */
-        fun of(ws: List<Wish>): LevelsState {
-            val sums = homeSums(ws)
+        /** From what you saved on the wishes you bought ([bin]: Repo.myBin), as Home's grey line counts it. */
+        fun of(bin: List<Wish>): LevelsState {
+            val sums = savedSums(bin)
             val top = sums.firstOrNull()
-            return LevelsState(top?.second ?: 0.0, top?.first ?: localCurrency(), homeTotal(ws), ValueLevels.of(sums))
+            val cur = top?.first ?: localCurrency()
+            return LevelsState(top?.second ?: 0.0, cur, savedTotal(bin) ?: money(0.0, cur), ValueLevels.of(sums))
         }
     }
 }
@@ -41,10 +42,10 @@ internal fun levelHeadline(l: ValueLevel?): String = when (l) {
     ValueLevel.ICONIC -> tr("You’re Iconic")
 }
 
-/** Each level's one-liner (owner's words, 27 November 2026). */
+/** Each level's one-liner (owner's pick, 7 December 2026: about saving; were about your wishlist growing). */
 internal fun levelLine(l: ValueLevel): String = when (l) {
-    ValueLevel.RISING -> tr("Your wishlist is officially taking off.")
-    ValueLevel.MAIN -> tr("All eyes on your wishlist.")
-    ValueLevel.ENERGY -> tr("Dreaming big looks good on you.")
-    ValueLevel.ICONIC -> tr("Legendary taste, unlocked.")
+    ValueLevel.RISING -> tr("Your savings are off to a good start.")
+    ValueLevel.MAIN -> tr("Waiting for the right price pays off.")
+    ValueLevel.ENERGY -> tr("You really know when to buy.")
+    ValueLevel.ICONIC -> tr("Legendary saver, unlocked.")
 }

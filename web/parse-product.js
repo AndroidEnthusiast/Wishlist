@@ -71,6 +71,28 @@
     var top = fits.filter(function (f) { return f.n === best; });
     return top.length === 1 ? top[0].v : null;
   }
+  // The sizes a link names (owner, 7 December 2026: Zalando's "?selectedsizes=S,M,36,38"): the variants whose size is
+  // one of the link's details; their price when they all share one. Same rules as sizesPrice in FetchProduct.kt.
+  function sizesPrice(variants, url) {
+    var named = [];
+    linkParts(url).q.forEach(function (x) {
+      var i = x.indexOf("="), v = i >= 0 ? x.slice(i + 1) : "";
+      try { v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { }
+      v.split(",").forEach(function (y) { y = y.trim().toLowerCase(); if (y) named.push(y); });
+    });
+    if (!named.length) return null;
+    var hits = variants.filter(function (x) { return typeof x.size === "string" && named.indexOf(x.size.trim().toLowerCase()) >= 0; });
+    if (!hits.length) return null;
+    var prices = hits.map(function (x) { return ldPrice(x.offers); });
+    if (prices.some(function (x) { return !x; })) return null;
+    return prices.every(function (x) { return Math.abs(x.price - prices[0].price) <= 0.005; }) ? prices[0] : null;
+  }
+  // True when an amount read elsewhere on the page may be this product's price (owner, 7 December 2026: Zalando's
+  // jacket at €63.99 got €39.99 from another product's "Normale prijs"): when the shop's data lists prices it couldn't
+  // choose between, only one of those. Same rules as mayBe in FetchProduct.kt.
+  function mayBe(ld, amount) {
+    return !ld || ld.price !== null || !ld.prices.length || ld.prices.some(function (x) { return Math.abs(x - amount) <= 0.005; });
+  }
   function ldImage(v) {
     if (typeof v === "string") return v;
     if (Array.isArray(v)) return v.length ? ldImage(v[0]) : "";
@@ -102,7 +124,7 @@
       try { v = JSON.parse(String(scripts[i].textContent || "").trim()); } catch (e) { continue; }
       var p = ldNodes(v).filter(function (o) { return o && typeof o === "object" && ldIsProduct(o); })[0];
       if (!p) continue;
-      var price = ldPrice(p.offers);
+      var price = ldPrice(p.offers), listed = [];
       var variants = Array.isArray(p.hasVariant) ? p.hasVariant.filter(function (x) { return x && typeof x === "object"; }) : null;
       if (variants) {
         // This page's own variant; else only a price every variant shares (never the family's "from" price).
@@ -110,7 +132,8 @@
         var prices = variants.map(function (x) { return ldPrice(x.offers); }).filter(function (x) { return x; });
         if (here) price = ldPrice(here.offers);
         else if (prices.length && prices.length === variants.length && prices.every(function (x) { return Math.abs(x.price - prices[0].price) <= 0.005; })) price = prices[0];
-        else price = null;
+        else price = sizesPrice(variants, url);
+        if (!price) prices.forEach(function (x) { if (listed.indexOf(x.price) < 0) listed.push(x.price); });
       }
       var image = ldImage(p.image) || (variants && variants[0] ? ldImage(variants[0].image) : "");
       // The whole product: its own offers and every variant's (never one size or colour on its own).
@@ -119,11 +142,11 @@
         : stockOfAll(variants.map(function (x) { return ldStock(x.offers); }).concat(own === null ? [] : [own]));
       // The shop's own words about the product (6 December 2026: "About this product" in the app).
       var desc = typeof p.description === "string" ? p.description : "";
-      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut, desc: desc };
+      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut, desc: desc, prices: listed };
     }
     return null;
   }
-    return { ldProduct: ldProduct };
+    return { ldProduct: ldProduct, mayBe: mayBe };
   }
   root.WLProduct = make;
   if (typeof module !== "undefined" && module.exports) module.exports = make;

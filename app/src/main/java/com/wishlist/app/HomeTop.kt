@@ -3,6 +3,7 @@ package com.wishlist.app
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,7 +21,8 @@ import androidx.compose.ui.unit.dp
 
 /*
  * Home's top (design reset, part 4; owner 4 December 2026, docs/decisions/design-reset.md): under the wordmark one grey
- * line "8 wishes · €388.39" with the value level's small tag at its end (a tap opens the levels page), then the tabs as
+ * line "8 wishes · €388.39" with the level's small tag at its right end, under your photo (a tap opens the levels page;
+ * since 7 December 2026 the level counts what you saved, home-and-kinds.md last section), then the tabs as
  * plain words with an underline that glides to the chosen one; the row scrolls sideways when they don't fit.
  */
 
@@ -48,17 +50,19 @@ internal fun HomeLine(modifier: Modifier = Modifier) {
     val cs = MaterialTheme.colorScheme
     val mine = remember(Repo.mineVersion, Repo.myWishes, Repo.mineIds) { Repo.allMine(ctx) }
     val all = remember(mine) { homeWishes(mine) }
-    val level = ValueLevels.ofHome(all)
+    // The level counts what you saved (owner, 7 December 2026; ValueLevels.ofSaved), the same number as "saved €…".
+    val level = remember(Repo.myBin) { ValueLevels.ofSaved(Repo.myBin) }
     // Reaching Iconic unlocks its prize (Iconic.kt).
-    LaunchedEffect(level) { Iconic.seen(ctx, level, homeSums(all).firstOrNull()?.first.orEmpty()) }
+    LaunchedEffect(level) { Iconic.seen(ctx, level, savedSums(Repo.myBin).firstOrNull()?.first.orEmpty()) }
     Row(
-        modifier.clip(RoundedCornerShape(8.dp))
-            .clickable(onClickLabel = tr("Value levels"), role = Role.Button) { go(Deep.Levels) }
+        modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+            .clickable(onClickLabel = tr("Levels"), role = Role.Button) { go(Deep.Levels) }
             .heightIn(min = 40.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         val saved = remember(Repo.myBin) { savedTotal(Repo.myBin) }
-        Text(homeLine(all, saved), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
+        // The words on the left, the badge at the right end, under your photo (owner, 7 December 2026).
+        Text(homeLine(all, saved), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
         if (level != null) ValueLevelTag(level, small = true, modifier = Modifier.padding(bottom = 4.dp))
     }
 }

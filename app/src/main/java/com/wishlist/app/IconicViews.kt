@@ -121,7 +121,8 @@ fun IconicDialog(onClose: () -> Unit, onChoose: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 val cur = Iconic.currency.ifBlank { localCurrency() }
-                Text(tr("Your wishlist just hit %s. Legendary taste deserves a little shine:", wholeMoney(ValueLevel.ICONIC.from * (ValueLevels.perEuro(cur) ?: 1.0), cur)))
+                // Owner's words, 7 December 2026 (levels count what you saved).
+                Text(tr("You just saved %s. That deserves a little shine:", wholeMoney(ValueLevel.ICONIC.from * (ValueLevels.perEuro(cur) ?: 1.0), cur)))
                 prizes().forEach { PrizeRow(it) }
                 Text(tr("You can change these any time in App settings › Iconic."), style = MaterialTheme.typography.bodySmall)
             }

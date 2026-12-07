@@ -122,3 +122,16 @@ notifications: "Since added" (last section).
   starting price (no saving); the rows' icons: a bag (bought), the gift (received). Files: `Bought.kt`, `Piggy.kt`,
   `WishSheet.kt`, `HomeHero.kt` (`SavedLine`), `Reminders.kt` (the page); database version 4 (`paid`). Checks:
   `BoughtTest`, `WishSheetTest`, `DbMigrationTest`, `BoughtScreenshotTest` (frames).
+
+## Sizes in a link, and only the shop's own prices (owner's price report, 7 December 2026; built in 2.350)
+- Zalando's TOM TAILOR bomber (sizes S and M €63.99, XXL €59.99) showed €39.99: the shop's data has a price per size,
+  they differ, so no price came from the data and the page's words gave another product's "Normale prijs: € 39,99".
+- **The sizes a link names** (`?selectedsizes=S,M,36,38`, any detail, any case) pick their variants in the shop's data;
+  when those share one price, that is the price (`sizesPrice`). **A guard for every shop:** when the shop's data lists
+  prices it couldn't choose between, a price read anywhere else on the page (microdata, a shown price, the words) only
+  counts when it is one of those (`mayBe`). Without sizes in the link the jacket now reads one of its own prices
+  (can be the XXL one). App and web alike (Rule 2); checks in `same-answers.json` (the report page, trimmed) and
+  `parse_test.js`.
+- **Saved** (see "Bought and saved" above) counts only a drop the app saw since 7 December 2026: `home-and-kinds.md`,
+  last section.
+

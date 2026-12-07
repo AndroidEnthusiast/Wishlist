@@ -30,14 +30,14 @@ class ValueLevelScreenshotTest : NavigationBase() {
             LookTheme(lookFor(design, "blue", mode)) {
                 Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        listOf(1240.0, 2980.0, 6415.0, 12870.0).forEach { p ->
+                        listOf(62.0, 298.0, 641.0, 1287.0).forEach { p ->
                             val level = ValueLevels.of(p, "EUR")!!
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 // Home's tile: about 100 dp wide.
                                 Column(Modifier.width(100.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                     ValueLevelTag(level, small = true, modifier = Modifier.padding(bottom = 2.dp))
                                     FitText(wholeMoney(p, "EUR"), MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), MaterialTheme.colorScheme.onSurface, Modifier.levelLine(level, 64.dp))
-                                    Text("Total value", style = MaterialTheme.typography.bodySmall)
+                                    Text("Saved", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                         }

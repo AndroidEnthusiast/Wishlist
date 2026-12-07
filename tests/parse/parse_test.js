@@ -174,6 +174,23 @@ r = at('<html><head><title>Jas</title></head><body><a href="/barbour-marlow-jas-
 check("a link to this same product (another size) still counts", r.price === 299.95);
 r = at('<html><head><title>Jas</title></head><body><a href="#reviews"><span class="price">€ 299,95</span></a></body></html>', JACKET);
 check("a link within the page still counts", r.price === 299.95);
+// Sizes in the link and the shop's own prices (owner, 7 December 2026: Zalando's jacket at €63.99 got €39,99 from
+// another product's "Normale prijs").
+function sized(urlTail) {
+  const ld = { "@type": "ProductGroup", name: "Bomber", hasVariant: [
+    { "@type": "Product", size: "S", offers: { price: "63.99", priceCurrency: "EUR" } },
+    { "@type": "Product", size: "M", offers: { price: "63.99", priceCurrency: "EUR" } },
+    { "@type": "Product", size: "XXL", offers: { price: "59.99", priceCurrency: "EUR" } }] };
+  return at('<html><head><title>Bomber</title><script type="application/ld+json">' + JSON.stringify(ld) + '</script></head><body>' +
+    '<div>Normale prijs: € 39,99</div><span class="price">€ 44,99</span><div>Normale prijs: € 63,99</div></body></html>',
+    "https://www.zalando.nl/bomber.html" + urlTail);
+}
+r = sized("?selectedsizes=S,M,36");
+check("sizes named in the link that share a price: that price, from the data", r.price === 63.99 && r.src === "data");
+r = sized("?selectedsizes=S,XXL");
+check("named sizes with different prices: only a price the data lists (not 39,99 or 44,99)", r.price === 63.99 && r.src === "text");
+r = sized("?size=xxl");
+check("one size named in any detail, any case", r.price === 59.99);
 // The shop's description (6 December 2026, shown as "About this product" in the app): plain text, never HTML.
 check("shopText strips tags and reads entities", P.shopText("<b>Soft</b>&nbsp;&amp; warm<script>x</script>") === "Soft & warm x");
 check("shopText empty", P.shopText(null) === "" && P.shopText("  ") === "");

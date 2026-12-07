@@ -130,14 +130,17 @@
   padding (14 dp between cards, 14–16 dp inside). Still one screen.
 
 
-## Levels by what you saved, not by wish value (owner, 7 December 2026; not built yet)
+## Levels by what you saved, not by wish value (owner, 7 December 2026; built in 2.350)
 - Owner: "the reward system based on how much money you saved instead of the value of your wishes"; the badge only on
   Home, at the grey line, under the profile photo. Replaces the counting of "Value levels on Total value" above.
 - **Amounts:** Rising €50 → Main character €200 → Big wish energy €500 → Iconic €1,000 (same conversion for far-off
   currencies as now, `ValueLevels.perEuro`). Not chosen: €25–€500 (Claude's pick), €10–€300, keeping €1,000–€10,000.
 - **Names, colours and icons stay**; the page's line becomes **"Your savings add up to the next level."** (owner:
   "every deal you catch moves you up a level" is wrong, savings build up). The other one-liners and the Iconic pop-up
-  ("Your wishlist just hit €10,000…") are rewritten about saving; their wording to be shown to the owner before building.
+  ("Your wishlist just hit €10,000…") are rewritten about saving. **Owner's picks:** Rising "Your savings are off to a
+  good start." · Main character "Waiting for the right price pays off." · Big wish energy "You really know when to
+  buy." · Iconic "Legendary saver, unlocked."; the pop-up "You just saved €1,000. That deserves a little shine:"; the
+  page's "Your wishes are worth" became "You saved".
 - **Only drops the app saw count** (owner, over Claude's "at most half the price"): per bought wish, the starting
   price (crossed-out old price; none = no saving) minus the last price the app checked, and never more than starting
   price minus what you paid. A typed €0 can't jump a level; "Bought myself" wishes and drops at the till count €0.
@@ -149,3 +152,8 @@
 - **Everyone is reset** (owner, over Claude's "keep the prize"): the new app clears your Iconic mark and prizes on the
   phone and online the first time it opens; no server script (owner's pick: fewest moving parts; someone on an old
   version keeps their ring until they update). The prize comes back when you reach Iconic by saving.
+- **Built (2.350), Claude's choices while building (told to the owner; change on request):** "one number" reaches the
+  piggy bank and each wish's "saved" in Bought & received too (`savedFor`), so the piggy only shows when the app saw a
+  drop; Gen Z chaos's list summaries lost their level and its settings switch reads "Levels" ("A sticker on Home as
+  your savings add up."); at the reset the three prize switches go back on. Checks: `ValueLevelsTest`, `IconicTest`
+  (`iconicByWishValueIsResetOnce`), `BoughtTest`.

@@ -33,14 +33,19 @@ class BoughtTest {
 
     @Test fun savedIsTheStartingPriceMinusWhatYouPaid() {
         assertEquals(65.0, perfume.savedFor(39.95), 0.001)
-        // A coupon: paid less than today's price.
-        assertEquals(74.95, perfume.savedFor(30.0), 0.001)
+        // Only a drop the app saw counts (owner, 7 December 2026, levels by what you saved): a coupon or a typed €0
+        // (paid less than the app's last price) adds nothing more.
+        assertEquals(65.0, perfume.savedFor(30.0), 0.001)
+        assertEquals(65.0, perfume.savedFor(0.0), 0.001)
+        // Paid more than the app's last price: what you really saved.
+        assertEquals(54.95, perfume.savedFor(50.0), 0.001)
         // Dearer than when added: nothing saved, never negative (owner: the total never goes down).
         assertEquals(0.0, perfume.savedFor(120.0), 0.0)
-        // No drop: the start is today's price.
+        // No drop the app saw (no old price): nothing, whatever was typed.
         val plain = perfume.copy(oldPrice = null, price = 50.0)
         assertEquals(0.0, plain.savedFor(50.0), 0.0)
-        assertEquals(5.0, plain.savedFor(45.0), 0.001)
+        assertEquals(0.0, plain.savedFor(45.0), 0.0)
+        assertEquals(0.0, plain.savedFor(0.0), 0.0)
         // No price at all.
         assertEquals(0.0, perfume.copy(price = null, oldPrice = null).savedFor(10.0), 0.0)
         // Not bought.

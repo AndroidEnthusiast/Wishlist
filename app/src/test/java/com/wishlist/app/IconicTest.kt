@@ -22,7 +22,8 @@ import java.io.File
 @Config(sdk = [34])
 class IconicTest {
     private val c = androidx.test.core.app.ApplicationProvider.getApplicationContext<Context>()
-    private fun w(p: Double) = Wish(System.nanoTime(), "", "x", "", "", p, null, "EUR", "")
+    /** A bought wish that saved [saved] (the app saw the drop, you paid today's price). */
+    private fun w(saved: Double) = Wish(System.nanoTime(), "", "x", "", "", 10.0, 10.0 + saved, "EUR", "", recv = 5L, paid = 10.0)
 
     @Before fun fresh() {
         c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit().clear().putBoolean("pf_made", true).commit()
@@ -30,19 +31,22 @@ class IconicTest {
     }
 
     @Test fun thePagesNumbers() {
-        val s = LevelsState.of(listOf(w(2980.0)))
+        // What you saved (owner, 7 December 2026): Main character from €200, Big wish energy from €500.
+        val s = LevelsState.of(listOf(w(298.0)))
         assertEquals(ValueLevel.MAIN, s.level)
         assertEquals(ValueLevel.ENERGY, s.next)
-        assertEquals(2020.0, s.toGo!!, 0.001)
-        assertEquals((2980.0 - 2500.0) / 2500.0, s.progress.toDouble(), 0.001)
-        val top = LevelsState.of(listOf(w(12000.0)))
+        assertEquals(202.0, s.toGo!!, 0.001)
+        assertEquals((298.0 - 200.0) / 300.0, s.progress.toDouble(), 0.001)
+        assertEquals(money(298.0, "EUR"), s.total)
+        val top = LevelsState.of(listOf(w(1200.0)))
         assertNull("nothing after Iconic", top.next); assertNull(top.toGo); assertEquals(1f, top.progress)
         assertEquals("Your journey starts here", levelHeadline(null))
         val home = java.io.File("src/main/java/com/wishlist/app/HomeTop.kt").readText()
         assertTrue("Home's grey line always opens the page (owner)", home.substring(home.indexOf("fun HomeLine(")).contains("go(Deep.Levels)"))
         val none = LevelsState.of(emptyList())
         assertNull(none.level); assertEquals(ValueLevel.RISING, none.next)
-        assertEquals("All eyes on your wishlist.", levelLine(ValueLevel.MAIN))
+        assertEquals("Waiting for the right price pays off.", levelLine(ValueLevel.MAIN))
+        assertEquals("Legendary saver, unlocked.", levelLine(ValueLevel.ICONIC))
         assertEquals("You’re the main character", levelHeadline(ValueLevel.MAIN))
     }
 
@@ -57,6 +61,29 @@ class IconicTest {
         Iconic.seen(c, ValueLevel.RISING)
         assertTrue("the prize stays when the total drops", Iconic.reached && Iconic.myRing && Iconic.myCard && Iconic.myGlow)
         assertTrue("kept on the phone", c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).getBoolean("ic_reached", false))
+    }
+
+    /** Everyone starts again (owner, 7 December 2026): Iconic by wish value is taken away once, here and online. */
+    @Test fun iconicByWishValueIsResetOnce() = kotlinx.coroutines.runBlocking {
+        val p = c.getSharedPreferences("wishlist", Context.MODE_PRIVATE)
+        p.edit().putBoolean("ic_reached", true).putString("ic_cur", "EUR").putBoolean(Iconic.RING, false).commit()
+        Show.set(c, Iconic.RING, false)
+        Iconic.reset()
+        Iconic.load(c)
+        assertFalse("the prize goes", Iconic.reached)
+        assertFalse(Iconic.myRing || Iconic.myCard || Iconic.myGlow)
+        assertTrue("the switches are on again for when Iconic is reached by saving", Show[Iconic.RING])
+        val sent = mutableListOf<JSONObject>()
+        Cloud.pretendServer = { fn, b -> if (fn == "wl_pf_iconic") { sent += b; "true" } else "[]" }
+        try {
+            Iconic.sync(c)
+            assertEquals("told online", 1, sent.size)
+            assertFalse(sent[0].getBoolean("p_ring")); assertFalse(sent[0].getBoolean("p_glow")); assertFalse(sent[0].getBoolean("p_list"))
+        } finally { Cloud.pretendServer = null }
+        // Only once: reached again by saving, it stays.
+        Iconic.seen(c, ValueLevel.ICONIC)
+        Iconic.reset(); Iconic.load(c)
+        assertTrue(Iconic.reached)
     }
 
     @Test fun theSwitchesGoOnline() = kotlinx.coroutines.runBlocking {

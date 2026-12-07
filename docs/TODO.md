@@ -7,8 +7,12 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Build: levels by what you saved** (owner, 7 December 2026; `home-and-kinds.md` last section): €50–€1,000,
-  only drops the app saw, badge at the right end of Home's grey line, everyone's Iconic reset. Show the new one-liners first.
+- **Try 2.350 (levels by what you saved):** Home's grey line: the badge at the right end under your photo (once you
+  saved €50 on wishes the app saw drop). Tap it: "You saved", "Your savings add up to the next level.", the new
+  one-liners. Mark a wish as bought at a lower price than the app shows: the saving counts only the drop the app saw.
+  Your Iconic ring is gone (reset). Open your Zalando jacket: €63.99?
+- **Flaky web check:** `tests/e2e/t4.js` "note change keeps the occasion" failed now and then on 7 December 2026 (also
+  without that day's changes); passed on a second run. Find the timing and fix it.
 - **Try 2.341:** open an older wish a day after updating (or pull down on its list first): "About this product" shows
   the shop's text (4 lines, then More)? The Note fields are gone everywhere; tell me if you miss one (a gift exchange
   wish without a link now has only its name).

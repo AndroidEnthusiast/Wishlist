@@ -21,18 +21,25 @@ import java.util.Locale
  * "Mark as bought" and what you saved (owner, 1 December 2026; docs/decisions/prices.md "Bought and saved"). The wish's
  * sheet on your own lists has "Mark as bought" next to "Mark as received". Bought asks "What did you pay?" (today's
  * price filled in), then the wish goes to "Bought & received" like a received one. What you saved is the starting
- * price ([startPrice]: the crossed-out old price, or today's price without one) minus what you paid; with a saving the pink piggy
- * bank shows it (Piggy.kt). The paid price stays on this phone (Wish.paid). Checks: BoughtTest.
+ * price ([startPrice]: the crossed-out old price, or today's price without one) minus what you paid, counting only a
+ * drop the app saw ([savedFor], since 7 December 2026); with a saving the pink piggy bank shows it (Piggy.kt). The paid price stays on this phone (Wish.paid). Checks: BoughtTest.
  */
 
 /** Bought with "Mark as bought": in Bought & received with the price you paid. */
 val Wish.bought: Boolean get() = recv > 0L && (paid != null || self)
 
-/** What you saved when buying for [paidNow] (or the paid price): never below 0 (owner: the total never goes down). */
+/**
+ * What you saved when buying for [paidNow] (or the paid price): never below 0 (owner: the total never goes down).
+ * Only a drop the app saw counts (owner, 7 December 2026, levels by what you saved; home-and-kinds.md, last section):
+ * the starting price (the crossed-out old price; without one, no saving) minus the last price the app checked, and
+ * never more than the starting price minus what you paid. A typed €0 or a discount at the till adds nothing. The one
+ * number for the piggy, Bought & received, Home's grey line and the levels (ValueLevels.ofSaved).
+ */
 fun Wish.savedFor(paidNow: Double? = paid): Double {
     val p = paidNow ?: return 0.0
-    val start = startPrice(this) ?: return 0.0
-    return Math.round((start - p).coerceAtLeast(0.0) * 100) / 100.0
+    val start = oldPrice ?: return 0.0
+    val seen = price ?: return 0.0
+    return Math.round(minOf(start - p, start - seen).coerceAtLeast(0.0) * 100) / 100.0
 }
 
 /** What you saved per currency on the wishes you bought, biggest first (only currencies with a saving). */

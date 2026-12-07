@@ -129,9 +129,10 @@ internal fun HomeHero(onProfile: () -> Unit) {
                 Box(Modifier.width(1.dp).fillMaxHeight(0.6f).background(line))
                 // Total value can't be tapped (owner). Its level (owner, 27 November 2026; ValueLevels.kt): only here and
                 // on your own lists, off in App settings > Display.
-                val reached = ValueLevels.ofHome(all)
+                // Since 7 December 2026 it counts what you saved (owner: the same counting in Gen Z chaos, its old place).
+                val reached = ValueLevels.ofSaved(Repo.myBin)
                 // Reaching Iconic unlocks its prize, also with the levels switched off (Iconic.kt).
-                androidx.compose.runtime.LaunchedEffect(reached) { Iconic.seen(ctx, reached, homeSums(all).firstOrNull()?.first.orEmpty()) }
+                androidx.compose.runtime.LaunchedEffect(reached) { Iconic.seen(ctx, reached, savedSums(Repo.myBin).firstOrNull()?.first.orEmpty()) }
                 val level = if (Show[ValueLevels.SHOW]) reached else null
                 val go = LocalGo.current
                 // A tap opens the levels page, also before the first level, without a hint (owner, 27 November 2026:

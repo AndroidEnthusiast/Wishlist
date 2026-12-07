@@ -82,7 +82,9 @@ internal fun parsePage(d: Document, host: String, status: Int): Meta? {
         if (cur.isEmpty()) { cur = ld.currency; sure = cur.isNotEmpty() }
     }
     if (price == null && !gone) {
-        price = d.select("[itemprop=price]").firstOrNull { !foreign(it, d.location()) }?.let { it.attr("content").ifEmpty { it.text() } }?.toNum()
+        // Only a price the shop's own data allows (ld.mayBe, owner 7 December 2026), as for every try below.
+        price = d.select("[itemprop=price]").filter { !foreign(it, d.location()) }
+            .mapNotNull { it.attr("content").ifEmpty { it.text() }.toNum() }.firstOrNull { ld.mayBe(it) }
         if (price != null) src = "micro"
     }
     if (price == null && ld == null && !gone) {
@@ -95,17 +97,17 @@ internal fun parsePage(d: Document, host: String, status: Int): Meta? {
     if (price == null && !gone) {
         // The price the page shows (2.145; the owner chose this last try knowing it can now and then pick a wrong one).
         // It always stands next to a currency symbol or code.
-        shownPrice(d, host)?.let { (n, c) -> price = n; src = "shown"; if (cur.isEmpty()) { cur = c; sure = true } }
+        shownPrice(d, host) { ld.mayBe(it) }?.let { (n, c) -> price = n; src = "shown"; if (cur.isEmpty()) { cur = c; sure = true } }
     }
     if (price == null && !gone) {
         // Last resort for sites that only print the price as text.
         val text = d.body().text()
-        val hit = PRICE_WORD.find(text)
+        val hit = PRICE_WORD.findAll(text).firstOrNull { h -> h.groupValues[3].toNum()?.let { ld.mayBe(it) } == true }
         if (hit != null) {
             price = hit.groupValues[3].toNum()
             if (price != null) { cur = currencyOf(hit.groupValues[2], host); sure = true; src = "text" }
         } else if (host.contains("funda.")) {
-            val e = EURO_THOUSANDS.find(text)
+            val e = EURO_THOUSANDS.findAll(text).firstOrNull { h -> h.groupValues[1].toNum()?.let { ld.mayBe(it) } == true }
             if (e != null) {
                 price = e.groupValues[1].toNum()
                 if (price != null) { cur = "EUR"; sure = true; src = "text" }

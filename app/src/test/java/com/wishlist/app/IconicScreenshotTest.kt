@@ -30,7 +30,9 @@ class IconicScreenshotTest : NavigationBase() {
     }
 
     @Test fun levelsPage() {
-        Repo.addMine(app, Wish(1_700_000_000_001, "", "Jacket", "", "", 2980.0, null, "EUR", ""))
+        // Bought for €70 after the app saw it drop from €368: €298 saved (owner, 7 December 2026: levels by saving).
+        Repo.addMine(app, Wish(1_700_000_000_001, "", "Jacket", "", "", 70.0, 368.0, "EUR", ""))
+        Repo.receive(app, MAIN_LIST, setOf(1_700_000_000_001L), paid = 70.0)
         show("levels") { LevelsScreen(onBack = {}, onPrizes = {}) }
         show("levels_dark", mode = "dark") { LevelsScreen(onBack = {}, onPrizes = {}) }
     }

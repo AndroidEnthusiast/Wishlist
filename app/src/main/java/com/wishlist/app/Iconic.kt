@@ -9,7 +9,8 @@ import org.json.JSONObject
 
 /*
  * The Iconic prize (owner, 27 November 2026; docs/decisions/home-and-kinds.md, last sections). Reaching the Iconic
- * value level on Home unlocks three things, kept even when the total drops later (the badge follows the total):
+ * level on Home (since 7 December 2026 by what you saved, and everyone's earlier prize was reset) unlocks three things,
+ * kept even when the total drops later (the badge follows the total):
  *  - a holo ring round your photo, seen by you, your friends and the people in a group with you;
  *  - glowing reactions: your reactions on friends' wishes glow (app and web pages);
  *  - a holo share card: sharing one of your lists sends a holographic picture with the link, and friends who open
@@ -43,17 +44,32 @@ object Iconic {
         if (loaded) return
         loaded = true
         val p = prefs(c)
+        Show.load(c)
+        resetForSavings(c)
         reached = p.getBoolean("ic_reached", false)
         currency = p.getString("ic_cur", "") ?: ""
         rings = p.getStringSet("ic_rings", null)?.toSet() ?: emptySet()
-        Show.load(c)
+    }
+
+    /**
+     * Everyone starts again (owner, 7 December 2026: levels count what you saved, so Iconic reached by wish value goes):
+     * once per phone, the prize is taken away here and online (the next sync sends all three as off). Its switches go
+     * back to on, so reaching Iconic by saving starts with all three on, as decided. No server script (owner).
+     */
+    private fun resetForSavings(c: Context) {
+        val p = prefs(c)
+        if (p.getBoolean("ic_reset_saved", false)) return
+        val was = p.getBoolean("ic_reached", false)
+        p.edit().putBoolean("ic_reset_saved", true).putBoolean("ic_reached", false).remove("ic_cur")
+            .apply { if (was) putBoolean("ic_dirty", true) }.apply()
+        if (was) listOf(RING, CARD, GLOW).forEach { Show.set(c, it, true) }
     }
 
     val myRing: Boolean get() = reached && Show[RING]
     val myCard: Boolean get() = reached && Show[CARD]
     val myGlow: Boolean get() = reached && Show[GLOW]
 
-    /** The currency of your total when Iconic was reached (the pop-up's "just hit €10,000"). */
+    /** The currency of your savings when Iconic was reached (the pop-up's "You just saved €1,000"). */
     var currency by mutableStateOf("")
         private set
 

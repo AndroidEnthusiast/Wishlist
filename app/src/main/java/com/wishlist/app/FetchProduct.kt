@@ -7,7 +7,19 @@ import org.jsoup.nodes.Document
 // since the data rebuild, owner 19 November 2026; nothing in it changed). Same rules as web/parse.js (Rule 2).
 
 /** What the shop's own product data (JSON-LD, schema.org) says: the product itself, never "related" products. */
-internal data class LdProduct(val name: String, val image: String, val price: Double?, val currency: String, val soldOut: Boolean? = null, val desc: String = "")
+internal data class LdProduct(
+    val name: String, val image: String, val price: Double?, val currency: String, val soldOut: Boolean? = null, val desc: String = "",
+    /** Every price the shop's data lists for its sizes or colours, when none of them could be chosen as this page's. */
+    val prices: List<Double> = emptyList()
+)
+
+/**
+ * True when [amount], read somewhere else on the page, may be this product's price (owner, 7 December 2026: Zalando's
+ * jacket at €63.99 got €39.99 from another product's "Normale prijs"): when the shop's data lists prices it couldn't
+ * choose between, only one of those. Same rules as mayBe in web/parse-product.js.
+ */
+internal fun LdProduct?.mayBe(amount: Double): Boolean =
+    this == null || price != null || prices.isEmpty() || prices.any { abs(it - amount) <= 0.005 }
 
 /**
  * Sold out (owner, 30 November 2026): only from the shop's own product data (schema.org availability), never from words
@@ -112,6 +124,22 @@ internal fun variantOf(variants: List<org.json.JSONObject>, url: String): org.js
     return if (top.size == 1) top[0].first else null
 }
 
+/**
+ * The sizes a link names (owner, 7 December 2026: Zalando's "?selectedsizes=S,M,36,38"): the variants whose size is one
+ * of the link's details. Their price, when they all share one; else null. Same rules as sizesPrice in web/parse-product.js.
+ */
+internal fun sizesPrice(variants: List<org.json.JSONObject>, url: String): Pair<Double, String>? {
+    val named = linkParts(url).second.flatMap { x ->
+        val v = try { java.net.URLDecoder.decode(x.substringAfter('=', ""), "UTF-8") } catch (e: Exception) { x.substringAfter('=', "") }
+        v.split(',')
+    }.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
+    if (named.isEmpty()) return null
+    val hits = variants.filter { it.opt("size") is String && it.optString("size").trim().lowercase() in named }
+    if (hits.isEmpty()) return null
+    val prices = hits.map { ldPrice(it.opt("offers")) ?: return null }
+    return if (prices.all { abs(it.first - prices[0].first) <= 0.005 }) prices[0] else null
+}
+
 private fun ldImage(v: Any?): String = when (v) {
     is String -> v
     is org.json.JSONArray -> if (v.length() > 0) ldImage(v.opt(0)) else ""
@@ -129,6 +157,7 @@ internal fun ldProduct(d: Document, url: String): LdProduct? {
         val v = try { org.json.JSONTokener(sc.data().trim()).nextValue() } catch (e: Exception) { continue }
         val p = ldNodes(v).firstOrNull { ldIsProduct(it) } ?: continue
         var price = ldPrice(p.opt("offers"))
+        var listed = emptyList<Double>()
         val variants = p.optJSONArray("hasVariant")
         if (variants != null) {
             val list = (0 until variants.length()).mapNotNull { variants.optJSONObject(it) }
@@ -138,7 +167,8 @@ internal fun ldProduct(d: Document, url: String): LdProduct? {
             val prices = list.mapNotNull { ldPrice(it.opt("offers")) }
             price = if (here != null) ldPrice(here.opt("offers"))
             else if (prices.isNotEmpty() && prices.size == list.size && prices.all { abs(it.first - prices[0].first) <= 0.005 }) prices[0]
-            else null
+            else sizesPrice(list, url)
+            if (price == null) listed = prices.map { it.first }.distinct()
         }
         val image = ldImage(p.opt("image")).ifEmpty { ldImage(variants?.optJSONObject(0)?.opt("image")) }
         // The whole product: its own offers and every variant's (never one size or colour on its own).
@@ -147,7 +177,7 @@ internal fun ldProduct(d: Document, url: String): LdProduct? {
         else stockOfAll((0 until variants.length()).map { ldStock(variants.optJSONObject(it)?.opt("offers")) } + listOfNotNull(own))
         // The shop's own words about the product (owner, 6 December 2026: "About this product" on a wish's page).
         val desc = p.opt("description").let { if (it is String) it else "" }
-        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut, desc)
+        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut, desc, listed)
     }
     return null
 }
@@ -157,7 +187,7 @@ internal fun ldProduct(d: Document, url: String): LdProduct? {
  * or id says "price", that holds a short amount with a currency, and isn't an old (crossed-out) price or a delivery
  * cost. Same rules as web/parse.js.
  */
-internal fun shownPrice(d: Document, host: String): Pair<Double, String>? {
+internal fun shownPrice(d: Document, host: String, ok: (Double) -> Boolean = { true }): Pair<Double, String>? {
     var n = 0
     for (e in d.select("[class~=(?i)price], [id~=(?i)price]")) {
         if (++n > 400) break
@@ -170,7 +200,7 @@ internal fun shownPrice(d: Document, host: String): Pair<Double, String>? {
         if (t.length > 40 || NOT_A_PRICE.containsMatchIn(t.lowercase())) continue
         val m = SHOWN_PRICE.find(t) ?: continue
         val amount = (m.groupValues[2].ifEmpty { m.groupValues[3] }).toNum() ?: continue
-        if (amount <= 0) continue
+        if (amount <= 0 || !ok(amount)) continue
         return amount to currencyOf(t, host)
     }
     return null

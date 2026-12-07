@@ -44,8 +44,8 @@ fun LevelsScreen(onBack: () -> Unit, onPrizes: () -> Unit) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
     val look = LocalLook.current
-    val mine = remember(Repo.mineVersion, Repo.myWishes, Repo.mineIds) { Repo.allMine(ctx) }
-    val st = remember(mine) { LevelsState.of(mine.flatMap { it.wishes }.filter { it.bin == 0L && it.recv == 0L }.distinctBy { it.id }) }
+    // What you saved on the wishes you bought (owner, 7 December 2026: levels by saving; Bought.kt).
+    val st = remember(Repo.myBin) { LevelsState.of(Repo.myBin) }
     Iconic.load(ctx)
     Scaffold(
         containerColor = cs.background,
@@ -72,7 +72,7 @@ fun LevelsScreen(onBack: () -> Unit, onPrizes: () -> Unit) {
                     textAlign = TextAlign.Center, color = cs.onBackground
                 )
                 Text(
-                    tr("Every wish you add moves you up a level."), style = MaterialTheme.typography.bodyMedium,
+                    tr("Your savings add up to the next level."), style = MaterialTheme.typography.bodyMedium,
                     color = cs.onSurfaceVariant, textAlign = TextAlign.Center
                 )
             }
@@ -82,7 +82,7 @@ fun LevelsScreen(onBack: () -> Unit, onPrizes: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr("Your wishes are worth"), style = MaterialTheme.typography.bodyMedium, color = look.cardMuted(21L), modifier = Modifier.weight(1f))
+                    Text(tr("You saved"), style = MaterialTheme.typography.bodyMedium, color = look.cardMuted(21L), modifier = Modifier.weight(1f))
                     Text(st.total, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = look.cardInk(21L))
                 }
                 // In your own level's colours (the first level's before you reach it), as in the preview.
