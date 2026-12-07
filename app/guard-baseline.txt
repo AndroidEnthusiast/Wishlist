@@ -206,6 +206,8 @@ state ServerNotice
 state Shared
 state SharedReservations
 state ShopIcons
+# ShopSizes (7 December 2026, sizes with their own price): a data service for the shop's sizes per link; saves them in the phone's settings (works offline).
+state ShopSizes
 state Shops
 state Show
 state StillSpinners
