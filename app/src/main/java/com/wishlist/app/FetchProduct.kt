@@ -130,7 +130,7 @@ internal fun variantOf(variants: List<org.json.JSONObject>, url: String): org.js
  */
 internal fun sizesPrice(variants: List<org.json.JSONObject>, url: String): Pair<Double, String>? {
     val named = linkParts(url).second.flatMap { x ->
-        val v = try { java.net.URLDecoder.decode(x.substringAfter('=', ""), "UTF-8") } catch (e: Exception) { x.substringAfter('=', "") }
+        val v = try { java.net.URLDecoder.decode(x.substringAfter('=', ""), "UTF-8") } catch (e: IllegalArgumentException) { x.substringAfter('=', "") }
         v.split(',')
     }.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
     if (named.isEmpty()) return null
