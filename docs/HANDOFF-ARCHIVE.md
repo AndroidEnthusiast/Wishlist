@@ -1,3 +1,6 @@
+### 7 December 2026: before 2.351 (moved from HANDOFF)
+- **After 2.350:** ask how levels by saving feel (TODO "Try 2.350") and whether the Zalando jacket reads €63.99.
+
 ### 7 December 2026: rounded corners while the photos fly (2.348)
 Owner's recording: the cards "flicker as though they have rectangle corners". Frames showed it: a flying photo is drawn
 outside its card, which gave it its rounding. `ListMorph.kt` `Inside` now clips each photo with the card's squircle,
