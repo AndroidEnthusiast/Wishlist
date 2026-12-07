@@ -10,7 +10,8 @@ import androidx.activity.compose.setContent
 
 /**
  * The one view button really changes the view, every tap, on an open list (owner, 7 December 2026: in 2.344 "tapping
- * the view option doesn't change anything"; no check had tapped it). Rows → Grid → Moodboard → Rows.
+ * the view option doesn't change anything"; no check had tapped it). Rows ↔ Grid (the Moodboard was removed by the owner,
+ * 7 December 2026: [theMoodboardIsGone]).
  */
 class ViewButtonTest : NavigationBase() {
     @org.junit.After fun noServer() { Cloud.pretendServer = null }
@@ -28,8 +29,27 @@ class ViewButtonTest : NavigationBase() {
         } }
         settle(); settle()
         press("Show as grid"); assertEquals("grid", Repo.view)
-        press("Show as moodboard"); assertEquals("board", Repo.view)
         press("Show as rows"); assertEquals("rows", Repo.view)
+        press("Show as grid"); assertEquals("grid", Repo.view)
+    }
+
+    /**
+     * The Moodboard is gone (owner, 7 December 2026: "it doesn't work the way I expected"): the button only goes between
+     * Rows and Grid, a phone that had the Moodboard saved shows the grid, and its kept photo shapes are cleared.
+     */
+    @Test fun theMoodboardIsGone() {
+        assertEquals(listOf("rows", "grid"), VIEWS)
+        assertEquals("grid", nextView("rows")); assertEquals("rows", nextView("grid")); assertEquals("grid", nextView("board"))
+        assertEquals("grid", viewOrGrid("board"))
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        app.getSharedPreferences("photo_shapes", android.content.Context.MODE_PRIVATE).edit().putFloat("x", 1f).commit()
+        val p = app.getSharedPreferences("moodboard_gone_test", android.content.Context.MODE_PRIVATE)
+        p.edit().putString("view", "board").commit()
+        AppPrefs.load(app, p)
+        assertEquals("grid", AppPrefs.view)
+        assertEquals("grid", Repo.view)
+        assertEquals(0, app.getSharedPreferences("photo_shapes", android.content.Context.MODE_PRIVATE).all.size)
+        assertEquals(false, java.io.File("src/main/java/com/wishlist/app/BoardCard.kt").exists())
     }
 
     private fun settle() = repeat(12) { Thread.sleep(20); compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
@@ -50,7 +70,6 @@ class ViewButtonTest : NavigationBase() {
         compose.mainClock.autoAdvance = false
         settle()
         press("Show as grid"); assertEquals("grid", Repo.view)
-        press("Show as moodboard"); assertEquals("board", Repo.view)
         press("Show as rows"); assertEquals("rows", Repo.view)
         press("Show as grid"); assertEquals("grid", Repo.view)
     }
@@ -87,7 +106,7 @@ class ViewMorphScreenshotTest : NavigationBase() {
         send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
         compose.mainClock.autoAdvance = false
         settle(); settle()
-        for ((label, name) in listOf("Show as grid" to "rows_grid", "Show as moodboard" to "grid_board", "Show as rows" to "board_rows")) {
+        for ((label, name) in listOf("Show as grid" to "rows_grid", "Show as rows" to "grid_rows")) {
             compose.onAllNodes(hasContentDescription(label) and hasClickAction()).onFirst().performClick()
             var now = 0L
             for (t in listOf(0L, 50, 100, 150, 200, 260, 330, 500)) {

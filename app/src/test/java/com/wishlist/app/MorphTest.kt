@@ -53,7 +53,7 @@ class MorphTest : NavigationBase() {
         show(animations = true)
         compose.runOnUiThread { kotlinx.coroutines.runBlocking { scroll.gridFor("rows").scrollToItem(12) } }
         compose.waitForIdle()
-        for (v in listOf("grid", "board", "rows")) {
+        for (v in listOf("grid", "rows", "grid")) {
             compose.runOnUiThread { view = v }
             compose.waitForIdle()
             // The first wish in sight stays the same one (in two columns it can be its neighbour on the same line).

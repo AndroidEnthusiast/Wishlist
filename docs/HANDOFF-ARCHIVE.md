@@ -1,3 +1,22 @@
+### 7 December 2026: notes about the Moodboard before it was removed in 2.347 (moved from TODO and HANDOFF)
+- **Try 2.343:** tap the view button until the Moodboard shows (Rows → Grid → Moodboard), on your list, a Co-op list
+  and a friend's list: is every photo whole, do tiles jump while scrolling, does hold and drag still work? Tell
+  Claude whether "+ React" and the Reserve button under each tile on a friend's Moodboard feel too busy.
+- **The Moodboard (2.343, `views.md`):** the web pages have only their own cards, no Moodboard.
+- **NEXT (after 2.346):** ask how the Moodboard and the view switch feel on the phone (TODO "Try 2.343", "Try 2.346"), and
+  whether "+ React" / Reserve under each Moodboard tile is too busy. Then Stage 6 (Google Play) when the owner wants.
+### 7 December 2026: the view button fixed, a lighter morph (2.345)
+Owner's recording: the button did nothing (Co-op and friend's lists) and the switch wasn't smooth. Cause: `ListScroll`
+wrote screen state during composition, so the screen never passed the new view down; no check had tapped the button
+(`ViewButtonTest` now does). The real screen's frames (`ViewMorphScreenshotTest`) showed whole cards jumbling: now only
+photos fly (`morphPhoto`), the rest fades. Not checkable here: smoothness on a phone.
+
+### 7 December 2026: the morph (2.344)
+Views switch with a morph (`ListMorph.kt`: `SharedTransitionLayout` + `AnimatedContent` in `WishLazy`, `morphCard` on
+each card, each view its own lazy state in `ListScroll`). Owner chose: Remove animations = at once, fade where they
+stand, taps never held. Frame check found and fixed: old view drew new cards, photos covering the title, a blink.
+Checks: `MorphTest`, `viewChangeMorphs`. Not checkable here: smoothness on a real phone.
+
 ### 7 December 2026: the "Next session" line before 2.346 (moved)
 - **NEXT (after 2.345):** ask how the Moodboard and the view switch feel on the phone (TODO "Try 2.343", "Try 2.345"), and
 
@@ -435,3 +454,6 @@ The plan before 2.317 (moved from the handoff's Next session):
   prototype's source next to it). Built: 2.313 cards, 2.314 a wish's page, 2.315 a list's top, 2.316 Home. Ask how
   2.316 feels (TODO "Try 2.316"), then **ask which part next** (pop-up): movement and gestures, the friend's page (its
   list top waits for it), the + / Add a wish sheet, Share. Prototype: https://claude.ai/artifact/19juo9eD5K43RwEQoUfkAh.
+
+### SCREENS.md row before 2.347 (moved)
+| A wish card (grid, rows, compact, Moodboard) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt`, `BoardCard.kt`, `ListLayout.kt` | done (2.313; Moodboard 2.343) |

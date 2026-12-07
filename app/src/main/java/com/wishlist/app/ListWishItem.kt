@@ -127,17 +127,6 @@ internal fun ListWishItem(
     GlowBox(w.id, small = view != "rows") {
     Selectable(model.selecting, w.id in model.picked, { if (drag.heldTick == w.id) drag.heldTick = null else model.toggle(w) }) {
     when (view) {
-        // The Moodboard (owner, 7 December 2026; BoardCard.kt): the same actions as Grid.
-        "board" -> BoardCard(
-            w, onLongPress = { onHold(w) },
-            onStar = if (inShared) null else ({ model.toggleLove(w) }),
-            reserve = if (inShared) Reserving(r, reserveLine(w, c), c) { on -> model.reserve(w, on) } else null,
-            onPrivate = if (inShared) null else ({ PrivateFlow.set(ctx, w, false) }),
-            onMove = { MoveFlow.ask(setOf(w.id)) },
-            chatAbout = if (inShared) chatOnShared(w) else null,
-            onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id }),
-            onOpen = open
-        ) { model.editing = w }
         "grid" -> CompactCard(
             // Two per row: the ⋮ holds everything; a long press starts selecting (every list).
             w, onLongPress = { onHold(w) },

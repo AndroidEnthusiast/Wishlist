@@ -1,17 +1,12 @@
 package com.wishlist.app
 
 import androidx.compose.foundation.gestures.ScrollableState
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -19,7 +14,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.geometry.Size
@@ -36,16 +30,18 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.grid.items as gridItems
-import androidx.compose.foundation.lazy.staggeredgrid.items as boardItems
 
 /*
- * The three views of a list (owner, 7 December 2026; docs/decisions/views.md): Rows and Grid are a grid of rows of the
- * same height, the Moodboard ("board") two columns packed tightly, each wish as tall as its photo. One set of items for
- * all three ([WishCells]): the top of the list across the whole width, then the wishes.
+ * The views of a list (docs/decisions/views.md): Rows and Grid, both a grid of rows of the same height. One set of
+ * items for both ([WishCells]): the top of the list across the whole width, then the wishes. (The Moodboard, a third
+ * view of two packed columns, was there in 2.343–2.346; removed by the owner on 7 December 2026.)
  */
 
-/** The views, in the order the one view button goes through them (owner: Rows → Grid → Moodboard → Rows). */
-val VIEWS = listOf("rows", "grid", "board")
+/**
+ * The views, in the order the one view button goes through them: Rows ↔ Grid. (The Moodboard, 2.343–2.346, was removed
+ * by the owner on 7 December 2026: "it doesn't work the way I expected"; the morph between views stays.)
+ */
+val VIEWS = listOf("rows", "grid")
 
 /** The view the button switches to from [view]. */
 fun nextView(view: String): String = VIEWS[(VIEWS.indexOf(view).coerceAtLeast(0) + 1) % VIEWS.size]
@@ -70,25 +66,22 @@ interface WishCells {
 class ListScroll {
     private val rows = LazyGridState()
     private val grid = LazyGridState()
-    val board = LazyStaggeredGridState()
     // A plain value, not screen state: it is set while the screen is put together ([rememberListScroll]), and a change
     // to watched state there held up the screen's next update (2.344: the view button seemed to do nothing).
     var view = "rows"
         internal set
-    val onBoard: Boolean get() = view == "board"
 
     /** The state of [v]'s list. */
     fun gridFor(v: String): LazyGridState = if (v == "grid") grid else rows
 
-    val firstIndex: Int get() = if (onBoard) board.firstVisibleItemIndex else gridFor(view).firstVisibleItemIndex
-    val firstOffset: Int get() = if (onBoard) board.firstVisibleItemScrollOffset else gridFor(view).firstVisibleItemScrollOffset
+    val firstIndex: Int get() = gridFor(view).firstVisibleItemIndex
+    val firstOffset: Int get() = gridFor(view).firstVisibleItemScrollOffset
     /** For the drag, which scrolls along near the edges. */
-    val scrollable: ScrollableState get() = if (onBoard) board else gridFor(view)
+    val scrollable: ScrollableState get() = gridFor(view)
 
     /** The height of item [index] while it is in sight, or null. */
     fun heightOf(index: Int): Int? =
-        if (onBoard) board.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size?.height
-        else gridFor(view).layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size?.height
+        gridFor(view).layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size?.height
 
     /** Goes to [v], starting at the item the old view showed first. */
     internal fun switchTo(v: String) {
@@ -96,22 +89,11 @@ class ListScroll {
         val i = firstIndex
         val o = firstOffset
         view = v
-        if (onBoard) board.requestScrollToItem(i, o) else gridFor(v).requestScrollToItem(i, o)
+        gridFor(v).requestScrollToItem(i, o)
     }
 
     /** Scrolls item [index] fully into sight below [cover] (the pinned top), in any view (FocusScroll.kt). */
-    suspend fun showWhole(index: Int, cover: () -> Int, margin: Int) {
-        if (!onBoard) { gridFor(view).showWhole(index, cover, margin); return }
-        if (board.layoutInfo.visibleItemsInfo.none { it.index == index }) board.animateScrollToItem(index, -(cover() + margin))
-        repeat(3) {
-            withFrameNanos { }; withFrameNanos { }
-            val info = board.layoutInfo
-            val it = info.visibleItemsInfo.firstOrNull { v -> v.index == index } ?: return
-            val by = focusScrollBy(it.offset.y, it.offset.y + it.size.height, info.viewportStartOffset + cover() + margin, info.viewportEndOffset - margin)
-            if (by == 0) return
-            board.animateScrollBy(by.toFloat())
-        }
-    }
+    suspend fun showWhole(index: Int, cover: () -> Int, margin: Int) = gridFor(view).showWhole(index, cover, margin)
 }
 
 /**
@@ -126,7 +108,7 @@ fun rememberListScroll(view: String): ListScroll {
 }
 
 /**
- * The list in [view]: Rows, Grid or the Moodboard, with the same items ([content]). A change of view morphs the cards
+ * The list in [view]: Rows or Grid, with the same items ([content]). A change of view morphs the cards
  * (ListMorph.kt); with the phone's "Remove animations" on it switches at once.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -160,21 +142,7 @@ fun WishLazy(
 /** One view's list. */
 @Composable
 private fun ViewList(view: String, scroll: ListScroll, modifier: Modifier, contentPadding: PaddingValues, gap: Dp, content: WishCells.() -> Unit) {
-    if (view == "board") LazyVerticalStaggeredGrid(
-        columns = StaggeredGridCells.Fixed(2), state = scroll.board, modifier = modifier.fillMaxSize(), contentPadding = contentPadding,
-        // The Moodboard sits closer together than the cards (no card box around a wish).
-        verticalItemSpacing = BOARD_GAP, horizontalArrangement = Arrangement.spacedBy(BOARD_GAP)
-    ) {
-        val scope = this
-        object : WishCells {
-            override fun full(key: Any, content: @Composable () -> Unit) {
-                scope.item(key = key, span = StaggeredGridItemSpan.FullLine) { content() }
-            }
-            override fun wishes(list: List<Wish>, content: @Composable (Wish, Modifier, String) -> Unit) {
-                scope.boardItems(list, key = { it.id }) { w -> content(w, Modifier.animateItem(placementSpec = glideUnless(view)), view) }
-            }
-        }.content()
-    } else LazyVerticalGrid(
+    LazyVerticalGrid(
         columns = if (view == "grid") GridCells.Fixed(2) else GridCells.Adaptive(300.dp), state = scroll.gridFor(view),
         modifier = modifier.fillMaxSize(), contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)
@@ -191,5 +159,3 @@ private fun ViewList(view: String, scroll: ListScroll, modifier: Modifier, conte
     }
 }
 
-/** The space between the Moodboard's photos, across and down. */
-val BOARD_GAP = 10.dp

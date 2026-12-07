@@ -16,8 +16,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT (after 2.346):** ask how the Moodboard and the view switch feel on the phone (TODO "Try 2.343", "Try 2.346"), and
-  whether "+ React" / Reserve under each Moodboard tile is too busy. Then Stage 6 (Google Play) when the owner wants.
+- **NEXT (after 2.347):** the Moodboard is removed (owner); ask how the Rows ↔ Grid switch feels on the phone (TODO
+  "Try 2.346", "Try 2.347"). Then Stage 6 (Google Play) when the owner wants.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
@@ -192,20 +192,14 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): light on the phone (2.346)
+### 7 December 2026 (latest): the Moodboard removed (2.347)
+Owner: "remove the entire moodboard functionality… keep the smooth view change". Gone: `BoardCard.kt`, `PhotoShapes`
+(its saved shapes are cleared on start), the staggered list in `ListLayout.kt`, its icon and tests. The button is Rows ↔
+Grid again; a saved "board" opens as Grid. The morph (`ListMorph.kt`) and 2.346's speed-ups stay.
+Checks: `ViewButtonTest.theMoodboardIsGone`, morph frames re-checked. Not checkable here: the feel on a phone.
+
+### 7 December 2026: light on the phone (2.346)
 Owner: "smooth without being heavy on a phone". The release APK had Compose's own speed-up file but none for the app's
 code: `app/src/main/baseline-prof.txt` now has the whole app compiled ahead at install. Morph: scopes kept, one clip
 path per photo (no garbage per frame). R8 shrinking stays off (risky: Room, Crashlytics); ask the owner if still slow.
 Checks: `MorphTest.theMorphStaysLight`. Not checkable here: real frame times on a phone.
-
-### 7 December 2026: the view button fixed, a lighter morph (2.345)
-Owner's recording: the button did nothing (Co-op and friend's lists) and the switch wasn't smooth. Cause: `ListScroll`
-wrote screen state during composition, so the screen never passed the new view down; no check had tapped the button
-(`ViewButtonTest` now does). The real screen's frames (`ViewMorphScreenshotTest`) showed whole cards jumbling: now only
-photos fly (`morphPhoto`), the rest fades. Not checkable here: smoothness on a phone.
-
-### 7 December 2026: the morph (2.344)
-Views switch with a morph (`ListMorph.kt`: `SharedTransitionLayout` + `AnimatedContent` in `WishLazy`, `morphCard` on
-each card, each view its own lazy state in `ListScroll`). Owner chose: Remove animations = at once, fade where they
-stand, taps never held. Frame check found and fixed: old view drew new cards, photos covering the title, a blink.
-Checks: `MorphTest`, `viewChangeMorphs`. Not checkable here: smoothness on a real phone.

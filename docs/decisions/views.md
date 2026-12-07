@@ -52,3 +52,12 @@ button switches Grid ↔ Rows, 3 December 2026; the fade-through of 25 November 
   the whole app; Compose's own file came with the libraries already), instead of running slowly for its first days.
   The morph keeps its scopes (no redraw of every card) and reuses one clip path per photo. Only photos are laid out on
   the way. Not done: R8 shrinking (risk to Room, Crashlytics and other parts; ask first). Check: `MorphTest.theMorphStaysLight`.
+
+## The Moodboard removed (owner, 7 December 2026, 2.347)
+- **Owner: "You can remove the entire moodboard functionality. It doesn't work the way I expected. I want to keep the
+  smooth view change effect that we built."** Everything above about the Moodboard (2.343–2.346) is history now.
+- Gone: the third view, `BoardCard.kt`, `PhotoShapes` (the photo shapes it kept on the phone are cleared when the app
+  starts), the two packed columns in `ListLayout.kt`, its icon and its checks. The button switches Rows ↔ Grid again.
+- A phone that had the Moodboard chosen opens its lists in Grid (the standing rule: an old view becomes the grid).
+- Kept: the morph (`ListMorph.kt`) and the speed-ups of 2.346. Check: `ViewButtonTest.theMoodboardIsGone`.
+- Don't bring a Moodboard back without asking the owner what they expected it to do.

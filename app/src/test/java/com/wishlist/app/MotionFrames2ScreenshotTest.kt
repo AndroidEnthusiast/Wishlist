@@ -118,7 +118,6 @@ class MotionFrames2ScreenshotTest : NavigationBase() {
                 wishes(ws) { w, place, v ->
                     Box(place.morphCard(w.id)) {
                         when (v) {
-                            "board" -> BoardCard(w, readOnly = true) {}
                             "grid" -> CompactCard(w, readOnly = true) {}
                             else -> RowCard(w) {}
                         }
@@ -136,7 +135,7 @@ class MotionFrames2ScreenshotTest : NavigationBase() {
         }
         val before = top("before")
         frames("morph_rows_grid", listOf(0, 40, 80, 120, 180, 260, 400)) { view = "grid" }
-        frames("morph_grid_board", listOf(0, 40, 80, 120, 180, 260, 400)) { view = "board" }
+        frames("morph_grid_rows", listOf(0, 40, 80, 120, 180, 260, 400)) { view = "rows" }
         compose.runOnUiThread { view = "rows" }
         compose.mainClock.advanceTimeBy(120); org.robolectric.shadows.ShadowLooper.idleMainLooper()
         org.junit.Assert.assertArrayEquals("the title stays still while the cards morph", before, top("during"))

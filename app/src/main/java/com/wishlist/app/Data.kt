@@ -43,7 +43,7 @@ object Repo {
     val font: String get() = AppPrefs.font
     val instantDelete: Boolean get() = AppPrefs.instantDelete
     val notifyDrops: Boolean get() = AppPrefs.notifyDrops
-    // Gen Z chaos (frozen) has no Moodboard: it shows that as its two per row.
+    // The Moodboard was removed (owner, 7 December 2026): a phone that still has it saved shows the grid (also in chaos).
     val view: String get() = if (chaosApp) AppPrefs.view.let { if (it == "board") "grid" else it } else viewOrGrid(AppPrefs.view)
     val sort: String get() = AppPrefs.sort
     val intervalHours: Int get() = if (chaosApp) AppPrefs.chosenInterval else AppPrefs.intervalHours

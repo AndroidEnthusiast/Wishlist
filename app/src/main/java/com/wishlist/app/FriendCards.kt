@@ -103,12 +103,6 @@ internal fun FriendWishCell(
     GlowBox(w.id, small = view != "rows") {
     Box(Modifier.motionCard(w.id)) {
     when (view) {
-        "board" -> BoardCard(
-            w, readOnly = true,
-            reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },
-            chatAbout = chatWith?.let { p -> { go(Deep.Chat(p, ChatWish.of(w, f.code))) } },
-            onOpen = open
-        ) {}
         "grid" -> CompactCard(
             w, readOnly = true,
             reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },

@@ -127,7 +127,9 @@ internal object AppPrefs {
         // Large cards ("list") went in the design reset (owner, 3 December 2026): it becomes the grid, the view
         // closest to it (big photos); only Grid and Rows are left.
         // Gen Z chaos keeps Large cards (2.312, Chaos.kt): the saved view stays as it is, Quiet reads it as Grid ([Repo.view]).
-        view = p.getString("view", null)?.let { v -> if (v == "list" || v == "rows" || v == "board") v else "grid" } ?: "rows"
+        view = p.getString("view", null)?.let { v -> if (v == "list" || v == "rows") v else "grid" } ?: "rows"
+        // The photo shapes the Moodboard kept (2.343–2.346): the Moodboard is gone (owner, 7 December 2026), so they go too.
+        c.deleteSharedPreferences("photo_shapes")
         sort = p.getString("sort", "new")?.takeIf { s -> SORT_OPTIONS.any { it.first == s } } ?: "new"
         intervalMoved = p.getInt("interval", PRICE_CHECK_HOURS) != PRICE_CHECK_HOURS
         intervalHours = PRICE_CHECK_HOURS
@@ -201,10 +203,10 @@ fun Repo.setNotifyDrops(c: Context, on: Boolean) { AppPrefs.notifyDrops = on; pe
 fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = if (chaosApp) v else viewOrGrid(v); persist(c) }
 
 /**
- * The views (design reset, owner 3 December 2026; the Moodboard "board" since 7 December 2026, views.md): "rows" and
- * "board" stay, anything else (Large cards, old views) is the grid.
+ * The two views (design reset, owner 3 December 2026): "rows" stays, anything else (Large cards, the Moodboard of
+ * 2.343–2.346, removed by the owner 7 December 2026, old views) is the grid.
  */
-fun viewOrGrid(v: String): String = if (v == "rows" || v == "board") v else "grid"
+fun viewOrGrid(v: String): String = if (v == "rows") "rows" else "grid"
 
 fun Repo.setSort(c: Context, s: String): Unit = synchronized(this) { AppPrefs.sort = s; persist(c) }
 

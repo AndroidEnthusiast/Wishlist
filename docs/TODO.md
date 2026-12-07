@@ -7,13 +7,12 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.347 (no more Moodboard):** the view button only switches Rows ↔ Grid, with the same smooth morph; if your
+  phone was on the Moodboard, your lists open in Grid.
 - **Try 2.346 (view switching):** tap the view button on your list, a Co-op list and a friend's list: does it change
   every time? Do the photos fly smoothly, any stutter (it can't be measured here)? 2.344's button often did nothing.
   2.346 makes the app ready-to-run when installed: give it a minute after installing; if still stuttery, say so (the
   next step would be shrinking the app, R8, which needs its own careful check).
-- **Try 2.343:** tap the view button until the Moodboard shows (Rows → Grid → Moodboard), on your list, a Co-op list
-  and a friend's list: is every photo whole, do tiles jump while scrolling, does hold and drag still work? Tell
-  Claude whether "+ React" and the Reserve button under each tile on a friend's Moodboard feel too busy.
 - **Try 2.341:** open an older wish a day after updating (or pull down on its list first): "About this product" shows
   the shop's text (4 lines, then More)? The Note fields are gone everywhere; tell me if you miss one (a gift exchange
   wish without a link now has only its name).
@@ -133,7 +132,6 @@ Details of each item are in the doc named after it.
 
 ## Web pages to catch up (on hold since 30 November 2026, `docs/decisions/roadmap.md`)
 One line per app feature whose web part was skipped.
-- **The Moodboard (2.343, `views.md`):** the web pages have only their own cards, no Moodboard.
 - **The deep dive (2.338, `experience-review.md`):** the web pages keep their old words ("Only me", "Gift list",
   technical messages) and their own offline behaviour; `edit.js` and `parse.js` already read and keep the shop's
   description (`info`), but no web page shows it (the owner chose: app only).
