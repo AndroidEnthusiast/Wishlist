@@ -208,14 +208,13 @@ fun FriendScreen(
                         val catIndex = if (page != null) Int.MAX_VALUE else pre - 1
                         // A wish tapped on a friend's "Wishes" or "Top wishes" page: scroll to it if it isn't in
                         // sight and let it glow (2.95, like your own lists).
-                        val gridState = rememberLazyGridState()
+                        val scroll = rememberListScroll(Repo.view)
                         // The pinned categories' height, once shown (to keep a wish that glows clear of them).
                         var pinnedHeight by remember { androidx.compose.runtime.mutableIntStateOf(0) }
                         val density = androidx.compose.ui.platform.LocalDensity.current
                         val pinned by remember(catIndex) {
                             derivedStateOf {
-                                (gridState.firstVisibleItemIndex > catIndex ||
-                                    (gridState.firstVisibleItemIndex == catIndex && gridState.firstVisibleItemScrollOffset > 0))
+                                scroll.firstIndex > catIndex || (scroll.firstIndex == catIndex && scroll.firstOffset > 0)
                             }
                         }
                         LaunchedEffect(WishFocus.target, st.cat, shown.size) {
@@ -230,9 +229,9 @@ fun FriendScreen(
                             // recording: it glowed half under them; FocusScroll.kt). Before the first scroll the pinned
                             // copy isn't measured yet: the list's own row plus the pinned copy's padding then.
                             val pad = with(density) { 8.dp.roundToPx() }
-                            gridState.showWhole(i + pre, {
+                            scroll.showWhole(i + pre, {
                                 if (pinned && pinnedHeight > 0) pinnedHeight
-                                else gridState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == catIndex }?.size?.height?.plus(pad) ?: 0
+                                else scroll.heightOf(catIndex)?.plus(pad) ?: 0
                             }, with(density) { 12.dp.roundToPx() })
                             WishFocus.glow(t)
                             WishFocus.target = null
@@ -243,22 +242,15 @@ fun FriendScreen(
                             LocalWishDeco provides deco,
                             LocalLover provides (ownerName?.takeIf { it.isNotBlank() } ?: st.remote?.owner).orEmpty()
                         ) {
-                        LazyVerticalGrid(
-                            state = gridState,
+                        WishLazy(
+                            Repo.view, scroll,
                             modifier = Modifier.fadeThroughOn(Repo.view),
-                            columns = if (Repo.view == "grid") GridCells.Fixed(2) else GridCells.Adaptive(300.dp),
-                            contentPadding = PaddingValues(16.dp, if (pre == 0) 12.dp else 0.dp, 16.dp, 32.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                            contentPadding = PaddingValues(16.dp, if (pre == 0) 12.dp else 0.dp, 16.dp, 32.dp)
                         ) {
-                            if (hasCover) item(key = "cover", span = { GridItemSpan(maxLineSpan) }) { cover(Modifier) }
-                            item(key = "top", span = { GridItemSpan(maxLineSpan) }) { top() }
-                            if (page == null) item(key = "cats", span = { GridItemSpan(maxLineSpan) }) {
-                                catRow(PaddingValues(0.dp), !pinned)
-                            }
-                            gridItems(shown, key = { it.id }) { w ->
-                                FriendWishCell(w, f, st, deco, chatWith, overBudget)
-                            }
+                            if (hasCover) full("cover") { cover(Modifier) }
+                            full("top") { top() }
+                            if (page == null) full("cats") { catRow(PaddingValues(0.dp), !pinned) }
+                            wishes(shown) { w, place -> FriendWishCell(w, f, st, deco, chatWith, overBudget, place) }
                         }
                         }
                         // The pinned copy of the categories once the list's own row scrolls away under it.

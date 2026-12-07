@@ -192,6 +192,8 @@ state OwnLists
 state OwnedFlow
 # PendingDeclines (6 December 2026, the deep dive): "No thanks" waiting to be sent; saves them in the phone's settings (its var is a seam for the checks).
 state PendingDeclines
+# PhotoShapes (7 December 2026, the Moodboard): each photo's shape, so tiles don't jump; saves it in the phone's settings ("photo_shapes").
+state PhotoShapes
 state PriceAlertQueue
 state PriceCheck
 state PriceRefresh

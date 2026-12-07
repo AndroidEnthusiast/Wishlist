@@ -28,7 +28,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | A list's tools (category chips, sort, view) | `ListTools.kt`, `Browse.kt` (`SortButton`), `ListScreen.kt`, `Friend.kt` | done (2.325: white pills, the category sheet like the sort sheet, the same on friends' lists) |
 | A list's settings | `ListSettings.kt`, `ListSettingsParts.kt`, `ListSharing.kt` | done (2.327: a calm form, "Who can see it" as rows with a tick, the occasion as one sheet with two steps; Gen Z chaos keeps `old/ListSettings.kt`) |
 | Share a list (own and Co-op) | `ShareSheet.kt`, `ShareModel.kt`, `ShareCard.kt` | done (2.320) |
-| A wish card (grid, rows, compact) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt` | done (2.313) |
+| A wish card (grid, rows, compact, Moodboard) | `ListWishItem.kt`, `CompactCard.kt`, `WishCardParts.kt`, `BoardCard.kt`, `ListLayout.kt` | done (2.313; Moodboard 2.343) |
 | A wish's page | `WishPage.kt`, `WishPageBody.kt`, `WishPageAbout.kt`, `SharedDetails.kt` | done (2.314; 2.338: "About this product" under the details, the shop's description in 4 lines with More / Less, the title `titleMedium`, More a small `TextButton`; not pictured; 2.341: no Note or Note for givers rows any more) |
 | A wish's ⋮ sheet | `WishSheet.kt`, `MenuSheet.kt`, `WishCategory.kt` | done (2.324: bare icons, the name in ink; Delete row 2.313, Category row 2.319) |
 | Add / edit a wish (form), also Screenshot to wish's form | `AddWish.kt`, `AddWishParts.kt`, `WishFormModel.kt` | done (2.319); its photo sheet, crop and Save to picker old |

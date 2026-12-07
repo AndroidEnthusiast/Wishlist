@@ -89,8 +89,9 @@ import kotlinx.coroutines.launch
  * changes goes through [ListModel].
  */
 @Composable
-internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishItem(
-    w: Wish, r: Boolean?, view: String, inShared: Boolean, model: ListModel, drag: DragState, onHold: (Wish) -> Unit
+internal fun ListWishItem(
+    w: Wish, r: Boolean?, view: String, inShared: Boolean, model: ListModel, drag: DragState, onHold: (Wish) -> Unit,
+    place: Modifier = Modifier
 ) {
     val ctx = LocalContext.current
     // A co-op list: the counts of a 2× wish, and what the reservation button shows (owner, 23 November 2026).
@@ -105,7 +106,7 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
     // Where each card is (for the drag), then the dragged one follows the finger, lifted a little.
     Box(
         Modifier.zIndex(if (dragged) 1f else 0f)
-            .then(if (dragged) Modifier else Modifier.animateItem(placementSpec = glideUnless(view)))
+            .then(if (dragged) Modifier else place)
             // It can fly to the bin or the Home icon, come back on Undo and drop in when new (CardMotion.kt).
             .motionCard(w.id)
             .onGloballyPositioned { drag.cardBounds[w.id] = androidx.compose.ui.geometry.Rect(it.positionInRoot(), it.size.toSize()) }
@@ -120,9 +121,20 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
             }
     ) {
     // A wish opened from "All your wishes" glows softly twice (WishFocus).
-    GlowBox(w.id, small = view == "grid") {
+    GlowBox(w.id, small = view != "rows") {
     Selectable(model.selecting, w.id in model.picked, { if (drag.heldTick == w.id) drag.heldTick = null else model.toggle(w) }) {
     when (view) {
+        // The Moodboard (owner, 7 December 2026; BoardCard.kt): the same actions as Grid.
+        "board" -> BoardCard(
+            w, onLongPress = { onHold(w) },
+            onStar = if (inShared) null else ({ model.toggleLove(w) }),
+            reserve = if (inShared) Reserving(r, reserveLine(w, c), c) { on -> model.reserve(w, on) } else null,
+            onPrivate = if (inShared) null else ({ PrivateFlow.set(ctx, w, false) }),
+            onMove = { MoveFlow.ask(setOf(w.id)) },
+            chatAbout = if (inShared) chatOnShared(w) else null,
+            onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id }),
+            onOpen = open
+        ) { model.editing = w }
         "grid" -> CompactCard(
             // Two per row: the ⋮ holds everything; a long press starts selecting (every list).
             w, onLongPress = { onHold(w) },
@@ -183,7 +195,7 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.ListWishIte
     }
     }
     // "I have it": the "Got it!" stamp for a moment before the wish leaves (owner, 24 November 2026; Objects.kt).
-    if (w.id in ReceivedFlow.stamping) StampOverlay(Modifier.matchParentSize().clip(look.cardShape(w.id, small = view == "grid")), big = view != "grid")
+    if (w.id in ReceivedFlow.stamping) StampOverlay(Modifier.matchParentSize().clip(look.cardShape(w.id, small = view != "rows")), big = view == "rows")
     }
 }
 

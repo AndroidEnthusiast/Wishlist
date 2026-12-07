@@ -43,7 +43,8 @@ object Repo {
     val font: String get() = AppPrefs.font
     val instantDelete: Boolean get() = AppPrefs.instantDelete
     val notifyDrops: Boolean get() = AppPrefs.notifyDrops
-    val view: String get() = if (chaosApp) AppPrefs.view else viewOrGrid(AppPrefs.view)
+    // Gen Z chaos (frozen) has no Moodboard: it shows that as its two per row.
+    val view: String get() = if (chaosApp) AppPrefs.view.let { if (it == "board") "grid" else it } else viewOrGrid(AppPrefs.view)
     val sort: String get() = AppPrefs.sort
     val intervalHours: Int get() = if (chaosApp) AppPrefs.chosenInterval else AppPrefs.intervalHours
     /** Another check interval was saved before 2.315, so the 6-hourly check is planned again once. */

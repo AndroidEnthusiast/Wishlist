@@ -7,8 +7,11 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Smooth view switching and the Moodboard** (owner, 7 December 2026; `docs/decisions/views.md`): the cards morph
-  between views; a third view, Moodboard, after Grid (one button: Rows → Grid → Moodboard). Being built.
+- **Smooth view switching** (owner, 7 December 2026; `docs/decisions/views.md`): the cards morph between views,
+  title and pills still. Next to build (the Moodboard came in 2.343).
+- **Try 2.343:** tap the view button until the Moodboard shows (Rows → Grid → Moodboard), on your list, a Co-op list
+  and a friend's list: is every photo whole, do tiles jump while scrolling, does hold and drag still work? Tell
+  Claude whether "+ React" and the Reserve button under each tile on a friend's Moodboard feel too busy.
 - **Try 2.341:** open an older wish a day after updating (or pull down on its list first): "About this product" shows
   the shop's text (4 lines, then More)? The Note fields are gone everywhere; tell me if you miss one (a gift exchange
   wish without a link now has only its name).
@@ -128,6 +131,7 @@ Details of each item are in the doc named after it.
 
 ## Web pages to catch up (on hold since 30 November 2026, `docs/decisions/roadmap.md`)
 One line per app feature whose web part was skipped.
+- **The Moodboard (2.343, `views.md`):** the web pages have only their own cards, no Moodboard.
 - **The deep dive (2.338, `experience-review.md`):** the web pages keep their old words ("Only me", "Gift list",
   technical messages) and their own offline behaviour; `edit.js` and `parse.js` already read and keep the shop's
   description (`info`), but no web page shows it (the owner chose: app only).

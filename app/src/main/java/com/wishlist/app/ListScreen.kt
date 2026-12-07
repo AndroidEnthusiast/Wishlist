@@ -179,7 +179,7 @@ fun HomeScreen(
     val look = LocalLook.current
     // A wish tapped on "All your wishes" or "Top wishes": scroll to it (showing every category if it was hidden by
     // the filter or a search) and let it glow (owner, 2.91).
-    val gridState = rememberLazyGridState()
+    val scroll = rememberListScroll(view)
     // The item that holds the summary card and the filters: 1 with a cover photo above it, else 0 (see stickyTop).
     // The top (cover, big name, grey line) is item 0 since the design reset's part 3; the filters item 1.
     val stickyIndex = 1
@@ -191,8 +191,7 @@ fun HomeScreen(
     }
     val pinned by remember(stickyIndex) {
         derivedStateOf {
-            gridState.firstVisibleItemIndex > stickyIndex ||
-                (gridState.firstVisibleItemIndex == stickyIndex && gridState.firstVisibleItemScrollOffset > 0)
+            scroll.firstIndex > stickyIndex || (scroll.firstIndex == stickyIndex && scroll.firstOffset > 0)
         }
     }
     var stickyHeight by remember { mutableIntStateOf(0) }
@@ -223,9 +222,9 @@ fun HomeScreen(
         // Fully in sight below the pinned filters, in every view (owner, 21 November 2026; FocusScroll.kt). Before the
         // first scroll the pinned copy isn't measured yet: the list's own copy plus the pinned copy's padding then.
         val pad = with(density) { 16.dp.roundToPx() }
-        gridState.showWhole(i + pre, {
+        scroll.showWhole(i + pre, {
             if (stickyHeight > 0) stickyHeight
-            else gridState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == stickyIndex }?.size?.height?.plus(pad) ?: 0
+            else scroll.heightOf(stickyIndex)?.plus(pad) ?: 0
         }, with(density) { 12.dp.roundToPx() })
         WishFocus.glow(t)
         WishFocus.target = null
@@ -245,7 +244,7 @@ fun HomeScreen(
                     if (!model.picked.containsAll(all)) TextButton(onClick = { model.picked = all }) { Text(tr("Select all")) }
                 }
             ) else ListTopBar(
-                model, inShared, if (gridState.firstVisibleItemIndex > 0 || nameGone) 1f else 0f, onBack,
+                model, inShared, if (scroll.firstIndex > 0 || nameGone) 1f else 0f, onBack,
                 onShare = { if (inShared) NameGate.ensure(onInvite) else NameGate.ensureListName { go(Deep.ShareCard(Repo.openMine)) } },
                 onSettings = onListSettings, onPrices = { go(Deep.Prices) }, onShopping = { go(Deep.Shopping(Repo.openMine)) }
             )
@@ -345,24 +344,22 @@ fun HomeScreen(
                     }
                     drag.reset()
                 }
-                LazyVerticalGrid(
-                    state = gridState,
-                    columns = if (view == "grid") GridCells.Fixed(2) else GridCells.Adaptive(300.dp),
+                WishLazy(
+                    view, scroll,
                     modifier = Modifier.fadeThroughOn(view).onGloballyPositioned { drag.gridBox = it }
                         .reorderGesture(
-                            drag, arrayOf(listKey, view), { !selectingNow.value }, { listNow.value }, gridState, scope,
+                            drag, arrayOf(listKey, view), { !selectingNow.value }, { listNow.value }, scroll.scrollable, scope,
                             // A drag starts: the tick of the hold goes away again.
                             onArm = { if (drag.holding != null) model.picked = emptySet() }
                         ) { endHold(it) },
                     contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 24.dp), // no floating button to keep clear of any more (2.112)
-                    horizontalArrangement = Arrangement.spacedBy(gap),
-                    verticalArrangement = Arrangement.spacedBy(gap)
+                    gap = gap
                 ) {
-                    item(key = "header", span = { GridItemSpan(maxLineSpan) }) { header() }
-                    item(key = "filters", span = { GridItemSpan(maxLineSpan) }) { stickyTop(!pinned) }
+                    full("header") { header() }
+                    full("filters") { stickyTop(!pinned) }
                     // The one-time tips, one at a time (MoreTip.kt, LoveTip.kt).
                     listTips(ctx, Repo.wishes, look.design, own = !inShared)
-                    gridItems(list, key = { it.id }) { w -> ListWishItem(w, res[w.id], view, inShared, model, drag, holdSelect) }
+                    wishes(list) { w, place -> ListWishItem(w, res[w.id], view, inShared, model, drag, holdSelect, place) }
                 }
                 }
             }

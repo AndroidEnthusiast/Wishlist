@@ -114,22 +114,22 @@ fun WishMoreButton(w: Wish, tint: Color, ico: androidx.compose.ui.unit.Dp, actio
 }
 
 /**
- * Grid and Rows (design reset, owner 3 December 2026; was a menu of three views): one tap switches to the other view.
- * The icon shows the view you switch to, as in the prototype.
+ * One button for the views (design reset, owner 3 December 2026; the Moodboard since 7 December 2026, views.md): each
+ * tap goes to the next view, Rows → Grid → Moodboard → Rows. The icon shows the view you switch to, as in the prototype.
  */
 @Composable
 fun ViewMenuButton(view: String, onPick: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val next = if (view == "rows") "grid" else "rows"
+    val next = nextView(view)
     Box(
         Modifier.size(48.dp).clip(CircleShape)
-            .semantics { contentDescription = if (next == "rows") tr("Show as rows") else tr("Show as grid") }
+            .semantics { contentDescription = when (next) { "rows" -> tr("Show as rows"); "board" -> tr("Show as moodboard"); else -> tr("Show as grid") } }
             .clickable { onPick(next) },
         contentAlignment = Alignment.Center
     ) { ViewIcon(next, cs.onSurfaceVariant) }
 }
 
-/** Tiny drawn icons that look like each view: Rows and the grid (2x2). */
+/** Tiny drawn icons that look like each view: Rows, the grid (2x2) and the Moodboard (two columns of uneven tiles). */
 @Composable
 fun ViewIcon(kind: String, tint: Color) {
     Canvas(Modifier.size(22.dp)) {
@@ -144,6 +144,8 @@ fun ViewIcon(kind: String, tint: Color) {
                 box(3f, 3f, 8f, 8f); box(13f, 4f, 8f, 2.5f); box(13f, 7.5f, 5f, 2.5f)
                 box(3f, 13f, 8f, 8f); box(13f, 14f, 8f, 2.5f); box(13f, 17.5f, 5f, 2.5f)
             }
+            // The Moodboard: a tall and a short tile in the left column, a short and a tall one in the right.
+            "board" -> { box(3f, 3f, 8f, 11f); box(3f, 16f, 8f, 5f); box(13f, 3f, 8f, 6f); box(13f, 11f, 8f, 10f) }
             else -> { box(3f, 3f, 8f, 8f); box(13f, 3f, 8f, 8f); box(3f, 13f, 8f, 8f); box(13f, 13f, 8f, 8f) }
         }
     }

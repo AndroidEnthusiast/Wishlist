@@ -53,8 +53,9 @@ import kotlinx.coroutines.launch
  */
 
 @Composable
-internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.FriendWishCell(
-    w: Wish, f: Friend, st: FriendListState, deco: WishDeco, chatWith: String?, overBudget: ((Wish) -> Boolean)?
+internal fun FriendWishCell(
+    w: Wish, f: Friend, st: FriendListState, deco: WishDeco, chatWith: String?, overBudget: ((Wish) -> Boolean)?,
+    place: Modifier = Modifier
 ) {
     val go = LocalGo.current
     val ctx = LocalContext.current
@@ -98,10 +99,16 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.FriendWishC
     }
     // Glides to its new place when the order changes, like your own lists (owner, 25 November
     // 2026); "Add to my wishlist" peels a copy off it (CardMotion.kt).
-    Box(Modifier.animateItem(placementSpec = glideUnless(Repo.view))) {
-    GlowBox(w.id, small = Repo.view == "grid") {
+    Box(place) {
+    GlowBox(w.id, small = Repo.view != "rows") {
     Box(Modifier.motionCard(w.id)) {
     when (Repo.view) {
+        "board" -> BoardCard(
+            w, readOnly = true,
+            reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },
+            chatAbout = chatWith?.let { p -> { go(Deep.Chat(p, ChatWish.of(w, f.code))) } },
+            onOpen = open
+        ) {}
         "grid" -> CompactCard(
             w, readOnly = true,
             reserve = if (w.got) null else Reserving(r, label, c) { on -> st.toggle(w, on) },
@@ -111,7 +118,7 @@ internal fun androidx.compose.foundation.lazy.grid.LazyGridItemScope.FriendWishC
         else -> RowCard(w, badge = label, dim = w.got || rs == "taken", onOpen = open, actions = actions)
     }
     // New since you last opened this list (owner, 23 November 2026).
-    if (w.id in st.fresh) NewRibbon(LocalLook.current.cardShape(w.id, Repo.view == "grid"))
+    if (w.id in st.fresh) NewRibbon(LocalLook.current.cardShape(w.id, Repo.view != "rows"))
     }
     }
     }

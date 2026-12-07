@@ -16,11 +16,9 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT: build `docs/decisions/views.md`** (owner, 7 December 2026), one part per version: first the Moodboard (a
-  `LazyVerticalStaggeredGrid`, photo shapes remembered on the phone, `reorderGesture` on `ScrollableState`, cycle in
-  `ViewMenuButton`, `RepoPrefs` view "board"), then the morph (`SharedTransitionLayout` + `AnimatedContent` over the
+- **NEXT: the morph of `docs/decisions/views.md`** (owner, 7 December 2026; the Moodboard is built, 2.343): the morph (`SharedTransitionLayout` + `AnimatedContent` over the
   views, each view its own lazy state, scroll position carried over, title and pills still; replaces `fadeThroughOn`).
-  `ListScreen.kt` is at 386 lines: move the grid out first. Screenshots before and after.
+  Each view already has its own lazy state (`ListScroll`, `ListLayout.kt`). Screenshots before and after.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
@@ -195,7 +193,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): the flaky checks fixed (2.342); views planned
+### 7 December 2026 (latest): the Moodboard (2.343)
+A third view: two packed columns (`LazyVerticalStaggeredGrid` in `ListLayout.kt`, `WishLazy`/`WishCells`/`ListScroll`
+shared by own, Co-op and friends' lists), `BoardCard.kt` (photo whole in its shape 2:3–3:2, shape kept in
+`PhotoShapes`). Button cycles Rows → Grid → Moodboard. Checks: `MoodboardTest`, board in the card stress pictures.
+Asked the owner (TODO "Try 2.343") whether "+ React"/Reserve under each tile is too busy. Next: the morph.
+
+### 7 December 2026: the flaky checks fixed (2.342); views planned
 `ListStoreTest` failed ~1 in 200: a background job ended just as a save started (the flag lowered, nothing queued yet),
 so `ListStore.flush` now always waits its turn on the screen's thread; `RecoveryKey` state made at app start. Owner
 decided smooth view switching (cards morph) and a third view, Moodboard (`docs/decisions/views.md`): not built yet.

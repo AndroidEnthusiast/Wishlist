@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -64,7 +62,7 @@ fun MoreTipCard(ctx: Context) {
  * The tips above an open list's wishes: where share and delete went (once, this file), then the heart explained once
  * (LoveTip.kt, owner 16 November 2026, your own lists only). Never both at once.
  */
-fun LazyGridScope.listTips(ctx: Context, wishes: List<Wish>, design: String, own: Boolean) {
-    if (MoreTip.shows(ctx, wishes, design)) item(key = "moretip", span = { GridItemSpan(maxLineSpan) }) { MoreTipCard(ctx) }
-    else if (own && LoveTip.shows(ctx, wishes)) item(key = "lovetip", span = { GridItemSpan(maxLineSpan) }) { LoveTipCard(ctx, wishes) }
+fun WishCells.listTips(ctx: Context, wishes: List<Wish>, design: String, own: Boolean) {
+    if (MoreTip.shows(ctx, wishes, design)) full("moretip") { MoreTipCard(ctx) }
+    else if (own && LoveTip.shows(ctx, wishes)) full("lovetip") { LoveTipCard(ctx, wishes) }
 }

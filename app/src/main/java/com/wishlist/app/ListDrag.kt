@@ -3,7 +3,7 @@ package com.wishlist.app
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.scrollBy
-import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -52,7 +52,7 @@ internal class DragState {
  */
 internal fun Modifier.reorderGesture(
     d: DragState, keys: Array<Any?>, enabled: () -> Boolean, list: () -> List<Wish>,
-    gridState: LazyGridState, scope: CoroutineScope, onArm: () -> Unit = {}, onEnd: (Boolean) -> Unit
+    gridState: ScrollableState, scope: CoroutineScope, onArm: () -> Unit = {}, onEnd: (Boolean) -> Unit
 ): Modifier = pointerInput(*keys) {
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)

@@ -67,7 +67,7 @@ class FocusScrollTest : NavigationBase() {
         val dir = File("src/main/java/com/wishlist/app")
         for (f in listOf("ListScreen.kt", "Friend.kt")) {
             val src = File(dir, f).readText()
-            assertTrue("$f brings the wish whole into sight", src.contains("gridState.showWhole(i + pre,"))
+            assertTrue("$f brings the wish whole into sight", src.contains("scroll.showWhole(i + pre,"))
             assertTrue("$f no longer scrolls the old way", !src.contains("animateScrollToItem(i + pre"))
         }
     }

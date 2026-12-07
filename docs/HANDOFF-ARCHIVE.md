@@ -1,3 +1,10 @@
+### 7 December 2026: the plan for views.md, as it stood before 2.343 (moved from "Next session")
+- **NEXT: build `docs/decisions/views.md`** (owner, 7 December 2026), one part per version: first the Moodboard (a
+  `LazyVerticalStaggeredGrid`, photo shapes remembered on the phone, `reorderGesture` on `ScrollableState`, cycle in
+  `ViewMenuButton`, `RepoPrefs` view "board"), then the morph (`SharedTransitionLayout` + `AnimatedContent` over the
+  views, each view its own lazy state, scroll position carried over, title and pills still; replaces `fadeThroughOn`).
+  `ListScreen.kt` is at 386 lines: move the grid out first. Screenshots before and after.
+
 ### 6 December 2026: links fixed (2.339), Co-op price history (2.340)
 2.338 broke reading every link on phones: `(?U)` in `shopText` is not in Android's regex (passed here on the JVM); 2.339
 fixed it, `CodeHealthTest.noRegexThatAndroidCannotRun` guards it. 2.340 (owner's choices): "Send the shop's page" when a
