@@ -13,6 +13,9 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.unit.dp
 import org.junit.After
 import org.junit.Assert.assertEquals
+import androidx.compose.ui.graphics.asAndroidPath
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -101,12 +104,37 @@ class MorphTest : NavigationBase() {
         val prof = File("src/main/baseline-prof.txt").readText()
         assertTrue(prof.contains("HSPLcom/wishlist/app/**;->**(**)**"))
         val dir = File("src/main/java/com/wishlist/app")
-        assertTrue(File(dir, "ListLayout.kt").readText().contains("remember(this) { Morph(this@SharedTransitionLayout, this) { area } }"))
+        assertTrue(File(dir, "ListLayout.kt").readText().contains("remember(this) { Morph(this@SharedTransitionLayout, this, v) { area } }"))
         val morph = File(dir, "ListMorph.kt").readText()
-        assertTrue(morph.contains("clipInOverlayDuringTransition = remember(m) { Inside(m) }"))
-        assertTrue(morph.contains("path.apply { reset();"))
+        assertTrue(morph.contains("clipInOverlayDuringTransition = remember(m, radius, look.design) { Inside(m, own, radius,"))
+        assertTrue(morph.contains("smoothing, path)"))
         // Only the photo is laid out again on the way; frames and words only fade (drawing, not laying out).
         assertTrue(morph.contains("resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds"))
         assertEquals(1, Regex("sharedBounds\\(").findAll(morph).count())
+    }
+
+    /**
+     * A flying photo keeps its card's rounded corners (owner's recording, 7 December 2026: they flew with square corners
+     * and seemed to flicker): Rows rounds the left side, Grid the top, and the corners change smoothly between the two.
+     */
+    @Test fun flyingPhotosKeepRoundedCorners() {
+        assertArrayEquals(floatArrayOf(1f, 0f, 0f, 1f), photoCorners("rows"), 0f)
+        assertArrayEquals(floatArrayOf(1f, 1f, 0f, 0f), photoCorners("grid"), 0f)
+        assertEquals("grid", otherView("rows")); assertEquals("rows", otherView("grid"))
+        // The path drawn into a reused one is the same as a new one, and a corner of 0 leaves the corner square.
+        val size = androidx.compose.ui.geometry.Size(200f, 100f)
+        val reused = androidx.compose.ui.graphics.Path()
+        squirclePath(size, 40f, 0f, 0f, 0f, 0.6f, reused)
+        squirclePath(size, 40f, 0f, 0f, 0f, 0.6f, reused)
+        assertEquals(squirclePath(size, 40f, 0f, 0f, 0f, 0.6f).getBounds(), reused.getBounds())
+        val raw = reused.asAndroidPath()
+        val r = android.graphics.Region(0, 0, 200, 100)
+        val region = android.graphics.Region().apply { setPath(raw, r) }
+        assertFalse("the rounded top-left corner is cut", region.contains(1, 1))
+        assertTrue("the square top-right corner is whole", region.contains(198, 1))
+        // Both shapes take part: the clip reads its own corners and the other view's.
+        val src = File("src/main/java/com/wishlist/app/ListMorph.kt").readText()
+        assertTrue(src.contains("private val mine = photoCorners(m.view)"))
+        assertTrue(src.contains("private val theirs = photoCorners(otherView(m.view))"))
     }
 }

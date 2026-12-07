@@ -61,3 +61,11 @@ button switches Grid ↔ Rows, 3 December 2026; the fade-through of 25 November 
 - A phone that had the Moodboard chosen opens its lists in Grid (the standing rule: an old view becomes the grid).
 - Kept: the morph (`ListMorph.kt`) and the speed-ups of 2.346. Check: `ViewButtonTest.theMoodboardIsGone`.
 - Don't bring a Moodboard back without asking the owner what they expected it to do.
+
+## Rounded corners while the photos fly (owner's recording, 7 December 2026, 2.348)
+- **Owner: "It looks better but for some reason the cards flicker as though they have rectangle corners instead of
+  rounded off."** The recording's frames showed square-cornered photos in flight: a photo gets its rounding from its
+  card, and while it flies it is drawn outside the card.
+- Now each flying photo carries the card's corners itself (the 20 dp squircle in Quiet): Rows rounds the photo's left
+  side, Grid its top, and the corners change smoothly between the two in step with the glide (`ListMorph.kt` `Inside`,
+  `photoCorners`). No new moving parts; the path is reused on every frame. Check: `MorphTest.flyingPhotosKeepRoundedCorners`.

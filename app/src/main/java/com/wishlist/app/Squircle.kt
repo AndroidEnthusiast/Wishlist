@@ -69,11 +69,14 @@ internal fun cornerCurve(radius: Float, smoothing: Float, limit: Float): CornerC
     return CornerCurve(r, p, 2 * b, b, c, d, arc)
 }
 
-/** The outline: straight edges joined by smoothed corners (tl, tr, br, bl in pixels). */
-internal fun squirclePath(size: Size, tl: Float, tr: Float, br: Float, bl: Float, smoothing: Float): Path {
+/**
+ * The outline: straight edges joined by smoothed corners (tl, tr, br, bl in pixels), drawn into [path] (emptied first;
+ * the view morph reuses one on every frame, ListMorph.kt).
+ */
+internal fun squirclePath(size: Size, tl: Float, tr: Float, br: Float, bl: Float, smoothing: Float, path: Path = Path()): Path {
     val w = size.width; val h = size.height
     val limit = min(w, h) / 2
-    val path = Path()
+    path.reset()
     // Each corner in its own frame: i = distance back along the edge coming in, o = distance along the edge going out.
     // The four frames are turns of the same corner, so one drawing serves all four.
     val frames: List<Pair<CornerCurve, (Float, Float) -> Offset>> = listOf(

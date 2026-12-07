@@ -16,8 +16,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT (after 2.347):** the Moodboard is removed (owner); ask how the Rows ↔ Grid switch feels on the phone (TODO
-  "Try 2.346", "Try 2.347"). Then Stage 6 (Google Play) when the owner wants.
+- **NEXT (after 2.348):** ask whether the flying photos look right now (rounded corners) and how the Rows ↔ Grid switch
+  feels (TODO "Try 2.348"). Then Stage 6 (Google Play) when the owner wants.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
@@ -192,14 +192,14 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): the Moodboard removed (2.347)
+### 7 December 2026 (latest): rounded corners while the photos fly (2.348)
+Owner's recording: the cards "flicker as though they have rectangle corners". Frames showed it: a flying photo is drawn
+outside its card, which gave it its rounding. `ListMorph.kt` `Inside` now clips each photo with the card's squircle,
+corners moving from the old view's shape to the new (`photoCorners`, in step with the glide). Check:
+`MorphTest.flyingPhotosKeepRoundedCorners`, frames re-checked. Not checkable here: the feel on a phone.
+
+### 7 December 2026: the Moodboard removed (2.347)
 Owner: "remove the entire moodboard functionality… keep the smooth view change". Gone: `BoardCard.kt`, `PhotoShapes`
 (its saved shapes are cleared on start), the staggered list in `ListLayout.kt`, its icon and tests. The button is Rows ↔
 Grid again; a saved "board" opens as Grid. The morph (`ListMorph.kt`) and 2.346's speed-ups stay.
 Checks: `ViewButtonTest.theMoodboardIsGone`, morph frames re-checked. Not checkable here: the feel on a phone.
-
-### 7 December 2026: light on the phone (2.346)
-Owner: "smooth without being heavy on a phone". The release APK had Compose's own speed-up file but none for the app's
-code: `app/src/main/baseline-prof.txt` now has the whole app compiled ahead at install. Morph: scopes kept, one clip
-path per photo (no garbage per frame). R8 shrinking stays off (risky: Room, Crashlytics); ask the owner if still slow.
-Checks: `MorphTest.theMorphStaysLight`. Not checkable here: real frame times on a phone.

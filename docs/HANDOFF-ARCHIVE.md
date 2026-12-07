@@ -1,3 +1,12 @@
+### 7 December 2026: before 2.348 (moved from HANDOFF)
+- **NEXT (after 2.347):** the Moodboard is removed (owner); ask how the Rows ↔ Grid switch feels on the phone (TODO
+  "Try 2.346", "Try 2.347"). Then Stage 6 (Google Play) when the owner wants.
+### 7 December 2026: light on the phone (2.346)
+Owner: "smooth without being heavy on a phone". The release APK had Compose's own speed-up file but none for the app's
+code: `app/src/main/baseline-prof.txt` now has the whole app compiled ahead at install. Morph: scopes kept, one clip
+path per photo (no garbage per frame). R8 shrinking stays off (risky: Room, Crashlytics); ask the owner if still slow.
+Checks: `MorphTest.theMorphStaysLight`. Not checkable here: real frame times on a phone.
+
 ### 7 December 2026: notes about the Moodboard before it was removed in 2.347 (moved from TODO and HANDOFF)
 - **Try 2.343:** tap the view button until the Moodboard shows (Rows → Grid → Moodboard), on your list, a Co-op list
   and a friend's list: is every photo whole, do tiles jump while scrolling, does hold and drag still work? Tell

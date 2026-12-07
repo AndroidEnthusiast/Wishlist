@@ -7,6 +7,8 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.348 (rounded corners):** switch Rows ↔ Grid a few times: do the photos keep their rounded corners while
+  they fly, with no flicker?
 - **Try 2.347 (no more Moodboard):** the view button only switches Rows ↔ Grid, with the same smooth morph; if your
   phone was on the Moodboard, your lists open in Grid.
 - **Try 2.346 (view switching):** tap the view button on your list, a Co-op list and a friend's list: does it change

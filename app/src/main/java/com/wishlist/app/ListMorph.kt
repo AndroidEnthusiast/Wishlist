@@ -10,7 +10,13 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -34,7 +40,7 @@ const val MORPH_MS = 350
 
 /** The two scopes a card needs to take part in the morph; null when the view isn't changing in a morph (a preview). */
 @OptIn(ExperimentalSharedTransitionApi::class)
-class Morph(val shared: SharedTransitionScope, val scope: AnimatedVisibilityScope, val area: () -> Size)
+class Morph(val shared: SharedTransitionScope, val scope: AnimatedVisibilityScope, val view: String, val area: () -> Size)
 
 val LocalMorph = compositionLocalOf<Morph?> { null }
 
@@ -42,16 +48,43 @@ val LocalMorph = compositionLocalOf<Morph?> { null }
 private val glide = BoundsTransform { _, _ -> tween(MORPH_MS, easing = FastOutSlowInEasing) }
 
 /**
- * The morph's cards draw above the list, so each is kept inside its own frame as it glides (a card laid out at an
- * in-between size never spills over its neighbours or the title) and inside the list's own area.
+ * Which corners of a photo are rounded in [view] (top-left, top-right, bottom-right, bottom-left): a photo takes its
+ * rounding from its card, Rows on the left side, Grid along the top.
+ */
+internal fun photoCorners(view: String): FloatArray = if (view == "rows") floatArrayOf(1f, 0f, 0f, 1f) else floatArrayOf(1f, 1f, 0f, 0f)
+
+/** The view on the other side of the morph from [view]. */
+internal fun otherView(view: String): String = VIEWS.firstOrNull { it != view } ?: view
+
+/**
+ * The morph's photos draw above the list, outside their cards, so each carries its card's rounded corners itself
+ * (owner's recording, 7 December 2026: the flying photos had square corners and seemed to flicker). The corners change
+ * smoothly from the old card's shape to the new one ([own] = how far the photo is in this view's shape, 0 to 1, in step
+ * with its glide), and the photo stays inside the list's own area.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
-private class Inside(val m: Morph) : SharedTransitionScope.OverlayClip {
-    // One path per photo, reused on every frame (light on the phone: nothing new to tidy away while the photos fly).
+private class Inside(val m: Morph, val own: State<Float>, val radius: Float, val smoothing: Float) : SharedTransitionScope.OverlayClip {
+    // One path of each, reused on every frame (light on the phone: nothing new to tidy away while the photos fly).
     private val path = Path()
+    private val box = Path()
+    private val mine = photoCorners(m.view)
+    private val theirs = photoCorners(otherView(m.view))
     override fun getClipPath(
         sharedContentState: SharedTransitionScope.SharedContentState, bounds: Rect, layoutDirection: LayoutDirection, density: Density
-    ): Path = path.apply { reset(); addRect(bounds.intersect(Rect(androidx.compose.ui.geometry.Offset.Zero, m.area()))) }
+    ): Path {
+        val k = own.value.coerceIn(0f, 1f)
+        fun corner(i: Int) = radius * (theirs[i] + (mine[i] - theirs[i]) * k)
+        // Right to left the card's rounded side is mirrored, as the card's own shape is.
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        squirclePath(bounds.size, corner(if (rtl) 1 else 0), corner(if (rtl) 0 else 1), corner(if (rtl) 3 else 2), corner(if (rtl) 2 else 3), smoothing, path)
+        path.translate(bounds.topLeft)
+        val area = Rect(Offset.Zero, m.area())
+        if (!area.contains(bounds.topLeft) || !area.contains(bounds.bottomRight)) {
+            box.reset(); box.addRect(area)
+            path.op(path, box, PathOperation.Intersect)
+        }
+        return path
+    }
 }
 
 /**
@@ -80,12 +113,19 @@ fun Modifier.morphCard(@Suppress("UNUSED_PARAMETER") id: Long): Modifier {
 @Composable
 fun Modifier.morphPhoto(id: Long): Modifier {
     val m = LocalMorph.current ?: return this
+    val look = LocalLook.current
+    val radius = with(LocalDensity.current) { (if (look.design == "chaos") 14.dp else 20.dp).toPx() }
+    // 1 = this view's own shape; the same timing as the glide, so corners and size change together.
+    val own = m.scope.transition.animateFloat({ tween(MORPH_MS, easing = FastOutSlowInEasing) }, label = "corners") {
+        if (it == EnterExitState.Visible) 1f else 0f
+    }
     return with(m.shared) {
         this@morphPhoto.sharedBounds(
             rememberSharedContentState("photo-$id"), m.scope,
             enter = EnterTransition.None, exit = fadeOut(tween(MORPH_MS / 4)), boundsTransform = glide,
             resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds, zIndexInOverlay = 1f,
-            clipInOverlayDuringTransition = remember(m) { Inside(m) }
+            // The card's corners (DesignShapes.kt cardShape: a 20 dp squircle in Quiet, 14 dp round in Gen Z chaos).
+            clipInOverlayDuringTransition = remember(m, radius, look.design) { Inside(m, own, radius, if (look.design == "chaos") 0f else 0.6f) }
         )
     }
 }
