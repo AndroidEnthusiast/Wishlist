@@ -1,0 +1,22 @@
+package com.wishlist.app
+
+/**
+ * Every part of the app that keeps screen state in an `object` (a `mutableStateOf` that screens read), made once when
+ * the app starts, before any screen is drawn or background job runs (WishlistApp.onCreate).
+ *
+ * Why (7 December 2026, two checks that failed now and then): Kotlin makes an object the first time something touches
+ * it. When that first touch came from a background job, or happened while a screen was being drawn, Compose could
+ * refuse to read the object's state ("Reading a state that was created after the snapshot was taken"), which can
+ * also stop the app on a phone. Made here, on the screen's thread before anything else, that can't happen.
+ * A new object with screen state must be added below: StateObjectsTest finds every one and fails otherwise.
+ */
+internal object StateObjects {
+    fun make() {
+        listOf<Any>(
+            AppInfo, AppPrefs, Bin, Calls, Celebrate, CurrencyChoice, DeleteFlow, FriendAbout, FriendLists,
+            FriendNews, FriendPhotos, Groups, Iconic, ListCovers, ListOrder, ListStore, ListVisibility,
+            LoveTip, MoreTip, MoveFlow, Moved, NameGate, Notifications, Occasions, OwnBin, OwnLists, Reactions,
+            RecoveryKey, Shared, SharedReservations, ShopIcons, Shops, Show, Sync, Targets
+        )
+    }
+}

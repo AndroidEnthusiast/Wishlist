@@ -49,6 +49,16 @@ object Targets {
 
     fun of(id: Long): Double? = all[id]
 
+    /** Forgets the alert of a wish that is gone for good (CoopHistory.forget). */
+    @Synchronized
+    fun remove(c: Context, id: Long) {
+        load(c)
+        if (id !in all && id !in told) return
+        all = all - id
+        told = told - id
+        save(c)
+    }
+
     /** True when [w]'s price is at or below its target. */
     fun reached(w: Wish): Boolean {
         val t = all[w.id] ?: return false

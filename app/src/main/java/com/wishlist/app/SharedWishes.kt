@@ -235,5 +235,6 @@ fun Shared.delete(c: Context, id: Long) {
         Cloud.shDelete(l.key, id)
         ImageStore.delete(c, removed.image)
         dropPhoto(l, removed.image)
+        CoopHistory.forget(c, l.code, listOf(id))
     }
 }

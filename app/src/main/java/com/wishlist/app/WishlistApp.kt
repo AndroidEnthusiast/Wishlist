@@ -12,6 +12,10 @@ class WishlistApp : Application() {
         // screen was being drawn, Compose could refuse to read their state ("created after the snapshot was taken";
         // a check failed on it now and then, 7 December 2026).
         RecoveryKey.cardShown
+        // And every other object with screen state, for the same reason (StateObjects.kt).
+        StateObjects.make()
+        // And every other object with screen state, for the same reason (StateObjects.kt).
+        StateObjects.make()
         // Live updates follow the whole app being in front, not one window (AppForeground.kt).
         registerActivityLifecycleCallbacks(AppForeground { Live.foreground(it) }.callbacks())
     }

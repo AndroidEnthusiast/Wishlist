@@ -16,8 +16,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
   its line in `SCREENS.md` updated. Never skip it, never build a new screen in the old style.
 - **After 2.340 (6 December 2026):** ask whether links fill in again (2.339) and whether the Baracuta link reads now;
   if not, ask for the "Send the shop's page" file. Ask how Co-op price history feels (TODO "Try 2.340").
-- **NEXT (after 2.348):** the owner tried the view switch: "Looks good" (7 December 2026); Try 2.346–2.348 are done.
-  Ask what to do next from TODO (recommended: the two flaky checks, then the app's final name).
+- **NEXT (after 2.349):** the flaky checks, the copy slips and Co-op price history are done (owner: "Fix 1 and 2 in
+  one session"). Next recommended: the app's final name (owner's projects, TODO), or a smaller fix from TODO.
 - **After 2.341:** ask whether older wishes show "About this product" after a day (or a pull down), and whether
   anyone misses the notes (gift exchanges without a link lost "Note for your Secret Santa"; TODO "Try 2.341").
 - **START HERE (6 December 2026, after 2.338): the deep dive is built** (`experience-review.md`, last sections; 2.338
@@ -192,14 +192,14 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): rounded corners while the photos fly (2.348)
+### 7 December 2026 (latest): flaky checks, Co-op history tidy (2.349)
+`StateObjects.kt`: all 35 objects with screen state made in `WishlistApp.onCreate` (`StateObjectsTest` finds new
+ones); file-only check moved out of the app (`AddWishOrderTest`); `FriendChatMenuTest` waits for the app's start.
+`CoopHistory.forget`: history and alert go on leave/delete/deleted for good, unless the wish is elsewhere. Copy slips
+were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is lost: not reproduced in 4 busy runs.
+
+### 7 December 2026: rounded corners while the photos fly (2.348)
 Owner's recording: the cards "flicker as though they have rectangle corners". Frames showed it: a flying photo is drawn
 outside its card, which gave it its rounding. `ListMorph.kt` `Inside` now clips each photo with the card's squircle,
 corners moving from the old view's shape to the new (`photoCorners`, in step with the glide). Check:
 `MorphTest.flyingPhotosKeepRoundedCorners`, frames re-checked. Not checkable here: the feel on a phone.
-
-### 7 December 2026: the Moodboard removed (2.347)
-Owner: "remove the entire moodboard functionality… keep the smooth view change". Gone: `BoardCard.kt`, `PhotoShapes`
-(its saved shapes are cleared on start), the staggered list in `ListLayout.kt`, its icon and tests. The button is Rows ↔
-Grid again; a saved "board" opens as Grid. The morph (`ListMorph.kt`) and 2.346's speed-ups stay.
-Checks: `ViewButtonTest.theMoodboardIsGone`, morph frames re-checked. Not checkable here: the feel on a phone.

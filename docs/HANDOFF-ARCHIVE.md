@@ -1,3 +1,22 @@
+### 7 December 2026: done in 2.349 (moved from TODO and HANDOFF)
+- **A check that sometimes fails on GitHub only** (the `ListStoreTest` and `DialogInkTest` ones were fixed in 2.342):
+  once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a
+  state that was created after the snapshot was taken": the test only reads a file, so it comes from the screen started
+  before it (`NavigationBase`) on a busy machine. Passes here every time.
+  Once more (7 December 2026, 2.344, full run with pictures): `FriendChatMenuTest.rows`, the screen was changed from a
+  background thread ("Only the original thread that created a view hierarchy"), likely the same cause; passed 3 times
+  on its own and in the next full run.
+- Price history of a Co-op wish stays on the phone after the wish or the list is deleted (small; 2.340, `CoopHistory`).
+- **Copy slips found 22 November 2026** (for the copy project): "Invite Friends" vs "Invite friends"; "No Friends yet.
+  Add Friends on the Friends tab, or send the invite link."
+- **NEXT (after 2.348):** the owner tried the view switch: "Looks good" (7 December 2026); Try 2.346–2.348 are done.
+  Ask what to do next from TODO (recommended: the two flaky checks, then the app's final name).
+### 7 December 2026: the Moodboard removed (2.347)
+Owner: "remove the entire moodboard functionality… keep the smooth view change". Gone: `BoardCard.kt`, `PhotoShapes`
+(its saved shapes are cleared on start), the staggered list in `ListLayout.kt`, its icon and tests. The button is Rows ↔
+Grid again; a saved "board" opens as Grid. The morph (`ListMorph.kt`) and 2.346's speed-ups stay.
+Checks: `ViewButtonTest.theMoodboardIsGone`, morph frames re-checked. Not checkable here: the feel on a phone.
+
 ### 7 December 2026: done after the owner said "Looks good" (moved from TODO and HANDOFF)
 - **Try 2.348 (rounded corners):** switch Rows ↔ Grid a few times: do the photos keep their rounded corners while
   they fly, with no flicker?

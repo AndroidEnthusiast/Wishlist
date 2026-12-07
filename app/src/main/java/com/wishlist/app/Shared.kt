@@ -151,6 +151,10 @@ object Shared {
     fun cachedWishes(c: Context, code: String): List<Wish> =
         (if (active == code) content.wishes else readCache(c, code)?.wishes.orEmpty()).filter { it.bin == 0L }
 
+    /** The ids of every wish of list [code] this phone knows, the bin's too (CoopHistory.forget). */
+    fun knownIds(c: Context, code: String): Set<Long> =
+        ((if (active == code) content.wishes else emptyList()) + readCache(c, code)?.wishes.orEmpty()).map { it.id }.toSet()
+
     internal fun writeCache(c: Context, code: String, ct: SharedContent) {
         val items = JSONArray()
         ct.wishes.forEach { items.put(wishToJson(it)) }

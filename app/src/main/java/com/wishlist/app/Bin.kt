@@ -108,13 +108,14 @@ object Bin {
     }
 
     /** Deletes a shared list's wishes that were in the bin too long. Returns the ones still in the bin. */
-    private suspend fun purgeShared(l: SharedList, wishes: List<Wish>): List<Wish> {
+    private suspend fun purgeShared(c: Context, l: SharedList, wishes: List<Wish>): List<Wish> {
         val now = System.currentTimeMillis()
         val (old, keep) = wishes.filter { it.bin > 0L }.partition { expired(it, now) }
         for (w in old) {
             try {
                 Cloud.shDelete(l.key, w.id)
                 Shared.dropPhoto(l, w.image)
+                CoopHistory.forget(c, l.code, listOf(w.id))
             } catch (e: Exception) {
             }
         }
@@ -144,7 +145,7 @@ object Bin {
             for (l in Shared.lists.toList()) {
                 try {
                     val r = Cloud.shGet(l.key) ?: continue
-                    val keep = purgeShared(l, r.list.wishes)
+                    val keep = purgeShared(c, l, r.list.wishes)
                     val res = if (keep.isEmpty()) emptyMap() else Cloud.fetchReservations(l.code, Repo.deviceId)
                     keep.forEach { out.add(BinEntry(it, l.code, r.list.name.ifBlank { l.name }, res[it.id])) }
                 } catch (e: Exception) {
@@ -185,6 +186,8 @@ object Bin {
                 Shared.dropPhoto(l, e.wish.image)
             }
             removed(e.listCode, e.wish.id)
+            // Its price history and alert go too (CoopHistory.forget).
+            CoopHistory.forget(c, e.listCode, listOf(e.wish.id))
             // Its price notifications go too (owner, 20 November 2026: no dead ends).
             Notifications.forget(c) { n -> n.listKey == "s:" + e.listCode && n.wishId == e.wish.id && (n.kind == "price" || n.kind == "target") }
         }
@@ -221,7 +224,7 @@ object Bin {
             } catch (e: Exception) {
                 null
             } ?: continue
-            val inBin = purgeShared(l, r.list.wishes)
+            val inBin = purgeShared(c, l, r.list.wishes)
             // 7 days before the gift list's occasion (2.128): a reminder of what you reserved on it.
             if (r.list.occ != null && Reminders.due(r.list.occ) != null) {
                 val res = try { Cloud.fetchReservations(l.code, Repo.deviceId) } catch (e: Exception) { emptyMap() }

@@ -91,6 +91,8 @@ suspend fun Shared.join(c: Context, key: String, me: String): SharedList? {
 
 /** Takes the list off this phone only. It stays online for everyone else. */
 fun Shared.leave(c: Context, code: String) {
+    // Every wish this phone knew on it, the bin too: their price history and alerts go once it's off the phone.
+    val known = knownIds(c, code)
     // Off the list of members (2.128), so nobody picks you as its new owner later.
     lists.firstOrNull { it.code == code }?.let { l -> scope.launch { Members.left(c, l.key) } }
     if (active == code) close()
@@ -99,6 +101,7 @@ fun Shared.leave(c: Context, code: String) {
     // Its saved copy, people and last known reservations go with it (owner, 26 November 2026).
     prefs(c).edit().remove(cacheKey(code)).remove("shp_$code").remove("res_$code").apply()
     Bin.forget(c, code)
+    CoopHistory.forget(c, code, known)
 }
 
 /** This phone became the owner of list [code] (2.128): its new owner token. */

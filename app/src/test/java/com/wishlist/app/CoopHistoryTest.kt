@@ -81,4 +81,34 @@ class CoopHistoryTest {
         assertTrue(File(src, "PriceReport.kt").readText().contains("val page = html ?: \"<!-- no page could be loaded -->\\n\""))
         assertNull(Targets.of(86))
     }
+
+    /**
+     * A Co-op wish's price history and alert go once the wish is gone from this phone (TODO "Known gaps", 7 December
+     * 2026): when you leave or delete the list, and when the wish is deleted for good; not while the same wish is still
+     * on one of your own lists or on another Co-op list.
+     */
+    @Test fun historyGoesWithTheListButNotWhileTheWishIsElsewhere() {
+        Cloud.pretendServer = { _, _ -> "[]" }
+        try {
+            Repo.load(c)
+            Shared.lists = listOf(SharedList("GONE1", "k1", "Gone", "", "Sam"), SharedList("STAY2", "k2", "Stays", "", "Sam"))
+            Shared.writeCache(c, "GONE1", SharedContent("Gone", emptyList(), "", listOf(w(91, 10.0), w(92, 20.0), w(93, 30.0).copy(bin = 5L), w(94, 40.0))))
+            Shared.writeCache(c, "STAY2", SharedContent("Stays", emptyList(), "", listOf(w(92, 20.0))))
+            Repo.addMine(c, w(94, 40.0))
+            CoopHistory.note(c, "GONE1", listOf(w(91, 10.0), w(92, 20.0), w(93, 30.0), w(94, 40.0)))
+            Targets.set(c, w(91, 10.0), 5.0)
+            Shared.leave(c, "GONE1")
+            assertTrue("gone with the list", History.of(91).isEmpty())
+            assertNull(Targets.of(91))
+            assertTrue("a wish in the bin goes too", History.of(93).isEmpty())
+            assertEquals("still on another Co-op list", 1, History.of(92).size)
+            assertEquals("still on your own list", 1, History.of(94).size)
+            // Deleted for good (from the bin, the 30 days, or at once) forgets it too.
+            assertTrue(File(src, "Bin.kt").readText().contains("CoopHistory.forget(c, e.listCode, listOf(e.wish.id))"))
+            assertTrue(File(src, "Bin.kt").readText().contains("CoopHistory.forget(c, l.code, listOf(w.id))"))
+            assertTrue(File(src, "SharedWishes.kt").readText().contains("CoopHistory.forget(c, l.code, listOf(id))"))
+        } finally {
+            Cloud.pretendServer = null
+        }
+    }
 }

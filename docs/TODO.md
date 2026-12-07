@@ -104,8 +104,6 @@ Details of each item are in the doc named after it.
 - **"How many people in the world added this wish"** (owner, 26 November 2026): after Google Play (`ideas.md`).
 - **Lists for your children** (owner, 22 November 2026: "build later, remember it"): a parent makes and manages a
   child's wishlist. Interview first. The full idea list of that day (35 ideas): `docs/decisions/ideas.md`, last section.
-- **Copy slips found 22 November 2026** (for the copy project): "Invite Friends" vs "Invite friends"; "No Friends yet.
-  Add Friends on the Friends tab, or send the invite link."
 - **Long press on things that aren't wishes:** lists on Home and friends open a menu (same as their ⋮), a group
   member's Remove is only behind a long press (no ⋮), groups and exchanges on Home have no ⋮ at all.
 - **After the rebuild (owner, 30 November 2026: later):** checks on a few real phones (P23), and fewer copies of app
@@ -146,14 +144,9 @@ One line per app feature whose web part was skipped.
    closed test with 12 testers for 14 days, a test channel, maybe a robot test on real phones.
 
 ## Known gaps (small, no date)
-- **A check that sometimes fails on GitHub only** (the `ListStoreTest` and `DialogInkTest` ones were fixed in 2.342):
-  once (5 December 2026, 2.326): `WishlistSheetTest.formOrderLinkFirstWhenAdding` (in `NavigationTest.kt`), "Reading a
-  state that was created after the snapshot was taken": the test only reads a file, so it comes from the screen started
-  before it (`NavigationBase`) on a busy machine. Passes here every time.
-  Once more (7 December 2026, 2.344, full run with pictures): `FriendChatMenuTest.rows`, the screen was changed from a
-  background thread ("Only the original thread that created a view hierarchy"), likely the same cause; passed 3 times
-  on its own and in the next full run.
-- Price history of a Co-op wish stays on the phone after the wish or the list is deleted (small; 2.340, `CoopHistory`).
+- **A web check that failed twice in one GitHub run** (5 December 2026, 2.328, also on the retry): `tests/e2e/t5.js`
+  "replaced picture: old one deleted, new one there" (the old picture was still listed). Passed in every run since;
+  look into it if it comes back.
 - Two prices of one wish recorded within the same second are one row in the database (its key is the wish and the
   second): after a restart only one is left (found 19 November 2026; practically never happens).
 - Reports of abuse have no alert yet (owner: find a better way than a failing backup).

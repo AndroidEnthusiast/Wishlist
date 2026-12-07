@@ -440,6 +440,13 @@ class WishlistSheetTest : NavigationBase() {
      * price): the photo box with name, price and shop next to it, the one "Link or name" field, the paste chip, More
      * details, Save to and the button. No Love it (only the heart), no Category (the wish's ⋮), no Exactly this.
      */
+}
+
+/**
+ * The Add a wish form's order (moved out of WishlistSheetTest on 7 December 2026: it only reads a file, and starting the
+ * whole app for it let the app's start-up work race with it, which failed now and then on GitHub).
+ */
+class AddWishOrderTest {
     @Test fun formOrderLinkFirstWhenAdding() {
         val src = java.io.File("src/main/java/com/wishlist/app/AddWish.kt").readText()
         val order = listOf("AddPhotoBox(", "WishPreview(", "tr(\"Link or name\")", "PasteLinkChip(", "AddMoreDetails(", "SaveToChip(", "onClick = { saveNow() }")

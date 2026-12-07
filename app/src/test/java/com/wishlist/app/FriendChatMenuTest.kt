@@ -27,6 +27,9 @@ class FriendChatMenuTest : NavigationBase() {
 
     private fun menuHasChat(view: String, chatWith: String?): Boolean {
         Cloud.pretendServer = { _, _ -> "[]" }
+        // The app's own start (Home and its background work) settles first, so nothing of it is still running when
+        // the friend's list takes the screen (this check failed once on a busy machine, 7 December 2026).
+        compose.waitForIdle()
         compose.runOnUiThread { Repo.setView(compose.activity, view) }
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { compose.activity.setContent {
