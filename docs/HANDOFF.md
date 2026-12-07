@@ -5,6 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **BUILD NEXT (owner, 7 December 2026): a price checker that is never wrong silently** (`prices.md`, last section;
+  TODO "Build"): start with (1) unconfirmed prices marked, then (2) learn each shop. Interview the risks first.
 - **After 2.351:** ask how levels by saving feel (TODO "Try 2.350") and the sizes (TODO "Try 2.351"): did the jacket
   reach €63.99 and does a shared Zalando link fill in the size? If a link has no size, ask for a shared link to see
   whether Zalando's share puts the size in it.

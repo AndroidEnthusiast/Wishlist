@@ -158,3 +158,20 @@ notifications: "Since added" (last section).
 - Claude's choices (tell the owner): the add form's own Size field still offers XS–XL (a size from the link shows in
   it as it is); a check never changes a size someone set.
 
+## A price checker that is never wrong silently (owner, 7 December 2026; planned, not built)
+- Owner: "if no price at all is read why does it show a price at all" (the blazer kept an old €89.95) and "how can I
+  make sure the price checker will always get the correct price … our app should adapt to those changes". Claude's
+  push-back: "always" can't be promised when a page has no single price (no size chosen); what can be promised is
+  **never showing an unconfirmed price as fact** and **fixing itself when a shop changes**.
+- **Owner's choices:** (1) **an unconfirmed price stays, marked**: card and wish page grey it with "Not checked since
+  5 Dec" (or "Choose size" when it depends on the size), instead of only the Price history line. (2) **Learn each
+  shop**: a confirmed reading teaches where that shop puts its price, used for all its products; every reading is
+  cross-checked (shop data, the price next to the product name, the buy button); when they disagree the price is
+  marked, never guessed. App and web reader together (Rule 2). (3) **Reports without files**: "Price is wrong?" sends
+  the shop's page online (only that page), for Claude to turn into a fix and a check; a Supabase script, size and rate
+  limits, row level security. (4) **Shop health list**: phones note which shops failed to read (the shop's name only).
+  (5) **Watch shops daily**: a list of real product links of the most used shops read every day on GitHub (the phone
+  if a shop blocks GitHub); a break fails the same day.
+- Not chosen: the "Is this price right?" tap, official shop feeds. Each build is its own session; interview the risks
+  first (privacy of reports, storage limits, shops blocking, old app versions).
+
