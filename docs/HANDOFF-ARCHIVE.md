@@ -540,3 +540,8 @@ were already fixed in 2.338 (`CopySlipsTest`). The second flake's full error is 
 ### COPY.md row before 2.354 (moved)
 | P6 | Price page, report (2.182) | Price is wrong? (Saving the shop’s page…) · **Report a wrong price** This saves the shop’s page, as your phone reads it, to a file you can send to the app’s maker. Nothing is sent by itself. If you’re signed in to this shop inside Wishlist, the page can show your name. · Save and share · Couldn’t save the shop’s page. Check your connection. · Share sheet title: Send the shop’s page |
 Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background.
+
+### 7 December 2026: levels by what you saved + Zalando's sizes (2.350)
+Levels count `savedFor` (only drops the app saw, capped by what you paid): €50/€200/€500/€1,000, one number for the line,
+piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconic.resetForSavings`). Zalando's report:
+`sizesPrice` + `mayBe` in app and web (`prices.md`, last section). Web flake t4 noted in TODO.

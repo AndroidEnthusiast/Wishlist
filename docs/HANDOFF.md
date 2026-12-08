@@ -5,6 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **Library alerts (8 December 2026):** ask whether the owner switched on Dependabot alerts (TODO). Then look at the
+  Security tab's alerts (`gh api repos/AndroidEnthusiast/Wishlist/dependabot/alerts`) and fix any with tests.
 - **After 2.352 (never wrong silently, `prices.md` last section):** the owner ran `supabase-reports.sql` (v2) and saved
   the reports password (works, 7 December; MAP "Price reports and shop health"; never the service key); then `node tests/watch/reports.js health` and `list`, fix the
   worst shops in both readers (a hand-made page in `same-answers.json`), add their links to `tests/watch/links.json`.
@@ -198,7 +200,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 7 December 2026 (latest): a price checker that is never wrong silently (2.352)
+### 8 December 2026 (latest): vibe-coding worries checked, library alerts
+Owner asked what's wrong with vibe-coded apps. Point 2 (access rules) tested live as a stranger: nothing readable
+(`sharing.md`, last section). Dependabot alerts only: `dependencies.yml` + `tests/deps/test.js`; the owner still
+switches the alerts on (TODO). Article links couldn't be opened (network), read via web search instead.
+
+### 7 December 2026: a price checker that is never wrong silently (2.352)
 All five parts in one build (owner): greyed "Not checked since …" / "Choose size" (`PriceTrust`), the cross-check by
 the product's name + learn each shop (`nameCheck`, `ShopPlaces`; doubted = never changes a wish), reports sent online
 (`PriceReport.send`, `supabase-reports.sql`), shop health counts (`ShopHealth`), daily shop watch (`shop-watch.yml`).
@@ -209,8 +216,3 @@ Then (8 Dec): 3 Zalando reports → 2.355 the price by the name, old-price label
 Second Zalando report (blazer, sizes at two prices) + "pull down didn't fix it". Rule 5 let a wrong first reading from
 the page's words lock in: the shop's own data now replaces it (`PriceWatch.OWN_DATA`). Sizes: the wish's size picks
 its price, the link's size fills it in, "Choose size" on the wish's page (`ShopSizes`, `WishPageSize.kt`). `prices.md`.
-
-### 7 December 2026: levels by what you saved + Zalando's sizes (2.350)
-Levels count `savedFor` (only drops the app saw, capped by what you paid): €50/€200/€500/€1,000, one number for the line,
-piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconic.resetForSavings`). Zalando's report:
-`sizesPrice` + `mayBe` in app and web (`prices.md`, last section). Web flake t4 noted in TODO.

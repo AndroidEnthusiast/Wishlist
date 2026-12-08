@@ -111,6 +111,9 @@ Details of each item are in the doc named after it.
   2026: after the four ideas, these areas): Friends, chat and groups; Lists and wishes; Settings and profile.
 
 ## Waiting on the owner (things only the owner can do)
+- **Turn on Dependabot alerts** (8 December 2026): on GitHub, the repository's Settings > Code security (or
+  "Advanced Security") > Dependabot alerts > Enable. Then Actions > "Tell GitHub which libraries the app uses" should
+  show a green tick. Claude couldn't switch it on (GitHub refuses that setting from a session).
 - **Crashlytics:** check that version 2.194 shows up (it said "Latest release 2.182" on 12 November); if not, crash
   reports may have stopped after 2.191. Close the two old 2.154 issues ("issues" = the crash groups listed on
   Crashlytics' page; owner asked "What issues?" on 30 November 2026: steps given in the chat).

@@ -1,0 +1,30 @@
+name: Tell GitHub which libraries the app uses
+# Dependabot security alerts only (owner, 8 December 2026): no update pull requests. GitHub cannot read the app's
+# libraries from build.gradle.kts by itself, so this sends the list to GitHub's dependency graph; GitHub then warns
+# (Security tab > Dependabot, and by e-mail) when one of them has a known security problem. It changes nothing in
+# the app and publishes nothing. Runs when a build file changes on main, and by hand (Actions > this workflow > Run).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'build.gradle.kts'
+      - 'app/build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/dependencies.yml'
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/dependency-submission@v4
+        with:
+          gradle-version: '8.14.3'

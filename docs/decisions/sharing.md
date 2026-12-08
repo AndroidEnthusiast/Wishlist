@@ -59,3 +59,13 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   (https, small file), so some shops (Baracuta) show none there. Sending the photo along was offered: the owner wants
   no download wait. Our own wish link with our own card (the personal link preview dropped on 22 November) was offered
   again because the owner asked: **owner chose to leave it as it is.** Don't bring it up again unless asked.
+
+## Library security alerts and the stranger test (owner, 8 December 2026)
+- Asked "what's wrong with vibe-coded apps?": Claude checked point 2 (access rules) for real. All 40 tables have row
+  level security and no open policy; locked helpers answer "permission denied"; every live table read as a stranger
+  (publishable key only) came back empty or refused; the photo buckets can't be listed; the server's script versions
+  matched the scripts. Not tried: writes (would touch the live server).
+- **Dependabot: security alerts only** (owner's choice, interviewed): no `dependabot.yml`, no update pull requests
+  (its branches would start `build.yml` and could replace the download link). `.github/workflows/dependencies.yml`
+  sends the Gradle libraries to GitHub's dependency graph (GitHub can't read `build.gradle.kts` itself). The owner
+  turns on "Dependabot alerts" by hand (TODO "Waiting on the owner"). Check: `tests/deps/test.js`.
