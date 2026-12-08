@@ -203,6 +203,7 @@ All five parts in one build (owner): greyed "Not checked since …" / "Choose si
 the product's name + learn each shop (`nameCheck`, `ShopPlaces`; doubted = never changes a wish), reports sent online
 (`PriceReport.send`, `supabase-reports.sql`), shop health counts (`ShopHealth`), daily shop watch (`shop-watch.yml`).
 Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background; 2.354 "Report wrong price".
+Then (8 Dec): 3 Zalando reports → 2.355 the price by the name, old-price labels never taken (`prices.md`).
 
 ### 7 December 2026: sizes with their own price (2.351)
 Second Zalando report (blazer, sizes at two prices) + "pull down didn't fix it". Rule 5 let a wrong first reading from

@@ -856,6 +856,65 @@
    "url": "https://shop.com/p/1",
    "price": 25,
    "check": "ok"
+  },
+  {
+   "name": "owner's report, 8 December 2026: a Zalando perfume in the hidden browser (no product data): the price by the name, never the recommended retail price",
+   "html": "<html><head><title>Item</title></head><body><header><a href=\"/account\">Account</a></header><div class=\"pdp\"><h1><a href=\"/armani/\">Armani Beauty</a> <span>MY WAY - Eau de Parfum</span></h1><div><p><span>€39.95</span></p><p>Recommended retail price: <span>€59.95</span> <span>-33%</span></p></div></div><footer>Price: €59.95</footer></body></html>",
+   "host": "www.zalando.nl",
+   "status": 200,
+   "url": "https://www.zalando.nl/perfume.html",
+   "price": 39.95,
+   "currency": "EUR",
+   "src": "name",
+   "check": "ok"
+  },
+  {
+   "name": "owner's report, 8 December 2026: a polo on sale, 'Originally' before the old price",
+   "html": "<html><head><title>Item</title></head><body><div><h1>Poloshirt - warm vanilla</h1><div>Originally: €74.95 €59.95 -20%</div></div><p>Price €74.95</p></body></html>",
+   "host": "www.zalando.nl",
+   "status": 200,
+   "url": "https://www.zalando.nl/polo.html",
+   "price": 59.95,
+   "src": "name",
+   "check": "ok"
+  },
+  {
+   "name": "a crossed-out price right after the name is the old one",
+   "html": "<html><head><title>Item</title></head><body><main><h1>Lamp</h1><p><del>€ 59,95</del> <b>€ 39,95</b></p></main></body></html>",
+   "host": "shop.nl",
+   "status": 200,
+   "url": "https://shop.nl/lamp",
+   "price": 39.95,
+   "src": "name",
+   "check": "ok"
+  },
+  {
+   "name": "the page's words: 'Original price' is skipped, the price after it is read",
+   "html": "<html><head><title>Item</title></head><body><div>Original price: €59,95</div> <div>Lamp</div> <div>Price: €39,95</div></body></html>",
+   "host": "shop.nl",
+   "status": 200,
+   "url": "https://shop.nl/lamp",
+   "price": 39.95,
+   "src": "text"
+  },
+  {
+   "name": "the shop's data gives the recommended price, the page shows another by the name: marked, never taken",
+   "html": "<html><head><title>Item</title><script type=\"application/ld+json\">{\"@type\":\"Product\",\"name\":\"Item\",\"offers\":{\"@type\":\"Offer\",\"price\":\"59.95\",\"priceCurrency\":\"EUR\"}}</script></head><body><div><h1>Lamp</h1><span>€ 39,95</span> <span>Adviesprijs € 59,95</span></div></body></html>",
+   "host": "shop.nl",
+   "status": 200,
+   "url": "https://shop.nl/lamp",
+   "price": 59.95,
+   "src": "data",
+   "check": "differs"
+  },
+  {
+   "name": "only a 'from' price by the name (sizes): no price is guessed",
+   "html": "<html><head><title>Item</title></head><body><div><h1>Blazer</h1><p>Vanaf € 103,95</p></div></body></html>",
+   "host": "shop.nl",
+   "status": 200,
+   "url": "https://shop.nl/blazer",
+   "price": null,
+   "check": ""
   }
  ]
 }

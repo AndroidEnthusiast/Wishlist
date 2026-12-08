@@ -188,7 +188,8 @@ function sized(urlTail) {
 r = sized("?selectedsizes=S,M,36");
 check("sizes named in the link that share a price: that price, from the data", r.price === 63.99 && r.src === "data");
 r = sized("?selectedsizes=S,XXL");
-check("named sizes with different prices: only a price the data lists (not 39,99 or 44,99)", r.price === 63.99 && r.src === "text");
+// Since 8 December 2026 "Normale prijs" is an old-price label: no price at all, the sizes say "Choose size".
+check("named sizes with different prices: never 39,99 or 44,99, nor a 'Normale prijs'", r.price === null && r.sizes.length === 3);
 r = sized("?size=xxl");
 check("one size named in any detail, any case", r.price === 59.99);
 // The shop's description (6 December 2026, shown as "About this product" in the app): plain text, never HTML.

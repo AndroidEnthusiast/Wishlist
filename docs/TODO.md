@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.355 (wrong prices fixed):** pull down on the list with the Armani perfume, the adidas polo and the TOM
+  TAILOR jacket, then again a few minutes later: perfume €39.95, the polo its sale price, the jacket €62.99 (the shop's
+  data)? If one is still wrong: "Report wrong price" on it.
 - **Try 2.352 (never wrong silently):** a wish whose shop couldn't be read for a day: its price greyed with "Not
   checked since …" on the card and its page. The LEANNE blazer without a size: price greyed. Open a wish's price page,
   "Price is wrong?", Send: "Sent. Thank you!" (no file). Tell Claude, who then reads the report and fixes the shop.

@@ -196,6 +196,30 @@ page 'cross-check: a sponsored heading's price is not this product's name' https
   meta=Meta(title=Lamp, desc=, image=, price=25.0, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=, check=ok)
   product=LdProduct(name=Lamp, image=, price=25.0, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=1
+page 'owner's report, 8 December 2026: a Zalando perfume in the hidden browser (no product data): the price by the name, never the recommended retail price' https://www.zalando.nl/perfume.html 200
+  meta=Meta(title=Item, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=2
+page 'owner's report, 8 December 2026: a polo on sale, 'Originally' before the old price' https://www.zalando.nl/polo.html 200
+  meta=Meta(title=Item, desc=, image=, price=59.95, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=0
+page 'a crossed-out price right after the name is the old one' https://shop.nl/lamp 200
+  meta=Meta(title=Item, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=0
+page 'the page's words: 'Original price' is skipped, the price after it is read' https://shop.nl/lamp 200
+  meta=Meta(title=Item, desc=, image=, price=39.95, currency=EUR, blocked=false, product=true, currencySure=true, src=text, soldOut=null, about=, sizes=[], size=, check=)
+  product=null shown=null
+  foreign=0
+page 'the shop's data gives the recommended price, the page shows another by the name: marked, never taken' https://shop.nl/lamp 200
+  meta=Meta(title=Item, desc=, image=, price=59.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=, check=differs)
+  product=LdProduct(name=Item, image=, price=59.95, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
+  foreign=0
+page 'only a 'from' price by the name (sizes): no price is guessed' https://shop.nl/blazer 200
+  meta=Meta(title=Item, desc=, image=, price=null, currency=EUR, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=, check=)
+  product=null shown=null
+  foreign=0
 ## extra pages
 page 'robot check' https://www.amazon.nl/dp/B01 200
   meta=Meta(title=, desc=, image=, price=null, currency=USD, blocked=true, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=, check=)

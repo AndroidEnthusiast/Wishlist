@@ -143,6 +143,10 @@ object PriceReport {
                     second.price == null -> "no price"
                     else -> "${second.price} ${second.currency} from ${second.src}, cross-check ${second.check.ifEmpty { "none" }}"
                 }
+                // Only the words right after the product's name (its price area), never the rest of the hidden browser's
+                // page, which can show the person's name (owner, 8 December 2026: Zalando refuses the plain request).
+                val near = textNearName(Jsoup.parse(shown, w.url))
+                if (near.isNotBlank()) steps += "hidden browser, right after the product's name: " + near.take(300)
             }
         }
         return Loaded(html, meta, status, steps)

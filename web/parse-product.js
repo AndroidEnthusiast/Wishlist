@@ -171,50 +171,79 @@
     return null;
   }
     // The cross-check (owner, 7 December 2026, "never wrong silently"): the prices printed right after the product's
-    // name (its h1), where a person reads the price. "ok" when the reading is among them (or, when the reading is one of
-    // the prices the shop's data lists for its sizes or colours, one of those is, as "from €103,95"), "differs" when
-    // not, "" when the page prints no price there. Same rules as nameCheck in FetchProduct.kt (Rule 2).
-    var NEAR = 160, SKIP_TEXT = { script: 1, style: 1, noscript: 1, template: 1 }, SPACES = /[\s\u00a0\u2009\u202f]+/g;
+    // name (its h1), where a person reads the price. Since 8 December 2026 (owner's reports: a Zalando perfume read its
+    // "Recommended retail price") a price with an old-price label before it ("Original price", "Was", "Adviesprijs",
+    // "Gemiddelde prijs", "Vanaf", …) or crossed out is not the price now. "ok" when the reading is one of the current
+    // ones (or, when the reading is one of the prices the shop's data lists for its sizes or colours, one of those is),
+    // "differs" when not, "" when the page prints no current price there. Same rules as nameCheck in FetchProduct.kt
+    // (Rule 2). [foreign] and [SHOWN_PRICE] come from parse.js.
+    var NEAR = 160, SKIP_TEXT = { script: 1, style: 1, noscript: 1, template: 1 }, STRUCK = { del: 1, s: 1, strike: 1 },
+      SPACES = /[\s   ]+/g;
+    // Words before a price that say it isn't the price now (owner, 8 December 2026). Same list as OLD_LABEL in FetchProduct.kt.
+    var OLD_LABEL = /\b(was|voorheen|eerder|origin\w*|oorspronkelijk\w*|originele|adviesprijs|advies|rrp|msrp|uvp|recommended|retail|average|gemiddelde|lowest|laagste|normale|normal|regular|reguliere?|vanaf|from|statt|instead|vorher|previously|avant|conseill\w*)\b/i;
+    function oldLabel(label) { return OLD_LABEL.test(label); }
+    // The words just before [start] in [text] (at most 40 characters, and never past the price before them).
+    function labelBefore(text, start, SHOWN_PRICE) {
+      var w = text.substring(Math.max(0, start - 40), start), re = new RegExp(SHOWN_PRICE.source, "g"), m, end = -1;
+      while ((m = re.exec(w))) end = m.index + m[0].length;
+      return end < 0 ? w : w.substring(end);
+    }
+    // An element's words, one space between pieces, scripts left out; crossed-out text starts with "was".
     function words(e) {
       var out = [];
-      (function walk(n) {
+      (function walk(n, struck) {
         for (var c = n.firstChild; c; c = c.nextSibling) {
-          if (c.nodeType === 3) { var t = String(c.nodeValue || "").replace(SPACES, " ").trim(); if (t) out.push(t); }
-          else if (c.nodeType === 1 && !SKIP_TEXT[String(c.tagName).toLowerCase()]) walk(c);
+          if (c.nodeType === 3) { var t = String(c.nodeValue || "").replace(SPACES, " ").trim(); if (t) out.push(struck ? "was " + t : t); }
+          else if (c.nodeType === 1) {
+            var tg = String(c.tagName).toLowerCase();
+            if (!SKIP_TEXT[tg]) walk(c, struck || !!STRUCK[tg]);
+          }
         }
-      })(e);
+      })(e, false);
       return out.join(" ");
     }
-    function pricesNearName(d, base, foreign, SHOWN_PRICE) {
+    // The words right after the product's name (in the nearest block, up to 4 levels up, that has a price), or "".
+    function textNearName(d, base, foreign, SHOWN_PRICE) {
       var hs = d.querySelectorAll("h1"), h = null;
       for (var i = 0; i < hs.length && !h; i++) if (!foreign(hs[i], base) && words(hs[i])) h = hs[i];
-      if (!h) return [];
+      if (!h) return "";
       var name = words(h), a = h;
       for (var k = 0; k < 4; k++) {
         a = a.parentElement;
-        if (!a) return [];
+        if (!a) return "";
         var tag = String(a.tagName).toLowerCase();
-        if (tag === "body" || tag === "html") return [];
+        if (tag === "body" || tag === "html") return "";
         var t = words(a), at = t.indexOf(name);
         if (at >= 0) {
-          var rest = t.substring(at + name.length).slice(0, NEAR), re = new RegExp(SHOWN_PRICE.source, "g"), mm, found = [];
-          while ((mm = re.exec(rest))) { var n = toNum(mm[2] || mm[3]); if (n !== null && n > 0) found.push(n); }
-          if (found.length) return found;
+          var rest = t.substring(at + name.length).slice(0, NEAR);
+          if (new RegExp(SHOWN_PRICE.source).test(rest)) return rest;
         }
       }
-      return [];
+      return "";
+    }
+    // The prices in the first NEAR characters after the product's name: {price, old, said}.
+    function pricesNearName(d, base, foreign, SHOWN_PRICE) {
+      var rest = textNearName(d, base, foreign, SHOWN_PRICE), re = new RegExp(SHOWN_PRICE.source, "g"), mm, from = 0, out = [];
+      while ((mm = re.exec(rest))) {
+        var label = rest.substring(from, mm.index);
+        from = mm.index + mm[0].length;
+        var n = toNum(mm[2] || mm[3]);
+        if (n !== null && n > 0) out.push({ price: n, old: oldLabel(label), said: mm[0] });
+      }
+      return out;
     }
     function nameCheck(d, base, price, ld, foreign, SHOWN_PRICE) {
       if (price === null) return "";
-      var near = pricesNearName(d, base, foreign, SHOWN_PRICE);
-      if (!near.length) return "";
+      var now = pricesNearName(d, base, foreign, SHOWN_PRICE).filter(function (x) { return !x.old; }).map(function (x) { return x.price; });
+      if (!now.length) return "";
       var known = (ld ? ld.prices : []).concat(ld ? ld.sizes.map(function (x) { return x[1]; }) : []);
       function eq(a, b) { return Math.abs(a - b) <= 0.005; }
       function listed(x) { return known.some(function (k) { return eq(k, x); }); }
       // The reading itself, or (sizes or colours with their own price) a price of the shop's list next to a reading of that list.
-      return near.some(function (n) { return eq(n, price); }) || (listed(price) && near.some(listed)) ? "ok" : "differs";
+      return now.some(function (n) { return eq(n, price); }) || (listed(price) && now.some(listed)) ? "ok" : "differs";
     }
-    return { ldProduct: ldProduct, mayBe: mayBe, nameCheck: nameCheck };
+    return { ldProduct: ldProduct, mayBe: mayBe, nameCheck: nameCheck, pricesNearName: pricesNearName, textNearName: textNearName,
+      oldLabel: oldLabel, labelBefore: labelBefore };
   }
   root.WLProduct = make;
   if (typeof module !== "undefined" && module.exports) module.exports = make;

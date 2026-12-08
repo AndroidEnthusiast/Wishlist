@@ -71,6 +71,9 @@ object PriceWatch {
     /** Places that are the shop's own product data (Meta.src): they win over a price found in the page's words. */
     val OWN_DATA = setOf("data", "tags", "amazon", "micro")
 
+    /** How far a place on the page is trusted: the shop's own data, then the price by the product's name, then the rest. */
+    internal fun rank(src: String): Int = when (src) { in OWN_DATA -> 3; "name" -> 2; else -> 1 }
+
     /** Two prices are the same price (also both empty). */
     fun same(a: Double?, b: Double?): Boolean = if (a == null || b == null) a == b else abs(a - b) <= 0.005
 
@@ -116,7 +119,8 @@ object PriceWatch {
         // Rule 5: a different price from another place on the page is not this product's price change. Except (owner,
         // 7 December 2026: a Zalando jacket stayed at another product's €39.99 after a pull down) when the new place is
         // the shop's own product data and the learnt one only the page's words: the first reading was the wrong one.
-        val better = r.src in OWN_DATA && base.src !in OWN_DATA
+        // Since 8 December 2026 the price by the product's name ("name") also corrects one from the page's words.
+        val better = rank(r.src) > rank(base.src)
         if (base.src.isNotEmpty() && r.src.isNotEmpty() && r.src != base.src && !better) return Judged(Verdict.UNREADABLE, base)
         if (!same(base.cand, r.price)) return Judged(Verdict.AGAIN, seen.copy(cur = keepCur, cand = r.price))
         val next = seen.copy(read = r.price, cur = keepCur, own = r.price, typed = false, cand = null, src = r.src)

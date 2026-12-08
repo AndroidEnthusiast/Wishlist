@@ -101,9 +101,16 @@ internal fun parsePage(d: Document, host: String, status: Int, size: String = ""
         shownPrice(d, host) { ld.mayBe(it) }?.let { (n, c) -> price = n; src = "shown"; if (cur.isEmpty()) { cur = c; sure = true } }
     }
     if (price == null && !gone) {
-        // Last resort for sites that only print the price as text.
+        // The price right after the product's name, never one labelled as an old price (owner, 8 December 2026: Zalando
+        // in the hidden browser has no product data, and the page's words gave a perfume its recommended price).
+        namePrice(d, host) { ld.mayBe(it) }?.let { (n, c) -> price = n; src = "name"; if (cur.isEmpty()) { cur = c; sure = true } }
+    }
+    if (price == null && !gone) {
+        // Last resort for sites that only print the price as text; never a price with an old-price label before it.
         val text = d.body().text()
-        val hit = PRICE_WORD.findAll(text).firstOrNull { h -> h.groupValues[3].toNum()?.let { ld.mayBe(it) } == true }
+        val hit = PRICE_WORD.findAll(text).firstOrNull { h ->
+            h.groupValues[3].toNum()?.let { ld.mayBe(it) } == true && !oldLabel(labelBefore(text, h.range.first) + " " + h.groupValues[1])
+        }
         if (hit != null) {
             price = hit.groupValues[3].toNum()
             if (price != null) { cur = currencyOf(hit.groupValues[2], host); sure = true; src = "text" }

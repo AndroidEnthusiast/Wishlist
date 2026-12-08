@@ -251,4 +251,18 @@ class PriceWatchTest {
         val (v3, _) = run(w(63.99), settledAt(63.99, "data"), at(39.99, "text"), at(39.99, "text"))
         assertEquals(listOf(Verdict.UNREADABLE, Verdict.UNREADABLE), v3)
     }
+
+    @Test fun thePriceByTheNameCorrectsAReadingFromThePagesWords() {
+        // Owner's reports, 8 December 2026: Zalando's pages in the hidden browser have no product data, and the page's
+        // words gave a perfume its recommended price. The price by the product's name fixes it, quietly.
+        val (v, st) = run(w(59.95), settledAt(59.95, "text"), at(39.95, "name"), at(39.95, "name"))
+        assertEquals(listOf(Verdict.AGAIN, Verdict.QUIET), v)
+        assertEquals(39.95, st.read!!, 0.0)
+        assertEquals("name", st.src)
+        // The page's words never replace the price by the name, and the name never replaces the shop's own data.
+        val (v2, _) = run(w(39.95), settledAt(39.95, "name"), at(59.95, "text"), at(59.95, "text"))
+        assertEquals(listOf(Verdict.UNREADABLE, Verdict.UNREADABLE), v2)
+        val (v3, _) = run(w(63.99), settledAt(63.99, "data"), at(59.99, "name"), at(59.99, "name"))
+        assertEquals(listOf(Verdict.UNREADABLE, Verdict.UNREADABLE), v3)
+    }
 }

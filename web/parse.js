@@ -317,13 +317,21 @@
       var sp = shownPrice(d, host, base, function (n) { return mayBe(ld, n); });
       if (sp) { price = sp.price; src = "shown"; if (!cur) { cur = sp.currency; sure = true; } }
     }
+    if (price === null && !gone) {
+      // The price right after the product's name, never one labelled as an old price (owner, 8 December 2026).
+      var np = product_.pricesNearName(d, base, foreign, SHOWN_PRICE).filter(function (x) { return !x.old && mayBe(ld, x.price); })[0];
+      if (np) { price = np.price; src = "name"; if (!cur) { cur = currencyOf(np.said, host); sure = true; } }
+    }
     if (price === null && d.body && !gone) {
-      // Last resort for sites that only print the price as text.
+      // Last resort for sites that only print the price as text; never a price with an old-price label before it.
       var copy = d.body.cloneNode(true);
       Array.prototype.forEach.call(copy.querySelectorAll("script, style, noscript, template"), function (x) { x.remove(); });
       var text = String(copy.textContent || "").replace(/\s+/g, " ");
       var hit = null, all = new RegExp(PRICE_WORD.source, "gi"), h;
-      while (!hit && (h = all.exec(text))) { var hn = toNum(h[3]); if (hn !== null && mayBe(ld, hn)) hit = h; }
+      while (!hit && (h = all.exec(text))) {
+        var hn = toNum(h[3]);
+        if (hn !== null && mayBe(ld, hn) && !product_.oldLabel(product_.labelBefore(text, h.index, SHOWN_PRICE) + " " + h[1])) hit = h;
+      }
       if (hit) {
         price = toNum(hit[3]);
         if (price !== null) src = "text";

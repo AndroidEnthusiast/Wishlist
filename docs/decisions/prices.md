@@ -206,6 +206,15 @@ notifications: "Since added" (last section).
 - **Owner: "After clicking price is wrong I want to continue using the app without interrupting the sending" (2.353).**
   `PriceReport.sendInBackground`: the app's own scope, not the screen's; "Sending the shop's page. You can carry on."
   first, then "Sent. Thank you!" or the error, as a short message wherever you are. Not after the app is closed.
-- **Owner: "change Price is wrong? to Report wrong price" (2.354)** on the price page (both styles). Why safer: the service key
+- **Owner: "change Price is wrong? to Report wrong price" (2.354)** on the price page (both styles).
+- **Owner, 8 December 2026: "Fix wrong prices"** (three Zalando reports). Found: Zalando refuses the plain request
+  (403), and its hidden-browser pages had no product data, so readings came from the page's words, which took a
+  "Recommended retail price". Built (2.355): a new place `name` (the first price right after the product's name
+  without an old-price label, `namePrice` / `pricesNearName` in `FetchProduct.kt`, `parse-product.js`), before the
+  page's words; `OLD_LABEL` (original, was, recommended, adviesprijs, normale, gemiddelde, vanaf, from, …) and crossed-out
+  prices are never the price, not in the words and not in the cross-check; `PriceWatch.rank`: data > name > the rest,
+  so a better place corrects a worse one quietly. Reports now carry the hidden browser's words right after the name
+  (only those: the rest of that page can show the person's name). The jacket's €59.99 was the old reading from the
+  page's words; the reader now gets the shop's data (€62.99) and the next checks correct it. Why safer: the service key
   opens and changes the whole database, this password only reads two tables with nothing about people.
 
