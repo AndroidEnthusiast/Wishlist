@@ -59,4 +59,16 @@ class FasterReadTest {
         // The second read found nothing: what is there stays.
         assertEquals("Mackinaw", keepTyped("Mackinaw", "Mackinaw", ""))
     }
+
+    @Test fun aPageStillFillingInIsWaitedFor() {
+        // Owner's reports, 9 December 2026: Zalando was read before its price was on the page. A page whose size still
+        // moves is not read after 1.2 s, only once it stops changing, or after 6 s whatever it does.
+        assertFalse(settled(SETTLE_MS, found = false, steady = false))
+        assertTrue(settled(SETTLE_MS, found = false, steady = true))
+        assertTrue(settled(SETTLE_MAX_MS, found = false, steady = false))
+        assertTrue(settled(0, found = true, steady = false))
+        assertTrue(steadyPage(100_000, 101_000))
+        assertFalse(steadyPage(100_000, 150_000))
+        assertFalse(steadyPage(0, 100_000))
+    }
 }

@@ -136,7 +136,7 @@ data class PriceWatchRow(
     val cur: String,
     /** The wish's own price when the check last looked: a different one now was typed in by hand since. */
     val own: Double?,
-    /** The price on the wish was typed in by the person, so the first check leaves it alone. */
+    /** The price on the wish was typed in by the person (since 9 December 2026 only a note: the shop's price always wins). */
     val typed: Boolean,
     /** A different reading that waits for a second reading to agree. */
     val cand: Double?,

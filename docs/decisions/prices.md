@@ -218,3 +218,22 @@ notifications: "Since added" (last section).
   page's words; the reader now gets the shop's data (€62.99) and the next checks correct it. Why safer: the service key
   opens and changes the whole database, this password only reads two tables with nothing about people.
 
+## The shop's price always wins; "from" prices; another product's price (owner, 9 December 2026; built in 2.356)
+- Owner: "Can you fix the prices? It somehow seems to work worse than before." Four Zalando reports from 2.355: polo
+  €99.95 (shop's data €159.95, cross-check ok), jacket €39.99 (yesterday €59.99; shop €62.99; owner: not typed),
+  perfume €39.95 and blazer €124.99 (the page only says "Vanaf € 59,95" / "Vanaf € 129,90", no product data).
+- Found: (1) 2.355 put "vanaf/from" among the old-price labels, so a size-priced page read nothing and the wish kept
+  an outdated price. (2) The price by the name read on into a recommended product (VILA jacket, "€ 39,99") when the
+  product's price wasn't on the page yet. (3) The notes kept a price the app took for typed ("A price typed by hand
+  stays"), so every check said all was well. (4) Rule 5 never let the name replace a place learnt from the shop's data.
+- **Owner's choices (pop-ups):** "Take the from price" (right after the name only; the chosen size still gives its own
+  price); **"I didn't enter the price manually. The shop's price always wins."**
+- **How (2.356):** `FROM_LABEL` (vanaf, from, ab) is not an old label right after the name (`pricesNearName`; the page's
+  words keep it as old, bol.com's other sellers, 2.282). `words(e, other)` writes a stop where a `foreign` element
+  starts (a link to another page, a recommended block) and the words after the name end there (both readers). `judge`:
+  no typed exception; a wish showing another price than the believed reading takes it quietly; a learnt place that
+  gave nothing believable for a day (`failSince`) is replaced by `name` or the shop's data, quietly, two readings.
+  The hidden browser waits until the page stops changing (`steadyPage`, under 2% between looks; at most `SETTLE_MAX_MS`
+  6 s). Checks: `PriceWatchTest` (shop wins, old typed notes, stuck place), `FasterReadTest`, `same-answers.json`.
+- Claude's choices (tell the owner): a price typed in the form is now replaced at the next check when the shop's
+  page reads another one twice (the owner's rule); "ab" (German) counts as "from" too.

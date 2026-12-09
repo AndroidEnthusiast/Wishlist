@@ -49,11 +49,21 @@ internal const val LOOK_EVERY_MS = 500L
 /** A real page that stayed real this long has finished rendering (as before: two looks 1.2 s apart). */
 internal const val SETTLE_MS = 1200L
 
+/** The longest a real page may keep changing before it is read as it is (owner, 9 December 2026). */
+internal const val SETTLE_MAX_MS = 6000L
+
 /**
- * The hidden browser may stop: the page has been real for [SETTLE_MS] ([realForMs]), or at once when [found] (the
- * caller's [renderHtml] `done`, e.g. the product data has a price: owner, 21 November 2026).
+ * The hidden browser may stop: the page has been real for [SETTLE_MS] ([realForMs]) and [steady] (it stopped changing,
+ * [steadyPage]), or has been real for [SETTLE_MAX_MS] whatever it does, or at once when [found] (the caller's
+ * [renderHtml] `done`, e.g. the product data has a price: owner, 21 November 2026). Since 9 December 2026 a page still
+ * filling in is waited for (owner's reports: Zalando was read before its price was on the page, and a recommended
+ * jacket's price was read instead).
  */
-internal fun settled(realForMs: Long, found: Boolean): Boolean = found || realForMs >= SETTLE_MS
+internal fun settled(realForMs: Long, found: Boolean, steady: Boolean = true): Boolean =
+    found || (realForMs >= SETTLE_MS && steady) || realForMs >= SETTLE_MAX_MS
+
+/** The page stopped changing: its size moved less than 2% since the last look. */
+internal fun steadyPage(before: Int, now: Int): Boolean = before > 0 && kotlin.math.abs(now - before) * 50 < before
 
 /**
  * Loads [url] in a hidden in-app browser, waits for the page to finish rendering (also lets simple
@@ -77,6 +87,7 @@ suspend fun renderHtml(ctx: Context, url: String, timeoutMs: Long = 20000L, done
             val start = SystemClock.elapsedRealtime()
             var best: String? = null
             var goodSince = -1L
+            var lastLen = 0
             while (SystemClock.elapsedRealtime() - start < timeoutMs) {
                 delay(LOOK_EVERY_MS)
                 val h = pageHtml(w)
@@ -84,9 +95,12 @@ suspend fun renderHtml(ctx: Context, url: String, timeoutMs: Long = 20000L, done
                 if (h != null && hasContent(h)) {
                     best = h
                     if (goodSince < 0) goodSince = now
-                    if (settled(now - goodSince, done != null && done(h))) break
+                    val steady = steadyPage(lastLen, h.length)
+                    lastLen = h.length
+                    if (settled(now - goodSince, done != null && done(h), steady)) break
                 } else {
                     goodSince = -1L
+                    lastLen = 0
                 }
             }
             best

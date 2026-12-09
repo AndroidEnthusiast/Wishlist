@@ -545,3 +545,8 @@ Then: reads via a password function, not the service key (saved, works); 2.353 r
 Levels count `savedFor` (only drops the app saw, capped by what you paid): €50/€200/€500/€1,000, one number for the line,
 piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconic.resetForSavings`). Zalando's report:
 `sizesPrice` + `mayBe` in app and web (`prices.md`, last section). Web flake t4 noted in TODO.
+
+### 7 December 2026: sizes with their own price (2.351)
+Second Zalando report (blazer, sizes at two prices) + "pull down didn't fix it". Rule 5 let a wrong first reading from
+the page's words lock in: the shop's own data now replaces it (`PriceWatch.OWN_DATA`). Sizes: the wish's size picks
+its price, the link's size fills it in, "Choose size" on the wish's page (`ShopSizes`, `WishPageSize.kt`). `prices.md`.

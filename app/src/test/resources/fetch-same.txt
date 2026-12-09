@@ -216,8 +216,20 @@ page 'the shop's data gives the recommended price, the page shows another by the
   meta=Meta(title=Item, desc=, image=, price=59.95, currency=EUR, blocked=false, product=true, currencySure=true, src=data, soldOut=null, about=, sizes=[], size=, check=differs)
   product=LdProduct(name=Item, image=, price=59.95, currency=EUR, soldOut=null, desc=, prices=[], sizes=[], linkSize=) shown=null
   foreign=0
-page 'only a 'from' price by the name (sizes): no price is guessed' https://shop.nl/blazer 200
+page 'only a 'from' price by the name (sizes): since 9 December 2026 (owner: 'Take the from price') it is the price, the cheapest size' https://shop.nl/blazer 200
+  meta=Meta(title=Item, desc=, image=, price=103.95, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=0
+page 'owner's report, 9 December 2026: a Zalando perfume whose price depends on the size, 'Vanaf' right after the name is the price now (the cheapest size), never the average price' https://www.zalando.nl/perfume.html 200
+  meta=Meta(title=Item, desc=, image=, price=59.95, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=1
+page 'owner's report, 9 December 2026: a recommended jacket right after the name (the price not on the page yet) is another product: its price is never read by the name' https://www.zalando.nl/tom-tailor-bomberjacks.html 200
   meta=Meta(title=Item, desc=, image=, price=null, currency=EUR, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=, check=)
+  product=null shown=null
+  foreign=1
+page ''From' further down the page stays another price (bol.com's other sellers, 2.282): only right after the name is it the price now' https://www.shop.example/teapot 200
+  meta=Meta(title=Item, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=, check=)
   product=null shown=null
   foreign=0
 ## extra pages

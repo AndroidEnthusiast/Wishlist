@@ -311,6 +311,13 @@ private val OLD_LABEL = Regex("(?i)\\b(was|voorheen|eerder|origin\\w*|oorspronke
 /** True when [label], the words just before a price, say it isn't the price now. */
 internal fun oldLabel(label: String): Boolean = OLD_LABEL.containsMatchIn(label)
 
+/**
+ * "From" words (owner, 9 December 2026: Zalando's "Vanaf € 59,95" when the price depends on the size). Right after the
+ * product's name such a price is the shop's price now (the cheapest size); anywhere else on the page it stays an old or
+ * other sellers' price (bol.com, 2.282). Same list as FROM_LABEL in web/parse-product.js.
+ */
+private val FROM_LABEL = Regex("(?i)\\b(vanaf|from|ab)\\b")
+
 /** The words just before [start] in [text] (at most 40 characters, and never past the price before them). */
 internal fun labelBefore(text: String, start: Int): String {
     val w = text.substring(maxOf(0, start - 40), start)
@@ -318,13 +325,22 @@ internal fun labelBefore(text: String, start: Int): String {
     return w.substring(last.range.last + 1)
 }
 
-/** An element's words, each piece of text with one space between (also between elements), scripts left out; crossed-out text starts with "was". */
-internal fun words(e: org.jsoup.nodes.Element): String {
+/** Stands where another product starts (a link to another page, a recommended block): the words after the name end there. */
+private const val OTHER = "\u0001"
+
+/**
+ * An element's words, each piece of text with one space between (also between elements), scripts left out; crossed-out
+ * text starts with "was". [other]: elements that belong to another product, written as [OTHER] (owner, 9 December
+ * 2026: a Zalando jacket read the "Normale prijs" of a recommended jacket below it).
+ */
+internal fun words(e: org.jsoup.nodes.Element, other: ((org.jsoup.nodes.Element) -> Boolean)? = null): String {
     val out = ArrayList<String>()
     fun walk(n: org.jsoup.nodes.Node, struck: Boolean) {
         for (c in n.childNodes()) when (c) {
             is org.jsoup.nodes.TextNode -> c.wholeText.replace(SPACES, " ").trim().let { if (it.isNotEmpty()) out.add(if (struck) "was $it" else it) }
-            is org.jsoup.nodes.Element -> c.tagName().lowercase().let { t -> if (t !in SKIP_TEXT) walk(c, struck || t in STRUCK) }
+            is org.jsoup.nodes.Element -> c.tagName().lowercase().let { t ->
+                if (t in SKIP_TEXT) Unit else if (other != null && other(c)) out.add(OTHER) else walk(c, struck || t in STRUCK)
+            }
         }
     }
     walk(e, false)
@@ -334,18 +350,22 @@ internal fun words(e: org.jsoup.nodes.Element): String {
 /** A price right after the product's name: the amount, whether a label or crossing out says it isn't the price now, and the text it was in. */
 internal data class Near(val price: Double, val old: Boolean, val said: String)
 
-/** The words right after the product's name (in the nearest block, up to 4 levels up, that has a price), or "". */
+/**
+ * The words right after the product's name (in the nearest block, up to 4 levels up, that has a price), or "". They
+ * end where another product starts (a link to another page, a recommended block: [foreign]).
+ */
 internal fun textNearName(d: Document): String {
     val h = d.select("h1").firstOrNull { !foreign(it, d.location()) && words(it).isNotEmpty() } ?: return ""
-    val name = words(h)
+    val other: (org.jsoup.nodes.Element) -> Boolean = { foreign(it, d.location()) }
+    val name = words(h, other)
     var a: org.jsoup.nodes.Element = h
     repeat(4) {
         a = a.parent() ?: return ""
         if (a.tagName().lowercase() in listOf("body", "html")) return ""
-        val t = words(a)
+        val t = words(a, other)
         val at = t.indexOf(name)
         if (at >= 0) {
-            val rest = t.substring(at + name.length).take(NEAR)
+            val rest = t.substring(at + name.length).substringBefore(OTHER).take(NEAR)
             if (SHOWN_PRICE.containsMatchIn(rest)) return rest
         }
     }
@@ -359,6 +379,7 @@ internal fun pricesNearName(d: Document): List<Near> {
     return SHOWN_PRICE.findAll(rest).mapNotNull { m ->
         val label = rest.substring(from, m.range.first)
         from = m.range.last + 1
-        (m.groupValues[2].ifEmpty { m.groupValues[3] }).toNum()?.takeIf { it > 0 }?.let { Near(it, oldLabel(label), m.value) }
+        // A "from" price right after the name is the price now (the cheapest size), other old-price labels are not.
+        (m.groupValues[2].ifEmpty { m.groupValues[3] }).toNum()?.takeIf { it > 0 }?.let { Near(it, oldLabel(label.replace(FROM_LABEL, " ")), m.value) }
     }.toList()
 }

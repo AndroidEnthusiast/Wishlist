@@ -908,11 +908,43 @@
    "check": "differs"
   },
   {
-   "name": "only a 'from' price by the name (sizes): no price is guessed",
+   "name": "only a 'from' price by the name (sizes): since 9 December 2026 (owner: 'Take the from price') it is the price, the cheapest size",
    "html": "<html><head><title>Item</title></head><body><div><h1>Blazer</h1><p>Vanaf € 103,95</p></div></body></html>",
    "host": "shop.nl",
    "status": 200,
    "url": "https://shop.nl/blazer",
+   "price": 103.95,
+   "check": "ok",
+   "currency": "EUR",
+   "src": "name"
+  },
+  {
+   "name": "owner's report, 9 December 2026: a Zalando perfume whose price depends on the size, 'Vanaf' right after the name is the price now (the cheapest size), never the average price",
+   "html": "<html><head><title>Item</title></head><body><div class=\"pdp\"><h1><a href=\"/armani/\">Armani Beauty</a> <span>MY WAY - Eau de Parfum</span></h1><div><p>Vanaf <span>€ 59,95</span> inclusief btw</p><p>De gemiddelde prijs van het artikel in de afgelopen maand, exclusief eventuele actieprijzen: <span>€ 74,95</span> Tot -22%</p><p>Maat kiezen</p></div></div></body></html>",
+   "host": "www.zalando.nl",
+   "status": 200,
+   "url": "https://www.zalando.nl/perfume.html",
+   "price": 59.95,
+   "currency": "EUR",
+   "sure": true,
+   "src": "name",
+   "check": "ok"
+  },
+  {
+   "name": "owner's report, 9 December 2026: a recommended jacket right after the name (the price not on the page yet) is another product: its price is never read by the name",
+   "html": "<html><head><title>Item</title></head><body><div class=\"pdp\"><h1>TOM TAILOR - Bomberjack - sky captain blue</h1><div><a href=\"/vila-bomberjacke.html\"><span>VILA BOMBERJACKE VIELLIE ZIP-UP</span></a><p>€ 39,99</p><p>€ 19,95</p></div></div></body></html>",
+   "host": "www.zalando.nl",
+   "status": 200,
+   "url": "https://www.zalando.nl/tom-tailor-bomberjacks.html",
+   "check": "",
+   "price": null
+  },
+  {
+   "name": "'From' further down the page stays another price (bol.com's other sellers, 2.282): only right after the name is it the price now",
+   "html": "<html><head><title>Item</title></head><body><h1>Teapot</h1><p>Sold by the shop</p><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p></div><section><p>Other sellers from €6.01</p></section></body></html>",
+   "host": "www.shop.example",
+   "status": 200,
+   "url": "https://www.shop.example/teapot",
    "price": null,
    "check": ""
   }

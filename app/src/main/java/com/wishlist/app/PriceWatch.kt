@@ -17,8 +17,9 @@ import kotlin.math.abs
  * 1. **Twice.** A reading that differs from the last believed one only counts when a second reading agrees: later in
  *    the same check, or else at the next check ([PriceWatchRow.cand] waits). So a real price drop is told without delay.
  * 2. **The first look is quiet.** The first check of a new wish, a new link or a price you changed by hand compares the
- *    shop's page with the wish. A price you typed stays; a price the app read itself is corrected quietly (no
- *    notification, no crossed-out old price). After that only a change at the shop counts.
+ *    shop's page with the wish and corrects it quietly (no notification, no crossed-out old price). After that only a
+ *    change at the shop counts. Since 9 December 2026 the shop's price always wins (owner: a polo stayed at €99.95
+ *    while the shop said €159.95, because the app took its price for a typed one): a typed price is corrected too.
  * 3. **Same currency only.** A page that names another currency than last time is not a price change (see
  *    [Meta.currencySure]); it counts as "couldn't be read".
  * 4. **It shows.** When each wish was last read, and since when reading fails, is kept for the price page.
@@ -26,7 +27,9 @@ import kotlin.math.abs
  *    "−20%" while the price went up): the place a price was read from is remembered ([Reading.src], [PriceWatchRow.src]).
  *    A reading from another place only counts when it agrees with the believed price (then that place is learnt);
  *    otherwise it is "couldn't be read", never a change. Since 7 December 2026 the shop's own data ([OWN_DATA]) may
- *    correct a price learnt from the page's words, quietly, after two readings. Notes from before this rule have no place: their first
+ *    correct a price learnt from the page's words, quietly, after two readings. Since 9 December 2026 a place that gave
+ *    no believable price for a day (the shop changed its page) is replaced by the price by the product's name or the
+ *    shop's data ([rank] 2 or more), quietly, after two readings. Notes from before this rule have no place: their first
  *    different price is taken quietly (the old notes may hold exactly such a wrong reading).
  *
  * The rules are plain logic ([judge], checked by PriceWatchTest); the notes per wish live in the database
@@ -100,11 +103,9 @@ object PriceWatch {
             val curFits = !r.sure || w.currency.isBlank() || w.currency == r.cur
             if (w.price != null && same(w.price, r.price) && curFits)
                 return Judged(Verdict.NOTHING, seen.copy(read = r.price, cur = readCur, cand = null, src = r.src))
-            // Otherwise two readings have to agree before anything is believed.
+            // Otherwise two readings have to agree before anything is believed. The shop's price always wins, also over
+            // a price typed by hand (owner, 9 December 2026).
             if (!same(base.cand, r.price)) return Judged(Verdict.AGAIN, seen.copy(cand = r.price))
-            // A price typed by hand stays; the shop's reading is only remembered, to notice when it changes.
-            if (base.typed && w.price != null)
-                return Judged(Verdict.NOTHING, seen.copy(read = r.price, cur = readCur, cand = null, src = r.src))
             return Judged(
                 Verdict.QUIET, seen.copy(read = r.price, cur = readCur, own = r.price, typed = false, cand = null, src = r.src),
                 r.price, if (r.sure) r.cur else w.currency
@@ -114,15 +115,26 @@ object PriceWatch {
         // Later looks: only a change of the shop's own reading counts, and only in the same currency.
         if (r.sure && base.cur.isNotEmpty() && r.cur != base.cur) return Judged(Verdict.UNREADABLE, base)
         val keepCur = base.cur.ifEmpty { readCur }
-        // The same price: all is well, and the place it was read from is (re)learnt.
-        if (same(base.read, r.price)) return Judged(Verdict.NOTHING, seen.copy(cur = keepCur, cand = null, src = r.src.ifEmpty { base.src }))
+        // The same price: all is well, and the place it was read from is (re)learnt. A wish that shows another price
+        // (typed by hand before 9 December 2026, or changed outside the price check) takes the shop's, quietly.
+        if (same(base.read, r.price)) {
+            val calm = seen.copy(cur = keepCur, cand = null, src = r.src.ifEmpty { base.src })
+            if (w.price != null && !same(w.price, r.price))
+                return Judged(Verdict.QUIET, calm.copy(own = r.price, typed = false), r.price, w.currency)
+            return Judged(Verdict.NOTHING, calm)
+        }
         // Rule 5: a different price from another place on the page is not this product's price change. Except (owner,
         // 7 December 2026: a Zalando jacket stayed at another product's €39.99 after a pull down) when the new place is
         // the shop's own product data and the learnt one only the page's words: the first reading was the wrong one.
         // Since 8 December 2026 the price by the product's name ("name") also corrects one from the page's words.
-        val better = rank(r.src) > rank(base.src)
+        // Since 9 December 2026 (owner: "the shop's price always wins") also when the learnt place gave no believable
+        // price for a day: the shop changed its page, so the price by the name or the shop's data takes over.
+        val stuck = base.failSince != 0L && now - base.failSince >= FAIL_SHOWS_AFTER && rank(r.src) >= 2
+        val better = rank(r.src) > rank(base.src) || stuck
         if (base.src.isNotEmpty() && r.src.isNotEmpty() && r.src != base.src && !better) return Judged(Verdict.UNREADABLE, base)
-        if (!same(base.cand, r.price)) return Judged(Verdict.AGAIN, seen.copy(cur = keepCur, cand = r.price))
+        // A stuck place stays marked until the new place is confirmed (its second reading needs the day to count).
+        if (!same(base.cand, r.price))
+            return Judged(Verdict.AGAIN, seen.copy(cur = keepCur, cand = r.price, failSince = if (stuck) base.failSince else 0L))
         val next = seen.copy(read = r.price, cur = keepCur, own = r.price, typed = false, cand = null, src = r.src)
         // Notes from before rule 5 don't know their place, and may hold a wrong reading: taken quietly, no alert. The
         // same for a wrong reading from the page's words that the shop's data now corrects.

@@ -10,8 +10,8 @@ import org.junit.Test
 import java.util.Locale
 
 /**
- * When a price check believes a reading (PriceWatch.judge, 2.178; owner, 10 November 2026: read twice, a typed price
- * stays, read prices are corrected quietly). Plain logic, no phone needed.
+ * When a price check believes a reading (PriceWatch.judge, 2.178; owner, 10 November 2026: read twice, read prices
+ * are corrected quietly; owner, 9 December 2026: the shop's price always wins, also over a typed one). Plain logic.
  */
 class PriceWatchTest {
     private val url = "https://shop.example/teapot"
@@ -101,24 +101,36 @@ class PriceWatchTest {
         assertEquals(89.95, st.read!!, 0.0)
     }
 
-    @Test fun aTypedPriceStaysAtTheFirstLook() {
-        // The wish form noted that the person typed 89 themselves; the shop's page reads 159.95.
+    @Test fun theShopsPriceWinsOverATypedOneAtTheFirstLook() {
+        // Owner, 9 December 2026: "The shop's price always wins". The form noted a typed 89; the shop reads 159.95 twice.
         val typed = PriceWatchRow(7, url, null, "", 89.0, true, null, 0L, 0L)
         val (v, st) = run(w(89.0), typed, eur(159.95), eur(159.95))
-        assertEquals(listOf(Verdict.AGAIN, Verdict.NOTHING), v)
-        assertEquals(159.95, st.read!!, 0.0)
-        assertEquals(89.0, st.own!!, 0.0)
-        assertTrue(st.typed)
-        // Later checks with the same reading stay calm; the typed price is never overwritten by them.
-        assertEquals(Verdict.NOTHING, PriceWatch.judge(w(89.0), st, eur(159.95), 3000L).verdict)
+        assertEquals(listOf(Verdict.AGAIN, Verdict.QUIET), v)
+        assertEquals(159.95, st.own!!, 0.0)
+        assertFalse(st.typed)
+        // One odd reading still changes nothing.
+        val (v2, _) = run(w(89.0), typed, eur(159.95), eur(149.0))
+        assertEquals(listOf(Verdict.AGAIN, Verdict.AGAIN), v2)
     }
 
-    @Test fun aPriceCorrectedByHandLaterStaysToo() {
-        // Checked before at 34.95; the person changes the price to 30 in the form (no note from the form needed).
+    @Test fun aPriceChangedByHandIsCorrectedByTheShop() {
+        // Checked before at 34.95; the price was changed to 30 outside the check: two readings of 34.95 put it back.
         val (v, st) = run(w(30.0), settled(34.95), eur(34.95), eur(34.95))
-        assertEquals(listOf(Verdict.AGAIN, Verdict.NOTHING), v)
-        assertTrue(st.typed)
-        assertEquals(30.0, st.own!!, 0.0)
+        assertEquals(listOf(Verdict.AGAIN, Verdict.QUIET), v)
+        assertEquals(34.95, st.own!!, 0.0)
+    }
+
+    @Test fun oldNotesThatKeptATypedPriceAreCorrected() {
+        // The owner's Fred Perry polo (9 December 2026): the notes say the shop shows 159.95 and the wish 99.95 was
+        // typed, so every check said "all is well". Now the next reading of the same price corrects it, quietly.
+        val st = PriceWatchRow(7, url, 159.95, "EUR", 99.95, true, null, 500L, 0L, src = "data")
+        val j = PriceWatch.judge(w(99.95), st, at(159.95, "data"), 1000L)
+        assertEquals(Verdict.QUIET, j.verdict)
+        assertEquals(159.95, j.price!!, 0.0)
+        assertFalse(j.row.typed)
+        assertEquals(159.95, j.row.own!!, 0.0)
+        // After that all is calm.
+        assertEquals(Verdict.NOTHING, PriceWatch.judge(w(159.95), j.row, at(159.95, "data"), 2000L).verdict)
     }
 
     @Test fun aTypedPriceFollowsTheShopOnceTheShopChanges() {
@@ -264,5 +276,24 @@ class PriceWatchTest {
         assertEquals(listOf(Verdict.UNREADABLE, Verdict.UNREADABLE), v2)
         val (v3, _) = run(w(63.99), settledAt(63.99, "data"), at(59.99, "name"), at(59.99, "name"))
         assertEquals(listOf(Verdict.UNREADABLE, Verdict.UNREADABLE), v3)
+    }
+
+    @Test fun aPlaceThatStoppedWorkingForADayIsReplaced() {
+        // Owner's reports, 9 December 2026: the perfume's price was learnt from the shop's data; Zalando's page now only
+        // says "Vanaf € 59,95" by the name. Within the day the name never replaces the data (above); after a day of
+        // nothing believable from the data, the price by the name takes over, quietly, after two readings.
+        val day = PriceWatch.FAIL_SHOWS_AFTER
+        val stuck = settledAt(39.95, "data").copy(failSince = 1000L)
+        val first = PriceWatch.judge(w(39.95), stuck, at(59.95, "name"), 1000L + day)
+        assertEquals(Verdict.AGAIN, first.verdict)
+        assertEquals(1000L, first.row.failSince)
+        val second = PriceWatch.judge(w(39.95), first.row, at(59.95, "name"), 2000L + day)
+        assertEquals(Verdict.QUIET, second.verdict)
+        assertEquals(59.95, second.price!!, 0.0)
+        assertEquals("name", second.row.src)
+        assertEquals(0L, second.row.failSince)
+        // Less than a day: still "couldn't be read". The page's words never take over, however long.
+        assertEquals(Verdict.UNREADABLE, PriceWatch.judge(w(39.95), stuck, at(59.95, "name"), 1000L + day - 1).verdict)
+        assertEquals(Verdict.UNREADABLE, PriceWatch.judge(w(39.95), stuck, at(59.95, "text"), 1000L + 3 * day).verdict)
     }
 }

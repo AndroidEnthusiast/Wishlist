@@ -79,17 +79,19 @@ class PriceCheckTest {
         assertNull(teapot().oldPrice)
     }
 
-    @Test fun aTypedPriceSurvivesTheCheck() {
+    @Test fun theShopsPriceWinsOverATypedOne() {
+        // Owner, 9 December 2026: "The shop's price always wins". A typed 34.95 takes the shop's 159.95, quietly.
         runBlocking { PriceWatch.typed(c, 7, url, 34.95) }
         shop(159.95)
         assertEquals(0, check())
-        assertEquals(34.95, teapot().price!!, 0.0)
+        assertEquals(159.95, teapot().price!!, 0.0)
+        assertNull(teapot().oldPrice)
         assertEquals(159.95, notes()!!.read!!, 0.0)
-        // The shop's own price changes later: now the wish follows and it counts as a drop or rise.
+        // The shop's own price changes later: a drop is told, from the shop's price.
         shop(20.0)
         assertEquals(1, check())
         assertEquals(20.0, teapot().price!!, 0.0)
-        assertEquals(34.95, teapot().oldPrice!!, 0.0)
+        assertEquals(159.95, teapot().oldPrice!!, 0.0)
     }
 
     @Test fun aShopThatCannotBeReadIsNoted() {

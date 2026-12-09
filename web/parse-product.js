@@ -182,40 +182,48 @@
     // Words before a price that say it isn't the price now (owner, 8 December 2026). Same list as OLD_LABEL in FetchProduct.kt.
     var OLD_LABEL = /\b(was|voorheen|eerder|origin\w*|oorspronkelijk\w*|originele|adviesprijs|advies|rrp|msrp|uvp|recommended|retail|average|gemiddelde|lowest|laagste|normale|normal|regular|reguliere?|vanaf|from|statt|instead|vorher|previously|avant|conseill\w*)\b/i;
     function oldLabel(label) { return OLD_LABEL.test(label); }
+    // "From" words (owner, 9 December 2026: Zalando's "Vanaf € 59,95" when the price depends on the size): right after
+    // the product's name such a price is the price now (the cheapest size). Same list as FROM_LABEL in FetchProduct.kt.
+    var FROM_LABEL = /\b(vanaf|from|ab)\b/gi;
+    // Stands where another product starts (a link to another page, a recommended block): the words after the name end there.
+    var OTHER = "\u0001";
     // The words just before [start] in [text] (at most 40 characters, and never past the price before them).
     function labelBefore(text, start, SHOWN_PRICE) {
       var w = text.substring(Math.max(0, start - 40), start), re = new RegExp(SHOWN_PRICE.source, "g"), m, end = -1;
       while ((m = re.exec(w))) end = m.index + m[0].length;
       return end < 0 ? w : w.substring(end);
     }
-    // An element's words, one space between pieces, scripts left out; crossed-out text starts with "was".
-    function words(e) {
+    // An element's words, one space between pieces, scripts left out; crossed-out text starts with "was". [other]:
+    // elements that belong to another product, written as OTHER (owner, 9 December 2026: a recommended jacket's price).
+    function words(e, other) {
       var out = [];
       (function walk(n, struck) {
         for (var c = n.firstChild; c; c = c.nextSibling) {
           if (c.nodeType === 3) { var t = String(c.nodeValue || "").replace(SPACES, " ").trim(); if (t) out.push(struck ? "was " + t : t); }
           else if (c.nodeType === 1) {
             var tg = String(c.tagName).toLowerCase();
-            if (!SKIP_TEXT[tg]) walk(c, struck || !!STRUCK[tg]);
+            if (SKIP_TEXT[tg]) continue;
+            if (other && other(c)) out.push(OTHER); else walk(c, struck || !!STRUCK[tg]);
           }
         }
       })(e, false);
       return out.join(" ");
     }
-    // The words right after the product's name (in the nearest block, up to 4 levels up, that has a price), or "".
+    // The words right after the product's name (in the nearest block, up to 4 levels up, that has a price), or "". They
+    // end where another product starts (a link to another page, a recommended block: foreign).
     function textNearName(d, base, foreign, SHOWN_PRICE) {
       var hs = d.querySelectorAll("h1"), h = null;
       for (var i = 0; i < hs.length && !h; i++) if (!foreign(hs[i], base) && words(hs[i])) h = hs[i];
       if (!h) return "";
-      var name = words(h), a = h;
+      var other = function (x) { return foreign(x, base); }, name = words(h, other), a = h;
       for (var k = 0; k < 4; k++) {
         a = a.parentElement;
         if (!a) return "";
         var tag = String(a.tagName).toLowerCase();
         if (tag === "body" || tag === "html") return "";
-        var t = words(a), at = t.indexOf(name);
+        var t = words(a, other), at = t.indexOf(name);
         if (at >= 0) {
-          var rest = t.substring(at + name.length).slice(0, NEAR);
+          var rest = t.substring(at + name.length).split(OTHER)[0].slice(0, NEAR);
           if (new RegExp(SHOWN_PRICE.source).test(rest)) return rest;
         }
       }
@@ -228,7 +236,8 @@
         var label = rest.substring(from, mm.index);
         from = mm.index + mm[0].length;
         var n = toNum(mm[2] || mm[3]);
-        if (n !== null && n > 0) out.push({ price: n, old: oldLabel(label), said: mm[0] });
+        // A "from" price right after the name is the price now (the cheapest size), other old-price labels are not.
+        if (n !== null && n > 0) out.push({ price: n, old: oldLabel(label.replace(FROM_LABEL, " ")), said: mm[0] });
       }
       return out;
     }
