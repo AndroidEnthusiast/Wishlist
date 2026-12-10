@@ -5,6 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **After 2.357 (10 December 2026):** ask whether the Larson ring now fills in $349.99 (plainly or "Check this price"),
+  and whether the Price field feels right (TODO "Try 2.357"). If "Check this price" shows, the phone sees the page
+  differently (euros?): ask the owner to share what the shop's page shows on the phone.
 - **After 2.356 (9 December 2026):** ask whether the four Zalando wishes now show the shop's price (TODO "Try 2.356");
   then `node tests/watch/reports.js list` for new reports. Every new report: a hand-made page in `same-answers.json`.
 - **Library alerts (8 December 2026):** ask whether the owner switched on Dependabot alerts (TODO). Then look at the
@@ -202,20 +205,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 9 December 2026 (latest): stuck and wrong prices after 2.355 fixed (2.356)
+### 10 December 2026 (latest): typing a price in Add a wish (2.357)
+Owner: a Larson ring's price wasn't filled in and couldn't be typed. Read the page here (host allowed): $349.99, check
+ok; the phone saw it otherwise (not seen here). Owner: fill a doubted price in, marked; a Price field when no price;
+code prices aren't the price. Built in `WishFormModel` + `PriceField`; `prices.md`, last section.
+
+### 9 December 2026: stuck and wrong prices after 2.355 fixed (2.356)
 Owner: "prices work worse than before". 4 Zalando reports read via `reports.js`: "Vanaf" read nothing, the name's price
 ran into a recommended jacket (€39.99), a price taken for typed never changed, rule 5 never let the name replace data.
 Owner: "the shop's price always wins", "take the from price". Built in both readers + `judge` + a steadier hidden
 browser (`prices.md`, last section). Zalando can't be opened here or from GitHub (403), so the fix rests on the reports.
-
-### 8 December 2026: vibe-coding worries checked, library alerts
-Owner asked what's wrong with vibe-coded apps. Point 2 (access rules) tested live as a stranger: nothing readable
-(`sharing.md`, last section). Dependabot alerts only: `dependencies.yml` + `tests/deps/test.js`; the owner still
-switches the alerts on (TODO). Article links couldn't be opened (network), read via web search instead.
-
-### 7 December 2026: a price checker that is never wrong silently (2.352)
-All five parts in one build (owner): greyed "Not checked since …" / "Choose size" (`PriceTrust`), the cross-check by
-the product's name + learn each shop (`nameCheck`, `ShopPlaces`; doubted = never changes a wish), reports sent online
-(`PriceReport.send`, `supabase-reports.sql`), shop health counts (`ShopHealth`), daily shop watch (`shop-watch.yml`).
-Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background; 2.354 "Report wrong price".
-Then (8 Dec): 3 Zalando reports → 2.355 the price by the name, old-price labels never taken (`prices.md`).

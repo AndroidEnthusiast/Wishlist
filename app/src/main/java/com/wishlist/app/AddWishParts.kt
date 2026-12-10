@@ -110,6 +110,17 @@ fun AddPhotoBox(image: String, reading: Boolean, onPick: () -> Unit) {
     }
 }
 
+/** The Price field under "Link or name" when the price couldn't be filled in or needs checking (owner, 10 December 2026). */
+@Composable
+internal fun PriceField(st: WishFormState, modifier: Modifier = Modifier) {
+    OutlinedTextField(
+        st.price, { st.price = it }, label = { Text(tr("Price")) }, singleLine = true,
+        prefix = { Text(currencySymbol(st.cur)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+        modifier = modifier.fillMaxWidth().semantics { contentDescription = tr("Price") }, shape = RoundedCornerShape(16.dp)
+    )
+}
+
 /** What the preview says on its first line when there is no name yet. */
 internal fun previewHint(reading: Boolean, cantRead: Boolean): String = when {
     reading -> tr("Reading the shop page…")

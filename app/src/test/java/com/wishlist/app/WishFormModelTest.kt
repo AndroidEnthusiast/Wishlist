@@ -65,4 +65,50 @@ class WishFormModelTest {
         f.pickTarget(MyLists.saveKey(Repo.openMine, false))
         assertEquals("", f.cat)
     }
+
+    // Owner, 10 December 2026 (a Larson ring): "even if I want to add the price myself I can't". No price from the page:
+    // a Price field shows under the message.
+    @Test fun noPriceFromThePageOpensThePriceField() {
+        val f = form()
+        f.url = "https://shop.example/ring"
+        f.useMeta(Meta("Ring", "", "", null, "USD"))
+        assertTrue(f.askPrice); assertEquals("", f.price)
+        assertFalse(f.priceToCheck)
+        f.price = "349.99"
+        assertTrue("the field stays while typing", f.askPrice)
+        // A page with sizes at their own price: the size is chosen on the wish's page, no field (owner, 7 December 2026).
+        val g = form(); g.url = "https://shop.example/ring"
+        g.useMeta(Meta("Ring", "", "", null, "USD", sizes = listOf("S" to 1.0, "M" to 2.0)))
+        assertFalse(g.askPrice)
+        // A price that was read: no field, the preview has it.
+        val h = form(); h.url = "https://shop.example/ring"
+        h.useMeta(Meta("Ring", "", "", 349.99, "USD"))
+        assertFalse(h.askPrice)
+    }
+
+    // Owner, 10 December 2026: when the page's words don't agree with the shop's data, the price is filled in and you
+    // are asked to check it, with the Price field open.
+    @Test fun aDoubtedPriceIsFilledInAndAskedToCheck() {
+        val f = form()
+        f.url = "https://shop.example/ring"
+        f.useMeta(Meta("Ring", "", "", 349.99, "USD", check = "differs"))
+        assertEquals("349.99", f.price)
+        assertTrue(f.priceToCheck); assertTrue(f.askPrice); assertEquals("", f.err)
+        // Typing another price: it's yours, the note goes.
+        f.price = "325"
+        assertFalse(f.priceToCheck)
+    }
+
+    // Owner, 10 December 2026: clearing the link left "We couldn't be sure of the price" behind.
+    @Test fun clearingTheLinkClearsWhatWasSaidAboutItsPage() {
+        val f = form()
+        f.field = "https://shop.example/ring"; f.url = f.field
+        f.useMeta(Meta("Ring", "", "", null, "USD"))
+        f.err = "No price found on that page. Add it to track price drops."
+        f.typed("")
+        assertEquals("", f.err); assertFalse(f.priceAsked)
+        // A name without a link: the Price field is there to type one.
+        f.typed("Ring")
+        assertTrue(f.askPrice)
+    }
 }

@@ -72,6 +72,8 @@ class WishFormScreenshotTest : NavigationBase() {
         compose.onNode(hasSetTextAction()).performTextInput("Desk lamp")
         shot("add_named")
         compose.onNodeWithText("No price yet").assertExists()
+        // A name without a link: the Price field is right there (owner, 10 December 2026).
+        org.junit.Assert.assertEquals("Link or name and Price", 2, compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
         compose.onNodeWithText("Add to My wishlist").assertIsEnabled()
         // Tap the preview: the name and price become fields there (owner, 4 December 2026).
         compose.onNodeWithText("No price yet").performClick()

@@ -232,6 +232,10 @@ page ''From' further down the page stays another price (bol.com's other sellers,
   meta=Meta(title=Item, desc=, image=, price=null, currency=USD, blocked=false, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=, check=)
   product=null shown=null
   foreign=0
+page 'owner's report, 10 December 2026: a Larson ring on sale with an extra code price: the shop's data price, the code price never the price, the cross-check agrees' https://www.larsonjewelers.com/products/ring 200
+  meta=Meta(title=Ring, desc=, image=, price=349.99, currency=USD, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=0
 ## extra pages
 page 'robot check' https://www.amazon.nl/dp/B01 200
   meta=Meta(title=, desc=, image=, price=null, currency=USD, blocked=true, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=, check=)

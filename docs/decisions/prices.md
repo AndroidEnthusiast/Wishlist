@@ -237,3 +237,18 @@ notifications: "Since added" (last section).
   6 s). Checks: `PriceWatchTest` (shop wins, old typed notes, stuck place), `FasterReadTest`, `same-answers.json`.
 - Claude's choices (tell the owner): a price typed in the form is now replaced at the next check when the shop's
   page reads another one twice (the owner's rule); "ab" (German) counts as "from" too.
+
+## Typing a price in Add a wish; a doubted price is filled in and marked (owner, 10 December 2026; built in 2.357)
+- Owner: a Larson Jewelers ring said "We couldn't be sure of the price" though the page shows $349.99, and "even if I
+  want to add the price myself I can't" (the price could only be typed by tapping the preview, and after clearing
+  the link the name was gone too, so there was nothing to tap). From here (a US connection) both readers read $349.99
+  from the shop's data, cross-check ok, also in a browser; the phone's page likely showed other prices (euros for the
+  Netherlands?), not seen here.
+- **Owner's choices (pop-ups):** a doubted price is **filled in, with "Check this price on the shop's page."** (the
+  shop's data price); a price only with a code ($280 with GIFT20) is **not** the price ($349.99 is); **a Price field
+  when no price** could be filled in.
+- **How (2.357):** `WishFormState.priceAsked` / `checkPrice` / `askPrice` / `priceToCheck`; `PriceField` in
+  `AddWishParts.kt` under the message (`AddWish.kt`). Not when the price depends on the size (chosen on the wish's
+  page). Clearing the link clears its message. Later checks still treat a doubted reading as unreadable (2.352).
+- Claude's choices (tell the owner): the Price field also shows for a wish without a link (nothing to fill in, but a
+  price can be typed at once); a page that can't be read at all keeps "Tap to add the name and price" in the preview.

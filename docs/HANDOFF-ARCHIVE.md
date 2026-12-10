@@ -550,3 +550,15 @@ piggy and page; badge at the right end of Home's line; Iconic reset once (`Iconi
 Second Zalando report (blazer, sizes at two prices) + "pull down didn't fix it". Rule 5 let a wrong first reading from
 the page's words lock in: the shop's own data now replaces it (`PriceWatch.OWN_DATA`). Sizes: the wish's size picks
 its price, the link's size fills it in, "Choose size" on the wish's page (`ShopSizes`, `WishPageSize.kt`). `prices.md`.
+
+### 8 December 2026: vibe-coding worries checked, library alerts
+Owner asked what's wrong with vibe-coded apps. Point 2 (access rules) tested live as a stranger: nothing readable
+(`sharing.md`, last section). Dependabot alerts only: `dependencies.yml` + `tests/deps/test.js`; the owner still
+switches the alerts on (TODO). Article links couldn't be opened (network), read via web search instead.
+
+### 7 December 2026: a price checker that is never wrong silently (2.352)
+All five parts in one build (owner): greyed "Not checked since …" / "Choose size" (`PriceTrust`), the cross-check by
+the product's name + learn each shop (`nameCheck`, `ShopPlaces`; doubted = never changes a wish), reports sent online
+(`PriceReport.send`, `supabase-reports.sql`), shop health counts (`ShopHealth`), daily shop watch (`shop-watch.yml`).
+Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background; 2.354 "Report wrong price".
+Then (8 Dec): 3 Zalando reports → 2.355 the price by the name, old-price labels never taken (`prices.md`).

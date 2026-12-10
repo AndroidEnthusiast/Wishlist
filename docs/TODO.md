@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.357 (typing a price in Add a wish):** paste the Larson ring link: $349.99 filled in, either plainly or with
+  "Check this price on the shop's page." and a Price field? Paste a link with no price: a Price field under the
+  message? If the ring says "Check this price", tell Claude what the shop's page shows on your phone (dollars or euros).
 - **Try 2.356 (stuck prices fixed):** pull down on the lists with the Fred Perry polo, the TOM TAILOR jacket, the
   Armani perfume and the LEANNE blazer, then again a few minutes later: polo €159.95, jacket €62.99 (both at the first
   pull down or the second), perfume €59.95 and blazer €129.90 (the "Vanaf" price: within a day, the shop's data stopped

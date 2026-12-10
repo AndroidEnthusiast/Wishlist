@@ -66,6 +66,21 @@ internal class WishFormState(
     // The price as the page gave it (2.178): another price at Save was typed by the person, and the first price check
     // leaves a typed price alone (PriceWatch).
     private var readPrice by mutableStateOf<String?>(null)
+
+    /**
+     * The price couldn't be filled in, or needs checking (owner, 10 December 2026: "even if I want to add the price
+     * myself I can't"): a Price field shows under the message ([askPrice]).
+     */
+    var priceAsked by mutableStateOf(false)
+    /** The price was filled in, but the page's own words didn't agree with it (owner: fill it in and ask to check it). */
+    var checkPrice by mutableStateOf(false)
+
+    /** The Price field under the message: after a link's page gave no sure price, or for a wish without a link. */
+    val askPrice: Boolean get() = !busy && !lookingForPrice && !editingPreview &&
+        (priceAsked || (url.isBlank() && title.isNotBlank()))
+
+    /** "Check this price on the shop's page.": the price filled in is the doubted one, unchanged. */
+    val priceToCheck: Boolean get() = checkPrice && price.isNotBlank() && price == readPrice
     // What the shop says about the product (6 December 2026): not in the form, kept for the wish's page.
     private var about = edit?.about.orEmpty()
 
@@ -110,8 +125,10 @@ internal class WishFormState(
      */
     fun useMeta(read: Meta?, shown: Meta? = null) {
         lookingForPrice = false
-        // Never wrong silently (owner, 7 December 2026): a price the cross-check doubts isn't filled in (ShopPlaces).
-        val m = if (read != null && url.isNotBlank() && ShopPlaces.doubtful(ctx, url, read)) read.copy(price = null, src = "", check = "differs") else read
+        // Never wrong silently (owner, 7 December 2026): a price the cross-check doubts (ShopPlaces) is filled in, but
+        // marked "Check this price on the shop's page." with the Price field open (owner, 10 December 2026).
+        val doubted = read != null && read.price != null && url.isNotBlank() && ShopPlaces.doubtful(ctx, url, read)
+        val m = read
         if (m != null && !m.blocked) {
             // Sizes with their own price (owner, 7 December 2026): the size in the shared link fills in the wish's
             // size; the shop's sizes are kept for "Which size?" on the wish's page.
@@ -128,6 +145,7 @@ internal class WishFormState(
                 price = m.price?.let { "%.2f".format(Locale.US, it) }.orEmpty(); readPrice = price
             }
             if (m.price == null && price.isBlank()) err = noPriceSaid(m)
+            askAfter(m, doubted)
             return
         }
         if (m == null || m.blocked) {
@@ -141,7 +159,15 @@ internal class WishFormState(
             if (!ImageStore.isLocal(image)) image = if (m.image.isNotEmpty() || edit == null) m.image else image
             if (m.price != null || edit == null) { price = m.price?.let { "%.2f".format(Locale.US, it) }.orEmpty(); readPrice = price }
             if (m.price == null) err = noPriceSaid(m)
+            askAfter(m, doubted)
         }
+    }
+
+    /** After a page was read: the Price field opens when no price was filled in, or the one filled in is doubted. */
+    private fun askAfter(m: Meta, doubted: Boolean) {
+        checkPrice = doubted && price.isNotBlank() && price == readPrice
+        priceAsked = price.isBlank() || checkPrice
+        if (m.price == null && m.sizes.isNotEmpty()) priceAsked = false
     }
 
     /** Why there is no price: the price depends on the size (chosen on the wish's page, owner), or none was found. */
@@ -154,7 +180,7 @@ internal class WishFormState(
     fun go(raw: String) {
         val u = cleanUrl(raw)
         if (u == null) { err = tr("Enter a full product link"); return }
-        url = u; busy = true; err = ""; lookingForPrice = false; cantRead = false
+        url = u; busy = true; err = ""; lookingForPrice = false; cantRead = false; priceAsked = false; checkPrice = false
         // Another product: what the shop said about the old one goes (6 December 2026).
         if (u != edit?.url) about = ""
         reading?.cancel()
@@ -179,6 +205,8 @@ internal class WishFormState(
             if (v.length - before.length > 3) go(t)
         } else {
             reading?.cancel(); busy = false; lookingForPrice = false; cantRead = false
+            // What was said about the link's page goes with the link (owner, 10 December 2026: it stayed after clearing it).
+            if (url.isNotBlank()) { err = ""; priceAsked = false; checkPrice = false }
             url = ""
             if (edit == null || edit.url.isBlank()) { title = v; if (v.isNotBlank()) nameErr = false }
         }

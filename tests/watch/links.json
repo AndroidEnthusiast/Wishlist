@@ -20,6 +20,10 @@
     {
       "url": "https://www.zalando.nl/adidas-originals-poloshirt-warm-vanilla-ad121d22x-e11.html",
       "want": "price"
+    },
+    {
+      "url": "https://www.larsonjewelers.com/products/olis-wire-finish-centered-black-tungsten-men-s-wedding-band-with-double-red-stripe-polished-beveled-edges-8mm",
+      "want": "price"
     }
   ]
 }

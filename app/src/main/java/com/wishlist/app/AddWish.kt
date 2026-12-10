@@ -166,6 +166,13 @@ fun WishFormPage(
         }
         status?.let { Text(it, fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp)) }
         if (st.err.isNotEmpty()) Text(st.err, fontSize = 13.sp, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp))
+        // The price filled in from the shop's data, but the page's words didn't agree (owner, 10 December 2026).
+        if (st.priceToCheck) Text(
+            tr("Check this price on the shop’s page."), fontSize = 13.sp, color = cs.onSurfaceVariant,
+            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
+        )
+        // No sure price: the Price field is right here (owner: "even if I want to add the price myself I can't").
+        if (st.askPrice) PriceField(st, Modifier.padding(top = 12.dp))
         // The link couldn't be read (owner, 6 December 2026): its page as this phone sees it, to send to the app's maker.
         if (st.cantRead && st.url.isNotBlank()) TextButton(
             onClick = { st.askReport = true }, enabled = !st.reporting, modifier = Modifier.padding(top = 6.dp)

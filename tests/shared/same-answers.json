@@ -947,6 +947,18 @@
    "url": "https://www.shop.example/teapot",
    "price": null,
    "check": ""
+  },
+  {
+   "name": "owner's report, 10 December 2026: a Larson ring on sale with an extra code price: the shop's data price, the code price never the price, the cross-check agrees",
+   "html": "<html><head><title>Ring</title><meta property=\"og:price:amount\" content=\"349.99\"><meta property=\"og:price:currency\" content=\"USD\"></head><body><main><h1>OLIS Black Tungsten Band</h1><p>Just a few left. Order soon.</p><p>Regular price <s>$419.99</s> Sale price $349.99</p><div><p>$280.00 Save $69.99</p><p>An extra 20% off with code GIFT20</p></div></main></body></html>",
+   "host": "www.larsonjewelers.com",
+   "status": 200,
+   "url": "https://www.larsonjewelers.com/products/ring",
+   "price": 349.99,
+   "currency": "USD",
+   "sure": true,
+   "src": "tags",
+   "check": "ok"
   }
  ]
 }
