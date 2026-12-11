@@ -1,0 +1,19 @@
+name: List the library security alerts
+# For Claude (owner, 11 December 2026: "Read them. I allow you"): a Claude Code session may not read the Dependabot
+# alert list itself, so this prints it in this run's log, which the session can read. Only started by hand (Actions >
+# this workflow > Run workflow, or by Claude); it only reads, changes nothing and publishes nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: read
+    steps:
+      - name: Open alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/dependabot/alerts?state=open&per_page=100" \
+            --jq '.[] | [.number, .security_advisory.severity, .dependency.package.ecosystem, .dependency.package.name, .dependency.manifest_path, (.dependency.scope // ""), .security_vulnerability.vulnerable_version_range, (.security_vulnerability.first_patched_version.identifier // "none"), .security_advisory.ghsa_id, .security_advisory.summary] | @tsv'

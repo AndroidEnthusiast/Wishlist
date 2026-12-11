@@ -18,6 +18,13 @@ if (fs.existsSync(wf)) {
   const gv = (fs.readFileSync(path.join(root, ".github/workflows/build.yml"), "utf8").match(/gradle-version: '([^']+)'/) || [])[1];
   ok(gv && s.includes("gradle-version: '" + gv + "'"), "it must use the same Gradle version as build.yml (" + gv + ")");
 }
+// The hand-run alert list (owner, 11 December 2026): only by hand, only reading.
+const al = path.join(root, ".github/workflows/alerts.yml");
+if (fs.existsSync(al)) {
+  const s = fs.readFileSync(al, "utf8");
+  ok(/^on:\s*\n\s*workflow_dispatch:\s*$/m.test(s) && !/\b(push|schedule|pull_request)\b:/.test(s), "alerts.yml must only run by hand");
+  ok(!/:\s*write\b/.test(s), "alerts.yml must only read");
+}
 ok(!fs.existsSync(path.join(root, ".github/dependabot.yml")), ".github/dependabot.yml exists: the owner chose alerts only, no update pull requests");
 console.log(bad ? bad + " problem(s)" : "dependency alerts workflow OK");
 process.exit(bad ? 1 : 0);
