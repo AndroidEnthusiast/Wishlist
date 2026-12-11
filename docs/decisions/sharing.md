@@ -69,3 +69,12 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   (its branches would start `build.yml` and could replace the download link). `.github/workflows/dependencies.yml`
   sends the Gradle libraries to GitHub's dependency graph (GitHub can't read `build.gradle.kts` itself). The owner
   turns on "Dependabot alerts" by hand (TODO "Waiting on the owner"). Check: `tests/deps/test.js`.
+- **Working through the alerts (owner, 11 December 2026: "Yes work through them"; asked "is my code being abused?":
+  no, they are known bugs in other people's libraries).** Neither a session nor GitHub's built-in token may read the
+  alert list (403 both), so `.github/workflows/alerts.yml` (by hand only, reads only) asks osv.dev, where the alerts
+  come from, about the dependency graph's list (`tests/deps/osv.js`); Claude starts it and reads its log. 11 December:
+  58 problems; only **jsoup** is in the app (its XML reader and Cleaner, which the app doesn't use): updated to 1.23.2
+  in 2.359 (page readings word for word the same, `FetchSameTest`), org.json (tests only) too. The other 56 are build
+  tools on GitHub's computers (netty, bouncycastle, protobuf, guava, jose4j, jdom2, commons-compress from the Android
+  and Kotlin build tools); **owner: update them in their own session** (TODO). Kotlin's build cache fix is only in a
+  beta (2.4.20-Beta1): wait for the release.

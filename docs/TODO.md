@@ -117,6 +117,10 @@ Details of each item are in the doc named after it.
 - **Continue the "logical experience" review** (owner, 12 November 2026: "help me discover those"; 30 November
   2026: after the four ideas, these areas): Friends, chat and groups; Lists and wishes; Settings and profile.
 
+- **Update the build tools (owner, 11 December 2026; `sharing.md`, "Working through the alerts")**, in its own
+  session: the Android build tools (8.11.1), Kotlin (2.1.21), KSP and Gradle to the newest releases, step by step with
+  all checks, so the 56 build-tool alerts go. Then run Actions > "List the library security alerts" to see what's left.
+
 ## Waiting on the owner (things only the owner can do)
 - **Turn on Dependabot alerts** (8 December 2026): on GitHub, the repository's Settings > Code security (or
   "Advanced Security") > Dependabot alerts > Enable. Then Actions > "Tell GitHub which libraries the app uses" should
