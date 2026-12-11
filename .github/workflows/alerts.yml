@@ -1,7 +1,8 @@
 name: List the library security alerts
-# For Claude (owner, 11 December 2026: "Read them. I allow you"): a Claude Code session may not read the Dependabot
-# alert list itself, so this prints it in this run's log, which the session can read. Only started by hand (Actions >
-# this workflow > Run workflow, or by Claude); it only reads, changes nothing and publishes nothing.
+# For Claude (owner, 11 December 2026: "Read them. I allow you"): neither a Claude Code session nor GitHub's built-in
+# token may read the Dependabot alert list, so this asks osv.dev (where those alerts come from) about the same library
+# list and prints the answer in this run's log, which the session can read (tests/deps/osv.js). Only started by hand
+# (Actions > this workflow > Run workflow, or by Claude); it only reads, changes nothing and publishes nothing.
 on:
   workflow_dispatch:
 
@@ -9,11 +10,12 @@ jobs:
   list:
     runs-on: ubuntu-latest
     permissions:
-      security-events: read
+      contents: read
     steps:
-      - name: Open alerts
+      - uses: actions/checkout@v4
+      - name: Known problems in the app's libraries
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${{ github.repository }}/dependabot/alerts?state=open&per_page=100" \
-            --jq '.[] | [.number, .security_advisory.severity, .dependency.package.ecosystem, .dependency.package.name, .dependency.manifest_path, (.dependency.scope // ""), .security_vulnerability.vulnerable_version_range, (.security_vulnerability.first_patched_version.identifier // "none"), .security_advisory.ghsa_id, .security_advisory.summary] | @tsv'
+          gh api "repos/${{ github.repository }}/dependency-graph/sbom" > sbom.json
+          node tests/deps/osv.js sbom.json
