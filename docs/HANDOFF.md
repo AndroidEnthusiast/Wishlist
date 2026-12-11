@@ -5,6 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **After 2.358 (11 December 2026):** ask whether the LEANNE blazer keeps the price of the owner's size (TODO "Try
+  2.358"); if it greys "Not checked since …" for days, Zalando's hidden-browser page lacks the size prices: ask the
+  owner whether to try reading the size from the page's own size picker (not built; Zalando can't be opened here).
 - **After 2.357 (10 December 2026):** ask whether the Larson ring now fills in $349.99 (plainly or "Check this price"),
   and whether the Price field feels right (TODO "Try 2.357"). If "Check this price" shows, the phone sees the page
   differently (euros?): ask the owner to share what the shop's page shows on the phone.
@@ -205,7 +208,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 10 December 2026 (latest): typing a price in Add a wish (2.357)
+### 11 December 2026 (latest): a wish with a size keeps its size's price (2.358)
+Owner: "Fix the price error". Report #9: the LEANNE blazer read Zalando's "Vanaf € 84,43" (cheapest size) in the
+hidden browser. Owner: expected their size's price; chose "keep my size's price". Both readers skip a "from" price
+when the wish has a size (`Near.now`, `isNow`); three pages in `same-answers.json`; `prices.md`, last section.
+
+### 10 December 2026: typing a price in Add a wish (2.357)
 Owner: a Larson ring's price wasn't filled in and couldn't be typed. Read the page here (host allowed): $349.99, check
 ok; the phone saw it otherwise (not seen here). Owner: fill a doubted price in, marked; a Price field when no price;
 code prices aren't the price. Built in `WishFormModel` + `PriceField`; `prices.md`, last section.

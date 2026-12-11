@@ -959,6 +959,40 @@
    "sure": true,
    "src": "tags",
    "check": "ok"
+  },
+  {
+   "name": "owner's report, 11 December 2026: the LEANNE blazer in size S, the hidden browser's page without the shop's data shows only 'Vanaf € 84,43' (the cheapest size): with a size on the wish a 'from' price is never its price, the wish keeps its size's price",
+   "html": "<html><head><title>Item</title></head><body><div class=\"pdp\"><h1><a href=\"/pepe-jeans/\">Pepe Jeans</a> <span>LEANNE - Blazer - black</span></h1><div><p>Vanaf <span>€ 84,43</span> inclusief btw</p><p>De gemiddelde prijs van het artikel in de afgelopen maand, exclusief eventuele actieprijzen: <span>€ 129,90</span> Tot -35%</p><p>Maat kiezen</p></div></div></body></html>",
+   "host": "www.zalando.nl",
+   "status": 200,
+   "url": "https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html",
+   "size": "S",
+   "price": null,
+   "check": ""
+  },
+  {
+   "name": "the same page without a size on the wish: the 'from' price is the price (the cheapest size, owner 9 December 2026)",
+   "html": "<html><head><title>Item</title></head><body><div class=\"pdp\"><h1><a href=\"/pepe-jeans/\">Pepe Jeans</a> <span>LEANNE - Blazer - black</span></h1><div><p>Vanaf <span>€ 84,43</span> inclusief btw</p><p>De gemiddelde prijs van het artikel in de afgelopen maand, exclusief eventuele actieprijzen: <span>€ 129,90</span> Tot -35%</p><p>Maat kiezen</p></div></div></body></html>",
+   "host": "www.zalando.nl",
+   "status": 200,
+   "url": "https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html",
+   "price": 84.43,
+   "currency": "EUR",
+   "sure": true,
+   "src": "name",
+   "check": "ok"
+  },
+  {
+   "name": "the same page with the shop's data: size S reads its own price, and the 'from' price by the name never marks it as doubted",
+   "html": "<html><head><title>Item</title><script type=\"application/ld+json\">{\"@type\":\"ProductGroup\",\"name\":\"LEANNE - Blazer - black\",\"hasVariant\":[{\"@type\":\"Product\",\"url\":\"https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html?size=XS\",\"size\":\"XS\",\"offers\":{\"@type\":\"Offer\",\"priceCurrency\":\"EUR\",\"price\":\"84.43\"}},{\"@type\":\"Product\",\"url\":\"https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html?size=S\",\"size\":\"S\",\"offers\":{\"@type\":\"Offer\",\"priceCurrency\":\"EUR\",\"price\":\"89.90\"}}]}</script></head><body><div class=\"pdp\"><h1><a href=\"/pepe-jeans/\">Pepe Jeans</a> <span>LEANNE - Blazer - black</span></h1><div><p>Vanaf <span>€ 84,43</span> inclusief btw</p><p>De gemiddelde prijs van het artikel in de afgelopen maand, exclusief eventuele actieprijzen: <span>€ 129,90</span> Tot -35%</p><p>Maat kiezen</p></div></div></body></html>",
+   "host": "www.zalando.nl",
+   "status": 200,
+   "url": "https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html",
+   "size": "S",
+   "price": 89.9,
+   "currency": "EUR",
+   "src": "data",
+   "check": ""
   }
  ]
 }

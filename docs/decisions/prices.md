@@ -252,3 +252,14 @@ notifications: "Since added" (last section).
   page). Clearing the link clears its message. Later checks still treat a doubted reading as unreadable (2.352).
 - Claude's choices (tell the owner): the Price field also shows for a wish without a link (nothing to fill in, but a
   price can be typed at once); a page that can't be read at all keeps "Tap to add the name and price" in the preview.
+
+## A wish with a size keeps its size's price, never a "from" price (owner, 11 December 2026; built in 2.358)
+- Report #9 (2.356): the Pepe Jeans LEANNE blazer showed €89.90; the hidden browser's page had no price for the
+  wish's size and only "Vanaf € 84,43 … gemiddelde prijs € 129,90 Tot -35%" by the name, so the check read €84.43
+  ("from name", cross-check ok). Owner: they expected **the price of their size**.
+- **Owner's choice (pop-up): "Keep my size's price."** With a size on the wish, a "from" price by the name is never
+  its price; nothing is read, the wish keeps its size's last price, and after a day it greys as "Not checked since …"
+  (2.352) like any shop that can't be read. Without a size, the "from" price stays the price (9 December 2026).
+- **How:** `Near.from` / `Near.now(sized)` (`FetchProduct.kt`), `isNow` (`parse-product.js`); `namePrice` and
+  `nameCheck` get `sized` (a "from" price no longer marks a size's own data price as "differs"). Checks: three blazer
+  pages in `same-answers.json` (size S without data: none; without a size: €84.43; with data: size S €89.90).

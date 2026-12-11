@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.358 (your size's price):** open the Pepe Jeans LEANNE blazer and pull down twice a few minutes apart: it
+  keeps the price of your size (not Zalando's "from €84.43"). If it turns grey with "Not checked since …" after a
+  day, tell Claude: Zalando then hides the size prices from the app.
 - **Try 2.357 (typing a price in Add a wish):** paste the Larson ring link: $349.99 filled in, either plainly or with
   "Check this price on the shop's page." and a Price field? Paste a link with no price: a Price field under the
   message? If the ring says "Check this price", tell Claude what the shop's page shows on your phone (dollars or euros).

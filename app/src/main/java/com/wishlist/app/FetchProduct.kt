@@ -279,9 +279,9 @@ private val NOT_A_PRICE = Regex("verzend|bezorg|shipping|delivery|versand|livrai
  * one of those is), "differs" when not, "" when the page prints no current price there (nothing to check). A reading
  * that differs is marked and never changes a wish. Same rules as nameCheck in web/parse-product.js (Rule 2).
  */
-internal fun nameCheck(d: Document, price: Double?, ld: LdProduct?): String {
+internal fun nameCheck(d: Document, price: Double?, ld: LdProduct?, sized: Boolean = false): String {
     if (price == null) return ""
-    val now = pricesNearName(d).filter { !it.old }.map { it.price }
+    val now = pricesNearName(d).filter { it.now(sized) }.map { it.price }
     if (now.isEmpty()) return ""
     val known = ld?.prices.orEmpty() + ld?.sizes.orEmpty().map { it.second }
     fun listed(x: Double) = known.any { abs(it - x) <= 0.005 }
@@ -292,9 +292,10 @@ internal fun nameCheck(d: Document, price: Double?, ld: LdProduct?): String {
 /**
  * The price printed right after the product's name, the first one without an old-price label (owner, 8 December
  * 2026: when a shop's page has no product data, as Zalando's in the hidden browser). With its currency, or null.
+ * [sized]: the wish has a size, so a "from" price (the cheapest size) is not its price (owner, 11 December 2026).
  */
-internal fun namePrice(d: Document, host: String, ok: (Double) -> Boolean = { true }): Pair<Double, String>? =
-    pricesNearName(d).firstOrNull { !it.old && ok(it.price) }?.let { it.price to currencyOf(it.said, host) }
+internal fun namePrice(d: Document, host: String, sized: Boolean = false, ok: (Double) -> Boolean = { true }): Pair<Double, String>? =
+    pricesNearName(d).firstOrNull { it.now(sized) && ok(it.price) }?.let { it.price to currencyOf(it.said, host) }
 
 /** How many characters after the name count as "right after" it. */
 private const val NEAR = 160
@@ -347,8 +348,17 @@ internal fun words(e: org.jsoup.nodes.Element, other: ((org.jsoup.nodes.Element)
     return out.joinToString(" ")
 }
 
-/** A price right after the product's name: the amount, whether a label or crossing out says it isn't the price now, and the text it was in. */
-internal data class Near(val price: Double, val old: Boolean, val said: String)
+/**
+ * A price right after the product's name: the amount, whether a label or crossing out says it isn't the price now, the
+ * text it was in, and whether a "from" word stands before it ([from]: the cheapest size's price).
+ */
+internal data class Near(val price: Double, val old: Boolean, val said: String, val from: Boolean = false) {
+    /**
+     * The price now. With a size on the wish ([sized]) a "from" price is not (owner, 11 December 2026: the LEANNE
+     * blazer in size S showed Zalando's "Vanaf € 84,43" of another size; the wish keeps its size's price instead).
+     */
+    fun now(sized: Boolean): Boolean = !old && !(sized && from)
+}
 
 /**
  * The words right after the product's name (in the nearest block, up to 4 levels up, that has a price), or "". They
@@ -380,6 +390,7 @@ internal fun pricesNearName(d: Document): List<Near> {
         val label = rest.substring(from, m.range.first)
         from = m.range.last + 1
         // A "from" price right after the name is the price now (the cheapest size), other old-price labels are not.
-        (m.groupValues[2].ifEmpty { m.groupValues[3] }).toNum()?.takeIf { it > 0 }?.let { Near(it, oldLabel(label.replace(FROM_LABEL, " ")), m.value) }
+        (m.groupValues[2].ifEmpty { m.groupValues[3] }).toNum()?.takeIf { it > 0 }
+            ?.let { Near(it, oldLabel(label.replace(FROM_LABEL, " ")), m.value, FROM_LABEL.containsMatchIn(label)) }
     }.toList()
 }

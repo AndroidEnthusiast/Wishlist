@@ -184,7 +184,10 @@
     function oldLabel(label) { return OLD_LABEL.test(label); }
     // "From" words (owner, 9 December 2026: Zalando's "Vanaf € 59,95" when the price depends on the size): right after
     // the product's name such a price is the price now (the cheapest size). Same list as FROM_LABEL in FetchProduct.kt.
-    var FROM_LABEL = /\b(vanaf|from|ab)\b/gi;
+    var FROM_LABEL = /\b(vanaf|from|ab)\b/gi, FROM_WORD = /\b(vanaf|from|ab)\b/i;
+    // The price now. With a size on the wish (sized) a "from" price is not (owner, 11 December 2026: the LEANNE blazer
+    // in size S showed Zalando's "Vanaf € 84,43" of another size). Same as Near.now in FetchProduct.kt.
+    function isNow(x, sized) { return !x.old && !(sized && x.from); }
     // Stands where another product starts (a link to another page, a recommended block): the words after the name end there.
     var OTHER = "\u0001";
     // The words just before [start] in [text] (at most 40 characters, and never past the price before them).
@@ -237,13 +240,13 @@
         from = mm.index + mm[0].length;
         var n = toNum(mm[2] || mm[3]);
         // A "from" price right after the name is the price now (the cheapest size), other old-price labels are not.
-        if (n !== null && n > 0) out.push({ price: n, old: oldLabel(label.replace(FROM_LABEL, " ")), said: mm[0] });
+        if (n !== null && n > 0) out.push({ price: n, old: oldLabel(label.replace(FROM_LABEL, " ")), said: mm[0], from: FROM_WORD.test(label) });
       }
       return out;
     }
-    function nameCheck(d, base, price, ld, foreign, SHOWN_PRICE) {
+    function nameCheck(d, base, price, ld, foreign, SHOWN_PRICE, sized) {
       if (price === null) return "";
-      var now = pricesNearName(d, base, foreign, SHOWN_PRICE).filter(function (x) { return !x.old; }).map(function (x) { return x.price; });
+      var now = pricesNearName(d, base, foreign, SHOWN_PRICE).filter(function (x) { return isNow(x, sized); }).map(function (x) { return x.price; });
       if (!now.length) return "";
       var known = (ld ? ld.prices : []).concat(ld ? ld.sizes.map(function (x) { return x[1]; }) : []);
       function eq(a, b) { return Math.abs(a - b) <= 0.005; }
@@ -251,7 +254,7 @@
       // The reading itself, or (sizes or colours with their own price) a price of the shop's list next to a reading of that list.
       return now.some(function (n) { return eq(n, price); }) || (listed(price) && now.some(listed)) ? "ok" : "differs";
     }
-    return { ldProduct: ldProduct, mayBe: mayBe, nameCheck: nameCheck, pricesNearName: pricesNearName, textNearName: textNearName,
+    return { ldProduct: ldProduct, mayBe: mayBe, isNow: isNow, nameCheck: nameCheck, pricesNearName: pricesNearName, textNearName: textNearName,
       oldLabel: oldLabel, labelBefore: labelBefore };
   }
   root.WLProduct = make;

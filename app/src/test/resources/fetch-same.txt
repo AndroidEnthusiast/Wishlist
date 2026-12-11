@@ -236,6 +236,18 @@ page 'owner's report, 10 December 2026: a Larson ring on sale with an extra code
   meta=Meta(title=Ring, desc=, image=, price=349.99, currency=USD, blocked=false, product=true, currencySure=true, src=tags, soldOut=null, about=, sizes=[], size=, check=ok)
   product=null shown=null
   foreign=0
+page 'owner's report, 11 December 2026: the LEANNE blazer in size S, the hidden browser's page without the shop's data shows only 'Vanaf € 84,43' (the cheapest size): with a size on the wish a 'from' price is never its price, the wish keeps its size's price' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html 200
+  meta=Meta(title=Item, desc=, image=, price=84.43, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=1
+page 'the same page without a size on the wish: the 'from' price is the price (the cheapest size, owner 9 December 2026)' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html 200
+  meta=Meta(title=Item, desc=, image=, price=84.43, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[], size=, check=ok)
+  product=null shown=null
+  foreign=1
+page 'the same page with the shop's data: size S reads its own price, and the 'from' price by the name never marks it as doubted' https://www.zalando.nl/pepe-jeans-leanne-blazer-black-pe121u0cy-q11.html 200
+  meta=Meta(title=Item, desc=, image=, price=84.43, currency=EUR, blocked=false, product=true, currencySure=true, src=name, soldOut=null, about=, sizes=[(XS, 84.43), (S, 89.9)], size=, check=ok)
+  product=LdProduct(name=LEANNE - Blazer - black, image=, price=null, currency=, soldOut=null, desc=, prices=[84.43, 89.9], sizes=[(XS, 84.43), (S, 89.9)], linkSize=) shown=null
+  foreign=1
 ## extra pages
 page 'robot check' https://www.amazon.nl/dp/B01 200
   meta=Meta(title=, desc=, image=, price=null, currency=USD, blocked=true, product=false, currencySure=false, src=, soldOut=null, about=, sizes=[], size=, check=)

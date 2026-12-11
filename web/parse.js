@@ -319,7 +319,7 @@
     }
     if (price === null && !gone) {
       // The price right after the product's name, never one labelled as an old price (owner, 8 December 2026).
-      var np = product_.pricesNearName(d, base, foreign, SHOWN_PRICE).filter(function (x) { return !x.old && mayBe(ld, x.price); })[0];
+      var np = product_.pricesNearName(d, base, foreign, SHOWN_PRICE).filter(function (x) { return product_.isNow(x, !!(size && String(size).trim())) && mayBe(ld, x.price); })[0];
       if (np) { price = np.price; src = "name"; if (!cur) { cur = currencyOf(np.said, host); sure = true; } }
     }
     if (price === null && d.body && !gone) {
@@ -358,7 +358,7 @@
       soldOut: gone || !ld ? null : ld.soldOut,
       about: shopText((ld && ld.desc && ld.desc.trim()) ? ld.desc : m("og:description", "twitter:description", "description")),
       sizes: gone || !ld ? [] : ld.sizes, size: ld ? ld.linkSize : "",
-      check: gone ? "" : product_.nameCheck(d, base, price, ld, foreign, SHOWN_PRICE)
+      check: gone ? "" : product_.nameCheck(d, base, price, ld, foreign, SHOWN_PRICE, !!(size && String(size).trim()))
     };
   }
 

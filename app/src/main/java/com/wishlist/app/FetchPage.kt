@@ -103,7 +103,8 @@ internal fun parsePage(d: Document, host: String, status: Int, size: String = ""
     if (price == null && !gone) {
         // The price right after the product's name, never one labelled as an old price (owner, 8 December 2026: Zalando
         // in the hidden browser has no product data, and the page's words gave a perfume its recommended price).
-        namePrice(d, host) { ld.mayBe(it) }?.let { (n, c) -> price = n; src = "name"; if (cur.isEmpty()) { cur = c; sure = true } }
+        // With a size on the wish, never a "from" price (the cheapest size; owner, 11 December 2026).
+        namePrice(d, host, size.isNotBlank()) { ld.mayBe(it) }?.let { (n, c) -> price = n; src = "name"; if (cur.isEmpty()) { cur = c; sure = true } }
     }
     if (price == null && !gone) {
         // Last resort for sites that only print the price as text; never a price with an old-price label before it.
@@ -134,6 +135,6 @@ internal fun parsePage(d: Document, host: String, status: Int, size: String = ""
         src = if (price != null) src else "", soldOut = if (gone) null else ld?.soldOut,
         about = shopText(ld?.desc.orEmpty().ifBlank { m("og:description", "twitter:description", "description") }),
         sizes = if (gone) emptyList() else ld?.sizes.orEmpty(), size = ld?.linkSize.orEmpty(),
-        check = if (gone) "" else nameCheck(d, price, ld)
+        check = if (gone) "" else nameCheck(d, price, ld, size.isNotBlank())
     )
 }
