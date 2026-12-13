@@ -562,3 +562,9 @@ the product's name + learn each shop (`nameCheck`, `ShopPlaces`; doubted = never
 (`PriceReport.send`, `supabase-reports.sql`), shop health counts (`ShopHealth`), daily shop watch (`shop-watch.yml`).
 Then: reads via a password function, not the service key (saved, works); 2.353 reports send in the background; 2.354 "Report wrong price".
 Then (8 Dec): 3 Zalando reports → 2.355 the price by the name, old-price labels never taken (`prices.md`).
+
+### 9 December 2026: stuck and wrong prices after 2.355 fixed (2.356)
+Owner: "prices work worse than before". 4 Zalando reports read via `reports.js`: "Vanaf" read nothing, the name's price
+ran into a recommended jacket (€39.99), a price taken for typed never changed, rule 5 never let the name replace data.
+Owner: "the shop's price always wins", "take the from price". Built in both readers + `judge` + a steadier hidden
+browser (`prices.md`, last section). Zalando can't be opened here or from GitHub (403), so the fix rests on the reports.

@@ -57,17 +57,21 @@ object PriceCheck {
      * Asks every shop for its price now, for every wishlist of your own (open or not). Returns how many prices
      * dropped (each drop also sends a notification). What is believed, and when, is in [PriceWatch.judge].
      */
-    suspend fun mine(c: Context): Int = lock.withLock {
+    suspend fun mine(c: Context, only: Long? = null): Int = lock.withLock {
         var dropped = 0
         // A check before the app was opened after the update still compares with the price when added (PriceStart.kt).
         try { Repo.startPricesOnce(c) } catch (e: Exception) { Crash.report(e) }
         // A wish copied to several of your lists is one wish (the same id, owner 2.90): read once, told once.
         val todo = LinkedHashMap<Long, String>()
         val onLists = HashSet<Long>()
+        // Every wish a full check would read: the greyed prices are worked out over all of them, also for one wish.
+        val linked = HashSet<Long>()
         for (listId in Repo.mineIds.toList()) {
             for (w in Repo.mine(c, listId).wishes) {
                 onLists.add(w.id)
-                if (!w.got && w.url.isNotBlank()) todo.putIfAbsent(w.id, w.url)
+                // [only]: one wish, the one just reported as wrong (owner, 13 December 2026).
+                if (!w.got && w.url.isNotBlank()) linked.add(w.id)
+                if (!w.got && w.url.isNotBlank() && (only == null || w.id == only)) todo.putIfAbsent(w.id, w.url)
             }
         }
         val again = ArrayList<Long>()
@@ -127,10 +131,10 @@ object PriceCheck {
             }
         }
         // Which prices couldn't be confirmed for more than a day: greyed on cards (owner, 7 December 2026; PriceTrust).
-        PriceTrust.update(c, todo.keys.mapNotNull { PriceWatch.get(c, it) })
+        PriceTrust.update(c, linked.mapNotNull { PriceWatch.get(c, it) })
         // How the checks went per shop, the earlier days sent once a day (ShopHealth, owner 7 December 2026).
         ShopHealth.send(c)
-        PriceWatch.prune(c, onLists)
+        if (only == null) PriceWatch.prune(c, onLists)
         dropped
     }
 
@@ -191,7 +195,7 @@ object PriceCheck {
     }
 
     /** The first of your lists that holds wish [id], with the wish as it is now. */
-    private fun holder(c: Context, id: Long): Pair<String, Wish>? {
+    internal fun holder(c: Context, id: Long): Pair<String, Wish>? {
         for (listId in Repo.mineIds.toList()) Repo.mine(c, listId).wishes.firstOrNull { it.id == id }?.let { return listId to it }
         return null
     }

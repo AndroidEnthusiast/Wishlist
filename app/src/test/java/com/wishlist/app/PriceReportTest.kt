@@ -30,6 +30,25 @@ class PriceReportTest {
         assertTrue(PriceReport.header(w, "plain request", 0, null, "", "").contains("nothing"))
     }
 
+    // Owner, 13 December 2026: a report carries the app's notes on the wish, so the cause of a wrong price can be seen.
+    @Test fun itCarriesTheAppsNotes() {
+        val h = PriceReport.header(w, "plain request", 200, null, "2.360", "", notes = "own list, believed 54.99 EUR from tags")
+        assertTrue(h.contains("app's notes: own list, believed 54.99 EUR from tags\n"))
+        assertTrue(!PriceReport.header(w, "plain request", 200, null, "2.360", "").contains("app's notes"))
+        val st = PriceWatchRow(7, w.url, 54.99, "EUR", 89.95, false, 139.95, 1000L, 0L, src = "tags")
+        val line = PriceFix.notesLine(st, w)
+        assertTrue(line, line.startsWith("own list, believed 54.99 EUR from tags, waiting for a second reading of 139.95"))
+        assertEquals("own list, never checked", PriceFix.notesLine(null, w))
+    }
+
+    // Owner, 13 December 2026: a report also fixes the price; the message names the new price only when it changed.
+    @Test fun aFixIsToldOnlyWhenThePriceChanged() {
+        assertEquals(null, PriceFix.changed(w, w))
+        assertTrue(PriceFix.changed(w, w.copy(price = 139.95))!!.contains("139"))
+        assertTrue(PriceFix.changed(w, w.copy(currency = "USD")) != null)
+        assertEquals(null, PriceFix.changed(w, w.copy(price = null)))
+    }
+
     @Test fun aLinkCannotEndTheCommentEarly() {
         val h = PriceReport.header(w.copy(url = "https://shop.example/a-->b<script>"), "plain request", 200, null, "", "")
         // One comment only: its end is the last thing in the header.

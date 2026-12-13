@@ -32,6 +32,11 @@ import kotlin.math.abs
  *    shop's data ([rank] 2 or more), quietly, after two readings. Notes from before this rule have no place: their first
  *    different price is taken quietly (the old notes may hold exactly such a wrong reading).
  *
+ * 6. **A confirmed price always wins** (owner, 13 December 2026, after two Zalando polos kept €54.99 and €70 while
+ *    the shop's data and the page both said €139.95 and €83.95): a [Reading.confirmed] reading overrides the learnt
+ *    place (rule 5) and a currency learnt before (rule 3), after two agreeing readings in the same check (Rule 8). A
+ *    correction of a place or currency is quiet; a change in another currency is never told as a drop.
+ *
  * The rules are plain logic ([judge], checked by PriceWatchTest); the notes per wish live in the database
  * ([PriceWatchRow], only on this phone). Collab wishlists share their prices online, so they only use rule 1 and 3
  * ([SharedPrices]).
@@ -49,7 +54,12 @@ object PriceWatch {
         /** The shop's sizes with their own price (Meta.sizes) and the one size the link names (Meta.size). */
         val sizes: List<Pair<String, Double>> = emptyList(), val linkSize: String = "",
         /** The price can't be believed (ShopPlaces.doubtful: the cross-check differs): it never changes a wish. */
-        val doubt: Boolean = false
+        val doubt: Boolean = false,
+        /**
+         * Confirmed (owner, 13 December 2026: "prices should ALWAYS be correct"): read from the shop's own data and the
+         * price printed right after the product's name agrees. It wins over everything learnt before ([judge]).
+         */
+        val confirmed: Boolean = false
     )
 
     enum class Verdict {
@@ -76,6 +86,10 @@ object PriceWatch {
 
     /** How far a place on the page is trusted: the shop's own data, then the price by the product's name, then the rest. */
     internal fun rank(src: String): Int = when (src) { in OWN_DATA -> 3; "name" -> 2; else -> 1 }
+
+    /** A reading the shop confirms twice on one page (rule 6): its own data, and the same price right after the name. */
+    fun confirmed(m: Meta, doubt: Boolean = false): Boolean =
+        !doubt && !m.blocked && m.price != null && m.src in OWN_DATA && m.check == "ok"
 
     /** Two prices are the same price (also both empty). */
     fun same(a: Double?, b: Double?): Boolean = if (a == null || b == null) a == b else abs(a - b) <= 0.005
@@ -112,15 +126,20 @@ object PriceWatch {
             )
         }
 
-        // Later looks: only a change of the shop's own reading counts, and only in the same currency.
-        if (r.sure && base.cur.isNotEmpty() && r.cur != base.cur) return Judged(Verdict.UNREADABLE, base)
-        val keepCur = base.cur.ifEmpty { readCur }
+        // Later looks: only a change of the shop's own reading counts, and only in the same currency. A confirmed
+        // reading in another currency replaces the one learnt before (rule 6), quietly.
+        val otherCur = r.sure && base.cur.isNotEmpty() && r.cur != base.cur
+        if (otherCur && !r.confirmed) return Judged(Verdict.UNREADABLE, base)
+        val keepCur = if (otherCur) r.cur else base.cur.ifEmpty { readCur }
+        // The wish's currency after a change: the confirmed page's when it named one, else the wish's own.
+        val wishCur = if (r.confirmed && r.sure) r.cur else w.currency
+        val curMoves = r.confirmed && r.sure && w.currency.isNotBlank() && r.cur != w.currency
         // The same price: all is well, and the place it was read from is (re)learnt. A wish that shows another price
         // (typed by hand before 9 December 2026, or changed outside the price check) takes the shop's, quietly.
-        if (same(base.read, r.price)) {
+        if (same(base.read, r.price) && !otherCur) {
             val calm = seen.copy(cur = keepCur, cand = null, src = r.src.ifEmpty { base.src })
-            if (w.price != null && !same(w.price, r.price))
-                return Judged(Verdict.QUIET, calm.copy(own = r.price, typed = false), r.price, w.currency)
+            if ((w.price != null && !same(w.price, r.price)) || curMoves)
+                return Judged(Verdict.QUIET, calm.copy(own = r.price, typed = false), r.price, wishCur)
             return Judged(Verdict.NOTHING, calm)
         }
         // Rule 5: a different price from another place on the page is not this product's price change. Except (owner,
@@ -130,7 +149,8 @@ object PriceWatch {
         // Since 9 December 2026 (owner: "the shop's price always wins") also when the learnt place gave no believable
         // price for a day: the shop changed its page, so the price by the name or the shop's data takes over.
         val stuck = base.failSince != 0L && now - base.failSince >= FAIL_SHOWS_AFTER && rank(r.src) >= 2
-        val better = rank(r.src) > rank(base.src) || stuck
+        // A confirmed reading (rule 6) is always better than what was learnt.
+        val better = rank(r.src) > rank(base.src) || stuck || r.confirmed
         if (base.src.isNotEmpty() && r.src.isNotEmpty() && r.src != base.src && !better) return Judged(Verdict.UNREADABLE, base)
         // A stuck place stays marked until the new place is confirmed (its second reading needs the day to count).
         if (!same(base.cand, r.price))
@@ -138,8 +158,10 @@ object PriceWatch {
         val next = seen.copy(read = r.price, cur = keepCur, own = r.price, typed = false, cand = null, src = r.src)
         // Notes from before rule 5 don't know their place, and may hold a wrong reading: taken quietly, no alert. The
         // same for a wrong reading from the page's words that the shop's data now corrects.
-        if ((base.src.isEmpty() || (better && base.src != r.src)) && r.src.isNotEmpty() && !same(w.price, r.price))
-            return Judged(Verdict.QUIET, next, r.price, w.currency)
+        // A confirmed reading that corrects another place or currency is quiet too (rule 6).
+        if ((base.src.isEmpty() || (better && base.src != r.src) || otherCur || curMoves) && r.src.isNotEmpty() &&
+            (!same(w.price, r.price) || curMoves))
+            return Judged(Verdict.QUIET, next, r.price, wishCur)
         // The wish already shows the new price (it was typed in): nothing to tell.
         if (same(w.price, r.price)) return Judged(Verdict.NOTHING, next)
         return Judged(Verdict.CHANGED, next, r.price, w.currency)
@@ -161,7 +183,10 @@ object PriceWatch {
         // Learn each shop and the cross-check (ShopPlaces); every reading is counted for the shop health list (ShopHealth).
         val doubt = ShopPlaces.doubtful(c, url, m)
         ShopHealth.note(c, url, if (doubt) ShopHealth.DOUBT else if (p != null && p > 0) ShopHealth.OK else ShopHealth.NONE)
-        if (p != null && p > 0) return Reading(p, m.currency, m.currencySure, m.src, m.soldOut, about = about, sizes = m.sizes, linkSize = m.size, doubt = doubt)
+        if (p != null && p > 0) return Reading(
+            p, m.currency, m.currencySure, m.src, m.soldOut, about = about, sizes = m.sizes, linkSize = m.size, doubt = doubt,
+            confirmed = confirmed(m, doubt)
+        )
         // No price, but the shop's data says whether it can be bought, or lists its sizes with their own price (no size
         // chosen yet): only the stock and the sizes count.
         return if (m.soldOut != null || m.sizes.isNotEmpty())

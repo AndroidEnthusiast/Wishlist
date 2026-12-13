@@ -296,4 +296,53 @@ class PriceWatchTest {
         assertEquals(Verdict.UNREADABLE, PriceWatch.judge(w(39.95), stuck, at(59.95, "name"), 1000L + day - 1).verdict)
         assertEquals(Verdict.UNREADABLE, PriceWatch.judge(w(39.95), stuck, at(59.95, "text"), 1000L + 3 * day).verdict)
     }
+
+    // Rule 6 (owner, 13 December 2026: two Zalando polos kept €54.99 and €70 while the shop's data and the page both
+    // said €139.95 and €83.95): a confirmed reading always wins, after two readings, quietly when it corrects.
+    private fun ok(p: Double, cur: String = "EUR", src: String = "data") = Reading(p, cur, true, src, confirmed = true)
+    private fun learnt(read: Double, src: String, cur: String = "EUR") = PriceWatchRow(7, url, read, cur, read, false, null, 500L, 0L, src = src)
+
+    @Test fun aConfirmedPriceWinsOverAWrongPriceFromAnotherPlaceOfTheSameRank() {
+        // Learnt €54.99 from the page's tags; the shop's data now confirms €139.95.
+        val (v, st) = run(w(54.99), learnt(54.99, "tags"), ok(139.95), ok(139.95))
+        assertEquals(listOf(Verdict.AGAIN, Verdict.QUIET), v)
+        assertEquals(139.95, st.read!!, 0.0)
+        assertEquals("data", st.src)
+        // Without the confirmation the learnt place still keeps it out (rule 5 as before).
+        val (v2, _) = run(w(54.99), learnt(54.99, "tags"), Reading(139.95, "EUR", true, "data"), Reading(139.95, "EUR", true, "data"))
+        assertEquals(listOf(Verdict.UNREADABLE, Verdict.UNREADABLE), v2)
+    }
+
+    @Test fun aConfirmedPriceWinsOverAPriceLearntFromTheName() {
+        val (v, st) = run(w(70.0), learnt(70.0, "name"), ok(83.95), ok(83.95))
+        assertEquals(listOf(Verdict.AGAIN, Verdict.QUIET), v)
+        assertEquals(83.95, st.read!!, 0.0)
+    }
+
+    @Test fun aConfirmedPriceInAnotherCurrencyReplacesTheLearntOneQuietly() {
+        val start = w(54.99, cur = "USD")
+        val (v, st) = run(start, learnt(54.99, "data", "USD"), ok(139.95), ok(139.95))
+        assertEquals(listOf(Verdict.AGAIN, Verdict.QUIET), v)
+        assertEquals("EUR", st.cur)
+        val j = PriceWatch.judge(start, learnt(54.99, "data", "USD").copy(cand = 139.95), ok(139.95), 2000L)
+        assertEquals("EUR", j.currency)
+        // Not confirmed: another currency is still "couldn't be read".
+        assertEquals(Verdict.UNREADABLE, PriceWatch.judge(start, learnt(54.99, "data", "USD"), eur(139.95), 2000L).verdict)
+    }
+
+    @Test fun aConfirmedPriceStillNeedsTwoReadings() {
+        // Rule 8: one reading never changes a wish, confirmed or not.
+        val j = PriceWatch.judge(w(54.99), learnt(54.99, "tags"), ok(139.95), 1000L)
+        assertEquals(Verdict.AGAIN, j.verdict)
+        assertNull(j.price)
+    }
+
+    @Test fun aDoubtedReadingIsNeverConfirmed() {
+        val m = Meta("Polo", "", "", 139.95, "EUR", src = "data", check = "ok")
+        assertTrue(PriceWatch.confirmed(m))
+        assertFalse(PriceWatch.confirmed(m, doubt = true))
+        assertFalse(PriceWatch.confirmed(m.copy(check = "")))
+        assertFalse(PriceWatch.confirmed(m.copy(src = "name")))
+        assertFalse(PriceWatch.confirmed(m.copy(blocked = true)))
+    }
 }

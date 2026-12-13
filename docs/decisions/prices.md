@@ -263,3 +263,20 @@ notifications: "Since added" (last section).
 - **How:** `Near.from` / `Near.now(sized)` (`FetchProduct.kt`), `isNow` (`parse-product.js`); `namePrice` and
   `nameCheck` get `sized` (a "from" price no longer marks a size's own data price as "differs"). Checks: three blazer
   pages in `same-answers.json` (size S without data: none; without a size: €84.43; with data: size S €89.90).
+
+## A confirmed price always wins; a report fixes the price (owner, 13 December 2026; built in 2.360)
+- Reports #10 and #11 (2.359): GANT polo €54.99 and Gestuz polo €70 on the wishes, while the phone read €139.95 and
+  €83.95 from Zalando's data with the cross-check "ok". The reading was right; the notes kept the wrong price (a place
+  learnt from a wrong first reading, rule 5, or a currency learnt before, rule 3). The notes stay on the phone, so the
+  exact cause couldn't be seen. Owner: "prices should ALWAYS be correct, no exceptions". Told plainly: no app can
+  promise that for shops it doesn't control (bot checks, changed pages, sizes); what it can promise is never to keep a
+  wrong price knowingly, and to grey a price it can't confirm.
+- **Owner's choices (pop-up, all three):** (1) **a confirmed price always wins**: the shop's own data and the price by
+  the name agree (`PriceWatch.confirmed`, `Reading.confirmed`), so it overrides the learnt place and a learnt currency,
+  after two readings in the same check (Rule 8), quietly when it corrects (rule 6 in `PriceWatch.kt`); Co-op lists too
+  (`SharedPrices.currencyMove`, writes `cur`). (2) **Report wrong price also fixes it**: after sending, that wish gets
+  a check of its own at once (`PriceFix.fix`: `PriceCheck.mine(only)` or `SharedPrices.check(force)`), with "Fixed: the
+  price is now €…" when it changed. (3) **Reports carry the app's notes** ("app's notes:" line, `PriceFix.notes`), and
+  the hidden browser's reading counts as the report's reading when the plain request is blocked.
+- Checks: `PriceWatchTest` (rule 6), `PriceCheckTest` (one check fixes it; one wish alone), `PriceReportTest`,
+  `PriceStartTest` (Co-op currency move). Not built: the web editor (web pages on hold).

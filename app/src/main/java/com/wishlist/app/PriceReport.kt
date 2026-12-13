@@ -22,7 +22,7 @@ import org.json.JSONObject
  */
 object PriceReport {
     /** The first lines of the page: what was asked and what the reader made of it. Kept free of "--" so it stays one comment. */
-    fun header(w: Wish, via: String, status: Int, m: Meta?, app: String, lang: String, steps: List<String> = emptyList()): String {
+    fun header(w: Wish, via: String, status: Int, m: Meta?, app: String, lang: String, steps: List<String> = emptyList(), notes: String = ""): String {
         fun clean(s: String) = s.replace("--", "- -").replace("\n", " ").take(500)
         val read = when {
             m == null -> "nothing (no title on the page)"
@@ -37,6 +37,7 @@ object PriceReport {
             "read from this page: $read\n" +
             "how: $via, status $status, languages asked: $lang\n" +
             steps.joinToString("") { "step: ${clean(it)}\n" } +
+            (if (notes.isNotBlank()) "app's notes: ${clean(notes)}\n" else "") +
             "app: $app\n" +
             "-->\n"
     }
@@ -85,8 +86,11 @@ object PriceReport {
                 Crash.report(x)
                 tr("Couldn’t send the shop’s page. Check your connection and try again.")
             }
+            // The reported wish gets a price check now (owner, 13 December 2026: a report also fixes it; PriceFix).
+            val fixed = PriceFix.fix(app, w)
             done()
-            toast(app, e ?: tr("Sent. Thank you!"), long = e != null)
+            if (fixed != null) toast(app, tr("Fixed: the price is now %s. Thank you!", fixed), long = true)
+            else toast(app, e ?: tr("Sent. Thank you!"), long = e != null)
         }
     }
 
@@ -98,11 +102,12 @@ object PriceReport {
         if (sentOn(c, today) >= PER_DAY) return tr("You’ve sent 10 pages today. Please try again tomorrow.")
         val app = try { c.packageManager.getPackageInfo(c.packageName, 0).versionName.orEmpty() } catch (e: Exception) { "" }
         val (html, meta, status, steps) = withContext(Dispatchers.IO) { load(c, w) }
+        val notes = try { PriceFix.notes(c, w) } catch (e: Exception) { Crash.report(e); "" }
         val body = JSONObject()
             .put("p_url", w.url).put("p_wish_price", w.price ?: JSONObject.NULL).put("p_wish_cur", w.currency)
             .put("p_read_price", meta?.price ?: JSONObject.NULL).put("p_read_src", meta?.src.orEmpty())
             .put("p_read_check", meta?.check.orEmpty()).put("p_app", app)
-            .put("p_page", withContext(Dispatchers.Default) { page(header(w, "plain request", status, meta, app, acceptLanguage(), steps), html, w.url) })
+            .put("p_page", withContext(Dispatchers.Default) { page(header(w, "plain request", status, meta, app, acceptLanguage(), steps, notes), html, w.url) })
         return try {
             Cloud.rpc("wl_price_report", body)
             counted(c, today)
@@ -132,11 +137,15 @@ object PriceReport {
             steps += "plain request failed: ${e.javaClass.simpleName}: ${e.message.orEmpty()}"
         }
         val m = meta
+        // What the hidden browser read counts as the reading when the plain request read nothing (owner, 13 December
+        // 2026: every Zalando report said "blocked" though the hidden browser read the price fine).
+        var best = meta
         if (m == null || m.blocked || m.price == null) {
             val shown = try { renderHtml(c, w.url) } catch (e: Exception) { steps += "hidden browser failed: ${e.javaClass.simpleName}"; null }
             if (shown == null) steps += "hidden browser: no page shown"
             else {
                 val second = try { parsePage(Jsoup.parse(shown, w.url), ShopPlaces.hostOf(w.url), 200, w.size) } catch (e: Exception) { null }
+                if (second != null && !second.blocked && second.price != null) best = second
                 steps += "hidden browser: a page of ${shown.length} characters, read " + when {
                     second == null -> "nothing"
                     second.blocked -> "blocked"
@@ -149,6 +158,6 @@ object PriceReport {
                 if (near.isNotBlank()) steps += "hidden browser, right after the product's name: " + near.take(300)
             }
         }
-        return Loaded(html, meta, status, steps)
+        return Loaded(html, best, status, steps)
     }
 }

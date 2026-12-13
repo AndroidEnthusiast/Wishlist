@@ -23,7 +23,7 @@ object SharedPrices {
      * A wish another phone checked recently is skipped: within this phone's check interval in the background, within
      * 15 minutes when pulling down. Returns how many prices dropped.
      */
-    suspend fun check(c: Context, only: String? = null): Int {
+    suspend fun check(c: Context, only: String? = null, force: Long? = null): Int {
         var dropped = 0
         val fresh = if (only != null) 15L * 60 * 1000 else Repo.intervalHours * 60L * 60 * 1000 * 9 / 10
         for (l in Shared.lists.toList()) {
@@ -37,11 +37,14 @@ object SharedPrices {
             var wishes = r.list.wishes.filter { it.bin == 0L }
             // A different price waits for a second reading that agrees (2.178, PriceWatch rule 1).
             val again = ArrayList<Pair<Wish, Double>>()
+            // Wishes in [again] whose confirmed price is in another currency: the currency they move to.
+            val moves = HashMap<Long, String>()
             // Sold out or back (StockWatch): also only when a second reading agrees, in this check.
             val stockAgain = ArrayList<Pair<Wish, Boolean>>()
             for (w0 in wishes.toList()) {
                 if (w0.url.isBlank()) continue
-                if (System.currentTimeMillis() - w0.checked < fresh) continue
+                // [force]: the wish someone just reported as wrong (owner, 13 December 2026) is read now.
+                if (w0.id != force && System.currentTimeMillis() - w0.checked < fresh) continue
                 // A shop that couldn't be read is not marked: another phone may have more luck.
                 val r = PriceCheck.reader(c, w0.url, w0.price != null, w0.size) ?: continue
                 // The shop's sizes and prices, for "Which size?" on the wish's page (owner, 7 December 2026).
@@ -65,8 +68,12 @@ object SharedPrices {
                 // A page without a price only answered about stock; one in another currency is not a price change (2.178).
                 // A doubted price (the cross-check differs, ShopPlaces) isn't believed either: the wish's "chk" stays,
                 // so after a day everyone sees "Not checked since …" (PriceTrust, owner 7 December 2026).
-                if (r.noPrice || r.doubt || otherCurrency(w, r)) continue
+                if (r.noPrice || r.doubt || (otherCurrency(w, r) && !r.confirmed)) continue
                 val np = r.price
+                // A confirmed price in another currency (owner, 13 December 2026: a confirmed price always wins, PriceWatch
+                // rule 6): only after a second confirmed reading, then quietly (no old price, so no drop is told).
+                val to = currencyMove(w, r)
+                if (to != null) { again.add(w to np); moves[w.id] = to; continue }
                 // The first check with the better reader of 2.145 is quiet: no old price, so no alert anywhere.
                 val quiet = ReaderUpgrade.quiet(c, w.id)
                 if (quiet) ReaderUpgrade.done(c, w.id)
@@ -101,10 +108,14 @@ object SharedPrices {
                 // No second reading, or another price: nothing is believed and nothing is marked, so the next check
                 // (this phone's or someone else's) looks again.
                 val r2 = PriceCheck.reader(c, w.url, true, w.size) ?: continue
-                if (r2.doubt || !PriceWatch.same(r2.price, np) || otherCurrency(w, r2)) continue
-                val upd = (newPrice(w, np) ?: continue).copy(checked = System.currentTimeMillis())
+                if (r2.doubt || !PriceWatch.same(r2.price, np)) continue
+                val to = moves[w.id]
+                if (to != null && currencyMove(w, r2) != to) continue
+                if (to == null && otherCurrency(w, r2)) continue
+                val upd = (if (to != null) moved(w, np, to) else newPrice(w, np) ?: continue)
+                    .copy(checked = System.currentTimeMillis())
                 try {
-                    Cloud.shPut(l.key, upd, listOf("price", "old", "chk"))
+                    Cloud.shPut(l.key, upd, if (to != null) listOf("price", "old", "cur", "chk") else listOf("price", "old", "chk"))
                     wishes = wishes.map { if (it.id == w.id) upd else it }
                 } catch (e: Exception) {
                 }
@@ -135,6 +146,15 @@ object SharedPrices {
         }
         return dropped
     }
+
+    /**
+     * The currency a confirmed reading in another currency moves the wish to (PriceWatch rule 6, owner 13 December
+     * 2026), or null: the same currency, or a reading that isn't confirmed (then it is never compared as a price).
+     */
+    fun currencyMove(w: Wish, r: PriceWatch.Reading): String? = if (otherCurrency(w, r) && r.confirmed) r.cur else null
+
+    /** The wish after a currency move: the confirmed price, no old price (so no drop is told across currencies). */
+    fun moved(w: Wish, price: Double, cur: String): Wish = w.copy(price = price, oldPrice = null, currency = cur)
 
     /** True when the page named a currency itself and it isn't the wish's: never compared as a price. */
     fun otherCurrency(w: Wish, r: PriceWatch.Reading): Boolean = r.sure && w.currency.isNotBlank() && r.cur != w.currency

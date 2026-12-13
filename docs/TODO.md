@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.360 (confirmed prices win):** pull down on the list with the GANT Rugger polo and the Gestuz Thilla polo:
+  €139.95 and €83.95 (or whatever Zalando shows now). If a price is still wrong: open it, "Report wrong price": it
+  should say "Fixed: the price is now €…". If it only says "Sent", tell Claude (the report now shows why).
 - **Try 2.358 (your size's price):** open the Pepe Jeans LEANNE blazer and pull down twice a few minutes apart: it
   keeps the price of your size (not Zalando's "from €84.43"). If it turns grey with "Not checked since …" after a
   day, tell Claude: Zalando then hides the size prices from the app.

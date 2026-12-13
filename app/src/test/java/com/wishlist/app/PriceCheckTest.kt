@@ -242,5 +242,27 @@ class PriceCheckTest {
         check()
         assertEquals("XS", teapot().size)
     }
+
+    // Owner, 13 December 2026: a wish learnt wrong from one place keeps the shop's confirmed price after ONE check (two
+    // readings within it), and "Report wrong price" checks just that wish (PriceFix).
+    @Test fun aConfirmedPriceFixesAWrongOneInOneCheck() {
+        answers.clear(); answers.add(PriceWatch.Reading(34.95, "EUR", true, "tags")); check()
+        answers.clear(); answers.add(PriceWatch.Reading(139.95, "EUR", true, "data", confirmed = true)); asked = 0
+        assertEquals(0, check())
+        assertEquals(2, asked)
+        assertEquals(139.95, teapot().price!!, 0.0)
+        assertNull(teapot().oldPrice)
+    }
+
+    @Test fun oneWishCanBeCheckedOnItsOwn() {
+        shop(34.95); check()
+        shop(29.95)
+        runBlocking { PriceCheck.mine(c, only = 8L) }
+        assertEquals(0, asked)
+        runBlocking { PriceCheck.mine(c, only = 7L) }
+        assertEquals(29.95, teapot().price!!, 0.0)
+        assertTrue(PriceFix.place(c, 7L) is PriceFix.Place.Own)
+        assertTrue(PriceFix.place(c, 0L) is PriceFix.Place.None)
+    }
 }
 

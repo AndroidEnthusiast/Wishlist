@@ -68,4 +68,18 @@ class PriceStartTest {
         // No history: the old price it has stays (Co-op wishes and wishes from before the history).
         assertEquals(90.0, firstPriceStart(wish(95.0, 90.0).copy(id = 9)).oldPrice!!, 0.0)
     }
+
+    // Co-op lists (owner, 13 December 2026: a confirmed price always wins): a confirmed reading in another currency
+    // moves the wish to it, quietly (no old price, so no drop across currencies); an unconfirmed one never does.
+    @Test fun aConfirmedPriceInAnotherCurrencyMovesACoopWish() {
+        val w = wish(54.99, null).copy(currency = "USD")
+        val sure = PriceWatch.Reading(139.95, "EUR", true, "data", confirmed = true)
+        assertEquals("EUR", SharedPrices.currencyMove(w, sure))
+        assertNull(SharedPrices.currencyMove(w, sure.copy(confirmed = false)))
+        assertNull(SharedPrices.currencyMove(w.copy(currency = "EUR"), sure))
+        val m = SharedPrices.moved(w.copy(oldPrice = 60.0), 139.95, "EUR")
+        assertEquals(139.95, m.price!!, 0.0)
+        assertEquals("EUR", m.currency)
+        assertNull(m.oldPrice)
+    }
 }

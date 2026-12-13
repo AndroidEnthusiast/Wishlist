@@ -5,6 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **After 2.360 (13 December 2026):** ask whether the GANT and Gestuz polos now show €139.95 / €83.95 (TODO "Try
+  2.360"); then `node tests/watch/reports.js list`: new reports now carry "app's notes:" (the cause). The weekly backup
+  failed 22 Nov–13 Dec (restore check raced the scratch database's restart); fixed and proven 13 December.
 - **Build tools (owner, 11 December 2026):** the next job is updating the build tools in their own session (TODO
   "Update the build tools"); then start Actions > "List the library security alerts" and read its log.
 - **After 2.358 (11 December 2026):** ask whether the LEANNE blazer keeps the price of the owner's size (TODO "Try
@@ -210,7 +213,12 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 11 December 2026 (latest): a size's price (2.358); library alerts (2.359)
+### 13 December 2026 (latest): confirmed prices win; reports fix; the backup works again (2.360)
+Owner: wrong prices again ("ALWAYS correct"), and backup error e-mails. Reports #10–11: right reading, wrong price kept.
+Owner chose: a confirmed price (data + name agree) always wins; a report fixes the wish at once; reports carry the
+app's notes (`PriceFix.kt`, `prices.md`). Backups (Wishlist-backups): failing since 22 Nov, fixed, run proven.
+
+### 11 December 2026: a size's price (2.358); library alerts (2.359)
 Owner: "Fix the price error". Report #9: the LEANNE blazer read Zalando's "Vanaf € 84,43" (cheapest size) in the
 hidden browser. Owner: expected their size's price; chose "keep my size's price". Both readers skip a "from" price
 when the wish has a size (`Near.now`, `isNow`); three pages in `same-answers.json`. Alerts: `alerts.yml` + osv.dev;
@@ -220,9 +228,3 @@ only jsoup ships (updated, 2.359); 56 build-tool alerts wait for their own sessi
 Owner: a Larson ring's price wasn't filled in and couldn't be typed. Read the page here (host allowed): $349.99, check
 ok; the phone saw it otherwise (not seen here). Owner: fill a doubted price in, marked; a Price field when no price;
 code prices aren't the price. Built in `WishFormModel` + `PriceField`; `prices.md`, last section.
-
-### 9 December 2026: stuck and wrong prices after 2.355 fixed (2.356)
-Owner: "prices work worse than before". 4 Zalando reports read via `reports.js`: "Vanaf" read nothing, the name's price
-ran into a recommended jacket (€39.99), a price taken for typed never changed, rule 5 never let the name replace data.
-Owner: "the shop's price always wins", "take the from price". Built in both readers + `judge` + a steadier hidden
-browser (`prices.md`, last section). Zalando can't be opened here or from GitHub (403), so the fix rests on the reports.
