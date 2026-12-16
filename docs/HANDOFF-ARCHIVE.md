@@ -1,3 +1,8 @@
+### 10 December 2026: typing a price in Add a wish (2.357)
+Owner: a Larson ring's price wasn't filled in and couldn't be typed. Read the page here (host allowed): $349.99, check
+ok; the phone saw it otherwise (not seen here). Owner: fill a doubted price in, marked; a Price field when no price;
+code prices aren't the price. Built in `WishFormModel` + `PriceField`; `prices.md`, last section.
+
 ### 7 December 2026: before 2.351 (moved from HANDOFF)
 - **After 2.350:** ask how levels by saving feel (TODO "Try 2.350") and whether the Zalando jacket reads €63.99.
 

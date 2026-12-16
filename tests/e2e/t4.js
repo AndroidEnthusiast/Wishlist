@@ -89,10 +89,15 @@ const q = (t, sel) => t.page.locator(sel);
   check("empty note removes it", !t.fake.lists[CODE].items[0] && (await q(t, "#about").isHidden()));
   // A note change in the browser keeps the list's occasion (set in the app), like supabase-shared.sql does.
   t.fake.lists[CODE].items[0] = { id: 0, kind: "about", about: "", url: "", title: "", occ: { k: "sinterklaas" } };
+  // The occasion only shows after the refresh that follows the save: a slow refresh made this check flaky
+  // (7 December 2026), so it is slow on purpose here and the check waits for the line.
+  t.fake.hooks.wl_sh_get = () => new Promise(r => setTimeout(r, 400));
   await listItem(t, "Description");
   await q(t, ".dlg textarea").fill("Hi");
   await t.page.getByRole("button", { name: "Save", exact: true }).click();
   await settle(t);
+  await t.page.waitForFunction(() => /^Sinterklaas · /.test(document.getElementById("occasion").innerText), null, { timeout: 5000 }).catch(() => {});
+  delete t.fake.hooks.wl_sh_get;
   const it0 = t.fake.lists[CODE].items[0];
   check("note change keeps the occasion", it0 && it0.about === "Hi" && it0.occ && it0.occ.k === "sinterklaas" && /^Sinterklaas · /.test(await q(t, "#occasion").innerText()), it0);
   delete t.fake.lists[CODE].items[0];
