@@ -41,7 +41,9 @@ data class Meta(
     val size: String = "",
     // The cross-check (owner, 7 December 2026; nameCheck): "ok" when the price printed right after the product's name
     // agrees, "differs" when it doesn't (the price is then marked, never changed), "" when the page prints none there.
-    val check: String = ""
+    val check: String = "",
+    // The product's own photos, the main one first, at most 5 (owner, 16 December 2026: the photo row; FetchPhotos.kt).
+    val images: List<String> = emptyList()
 )
 
 /** The longest shop description kept with a wish (owner: about 2,000 characters). */

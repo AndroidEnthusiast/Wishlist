@@ -449,10 +449,12 @@ class WishlistSheetTest : NavigationBase() {
 class AddWishOrderTest {
     @Test fun formOrderLinkFirstWhenAdding() {
         val src = java.io.File("src/main/java/com/wishlist/app/AddWish.kt").readText()
-        val order = listOf("AddPhotoBox(", "WishPreview(", "tr(\"Link or name\")", "PasteLinkChip(", "AddMoreDetails(", "SaveToChip(", "onClick = { saveNow() }")
+        // Since 16 December 2026 (owner, after Giftful's form; docs/decisions/shopping.md): Link or name (when the link
+        // isn't known), the photo row, Name, Price | Save to, size chips, Private, Edit's extras, the button.
+        val order = listOf("tr(\"Link or name\")", "PasteLinkChip(", "WishPhotoRow(", "NameField(", "PriceField(st, Modifier.weight(1f))", "SaveToField(", "SizeChips(", "PrivateRow(", "EditExtras(", "onClick = { saveNow() }")
         val at = order.map { src.indexOf(it) }
         org.junit.Assert.assertTrue("in the prototype's order: $at", at.all { it >= 0 } && at == at.sorted())
-        for (gone in listOf("Love it", "CategoryField(", "Exactly this", "FormHeading(", "Product link"))
+        for (gone in listOf("Love it", "CategoryField(", "Exactly this", "FormHeading(", "Product link", "AddMoreDetails(", "WishPreview("))
             org.junit.Assert.assertFalse(gone, src.contains(gone))
     }
 }

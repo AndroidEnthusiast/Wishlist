@@ -354,6 +354,7 @@
       title: cleanTitle(title, host).slice(0, 120),
       desc: m("og:description", "twitter:description", "description").slice(0, 200),
       image: secureImage(image), price: price, currency: cur || currencyOf("", host), blocked: false, product: product,
+      images: product_.productPhotos(image, d, base, ld ? ld.images : [], foreign, absUrl, secureImage),
       currencySure: sure && price !== null, src: price !== null ? src : "",
       soldOut: gone || !ld ? null : ld.soldOut,
       about: shopText((ld && ld.desc && ld.desc.trim()) ? ld.desc : m("og:description", "twitter:description", "description")),

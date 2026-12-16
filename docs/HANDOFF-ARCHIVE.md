@@ -585,3 +585,19 @@ Owner: "prices work worse than before". 4 Zalando reports read via `reports.js`:
 ran into a recommended jacket (€39.99), a price taken for typed never changed, rule 5 never let the name replace data.
 Owner: "the shop's price always wins", "take the from price". Built in both readers + `judge` + a steadier hidden
 browser (`prices.md`, last section). Zalando can't be opened here or from GitHub (403), so the fix rests on the reports.
+
+### Replaced notes, 16 December 2026 (after 2.361; kept word for word)
+  `shop-logos` (`gh api`), look at `shops-sheet.png`, fix every logo that isn't crisp (`logo` in `shops.json`),
+  commit the logos; then step 2, the tab itself (TODO). Then the new Add a wish (TODO; all decided).
+### 16 December 2026 (latest): flaky check fixed; shopping tab step 1 (no new app version)
+Fixed TODO's flaky `t4.js` check (a race with the refresh). Owner showed Giftful's shops; decided: Rule 7 broken for
+shop logos, full-colour blocks without names, ~500 shops that ship to NL, kinds, hidden when broken
+(`shopping.md`). Built step 1: `web/shops/shops.json` (603), `tests/shops/` tile maker, daily `shops.yml`.
+Reports password missing here. Then decided the new Add a wish (Giftful-like labels, photo row; `shopping.md`, TODO).
+  shops, the full-colour tile maker and the daily "Shop check" on GitHub. Left: the logo run ("Make the logos"),
+  Claude checks `shops-sheet.png` by eye and fixes every logo that isn't crisp, then commits the logos.
+  labels above the boxes, a row of up to 5 product photos + a camera block, Price | Save to, size chips, Private for
+  My wishlist only, no More details, the link box hidden when known; Edit wish gets the photo row too (owner).
+  Both readers give the photos (Rule 2). Its own session; screenshots before and after.
+- **Shopping tab (16 December 2026, `docs/decisions/shopping.md`):** download the "Shop check" logo run's
+- **The new Add a wish (owner, 16 December 2026; `docs/decisions/shopping.md` "Add a wish, the new form"):** decided:

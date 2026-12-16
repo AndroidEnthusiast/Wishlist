@@ -67,17 +67,29 @@ internal class WishFormState(
     // leaves a typed price alone (PriceWatch).
     private var readPrice by mutableStateOf<String?>(null)
 
-    /**
-     * The price couldn't be filled in, or needs checking (owner, 10 December 2026: "even if I want to add the price
-     * myself I can't"): a Price field shows under the message ([askPrice]).
-     */
-    var priceAsked by mutableStateOf(false)
     /** The price was filled in, but the page's own words didn't agree with it (owner: fill it in and ask to check it). */
     var checkPrice by mutableStateOf(false)
 
-    /** The Price field under the message: after a link's page gave no sure price, or for a wish without a link. */
-    val askPrice: Boolean get() = !busy && !lookingForPrice && !editingPreview &&
-        (priceAsked || (url.isBlank() && title.isNotBlank()))
+    // The photo row (owner, 16 December 2026; docs/decisions/shopping.md "Add a wish, the new form"): the shop's own
+    // photos (up to 5, Meta.images), the photo you took or chose here, the camera block last.
+    var photos by mutableStateOf<List<String>>(emptyList())
+    // Editing: the shop's photos are being read again, so you can swap to a better one (owner).
+    var photosLoading by mutableStateOf(false)
+    /** The photos to choose from, in order: the wish's own photo when the shop no longer has it, the shop's, yours. */
+    val choices: List<String> get() = photoChoices(photos, image, picked)
+    /** A photo in the row was tapped: it becomes the wish's photo. Yours stays in the row until you leave. */
+    fun choosePhoto(u: String) { image = u }
+
+    // The shop's sizes (Meta.sizes, ShopSizes), shown as chips only when the shop has sizes (owner, 16 December 2026).
+    var sizes by mutableStateOf(edit?.url?.takeIf { it.isNotBlank() }?.let { u -> ShopSizes.of(ctx, u)?.sizes?.map { it.first } }.orEmpty())
+    /** The size chips: the shop's sizes, plus the wish's own size when the shop doesn't list it. Empty: no chips. */
+    val sizeChips: List<String> get() = if (sizeSel.isNotBlank() && sizes.none { it.equals(sizeSel, true) }) sizes + sizeSel else sizes
+
+    /**
+     * The link came with the form (a shop in the app, a shared link): no link box, only "from yest.com" under the name
+     * (owner, 16 December 2026). Starting empty, and editing, the box stays.
+     */
+    val linkKnown: Boolean = edit == null && initialUrl.isNotEmpty()
 
     /** "Check this price on the shop's page.": the price filled in is the doubted one, unchanged. */
     val priceToCheck: Boolean get() = checkPrice && price.isNotBlank() && price == readPrice
@@ -115,6 +127,7 @@ internal class WishFormState(
         title = m.title; cur = m.currency
         if (!ImageStore.isLocal(image)) image = if (m.image.isNotEmpty() || edit == null) m.image else image
         if (m.about.isNotBlank()) about = m.about
+        usePhotos(m)
         priceBefore = price
         lookingForPrice = true
     }
@@ -134,6 +147,8 @@ internal class WishFormState(
             // size; the shop's sizes are kept for "Which size?" on the wish's page.
             if (sizeSel.isBlank() && m.size.isNotBlank()) sizeSel = m.size
             if (url.isNotBlank()) ShopSizes.note(ctx, url, m)
+            sizes = m.sizes.map { it.first }
+            usePhotos(m)
         }
         if (shown != null && m != null && !m.blocked) {
             title = keepTyped(title, shown.title, m.title)
@@ -163,11 +178,35 @@ internal class WishFormState(
         }
     }
 
-    /** After a page was read: the Price field opens when no price was filled in, or the one filled in is doubted. */
+    /** After a page was read: a price filled in that the page's words doubt is marked "Check this price". */
+    @Suppress("UNUSED_PARAMETER")
     private fun askAfter(m: Meta, doubted: Boolean) {
         checkPrice = doubted && price.isNotBlank() && price == readPrice
-        priceAsked = price.isBlank() || checkPrice
-        if (m.price == null && m.sizes.isNotEmpty()) priceAsked = false
+    }
+
+    /** The shop's photos from a page that was read (its main photo alone when it gave no list). */
+    private fun usePhotos(m: Meta) {
+        val found = m.images.ifEmpty { listOfNotNull(m.image.ifBlank { null }) }
+        if (found.isNotEmpty()) photos = found
+    }
+
+    /**
+     * Edit wish (owner, 16 December 2026: "Edit wish gets the photo row too"): the shop's photos are read again; only
+     * the photos are used, nothing else in the form changes. Offline or a shop that refuses: the row keeps the wish's
+     * own photo and the camera block.
+     */
+    fun loadPhotos() {
+        val u = edit?.url?.takeIf { it.isNotBlank() } ?: return
+        photosLoading = true
+        scope.launch {
+            // As the add path below: fetchMeta answers a page it can't read with an empty Meta, it doesn't throw.
+            val m = fetchMeta(u, ctx, quick = true, onFirst = { f -> if (f.images.isNotEmpty()) photos = f.images }, size = sizeSel)
+            if (m != null && !m.blocked) {
+                if (m.images.isNotEmpty()) photos = m.images
+                if (m.sizes.isNotEmpty()) sizes = m.sizes.map { it.first }
+            }
+            photosLoading = false
+        }
     }
 
     /** Why there is no price: the price depends on the size (chosen on the wish's page, owner), or none was found. */
@@ -180,7 +219,9 @@ internal class WishFormState(
     fun go(raw: String) {
         val u = cleanUrl(raw)
         if (u == null) { err = tr("Enter a full product link"); return }
-        url = u; busy = true; err = ""; lookingForPrice = false; cantRead = false; priceAsked = false; checkPrice = false
+        url = u; busy = true; err = ""; lookingForPrice = false; cantRead = false; checkPrice = false
+        // Another product: its own photos and sizes.
+        photos = emptyList(); sizes = emptyList()
         // Another product: what the shop said about the old one goes (6 December 2026).
         if (u != edit?.url) about = ""
         reading?.cancel()
@@ -206,16 +247,13 @@ internal class WishFormState(
         } else {
             reading?.cancel(); busy = false; lookingForPrice = false; cantRead = false
             // What was said about the link's page goes with the link (owner, 10 December 2026: it stayed after clearing it).
-            if (url.isNotBlank()) { err = ""; priceAsked = false; checkPrice = false }
+            if (url.isNotBlank()) { err = ""; checkPrice = false; photos = emptyList(); sizes = emptyList() }
             url = ""
             if (edit == null || edit.url.isBlank()) { title = v; if (v.isNotBlank()) nameErr = false }
         }
     }
 
-    /** The name and price are being changed in the preview (tap the preview, owner 4 December 2026). */
-    var editingPreview by mutableStateOf(false)
-
-    /** The name changed in the preview: with no link, "Link or name" holds the name, so it follows. */
+    /** The name changed in its field: with no link, "Link or name" holds the name, so it follows. */
     fun nameTyped(v: String) {
         title = v
         if (v.isNotBlank()) nameErr = false
@@ -249,6 +287,7 @@ internal class WishFormState(
         if (edit == null && initialUrl.isNotEmpty()) {
             if (initialMeta != null) { url = initialUrl; useMeta(initialMeta) } else go(initialUrl)
         }
+        if (edit != null) loadPhotos()
     }
 
     /** ✕ on the photo: a picture picked here goes at once. */
@@ -279,6 +318,8 @@ internal class WishFormState(
         val u = cleanUrl(url) ?: url.trim()
         // A picture that was replaced or removed in this dialog is no longer needed.
         if (edit != null && edit.image != image) ImageStore.delete(ctx, edit.image)
+        // Your own photo, taken here but then not chosen in the row: it goes.
+        if (picked.isNotEmpty() && picked != image) ImageStore.delete(ctx, picked)
         picked = ""
         // Your own wishlists only: collab wishlists share one price between everyone's phones.
         val typedPrice = p != null && Shared.active == null && u.isNotBlank() && price != readPrice &&
@@ -325,3 +366,16 @@ internal fun keepTyped(current: String, shown: String, found: String): String =
 
 /** "https://…" with a dot after it: a link, not a name (the "Link or name" field). */
 internal fun looksLikeLink(t: String): Boolean = Regex("^https?://\\S+\\.\\S+").containsMatchIn(t)
+
+/**
+ * The photo row's photos (owner, 16 December 2026): the wish's current photo first when it isn't one of the shop's
+ * (an old photo, one from a screenshot), then the shop's own (at most 5), then the one you took or chose here
+ * ([own]); each once.
+ */
+internal fun photoChoices(shop: List<String>, current: String, own: String): List<String> {
+    val out = LinkedHashSet<String>()
+    if (current.isNotBlank() && current !in shop && current != own) out.add(current)
+    shop.take(5).forEach { if (it.isNotBlank()) out.add(it) }
+    if (own.isNotBlank()) out.add(own)
+    return out.toList()
+}

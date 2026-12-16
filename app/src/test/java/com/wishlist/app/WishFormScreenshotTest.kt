@@ -12,8 +12,8 @@ import androidx.compose.ui.test.performTextInput
 
 /**
  * Pictures of the Add / Edit wish form (added for the rebuild, 19 November 2026, so the before/after comparison covers
- * more than the add and edit pictures of ScreenshotTest): editing a wish with details (More details open by itself), in
- * light and dark. (Tapping in the add form can't be done here: its blinking cursor never lets the test settle.) Pictures in
+ * more than the add and edit pictures of ScreenshotTest): editing a wish with details (its category and how many, since 16 December 2026), in
+ * light and dark. (Since 16 December 2026 also adding from a shop: the photo row, Price | Save to, the size chips.) Pictures in
  * app/build/outputs/roborazzi/wishform_*.png; only with -Pwl.screens (the class name has "Screenshot").
  */
 class WishFormScreenshotTest : NavigationBase() {
@@ -69,18 +69,42 @@ class WishFormScreenshotTest : NavigationBase() {
     @Test fun addEmpty() {
         add("quiet", "light"); shot("add_empty")
         compose.onNodeWithText("Add to My wishlist").assertIsNotEnabled()
-        compose.onNode(hasSetTextAction()).performTextInput("Desk lamp")
+        // The first box is "Link or name" (the second is Price).
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("Desk lamp")
         shot("add_named")
-        compose.onNodeWithText("No price yet").assertExists()
-        // A name without a link: the Price field is right there (owner, 10 December 2026).
-        org.junit.Assert.assertEquals("Link or name and Price", 2, compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+        // A name without a link: the Price box and Save to are right there (owner, 16 December 2026).
+        compose.onNodeWithText("Price").assertExists()
+        compose.onNodeWithText("Save to").assertExists()
+        compose.onNodeWithText("Private wish: only visible to you").assertExists()
+        compose.onNodeWithText("Add your own photo", useUnmergedTree = true).assertDoesNotExist()
         compose.onNodeWithText("Add to My wishlist").assertIsEnabled()
-        // Tap the preview: the name and price become fields there (owner, 4 December 2026).
-        compose.onNodeWithText("No price yet").performClick()
-        settle()
-        org.junit.Assert.assertEquals("Link or name, name and price", 3, compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
-        shot("add_preview_open")
     }
+
+    // Owner, 16 December 2026 (after Giftful's form): a product from a shop in the app: the photo row, Name with
+    // "from yest.com", Price | Save to, the size chips, Private; no link box and no More details.
+    private val cardigan = Meta(
+        "YYSara cardigan | Bronze, a long name that wraps onto two lines", "", "https://img.example/c1.jpg", 34.99, "EUR",
+        images = listOf("https://img.example/c1.jpg", "https://img.example/c2.jpg", "https://img.example/c3.jpg"),
+        sizes = listOf("XS" to 34.99, "S" to 34.99, "M" to 36.99, "L" to 36.99, "XL" to 39.99)
+    )
+    private fun fromShop(mode: String) {
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { compose.activity.setContent { LookTheme(lookFor("quiet", "berry", mode)) {
+            WishDialog(null, "https://yest.com/products/cardigan", chooseList = true, initialMeta = cardigan, fromShop = true) {}
+        } } }
+        settle()
+    }
+
+    @Test fun addFromShop() {
+        fromShop("light"); shot("add_from_shop")
+        compose.onNodeWithText("from yest.com").assertExists()
+        compose.onNodeWithText("Link or name").assertDoesNotExist()
+        compose.onNodeWithText("More details").assertDoesNotExist()
+        compose.onNodeWithText("M").assertExists()
+        compose.onNodeWithText("Add to My wishlist").assertIsEnabled()
+    }
+
+    @Test fun addFromShopDark() { fromShop("dark"); shot("add_from_shop_dark") }
 
     @Test fun addDark() { add("quiet", "dark"); shot("add_empty_dark") }
 

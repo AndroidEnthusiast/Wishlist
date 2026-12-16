@@ -90,3 +90,8 @@ giftful … a huge list of brands … all logos need to be super crisp … be cr
 ## The to-do line before the interview (TODO.md, word for word)
 - **Picture picker in Add a wish (owner, 16 December 2026, recording of Giftful):** pick one of the product's
   photos sideways, and at the end a block with a camera and + for your own photo. Interview first (not decided yet).
+
+Built in 2.361 (16 December 2026): `WishPhotoRow.kt` (the row), `FetchPhotos.kt` and `productPhotos` in
+`web/parse-product.js` (the same photos from both readers, Rule 2; pages in `tests/shared/same-answers.json`),
+`WishFormModel.kt` (`photoChoices`, `sizeChips`, `linkKnown`, `loadPhotos` for Edit wish). A chosen photo that can't
+load keeps saying "The shop’s picture couldn’t load" (owner, 16 November 2026), now on the big photo in the row.

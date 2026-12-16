@@ -99,6 +99,44 @@
   function mayBe(ld, amount) {
     return !ld || ld.price !== null || !ld.prices.length || ld.prices.some(function (x) { return Math.abs(x - amount) <= 0.005; });
   }
+  // Every photo in the product data (owner, 16 December 2026: the photo row in Add a wish). Same as ldImages in FetchPhotos.kt.
+  function ldImages(v) {
+    if (typeof v === "string") return [v];
+    if (Array.isArray(v)) return v.reduce(function (all, x) { return all.concat(ldImages(x)); }, []);
+    if (v && typeof v === "object") { var u = String(v.url || v.contentUrl || ""); return u ? [u] : []; }
+    return [];
+  }
+  /*
+   * The product's own photos, the main one first, at most 5 (owner, 16 December 2026: "up to 5", picked in Add a wish).
+   * From the product data, the page's share tags and its product microdata, never another product's tile (foreign);
+   * no logos, icons, drawings or animations; the same photo in another size only once. Same as productPhotos in
+   * FetchPhotos.kt (Rule 2).
+   */
+  var PHOTO_NOT = /logo|icon|sprite|favicon|placeholder|blank|pixel|badge|spinner|loading/i;
+  function productPhotos(main, d, base, ldImgs, foreign, absUrl, secureImage) {
+    var out = [], seen = {};
+    function add(u, always) {
+      u = String(u || "").trim();
+      if (!u) return;
+      u = secureImage(absUrl(u, base));
+      if (!/^https:\/\//i.test(u)) return;
+      var path = u.split(/[?#]/)[0], last = path.slice(path.lastIndexOf("/") + 1);
+      if (!always && (/\.(svg|gif)$/i.test(path) || PHOTO_NOT.test(last))) return;
+      var key = /\.(jpe?g|png|webp|avif)$/i.test(path) ? path.toLowerCase() : u;
+      if (seen[key]) return;
+      seen[key] = 1; out.push(u);
+    }
+    if (main) add(main, true);
+    (ldImgs || []).forEach(function (u) { add(u, false); });
+    var tags = d.querySelectorAll('meta[property="og:image:secure_url"], meta[property="og:image"], meta[name="twitter:image"], [itemprop="image"]');
+    for (var i = 0; i < tags.length; i++) {
+      if (foreign(tags[i], base)) continue;
+      var t = tags[i];
+      add(t.getAttribute("content") || t.getAttribute("src") || t.getAttribute("href"), false);
+    }
+    return out.slice(0, 5);
+  }
+
   function ldImage(v) {
     if (typeof v === "string") return v;
     if (Array.isArray(v)) return v.length ? ldImage(v[0]) : "";
@@ -166,7 +204,9 @@
         : stockOfAll(variants.map(function (x) { return ldStock(x.offers); }).concat(own === null ? [] : [own]));
       // The shop's own words about the product (6 December 2026: "About this product" in the app).
       var desc = typeof p.description === "string" ? p.description : "";
-      return { name: String(p.name || "").trim(), image: image, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut, desc: desc, prices: listed, sizes: sizes, linkSize: linkSize };
+      var images = ldImages(p.image);
+      if (!images.length && variants && variants[0]) images = ldImages(variants[0].image);
+      return { name: String(p.name || "").trim(), image: image, images: images, price: price ? price.price : null, currency: price ? price.currency : "", soldOut: soldOut, desc: desc, prices: listed, sizes: sizes, linkSize: linkSize };
     }
     return null;
   }
@@ -254,7 +294,7 @@
       // The reading itself, or (sizes or colours with their own price) a price of the shop's list next to a reading of that list.
       return now.some(function (n) { return eq(n, price); }) || (listed(price) && now.some(listed)) ? "ok" : "differs";
     }
-    return { ldProduct: ldProduct, mayBe: mayBe, isNow: isNow, nameCheck: nameCheck, pricesNearName: pricesNearName, textNearName: textNearName,
+    return { ldProduct: ldProduct, mayBe: mayBe, productPhotos: productPhotos, isNow: isNow, nameCheck: nameCheck, pricesNearName: pricesNearName, textNearName: textNearName,
       oldLabel: oldLabel, labelBefore: labelBefore };
   }
   root.WLProduct = make;

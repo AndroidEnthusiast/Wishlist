@@ -201,11 +201,8 @@ class DragOrderTest : NavigationBase() {
 @RunWith(RobolectricTestRunner::class)
 @org.robolectric.annotation.Config(sdk = [34])
 class WishFormTrimTest {
-    @Test fun detailsSummarySaysWhatIsSet() {
-        // The design reset's More details (2.319): size, how many, private (no note since 6 December 2026).
-        assertEquals("", moreDetailsSummary("", 1, false))
-        assertEquals("Size M · 2× · Private", moreDetailsSummary("M", 2, true))
-    }
+    // detailsSummarySaysWhatIsSet was retired on 16 December 2026: the owner removed More details from the form ("I want
+    // adding a wish to be simple and clean"; AddWishSheetTest.noMoreDetailsSizeChipsAndExtrasOnlyInEdit guards that).
 
     /** Exactly this / Similar is fine is never shown any more; the saved value stays in the data. */
     @Test fun exactIsNotShownButKept() {
@@ -287,7 +284,7 @@ class PersonFirstTest {
         BrokenPhotos.clear("https://x.example/a.jpg")
         assertFalse(BrokenPhotos.isBroken("https://x.example/a.jpg"))
         assertTrue(File("src/main/java/com/wishlist/app/StyledPhotos.kt").readText().contains("if (BrokenPhotos.isBroken(url)) {"))
-        assertTrue(File("src/main/java/com/wishlist/app/AddWishParts.kt").readText().contains("tr(\"The shop’s picture couldn’t load\")"))
+        assertTrue(File("src/main/java/com/wishlist/app/WishPhotoRow.kt").readText().contains("tr(\"The shop’s picture couldn’t load\")"))
     }
 }
 

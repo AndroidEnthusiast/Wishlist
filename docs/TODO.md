@@ -8,15 +8,19 @@ Details of each item are in the doc named after it.
 
 ## Now
 - **Shopping tab, step 1 (shops and logos, 16 December 2026; `docs/decisions/shopping.md`):** built: 603 candidate
-  shops, the full-colour tile maker and the daily "Shop check" on GitHub. Left: the logo run ("Make the logos"),
-  Claude checks `shops-sheet.png` by eye and fixes every logo that isn't crisp, then commits the logos.
+  shops, the full-colour tile maker and the daily "Shop check" on GitHub. The first logo run (16 December) said 376 of
+  603 work, 167 of those without a sharp logo; 104 "failed" with error 403 (Zara, H&M, Bol.com, Albert Heijn…): most
+  likely GitHub's data-centre computers are blocked, not phones. Ask the owner how to tell (not hide them on that
+  alone); 52 gave 404 and 17 an unknown address: wrong addresses in the list, fix. The `shop-logos` download is on a
+  host this session can't reach: ask the owner how Claude gets `shops-sheet.png`, then fix logos and commit them.
 - **Shopping tab, step 2 (the new tab, its own session):** full-colour logo blocks without names, shelves by kind
   (10 kinds), A–Z with a big letter bubble, search that never dead-ends, Recently opened, broken shops hidden,
   "Add shop" makes its logo at once (the shop's own icon, a drawn name tile if none is sharp). Quiet only.
-- **The new Add a wish (owner, 16 December 2026; `docs/decisions/shopping.md` "Add a wish, the new form"):** decided:
-  labels above the boxes, a row of up to 5 product photos + a camera block, Price | Save to, size chips, Private for
-  My wishlist only, no More details, the link box hidden when known; Edit wish gets the photo row too (owner).
-  Both readers give the photos (Rule 2). Its own session; screenshots before and after.
+- **Try 2.361 (the new Add a wish):** share a shop link (for example a cardigan): the shop's photos side by side,
+  the first big with a ring and a tick; tap another to choose it; at the end the camera block with + ("Take a photo",
+  "Choose from your photos"). Below: Name, Price with "Save to" next to it, the sizes as chips (only when the shop
+  has sizes), "Private wish: only visible to you". The link box is gone, "from shop.com" under the name. Open a wish
+  › Edit: the photo row too, with Category and How many. Tell Claude what feels off (Compose can't be seen here).
 - **Try 2.360 (confirmed prices win):** pull down on the list with the GANT Rugger polo and the Gestuz Thilla polo:
   €139.95 and €83.95 (or whatever Zalando shows now). If a price is still wrong: open it, "Report wrong price": it
   should say "Fixed: the price is now €…". If it only says "Sent", tell Claude (the report now shows why).

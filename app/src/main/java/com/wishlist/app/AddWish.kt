@@ -45,8 +45,9 @@ import kotlinx.coroutines.launch
 
 /*
  * Add a wish and Edit wish (design reset part 7, owner 4 December 2026; docs/decisions/design-reset.md "Part 7"): the
- * prototype's sheet. The photo box with name, price and shop next to it (tap them to change), one "Link or name" field,
- * More details (size, how many, a note, private), "Save to" and the button. Used inside the + sheet (PlusSheet.kt), for
+ * prototype's sheet; since 16 December 2026 (owner, after Giftful's form; docs/decisions/shopping.md "Add a wish, the
+ * new form") with labels above the boxes: "Link or name" (not when the link came with the form), the photo row, Name,
+ * Price | Save to, size chips, Private, (Edit: category and how many) and the button. Used inside the + sheet (PlusSheet.kt), for
  * Edit and for Screenshot to wish ([WishDialog]); what it holds and does is WishFormState (WishFormModel.kt), its parts
  * are in AddWishParts.kt.
  */
@@ -145,44 +146,65 @@ fun WishFormPage(
             )
             IconButton(onClick = { close() }, modifier = Modifier.offset(x = 8.dp)) { Icon(AppIcons.Close, tr("Close")) }
         }
-        Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AddPhotoBox(st.image, reading = st.busy && st.image.isEmpty(), onPick = { st.photoMenu = true })
-            WishPreview(st, Modifier.weight(1f))
+        // Starting empty, or editing: "Link or name" at the top. A link that came with the form (a shop in the app,
+        // a shared link) shows as "from yest.com" under the name instead (owner, 16 December 2026).
+        if (!st.linkKnown) {
+            OutlinedTextField(
+                st.field, { st.typed(it) },
+                label = { Text(tr("Link or name")) },
+                placeholder = { Text(tr("Paste a link, or type what you’d love"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+                // A link typed by hand is read with the keyboard's Done; pasting one reads it at once.
+                keyboardActions = KeyboardActions(onDone = { val t = st.field.trim(); if (!st.busy && looksLikeLink(t)) st.go(t) }),
+                singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)
+            )
+            if (clip != null && st.field.isBlank() && !st.busy) PasteLinkChip(clip) { st.typed(clip) }
         }
-        OutlinedTextField(
-            st.field, { st.typed(it) },
-            label = { Text(tr("Link or name")) },
-            placeholder = { Text(tr("Paste a link, or type what you’d love"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
-            // A link typed by hand is read with the keyboard's Done; pasting one reads it at once.
-            keyboardActions = KeyboardActions(onDone = { val t = st.field.trim(); if (!st.busy && looksLikeLink(t)) st.go(t) }),
-            singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)
-        )
-        if (clip != null && st.field.isBlank() && !st.busy) PasteLinkChip(clip) { st.typed(clip) }
         val status = when {
             st.busy && st.title.isBlank() -> tr("Looking for the name, photo and price…")
             st.busy || st.lookingForPrice -> tr("Looking for the price…")
             else -> null
         }
-        status?.let { Text(it, fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp)) }
-        if (st.err.isNotEmpty()) Text(st.err, fontSize = 13.sp, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp))
-        // The price filled in from the shop's data, but the page's words didn't agree (owner, 10 December 2026).
-        if (st.priceToCheck) Text(
-            tr("Check this price on the shop’s page."), fontSize = 13.sp, color = cs.onSurfaceVariant,
-            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
+        status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)) }
+        // The link couldn't be read (offline, a shop that blocks it): said here, the fields are there to fill in.
+        if (st.cantRead) Text(
+            tr("Couldn’t read this page. Fill in the name and price, or share a screenshot."),
+            style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
         )
-        // No sure price: the Price field is right here (owner: "even if I want to add the price myself I can't").
-        if (st.askPrice) PriceField(st, Modifier.padding(top = 12.dp))
+        if (st.err.isNotEmpty()) Text(st.err, style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp))
         // The link couldn't be read (owner, 6 December 2026): its page as this phone sees it, to send to the app's maker.
         if (st.cantRead && st.url.isNotBlank()) TextButton(
-            onClick = { st.askReport = true }, enabled = !st.reporting, modifier = Modifier.padding(top = 6.dp)
+            onClick = { st.askReport = true }, enabled = !st.reporting, modifier = Modifier.padding(top = 4.dp)
         ) { Text(if (st.reporting) tr("Sending the shop’s page…") else tr("Send the shop’s page")) }
-        dupOf?.let { Text(tr("This item is already on “%s”", it), fontSize = 13.sp, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)) }
-        AddMoreDetails(
-            st, private = Shared.active == null,
-            startOpen = edit != null && moreDetailsSummary(edit.size, edit.qty, edit.priv, edit.category).isNotEmpty()
+        dupOf?.let { Text(tr("This item is already on “%s”", it), style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)) }
+
+        // The photo row (owner, 16 December 2026): the shop's photos to choose from, the camera block last.
+        WishPhotoRow(
+            st.choices, st.image, reading = (st.busy && st.photos.isEmpty()) || st.photosLoading,
+            onChoose = { st.choosePhoto(it) }, onOwnPhoto = { st.photoMenu = true },
+            modifier = Modifier.padding(top = 12.dp)
         )
-        if (chooseList && edit == null) SaveToChip(hereName) { pickList = true }
+        // With a link, the name has its own box (without one, "Link or name" above is the name).
+        if (st.linkKnown || st.url.isNotBlank()) {
+            NameField(st, Modifier.padding(top = 12.dp))
+            shopOf(st.url).takeIf { it.isNotEmpty() }?.let {
+                Text(tr("from %s", it), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+            }
+        }
+        // Price and Save to side by side (owner, 16 December 2026).
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            PriceField(st, Modifier.weight(1f))
+            if (chooseList && edit == null) SaveToField(hereName, Modifier.weight(1f)) { pickList = true }
+        }
+        // The price filled in from the shop's data, but the page's words didn't agree (owner, 10 December 2026).
+        if (st.priceToCheck) Text(
+            tr("Check this price on the shop’s page."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
+            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 6.dp)
+        )
+        SizeChips(st, Modifier.padding(top = 12.dp))
+        // Private only where it can work: your own lists (a shared list is for the givers).
+        if (Shared.active == null) PrivateRow(st, Modifier.padding(top = 8.dp))
+        if (edit != null) EditExtras(st, Modifier.padding(top = 8.dp))
         // The main button: "Getting the price…" while the page is read, then "Add to My wishlist"; it waits for a name.
         val more = step != null && step.first < step.second
         val label = when {
@@ -203,7 +225,7 @@ fun WishFormPage(
         }
     }
 
-    // Take photo or Choose photo (2.212), and Remove photo once there is one.
+    // Take photo or Choose photo (2.212), and Remove photo once there is one: the camera block of the photo row.
     if (st.photoMenu) PhotoSourceSheet(
         onTake = { st.photoMenu = false; try { camera.launch(cameraUri.value) } catch (e: android.content.ActivityNotFoundException) { st.err = tr("Couldn’t open the camera.") } },
         onChoose = { st.photoMenu = false; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
@@ -223,7 +245,7 @@ fun WishFormPage(
         onClose = { st.newListDlg = false }
     )
     if (st.askReport) ReportPageDialog(tr("Send the shop’s page"), onSave = { st.report() }) { st.askReport = false }
-    // Category under More details (owner, 6 December 2026): New category and Edit categories, as before 2.319.
+    // Category in Edit wish (owner, 16 December 2026; before, under the form's details): New category and Edit categories.
     if (st.newCatDlg) CategoryDialog(onAdded = { st.cat = it }) { st.newCatDlg = false }
     if (st.editCats) EditCategoriesScreen(onRenamed = { o, n -> if (st.cat == o) st.cat = n }) { st.editCats = false; if (st.cat.isNotEmpty() && st.cat !in Repo.cats) st.cat = "" }
 }

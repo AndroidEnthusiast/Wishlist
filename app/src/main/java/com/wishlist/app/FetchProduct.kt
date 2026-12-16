@@ -9,6 +9,8 @@ import org.jsoup.nodes.Document
 /** What the shop's own product data (JSON-LD, schema.org) says: the product itself, never "related" products. */
 internal data class LdProduct(
     val name: String, val image: String, val price: Double?, val currency: String, val soldOut: Boolean? = null, val desc: String = "",
+    /** Every photo in the product data (owner, 16 December 2026; FetchPhotos.kt). */
+    val images: List<String> = emptyList(),
     /** Every price the shop's data lists for its sizes or colours, when none of them could be chosen as this page's. */
     val prices: List<Double> = emptyList(),
     /**
@@ -204,7 +206,8 @@ internal fun ldProduct(d: Document, url: String, size: String = ""): LdProduct? 
         else stockOfAll((0 until variants.length()).map { ldStock(variants.optJSONObject(it)?.opt("offers")) } + listOfNotNull(own))
         // The shop's own words about the product (owner, 6 December 2026: "About this product" on a wish's page).
         val desc = p.opt("description").let { if (it is String) it else "" }
-        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut, desc, listed, sizes, linkSize)
+        val images = ldImages(p.opt("image")).ifEmpty { ldImages(variants?.optJSONObject(0)?.opt("image")) }
+        return LdProduct(p.optString("name").trim(), image, price?.first, price?.second.orEmpty(), soldOut, desc, images, listed, sizes, linkSize)
     }
     return null
 }

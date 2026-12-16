@@ -11,9 +11,9 @@ import java.io.File
 
 /**
  * The + sheet and Add a wish (design reset part 7, owner 4 December 2026; docs/decisions/design-reset.md "Part 7"):
- * the menu and Add a wish in one sheet (← back to the menu, ✕), one "Link or name" field, the preview you tap to change
- * the name and price, "Couldn't read this page", More details as the prototype's, Category in the wish's ⋮ and a wish
- * added under a category filter getting that category.
+ * the menu and Add a wish in one sheet (← back to the menu, ✕), one "Link or name" field, "Couldn't read this page",
+ * Category in the wish's ⋮ and a wish added under a category filter getting that category. Since 16 December 2026 (owner,
+ * after Giftful's form): labels above the boxes, the photo row, no More details.
  */
 class AddWishSheetTest : NavigationBase() {
     private val ctx get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
@@ -46,7 +46,7 @@ class AddWishSheetTest : NavigationBase() {
         assertTrue(looksLikeLink("https://shop.example/p")); assertFalse(looksLikeLink("a lamp from https"))
     }
 
-    @Test fun thePreviewChangesTheNameAndFollowsTheField() {
+    @Test fun theNameFieldFollowsTheLinkOrNameBox() {
         val f = form()
         f.typed("Lamp")
         f.nameTyped("Desk lamp")
@@ -54,15 +54,13 @@ class AddWishSheetTest : NavigationBase() {
         f.field = "https://example.com/p"; f.nameTyped("Lamp")
         assertEquals("a link stays", "https://example.com/p", f.field)
         assertEquals("example.com", shopOf("https://www.example.com/p?x=1"))
-        assertEquals("Paste a link and the name, photo and price fill in by themselves.", previewHint(false, false))
-        assertEquals("Reading the shop page…", previewHint(true, true))
     }
 
-    @Test fun aPageThatCantBeReadIsSaidInThePreview() {
+    @Test fun aPageThatCantBeReadIsSaid() {
         val f = form()
         f.useMeta(Meta("", "", "", null, "EUR", blocked = true))
         assertTrue(f.cantRead)
-        assertEquals("Couldn’t read this page. Tap to add the name and price, or share a screenshot.", previewHint(false, f.cantRead))
+        assertTrue(src("AddWish.kt").contains("Couldn’t read this page. Fill in the name and price, or share a screenshot."))
     }
 
     @Test fun somethingTypedMakesBackAsk() {
@@ -77,16 +75,18 @@ class AddWishSheetTest : NavigationBase() {
         assertTrue(e.unsaved)
     }
 
-    @Test fun moreDetailsIsThePrototypes() {
-        assertEquals("Size M · 2× · Private", moreDetailsSummary("M", 2, true))
-        assertEquals("Books · Size M", moreDetailsSummary("M", 1, false, "Books"))
-        val add = src("AddWishParts.kt")
-        for (t in listOf("Category, size, how many, private", "SizeField(", "QuantityField(", "PrivacyEye("))
-            assertTrue(t, add.contains(t))
-        // Category is back in the form, under More details (owner, 6 December 2026), with New / Edit categories.
-        assertTrue(add.contains("CategoryField(st.cat"))
-        val form = src("AddWish.kt")
+    // Owner, 16 December 2026: "the more details thing can go. I want adding a wish to be simple and clean." Size as
+    // chips when the shop has sizes, Private for your own lists, How many and Category only in Edit wish.
+    @Test fun noMoreDetailsSizeChipsAndExtrasOnlyInEdit() {
+        val form = src("AddWish.kt"); val parts = src("AddWishParts.kt")
+        for (gone in listOf("More details", "AddMoreDetails(", "WishPreview(", "AddPhotoBox(", "Tap to add the name"))
+            assertFalse(gone, form.contains(gone) || parts.contains(gone))
+        assertTrue(form.contains("if (Shared.active == null) PrivateRow("))
+        assertTrue(parts.contains("Private wish: only visible to you"))
+        assertTrue(form.contains("if (edit != null) EditExtras("))
+        assertTrue(parts.contains("CategoryField(st.cat") && parts.contains("QuantityField(st.qty)"))
         assertTrue(form.contains("if (st.newCatDlg) CategoryDialog(") && form.contains("if (st.editCats) EditCategoriesScreen("))
+        assertTrue("Size only as the shop's chips", parts.contains("FilterChip(selected = on") && !parts.contains("SizeField("))
     }
 
     @Test fun aCategoryFilterGivesItsCategory() {

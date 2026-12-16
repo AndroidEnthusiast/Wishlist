@@ -55,6 +55,8 @@ class SameAnswersTest {
             if (pg.has("about")) assertEquals("$name: about", pg.getString("about"), got?.about)
             if (pg.has("product")) assertEquals("$name: product", pg.getBoolean("product"), got?.product)
             if (pg.has("image")) assertEquals("$name: image", pg.getString("image"), got?.image)
+            // The photo row (16 December 2026): the same photos, in the same order.
+            if (pg.has("images")) assertEquals("$name: images", pg.getJSONArray("images").let { a -> (0 until a.length()).map { a.getString(it) } }, got?.images)
             // The shop's sizes with their own price, and the one size the link names.
             if (pg.has("sizes")) {
                 val want = pg.getJSONArray("sizes").let { z -> (0 until z.length()).map { z.getJSONArray(it).let { p -> p.getString(0) to p.getDouble(1) } } }
