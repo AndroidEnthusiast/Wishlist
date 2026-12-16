@@ -7,7 +7,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 ## Next session
 - **Shopping tab (16 December 2026, `docs/decisions/shopping.md`):** download the "Shop check" logo run's
   `shop-logos` (`gh api`), look at `shops-sheet.png`, fix every logo that isn't crisp (`logo` in `shops.json`),
-  commit the logos; then step 2, the tab itself (TODO). Then the picture picker (TODO; interview first).
+  commit the logos; then step 2, the tab itself (TODO). Then the new Add a wish (TODO; decided, one question left).
 - **After 2.360 (13 December 2026):** ask whether the GANT and Gestuz polos now show €139.95 / €83.95 (TODO "Try
   2.360"); then `node tests/watch/reports.js list`: new reports now carry "app's notes:" (the cause). The weekly backup
   failed 22 Nov–13 Dec (restore check raced the scratch database's restart); fixed and proven 13 December.
@@ -220,7 +220,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 Fixed TODO's flaky `t4.js` check (a race with the refresh). Owner showed Giftful's shops; decided: Rule 7 broken for
 shop logos, full-colour blocks without names, ~500 shops that ship to NL, kinds, hidden when broken
 (`shopping.md`). Built step 1: `web/shops/shops.json` (603), `tests/shops/` tile maker, daily `shops.yml`.
-Reports password missing here. Owner also wants Giftful's picture picker in Add a wish (TODO, not interviewed).
+Reports password missing here. Then decided the new Add a wish (Giftful-like labels, photo row; `shopping.md`, TODO).
 
 ### 13 December 2026: confirmed prices win; reports fix; the backup works again (2.360)
 Owner: wrong prices again ("ALWAYS correct"), and backup error e-mails. Reports #10–11: right reading, wrong price kept.

@@ -41,6 +41,32 @@ giftful … a huge list of brands … all logos need to be super crisp … be cr
 - Quiet only (Gen Z chaos is frozen, 6 December 2026).
 - Built in two steps, each its own session: (1) the shop list, logos and the daily check; (2) the new shopping tab.
 
+## Add a wish, the new form (owner, 16 December 2026, a recording and two screenshots of Giftful's form next to ours)
+- Owner: Giftful's form "is a bit more intuitive and clean. It all fits in one screen … the labels like title (name),
+  price … wouldn't make it better. Is that an ux best practice? … Challenge me". Claude: yes, labels that stay above
+  the boxes are the safest layout; ours hides the name and price in a preview you must know to tap.
+- **Labels above the boxes**: Name, Price … (replaces "tap the name or price to change them", 2.319).
+- **Save to sits next to Price** (owner, instead of Claude's "Save to next to the button"). Quantity stays out of the
+  main form (owner: "I don't care much about quantity").
+- **No description box** (owner chose Claude's advice): the shop's text stays on the wish's page as "About this
+  product"; wishes are stored as before (Rule 1, `desc` stays "").
+- **A photo row**: up to 5 of the product's own photos, swiped sideways, then a block with a camera and + last; tapping
+  it offers "Take a photo" or "Choose from your photos" (as today's photo menu), and that photo joins the row, chosen.
+  Both readers (`Fetch*.kt`, `web/parse.js`) give the same photos (Rule 2).
+- Claude noticed: Giftful's one-line title cuts off the start of long names ("mon Align No Line…"); ours wraps.
+- **"More details" goes from Add a wish** (owner: "I want adding a wish to be simple and clean"). The owner first
+  suggested size in a notes box; Claude pushed back (a typed size can't keep your size's price, 2.351/2.358, and notes
+  were removed in 2.341). Chosen: **Size as chips** (S M L XL) only when the shop has sizes, under Price | Save to;
+  **How many and Category only in Edit wish**.
+- **Private switch under Price | Save to, only when Save to is My wishlist**, worded "Private wish: only visible to
+  you" (owner's words).
+- **The link box hides when the link is known** (from a shop or a shared link): a small grey "from yest.com" under
+  the name instead. Starting empty, the box shows at the top as now.
+- **The photo row**: the chosen photo big in the middle with a thin accent ring and a small tick, the others smaller
+  at the sides; tap or swipe to choose (Quiet colours and corners).
+- Order: photos → Name (wraps to two lines) → Price | Save to → Size chips (when sizes) → Private (My wishlist only)
+  → the Add button. Not asked yet: whether Edit wish gets the photo row too (Claude recommended Add and Edit).
+
 ## How it works (step 1, built 16 December 2026; nothing in the app yet)
 - `web/shops/shops.json`: the shops, one per line (id, name, url, kinds; `logo` = a hand-picked icon address when
   the shop's own icons aren't sharp). 603 candidates written by Claude; the daily check keeps the ones that work.
@@ -58,3 +84,7 @@ giftful … a huge list of brands … all logos need to be super crisp … be cr
 
 ## Rule 7 before this change (CLAUDE.md, word for word)
 7. Icons and fonts: only Google's Material Icons (Apache 2.0), icons drawn in our own code, or the phone's emoji; fonts only under the SIL Open Font License. Never copy an icon or picture from the internet. A new open-source part (library, font, icon set) must be credited in `Licences.kt` (App settings > About > Licences).
+
+## The to-do line before the interview (TODO.md, word for word)
+- **Picture picker in Add a wish (owner, 16 December 2026, recording of Giftful):** pick one of the product's
+  photos sideways, and at the end a block with a camera and + for your own photo. Interview first (not decided yet).

@@ -13,8 +13,10 @@ Details of each item are in the doc named after it.
 - **Shopping tab, step 2 (the new tab, its own session):** full-colour logo blocks without names, shelves by kind
   (10 kinds), A–Z with a big letter bubble, search that never dead-ends, Recently opened, broken shops hidden,
   "Add shop" makes its logo at once (the shop's own icon, a drawn name tile if none is sharp). Quiet only.
-- **Picture picker in Add a wish (owner, 16 December 2026, recording of Giftful):** pick one of the product's
-  photos sideways, and at the end a block with a camera and + for your own photo. Interview first (not decided yet).
+- **The new Add a wish (owner, 16 December 2026; `docs/decisions/shopping.md` "Add a wish, the new form"):** decided:
+  labels above the boxes, a row of up to 5 product photos + a camera block, Price | Save to, size chips, Private for
+  My wishlist only, no More details, the link box hidden when known. Ask first: Edit wish gets the photo row too?
+  Both readers give the photos (Rule 2). Its own session; screenshots before and after.
 - **Try 2.360 (confirmed prices win):** pull down on the list with the GANT Rugger polo and the Gestuz Thilla polo:
   €139.95 and €83.95 (or whatever Zalando shows now). If a price is still wrong: open it, "Report wrong price": it
   should say "Fixed: the price is now €…". If it only says "Sent", tell Claude (the report now shows why).
