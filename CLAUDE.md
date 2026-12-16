@@ -2,7 +2,7 @@
 
 The rules for every session; details are in other docs, read only the part you need.
 - **Every session:** start with `docs/HANDOFF.md`; follow `docs/ROADMAP.md` stage by stage before building new features
-  (its "Second review" Stage R comes before Stage 4; its checklist goes with every feature). Add each new owner
+  (`docs/decisions/roadmap.md`, last line). Add each new owner
   decision to its topic in `docs/decisions/`. Before ending: a concrete summary of what improved for the owner, a
   summary in the handoff's "Last sessions" and an updated "Next session".
 - **"What's on my to-do list / what's next?":** show all of `docs/TODO.md`; keep it complete (owner).
@@ -51,7 +51,7 @@ The rules for every session; details are in other docs, read only the part you n
 4. Reservations on **My wishlist** are fetched only by the friends' page and friends' devices; the owner's app never fetches its own list's reservations (surprise). A **shared wishlist** is only for the givers (the person the gifts are for is not on it), so everyone on it sees and makes reservations (app: `Shared.reserved` / `Shared.reserve`, editor: `loadRes` / `reserve`, both with the existing `wl_get_reservations` / `wl_reserve_item` and the device id). Shared lists have no "most wanted" and no "got it"; price history and your alert stay on each phone (`CoopHistory.kt`); they do get price-drop checks and alerts on every phone on the list (`SharedPrices.kt`).
 5. Only the phone that created a list can make a new invite link or delete the list.
 6. Text on screen: UK English only, short and kind (owner, 4 November 2026: Dutch was removed to save effort; a full translation may be asked for later). App: still write every visible text as `tr("English text")` (placeholders `%s`, `%d`), the hook for that later translation (`I18n.kt`). Web: still `T("English text", values…)` with `{0}`, `{1}` (`web/i18n.js`). Don't write Dutch. Wishes themselves are never translated.
-7. Icons and fonts: only Google's Material Icons (Apache 2.0), icons drawn in our own code, or the phone's emoji; fonts only under the SIL Open Font License. Never copy an icon or picture from the internet. A new open-source part (library, font, icon set) must be credited in `Licences.kt` (App settings > About > Licences).
+7. Icons and fonts: only Google's Material Icons (Apache 2.0), icons drawn in our own code, or the phone's emoji; fonts only under the SIL Open Font License. Never copy an icon or picture from the internet. Exception: shop logos (owner, `docs/decisions/shopping.md`). A new open-source part (library, font, icon set) must be credited in `Licences.kt` (App settings > About > Licences).
 8. A price check never changes a wish from one reading: every price check goes through `PriceWatch.judge` (own lists) or the two readings in `SharedPrices` (collab), never straight from `fetchMeta` to the wish. A change to those rules comes with a case in `PriceWatchTest`; a shop that reads wrong gets its page in `tests/shared/same-answers.json` → `pages`.
 9. The phone's database only changes by adding: a new table or column is a step in `WishlistDb.MIGRATIONS` (never `fallbackToDestructiveMigration`), the new layout file in `app/schemas/` is committed, and `DbMigrationTest` must pass. Lists that come from an old copy (`ListStore.stale`) are never sent online.
 

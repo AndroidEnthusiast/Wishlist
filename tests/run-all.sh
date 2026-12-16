@@ -10,6 +10,8 @@ run "parse.js (reads product pages)" node parse/parse_test.js
 run "import reader (web/import/reader.js)" node import/test.js
 run "same answers as the app (shared/same-answers.json)" node shared/test.js
 run "daily shop watch verdicts (watch/)" node watch/test.js
+run "shopping tab: the shop list and full-colour tiles (shops/)" node shops/test.js
+run "the daily shop check against pretend shops (shops/check.js)" node shops/run-local.js
 run "fetch-page helper (real Deno)"  "$DENO" run --allow-read --allow-env=SUPABASE_URL --allow-net=none function/test.ts
 run "push helper (real Deno)"  "$DENO" run --allow-read --allow-env --allow-net=none function/push_test.ts
 run "web pages only run their own scripts" node csp/test.js

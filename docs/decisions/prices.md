@@ -280,3 +280,13 @@ notifications: "Since added" (last section).
   the hidden browser's reading counts as the report's reading when the plain request is blocked.
 - Checks: `PriceWatchTest` (rule 6), `PriceCheckTest` (one check fixes it; one wish alone), `PriceReportTest`,
   `PriceStartTest` (Co-op currency move). Not built: the web editor (web pages on hold).
+
+## (Moved from docs/MAP.md, 16 December 2026) Price reports and shop health (owner, 7 December 2026; 2.352)
+- `supabase-reports.sql`: `wl_price_report` (trimmed page, link, prices, app version; 300 KB, 10 a day per internet
+  address, 200 in all, 60 days) and `wl_shop_health_add` (per shop and day; 60 days). Locked tables.
+- Claude reads them only through `wl_reports_read` (read-only, own password; no service key, owner):
+  `node tests/watch/reports.js health | list | page <id> <dir>` (pages: scratchpad only, the repo is public).
+  The password is the environment's network secret for `aspnmvmsvwbezdltykgx.supabase.co`, header `x-reports-key`,
+  no prefix (request_credential); never in chat or repo. New one: `select wl_reports_pass_new();`.
+- Daily watch: `shop-watch.yml` runs `tests/watch/watch.js` on `tests/watch/links.json` (links only), issue "Shop
+  pages that read wrong". A fix: a hand-made page in `same-answers.json`, both readers (Rule 2).

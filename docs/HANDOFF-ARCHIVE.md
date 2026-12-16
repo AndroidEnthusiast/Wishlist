@@ -1,3 +1,8 @@
+### 16 December 2026 (first part): the flaky web check fixed (no new app version)
+Owner: "Anything to fix?" All GitHub runs green, no open issues. Fixed TODO's flaky `tests/e2e/t4.js` check: it read
+the occasion line before the refresh after the save had arrived. Now the pretend server refreshes slowly on purpose
+and the check waits for the line. Reports couldn't be read: the reports password isn't on this session's environment.
+
 ### 10 December 2026: typing a price in Add a wish (2.357)
 Owner: a Larson ring's price wasn't filled in and couldn't be typed. Read the page here (host allowed): $349.99, check
 ok; the phone saw it otherwise (not seen here). Owner: fill a doubted price in, marked; a Price field when no price;

@@ -1,0 +1,102 @@
+// Checks for the shopping tab's shop list and the full-colour tiles (owner, 16 December 2026;
+// docs/decisions/shopping.md). Run: node shops/test.js (part of run-all.sh).
+const fs = require('fs');
+const path = require('path');
+const T = require('./tile.js');
+
+let fails = 0, n = 0;
+function check(name, ok, info) { n++; if (!ok) { fails++; console.log('FAIL ' + name + (info !== undefined ? '  -> ' + JSON.stringify(info) : '')); } }
+
+// ---- the list ----
+const list = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'shops', 'shops.json'), 'utf8'));
+const kinds = new Set(list.kinds.map(k => k.id));
+check('ten kinds, each with a UK English name', list.kinds.length === 10 && list.kinds.every(k => k.name && !/[A-Z]{2}/.test(k.id)));
+check('at least 500 shops to choose from (owner: about 500 that ship to NL)', list.shops.length >= 500, list.shops.length);
+const ids = new Set(), hosts = new Set();
+for (const s of list.shops) {
+  const host = new URL(s.url).hostname.replace(/^www2?\./, '');
+  check('shop ' + s.name + ': https link', /^https:\/\//.test(s.url), s.url);
+  check('shop ' + s.name + ': id is plain', /^[a-z0-9-]+$/.test(s.id), s.id);
+  check('shop ' + s.name + ': id once', !ids.has(s.id), s.id);
+  check('shop ' + s.name + ': website once', !hosts.has(host), host);
+  check('shop ' + s.name + ': kinds known', s.kinds.length >= 1 && s.kinds.every(k => kinds.has(k)), s.kinds);
+  check('shop ' + s.name + ': a name', typeof s.name === 'string' && s.name.trim() === s.name && s.name.length > 0);
+  if (s.logo !== undefined) check('shop ' + s.name + ': a hand-picked logo is an https link', /^https:\/\//.test(s.logo), s.logo);
+  ids.add(s.id); hosts.add(host);
+}
+for (const k of kinds) check('kind ' + k + ' has shops', list.shops.filter(s => s.kinds.includes(k)).length >= 10);
+
+// ---- tiles from made-up icons ----
+function img(w, h, paint) {
+  const d = new Uint8ClampedArray(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const c = paint(x, y); const i = (y * w + x) * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = c.length > 3 ? c[3] : 255;
+  }
+  return d;
+}
+const WHITE = [255, 255, 255], BLUE = [0, 144, 227], RED = [221, 0, 26], CLEAR = [0, 0, 0, 0], BLACK = [17, 17, 17];
+const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x < x1 && y >= y0 && y < y1;
+const inRound = (x, y, x0, y0, x1, y1, r) => {
+  if (!inRect(x, y, x0, y0, x1, y1)) return false;
+  const cx = Math.min(Math.max(x, x0 + r), x1 - 1 - r), cy = Math.min(Math.max(y, y0 + r), y1 - 1 - r);
+  return (x - cx) ** 2 + (y - cy) ** 2 <= r * r;
+};
+
+// 1. Your Coolblue / HEMA tile: a blue block with a white logo, inside a white rim.
+let p = T.plan(img(256, 256, (x, y) => inRect(x, y, 24, 24, 232, 232) ? (inRect(x, y, 90, 110, 170, 150) ? WHITE : BLUE) : WHITE), 256, 256);
+check('a white rim around a coloured block is cut away: the tile is the block\'s colour', p && p.fill === '#0090e3' && /rim removed/.test(p.why), p);
+check('… and the block fills the tile as the shop laid it out', p && p.scale === 'cover' && p.src.w >= 160, p);
+check('… and it is sharp', p && p.sharp, p);
+
+// 2. Two frames: grey, then white, then the red block.
+p = T.plan(img(256, 256, (x, y) => inRect(x, y, 30, 30, 226, 226) ? (inRect(x, y, 100, 110, 156, 146) ? WHITE : RED) : inRect(x, y, 10, 10, 246, 246) ? WHITE : [237, 237, 240]), 256, 256);
+check('two frames deep: still the red block', p && p.fill === '#dd001a', p);
+
+// 3. A see-through black swoosh: a white block behind it, with room.
+p = T.plan(img(256, 256, (x, y) => inRect(x, y, 40, 110, 216, 150) ? BLACK : CLEAR), 256, 256);
+check('a dark see-through logo goes on white', p && p.fill === '#ffffff' && p.scale === 'fit', p);
+
+// 4. A see-through white logo: on near-black.
+p = T.plan(img(256, 256, (x, y) => inRect(x, y, 60, 60, 196, 196) ? WHITE : CLEAR), 256, 256);
+check('a light see-through logo goes on near-black', p && p.fill === '#111111', p);
+
+// 5. A rounded app icon (see-through corners): the block's own colour, no corners showing.
+p = T.plan(img(256, 256, (x, y) => inRound(x, y, 0, 0, 256, 256, 56) ? (inRect(x, y, 100, 100, 156, 156) ? WHITE : RED) : CLEAR), 256, 256);
+check('a rounded app icon becomes a full red block', p && p.fill === '#dd001a' && /rounded block/.test(p.why), p);
+
+// 6. A full-bleed icon: one colour to the edge with a logo in the middle.
+p = T.plan(img(192, 192, (x, y) => inRect(x, y, 60, 70, 132, 122) ? WHITE : BLUE), 192, 192);
+check('a block to the edge keeps its colour', p && p.fill === '#0090e3' && p.sharp, p);
+
+// 7. Too small to look sharp.
+p = T.plan(img(32, 32, (x, y) => inRect(x, y, 4, 4, 28, 28) ? RED : WHITE), 32, 32);
+check('a 32 px favicon is never called sharp', p && p.sharp === false, p);
+
+// 8. A photo-like icon (no single edge colour).
+p = T.plan(img(256, 256, (x, y) => [x, y, (x * y) % 255]), 256, 256);
+check('a picture that fills its square is used whole', p && p.scale === 'cover', p);
+
+// ---- picking the icon ----
+const r = T.rankIcons([
+  { rel: 'icon', href: '/favicon.ico', sizes: '' },
+  { rel: 'icon', href: '/f-32.png', sizes: '32x32' },
+  { rel: 'apple-touch-icon', href: '/apple.png', sizes: '' },
+  { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }
+], [{ src: '/icon-512.png', sizes: '512x512' }, { src: '/icon-192.png', sizes: '192x192' }]);
+check('icons best first: a drawing, then 512, 192, the apple icon, small ones last',
+  JSON.stringify(r.map(i => i.href)) === JSON.stringify(['/logo.svg', '/icon-512.png', '/icon-192.png', '/apple.png', '/f-32.png', '/favicon.ico']), r.map(i => i.href));
+
+// ---- pages that refuse the shop browser ----
+const page = (title, text, extra) => Object.assign({ status: 200, title, text, html: '' }, extra || {});
+const shopText = 'Nieuwe collectie jurken, jassen en schoenen. Gratis verzending vanaf 20 euro. Bekijk de sale.';
+check('a normal shop page is fine', T.blocked(page('Zalando | Schoenen en mode', shopText)) === '');
+check('"Toegang tijdelijk geblokkeerd" (bol.com, 6 November 2026) is a block', T.blocked(page('bol.com', 'Toegang tijdelijk geblokkeerd. ' + shopText)) === 'access denied');
+check('Cloudflare\'s "Just a moment..." is a block', /Cloudflare/.test(T.blocked(page('Just a moment...', 'Checking your browser'))));
+check('a DataDome robot check is a block', /DataDome/.test(T.blocked(page('zalando.nl', '', { html: '<iframe src="https://geo.captcha-delivery.com/captcha/">' }))));
+check('an error page is a block', T.blocked(page('Not found', shopText, { status: 404 })) === 'error 404');
+check('an empty page is a block', T.blocked(page('Shop', '  ')) === 'empty page');
+check('no answer is a block', T.blocked(null) === 'no answer');
+check('a shop that only mentions "captcha" in its scripts is fine', T.blocked(page('HEMA', shopText.repeat(6), { html: '<script>var datadome=1</script>' })) === '');
+
+console.log(fails ? `${fails} FAILED of ${n}` : `ALL PASSED (${n} checks)`);
+process.exit(fails ? 1 : 0);

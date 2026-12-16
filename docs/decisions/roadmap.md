@@ -337,3 +337,6 @@ decisions: `docs/DECISIONS.md`. Add new decisions on this topic here.
   a friend's list and a friend's page keep their one-line bars on purpose (wordmark, "2 selected", the person). Gen Z
   chaos (`old/`) isn't checked: it is the 2.312 app (owner). `ShopBrowser.kt` and `InvitePeople.kt` were missing from
   `SCREENS.md` and were added.
+- Moved from CLAUDE.md (16 December 2026, to keep it under its limit): `docs/ROADMAP.md` stage by stage (its "Second review" Stage R comes before Stage 4; its checklist goes with every feature).
+  The whole line as it was:
+  (its "Second review" Stage R comes before Stage 4; its checklist goes with every feature). Add each new owner

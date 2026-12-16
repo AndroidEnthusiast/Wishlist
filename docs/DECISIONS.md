@@ -26,6 +26,7 @@ decided something. Every decision was moved word for word, nothing was dropped.
 - `docs/decisions/reviews.md`: what competitors' reviews taught us; the three fixes of 2.322 (4 December 2026).
 - `docs/decisions/experience-review.md`: the experience review of 6 December 2026 (offline and dead ends, theme, Category in the form, + menu, the shop's description, Bought & received and savings).
 - `docs/decisions/views.md`: the list's views: switching smoothly (the cards morph) and the Moodboard (7 December 2026; the Moodboard was removed again the same day, 2.347).
+- `docs/decisions/shopping.md`: the shopping tab: 500 shops that ship to the Netherlands, full-colour logos (Rule 7 broken for shop logos), the daily shop check (16 December 2026).
 
 ## Notes tidy-up (owner, 12 November 2026)
 - **Notes stay small, automatically:** `CLAUDE.md` holds only the rules for every session (under 150 lines and

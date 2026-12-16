@@ -1,0 +1,174 @@
+// Turns a shop's own icon into a full-colour block (owner, 16 December 2026: "full colour blocks of the logos and not
+// these ugly ones … where there's a white rim around it"; docs/decisions/shopping.md). Pure logic on RGBA pixels, so
+// it runs in the shop check's browser (.github/workflows/shops.yml) and in node for the checks (tests/shops/test.js).
+// Step 2 (the app's "Add shop") must make the same tile the same way: keep both in step, like Rule 2.
+(function (root) {
+  'use strict';
+
+  var MIN_SHARP = 160;   // the source block's smallest side in pixels that still looks sharp on a 72 dp tile
+  var TILE = 256;        // the tile we publish
+
+  function px(d, w, x, y) { var i = (y * w + x) * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; }
+  function near(a, b, tol) {
+    if (a[3] < 40 && b[3] < 40) return true;              // both see-through
+    if ((a[3] < 40) !== (b[3] < 40)) return false;
+    return Math.abs(a[0] - b[0]) <= tol && Math.abs(a[1] - b[1]) <= tol && Math.abs(a[2] - b[2]) <= tol;
+  }
+  function hex(c) { return '#' + [c[0], c[1], c[2]].map(function (v) { return (v | 0).toString(16).padStart(2, '0'); }).join(''); }
+
+  // The colour along the edge of a box: the most common one (in steps of 16), with how much of the edge it covers.
+  function edgeColour(d, w, box) {
+    var counts = {}, best = null, n = 0;
+    function add(x, y) {
+      var c = px(d, w, x, y);
+      var k = c[3] < 40 ? 'clear' : [c[0] >> 4, c[1] >> 4, c[2] >> 4].join(',');
+      var e = counts[k] || (counts[k] = { n: 0, sum: [0, 0, 0, 0] });
+      e.n++; for (var j = 0; j < 4; j++) e.sum[j] += c[j];
+      n++;
+    }
+    for (var x = box.x; x < box.x + box.w; x++) { add(x, box.y); add(x, box.y + box.h - 1); }
+    for (var y = box.y + 1; y < box.y + box.h - 1; y++) { add(box.x, y); add(box.x + box.w - 1, y); }
+    for (var k in counts) if (k !== 'clear' && (!best || counts[k].n > best.n)) best = counts[k];
+    var clearShare = counts.clear ? counts.clear.n / n : 0;
+    if (!best || clearShare >= 0.5) return { colour: [0, 0, 0, 0], share: clearShare, clear: true, clearShare: clearShare };
+    var c = best.sum.map(function (s) { return Math.round(s / best.n); });
+    return { colour: c, share: best.n / n, clear: false, clearShare: clearShare };
+  }
+
+  // The smallest box around everything that isn't the edge colour.
+  function contentBox(d, w, box, bg) {
+    var x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+    for (var y = box.y; y < box.y + box.h; y++) for (var x = box.x; x < box.x + box.w; x++) {
+      if (!near(px(d, w, x, y), bg, 40)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 < 0) return null;
+    return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  }
+
+  // How light a colour is (0 dark … 1 light).
+  function light(c) { return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; }
+
+  // The average colour of the logo itself (only the pixels that differ from the background).
+  function inkColour(d, w, box, bg) {
+    var s = [0, 0, 0], n = 0;
+    for (var y = box.y; y < box.y + box.h; y++) for (var x = box.x; x < box.x + box.w; x++) {
+      var c = px(d, w, x, y);
+      if (c[3] >= 40 && !near(c, bg, 40)) { s[0] += c[0]; s[1] += c[1]; s[2] += c[2]; n++; }
+    }
+    return n ? [s[0] / n, s[1] / n, s[2] / n, 255] : [0, 0, 0, 255];
+  }
+
+  /*
+   * Decides how the tile is made from an icon of w × h pixels:
+   *  { fill: '#rrggbb', src: {x,y,w,h}, scale: 'cover' | 'fit', pad, sharp, why }
+   * - An icon that is a solid block (its edge is one colour) becomes the whole tile in that colour. A white or grey
+   *   rim around a coloured block (a frame around the logo) is cut away first, up to two frames deep.
+   * - A see-through logo (a swoosh, an apple) is placed on a block of its best colour: white behind a dark logo,
+   *   near-black behind a light one, with room around it.
+   * - sharp: false when the part we use is smaller than MIN_SHARP: such a logo is never shipped as it is (Claude
+   *   finds a better one by hand, `logo` in shops.json, or the app draws the name tile).
+   */
+  function plan(d, w, h) {
+    var box = { x: 0, y: 0, w: w, h: h };
+    var why = [];
+    for (var depth = 0; depth < 3; depth++) {
+      var edge = edgeColour(d, w, box);
+      // Rounded corners: see-through corners around a block count as a see-through edge.
+      if (!edge.clear && edge.clearShare >= 0.15) edge = { colour: [0, 0, 0, 0], share: edge.clearShare, clear: true };
+      if (edge.share < 0.6 && !edge.clear) {
+        // No single edge colour: a photo-like icon that fills its square already.
+        return done(box, edge.colour, 'cover', 0, why.concat('full picture'));
+      }
+      if (edge.clear) {
+        var cb = contentBox(d, w, box, edge.colour);
+        if (!cb) return null;
+        // A coloured block inside a see-through square (rounded app icons): use the block itself.
+        var inner = edgeColour(d, w, inset(cb, 0.12));
+        var solid = !inner.clear && inner.share >= 0.6 && cb.w >= box.w * 0.7 && cb.h >= box.h * 0.7;
+        if (solid && depth < 2) { box = inset(cb, 0.08); why.push('rounded block'); continue; }
+        var ink = inkColour(d, w, cb, edge.colour);
+        var fill = light(ink) < 0.55 ? [255, 255, 255, 255] : [17, 17, 17, 255];
+        return done(cb, fill, 'fit', 0.18, why.concat('see-through logo'));
+      }
+      var c = contentBox(d, w, box, edge.colour);
+      if (!c) return done(box, edge.colour, 'cover', 0, why.concat('one colour'));
+      // A frame: the content is a block of another solid colour that fills most of the icon.
+      var big = c.w >= box.w * 0.6 && c.h >= box.h * 0.6;
+      var innerEdge = big ? edgeColour(d, w, inset(c, 0.1)) : null;
+      if (big && innerEdge && !innerEdge.clear && innerEdge.share >= 0.6 && !near(innerEdge.colour, edge.colour, 40) && depth < 2) {
+        box = inset(c, 0.08); why.push('rim removed'); continue;
+      }
+      // The edge colour is the logo's own background: the whole block is the tile, as the shop laid it out.
+      return done(box, edge.colour, 'cover', 0, why.concat('logo on its colour'));
+    }
+    return done(box, edgeColour(d, w, box).colour, 'cover', 0, why);
+  }
+
+  function inset(b, f) {
+    var dx = Math.round(b.w * f), dy = Math.round(b.h * f);
+    return { x: b.x + dx, y: b.y + dy, w: Math.max(1, b.w - 2 * dx), h: Math.max(1, b.h - 2 * dy) };
+  }
+
+  function done(src, fill, scale, pad, why) {
+    // A block fills the tile: its short side counts. A see-through logo is drawn with room around it: its long side.
+    var side = scale === 'fit' ? Math.max(src.w, src.h) : Math.min(src.w, src.h);
+    var need = scale === 'fit' ? MIN_SHARP * (1 - 2 * pad) : MIN_SHARP;
+    return { fill: hex(fill), src: src, scale: scale, pad: pad, sharp: side >= need, why: why.join(', ') };
+  }
+
+  /*
+   * The icons a shop's page offers, best first. links: [{rel, href, sizes, type}] from <link> tags, manifest: the
+   * icons of its web app manifest ([{src, sizes, type, purpose}]). A drawing (SVG) counts as any size.
+   */
+  function rankIcons(links, manifest) {
+    var all = [];
+    function size(s, type, href) {
+      if (/svg/.test(type || '') || /\.svg(\?|$)/i.test(href || '')) return 1024;
+      var best = 0;
+      String(s || '').split(/\s+/).forEach(function (p) { var m = /^(\d+)x(\d+)$/i.exec(p); if (m) best = Math.max(best, Math.min(+m[1], +m[2])); });
+      return best;
+    }
+    (links || []).forEach(function (l) {
+      var rel = String(l.rel || '').toLowerCase();
+      if (!/icon/.test(rel) || !l.href) return;
+      var apple = /apple-touch-icon/.test(rel);
+      var said = size(l.sizes, l.type, l.href);
+      all.push({ href: l.href, size: said || (apple ? 180 : 32), said: !!said, kind: apple ? 'apple' : 'icon' });
+    });
+    (manifest || []).forEach(function (m) {
+      if (!m.src) return;
+      // A "maskable" icon has extra room around the logo on purpose: fine, the tile maker cuts it away.
+      all.push({ href: m.src, size: size(m.sizes, m.type, m.src) || 192, said: true, kind: 'manifest' });
+    });
+    var seen = {};
+    return all.filter(function (i) { if (seen[i.href]) return false; seen[i.href] = 1; return true; })
+      .sort(function (a, b) {
+        return b.size - a.size || (a.kind === 'apple' ? -1 : b.kind === 'apple' ? 1 : 0) || (a.said === b.said ? 0 : a.said ? -1 : 1);
+      });
+  }
+
+  // Signs that a shop refused the page or shows a robot check instead of the shop (the app's shop browser would
+  // show the same). page: {status, title, text, html}. Returns the reason, or '' when the page looks like a shop.
+  var BLOCKS = [
+    [/access denied|toegang (tijdelijk )?geweigerd|toegang (tijdelijk )?geblokkeerd/i, 'access denied'],
+    [/are you a (human|robot)|ben je een (mens|robot)|verify you are (a )?human|bevestig dat je een mens bent/i, 'robot check'],
+    [/just a moment\.\.\.|attention required|checking your browser|cf-chl-|challenge-platform/i, 'robot check (Cloudflare)'],
+    [/captcha-delivery\.com|geo\.captcha-delivery|datadome/i, 'robot check (DataDome)'],
+    [/px-captcha|perimeterx|human-challenge/i, 'robot check (PerimeterX)'],
+    [/pardon our interruption|request unsuccessful|incapsula incident/i, 'robot check (Imperva)'],
+    [/not available in your (country|region)|niet beschikbaar in (jouw|uw) (land|regio)/i, 'not in this country']
+  ];
+  function blocked(page) {
+    if (!page) return 'no answer';
+    if (page.status && page.status >= 400) return 'error ' + page.status;
+    var head = String(page.title || '') + ' ' + String(page.text || '').slice(0, 3000);
+    for (var i = 0; i < BLOCKS.length; i++) if (BLOCKS[i][0].test(head)) return BLOCKS[i][1];
+    var html = String(page.html || '').slice(0, 200000);
+    for (var j = 2; j < 5; j++) if (BLOCKS[j][0].test(html) && String(page.text || '').trim().length < 400) return BLOCKS[j][1];
+    if (String(page.text || '').trim().length < 60) return 'empty page';
+    return '';
+  }
+
+  var api = { plan: plan, rankIcons: rankIcons, blocked: blocked, MIN_SHARP: MIN_SHARP, TILE: TILE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ShopTile = api;
+})(this);

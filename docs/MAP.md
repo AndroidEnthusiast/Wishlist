@@ -205,15 +205,9 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
   "Server scripts to run" (links, in the order to run) when the server is behind, and closes it when caught up.
   `tests/sql/versions_test.sql` checks the table is locked.
 
-## Price reports and shop health (owner, 7 December 2026; 2.352)
-- `supabase-reports.sql`: `wl_price_report` (trimmed page, link, prices, app version; 300 KB, 10 a day per internet
-  address, 200 in all, 60 days) and `wl_shop_health_add` (per shop and day; 60 days). Locked tables.
-- Claude reads them only through `wl_reports_read` (read-only, own password; no service key, owner):
-  `node tests/watch/reports.js health | list | page <id> <dir>` (pages: scratchpad only, the repo is public).
-  The password is the environment's network secret for `aspnmvmsvwbezdltykgx.supabase.co`, header `x-reports-key`,
-  no prefix (request_credential); never in chat or repo. New one: `select wl_reports_pass_new();`.
-- Daily watch: `shop-watch.yml` runs `tests/watch/watch.js` on `tests/watch/links.json` (links only), issue "Shop
-  pages that read wrong". A fix: a hand-made page in `same-answers.json`, both readers (Rule 2).
+## Shopping tab shops (16 Dec 2026): `docs/decisions/shopping.md` "How it works"
+
+## Price reports and shop health (2.352): moved to `docs/decisions/prices.md`, last section
 
 ## Server helpers
 - `supabase/functions/fetch-page/index.ts`: the helper that loads a shop page for the browser editor and the group page (the browser may not load other sites itself; it accepts a gift list's edit key or a group link). `supabase/functions/push/index.ts`: wakes a friend's phone for a new message, and (2.129) for an anonymous gift-exchange message (`{gx: id}`) (needs the secret `FCM_SERVICE_ACCOUNT`, Verify JWT off).

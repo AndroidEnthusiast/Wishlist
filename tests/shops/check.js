@@ -1,0 +1,173 @@
+// The daily shop check (owner, 16 December 2026; docs/decisions/shopping.md), run by .github/workflows/shops.yml.
+// For every shop in web/shops/shops.json it opens the shop's page in Chromium dressed as the app's shop browser
+// (an Android WebView: its identity, a phone screen, Dutch language and time), and
+//  - notes whether the shop works or refuses the page (tile.js `blocked`), into web/shops/status.json;
+//  - with --logos: finds the shop's sharpest own icon, makes the full-colour tile (tile.js `plan`) and saves it as
+//    web/shops/logos/<id>.webp, plus one big picture of every tile (shops-sheet.png) to check by eye before shipping.
+// Not here: it needs the internet (GitHub has it; Claude's sessions don't). Usage: node tests/shops/check.js [--logos]
+//   [--only id,id] [--jobs 6]
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const T = require('./tile.js');
+
+const ROOT = path.join(__dirname, '..', '..');
+// WL_SHOPS_DIR: another folder with a shops.json (the check of this file, tests/shops/run-local.js).
+const DIR = process.env.WL_SHOPS_DIR || path.join(ROOT, 'web', 'shops');
+const LIST = path.join(DIR, 'shops.json');
+const STATUS = path.join(DIR, 'status.json');
+const LOGOS = path.join(DIR, 'logos');
+const OUT = process.env.WL_SHOPS_DIR || ROOT;
+const args = process.argv.slice(2);
+const opt = (k) => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
+const WANT_LOGOS = args.includes('--logos');
+const ONLY = opt('--only') ? new Set(opt('--only').split(',')) : null;
+const JOBS = +(opt('--jobs') || 6);
+
+// What the app's shop browser sends (a plain Android WebView: "wv" and "Version/4.0"; ShopBrowser.kt keeps it plain).
+const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A.240905.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) ' +
+  'Version/4.0 Chrome/131.0.6778.135 Mobile Safari/537.36';
+
+async function checkShop(browser, shop) {
+  const ctx = await browser.newContext({
+    userAgent: UA, viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true,
+    locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', extraHTTPHeaders: { 'X-Requested-With': 'com.wishlist.app' }
+  });
+  const page = await ctx.newPage();
+  const out = { id: shop.id, ok: false, why: '' };
+  try {
+    const res = await page.goto(shop.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    // Robot checks often answer first and swap the page a moment later: wait for it to settle.
+    await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(3000);
+    const seen = await page.evaluate(() => ({
+      title: document.title, text: (document.body && document.body.innerText) || '',
+      html: document.documentElement.outerHTML.slice(0, 200000),
+      links: Array.from(document.querySelectorAll('link[rel]')).map(l => ({ rel: l.rel, href: l.href, sizes: l.getAttribute('sizes') || '', type: l.type || '' })),
+      manifest: (document.querySelector('link[rel="manifest"]') || {}).href || ''
+    }));
+    out.why = T.blocked({ status: res ? res.status() : 0, title: seen.title, text: seen.text, html: seen.html });
+    out.ok = !out.why;
+    out.landed = page.url();
+    if (out.ok && WANT_LOGOS) out.logo = await makeLogo(ctx, shop, seen);
+  } catch (e) {
+    out.why = /timeout/i.test(String(e)) ? 'too slow (30 s)' : 'did not open: ' + String(e.message || e).split('\n')[0].slice(0, 120);
+  }
+  await ctx.close();
+  return out;
+}
+
+// Finds the sharpest icon, makes the tile in the page (canvas) and saves it. Returns what was used.
+async function makeLogo(ctx, shop, seen) {
+  let manifest = [];
+  if (seen.manifest) {
+    try { const r = await ctx.request.get(seen.manifest, { timeout: 15000 }); const m = await r.json(); manifest = (m.icons || []).map(i => Object.assign({}, i, { src: new URL(i.src, seen.manifest).href })); } catch (e) { /* no manifest */ }
+  }
+  const origin = new URL(shop.url).origin;
+  const tries = (shop.logo ? [{ href: shop.logo, size: 1024, kind: 'chosen' }] : []).concat(
+    T.rankIcons(seen.links, manifest), [{ href: origin + '/apple-touch-icon.png', size: 180, kind: 'apple' }]);
+  const page = await ctx.newPage();
+  await page.setContent('<canvas id="c"></canvas>');
+  await page.addScriptTag({ path: path.join(__dirname, 'tile.js') });
+  let best = null;
+  for (const t of tries.slice(0, 8)) {
+    let body, type;
+    try {
+      const r = await ctx.request.get(t.href, { timeout: 15000 });
+      if (!r.ok()) continue;
+      body = await r.body(); type = (r.headers()['content-type'] || '').split(';')[0];
+    } catch (e) { continue; }
+    if (!/image|svg|octet/.test(type) || body.length < 100) continue;
+    if (/svg/.test(type) || /\.svg(\?|$)/i.test(t.href)) type = 'image/svg+xml';
+    const made = await page.evaluate(async ({ b64, type, TILE }) => {
+      const img = new Image();
+      img.src = 'data:' + type + ';base64,' + b64;
+      try { await img.decode(); } catch (e) { return null; }
+      // A drawing has no size of its own: draw it big.
+      const w = type === 'image/svg+xml' ? 1024 : img.naturalWidth, h = type === 'image/svg+xml' ? Math.round(1024 * (img.naturalHeight || 1) / (img.naturalWidth || 1)) : img.naturalHeight;
+      if (!w || !h) return null;
+      const c = document.getElementById('c'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+      const plan = window.ShopTile.plan(g.getImageData(0, 0, w, h).data, w, h);
+      if (!plan) return null;
+      const o = document.createElement('canvas'); o.width = TILE; o.height = TILE;
+      const og = o.getContext('2d'); og.imageSmoothingQuality = 'high';
+      og.fillStyle = plan.fill; og.fillRect(0, 0, TILE, TILE);
+      const s = plan.src;
+      if (plan.scale === 'cover') {
+        const side = Math.min(s.w, s.h);
+        og.drawImage(c, s.x + (s.w - side) / 2, s.y + (s.h - side) / 2, side, side, 0, 0, TILE, TILE);
+      } else {
+        const room = TILE * (1 - 2 * plan.pad), k = Math.min(room / s.w, room / s.h);
+        og.drawImage(c, s.x, s.y, s.w, s.h, (TILE - s.w * k) / 2, (TILE - s.h * k) / 2, s.w * k, s.h * k);
+      }
+      return { plan, w, h, webp: o.toDataURL('image/webp', 0.92) };
+    }, { b64: body.toString('base64'), type, TILE: T.TILE });
+    if (!made) continue;
+    const score = (made.plan.sharp ? 10000 : 0) + Math.min(made.plan.src.w, made.plan.src.h);
+    if (!best || score > best.score) best = Object.assign({ score, href: t.href }, made);
+    if (made.plan.sharp) break;
+  }
+  await page.close();
+  if (!best) return { sharp: false, why: 'no icon found' };
+  fs.mkdirSync(LOGOS, { recursive: true });
+  fs.writeFileSync(path.join(LOGOS, shop.id + '.webp'), Buffer.from(best.webp.split(',')[1], 'base64'));
+  return { sharp: best.plan.sharp, fill: best.plan.fill, from: best.href, size: best.w + 'x' + best.h, why: best.plan.why };
+}
+
+// One picture of every tile with its name and verdict, to check by eye (an artifact of the run).
+async function sheet(browser, list, results) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  const cells = list.map(s => {
+    const r = results[s.id] || {};
+    const f = path.join(LOGOS, s.id + '.webp');
+    const src = fs.existsSync(f) ? 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64') : '';
+    const bad = !r.ok ? 'blocked: ' + r.why : r.logo && !r.logo.sharp ? 'NOT SHARP' : '';
+    return `<div class="c${bad ? ' bad' : ''}">${src ? `<img src="${src}">` : '<div class="none">no logo</div>'}<b>${esc(s.name)}</b><i>${esc(bad)}</i></div>`;
+  }).join('');
+  await page.setContent(`<style>body{background:#111;color:#eee;font:11px sans-serif;margin:8px;display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
+    .c{display:flex;flex-direction:column;align-items:center;gap:3px}.c img,.none{width:88px;height:88px;border-radius:20px}
+    .none{background:#333;display:flex;align-items:center;justify-content:center}.bad i{color:#ff6b6b}b{font-weight:600;text-align:center}</style>${cells}`);
+  await page.screenshot({ path: path.join(OUT, 'shops-sheet.png'), fullPage: true });
+  await page.close();
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+(async () => {
+  const list = JSON.parse(fs.readFileSync(LIST, 'utf8')).shops.filter(s => !ONLY || ONLY.has(s.id));
+  const old = fs.existsSync(STATUS) ? JSON.parse(fs.readFileSync(STATUS, 'utf8')) : { shops: {} };
+  const browser = await chromium.launch();
+  const results = {};
+  let next = 0;
+  await Promise.all(Array.from({ length: JOBS }, async () => {
+    while (next < list.length) {
+      const shop = list[next++];
+      let r = await checkShop(browser, shop);
+      // One more try a minute later before calling a shop broken (a hiccup is not a block).
+      if (!r.ok) { if (!process.env.WL_SHOPS_NO_WAIT) await new Promise(f => setTimeout(f, 60000)); r = await checkShop(browser, shop); }
+      results[shop.id] = r;
+      console.log((r.ok ? 'ok   ' : 'FAIL ') + shop.name + (r.why ? '  (' + r.why + ')' : '') + (r.logo ? '  logo: ' + (r.logo.sharp ? 'sharp' : 'NOT SHARP') : ''));
+    }
+  }));
+  if (WANT_LOGOS) await sheet(browser, list, results);
+  await browser.close();
+
+  // status.json: what the app reads (only ok shops are shown, owner: "hide it until it works"). Logo facts are kept
+  // from the last logo run when this run only checked the pages.
+  const shops = Object.assign({}, old.shops);
+  for (const s of list) {
+    const r = results[s.id], was = old.shops[s.id] || {};
+    shops[s.id] = { ok: r.ok, why: r.why || undefined, logo: r.logo ? r.logo.sharp && fs.existsSync(path.join(LOGOS, s.id + '.webp')) : was.logo, fill: r.logo ? r.logo.fill : was.fill };
+  }
+  const changed = list.filter(s => (old.shops[s.id] || {}).ok !== shops[s.id].ok);
+  fs.writeFileSync(STATUS, JSON.stringify({ about: 'Written by tests/shops/check.js; the app shows only shops with ok: true and a logo.', shops }, null, 0).replace(/},"/g, '},\n"') + '\n');
+  const broken = list.filter(s => !shops[s.id].ok);
+  const notSharp = list.filter(s => shops[s.id].ok && !shops[s.id].logo);
+  const md = [`${list.length - broken.length} of ${list.length} shops work in the app's shop browser.`, ''];
+  if (broken.length) md.push('**Hidden until they work again:**', ...broken.map(s => `- ${s.name} (${s.url}): ${shops[s.id].why}`), '');
+  if (notSharp.length) md.push('**No sharp logo yet (hidden until Claude finds one):**', ...notSharp.map(s => `- ${s.name}`), '');
+  if (changed.length) md.push('**Changed since the last check:**', ...changed.map(s => `- ${s.name}: ${shops[s.id].ok ? 'works again' : 'stopped working'}`));
+  fs.writeFileSync(path.join(OUT, 'shops-report.md'), md.join('\n') + '\n');
+  console.log('\n' + md.join('\n'));
+  fs.writeFileSync(path.join(OUT, 'shops-changed.txt'), changed.length ? 'yes' : 'no');
+})().catch(e => { console.error(e); process.exit(1); });
