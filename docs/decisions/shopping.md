@@ -65,7 +65,9 @@ giftful … a huge list of brands … all logos need to be super crisp … be cr
 - **The photo row**: the chosen photo big in the middle with a thin accent ring and a small tick, the others smaller
   at the sides; tap or swipe to choose (Quiet colours and corners).
 - Order: photos → Name (wraps to two lines) → Price | Save to → Size chips (when sizes) → Private (My wishlist only)
-  → the Add button. Not asked yet: whether Edit wish gets the photo row too (Claude recommended Add and Edit).
+  → the Add button.
+- **Edit wish gets the photo row too** (owner, 16 December 2026): editing a wish with a link reads the shop's photos
+  again, so you can swap to a better one later.
 
 ## How it works (step 1, built 16 December 2026; nothing in the app yet)
 - `web/shops/shops.json`: the shops, one per line (id, name, url, kinds; `logo` = a hand-picked icon address when

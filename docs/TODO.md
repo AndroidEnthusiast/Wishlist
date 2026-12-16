@@ -15,7 +15,7 @@ Details of each item are in the doc named after it.
   "Add shop" makes its logo at once (the shop's own icon, a drawn name tile if none is sharp). Quiet only.
 - **The new Add a wish (owner, 16 December 2026; `docs/decisions/shopping.md` "Add a wish, the new form"):** decided:
   labels above the boxes, a row of up to 5 product photos + a camera block, Price | Save to, size chips, Private for
-  My wishlist only, no More details, the link box hidden when known. Ask first: Edit wish gets the photo row too?
+  My wishlist only, no More details, the link box hidden when known; Edit wish gets the photo row too (owner).
   Both readers give the photos (Rule 2). Its own session; screenshots before and after.
 - **Try 2.360 (confirmed prices win):** pull down on the list with the GANT Rugger polo and the Gestuz Thilla polo:
   €139.95 and €83.95 (or whatever Zalando shows now). If a price is still wrong: open it, "Report wrong price": it

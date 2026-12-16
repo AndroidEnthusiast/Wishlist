@@ -7,7 +7,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 ## Next session
 - **Shopping tab (16 December 2026, `docs/decisions/shopping.md`):** download the "Shop check" logo run's
   `shop-logos` (`gh api`), look at `shops-sheet.png`, fix every logo that isn't crisp (`logo` in `shops.json`),
-  commit the logos; then step 2, the tab itself (TODO). Then the new Add a wish (TODO; decided, one question left).
+  commit the logos; then step 2, the tab itself (TODO). Then the new Add a wish (TODO; all decided).
 - **After 2.360 (13 December 2026):** ask whether the GANT and Gestuz polos now show €139.95 / €83.95 (TODO "Try
   2.360"); then `node tests/watch/reports.js list`: new reports now carry "app's notes:" (the cause). The weekly backup
   failed 22 Nov–13 Dec (restore check raced the scratch database's restart); fixed and proven 13 December.

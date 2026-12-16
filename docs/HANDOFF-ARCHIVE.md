@@ -1,3 +1,6 @@
+### 16 December 2026: a handoff line replaced once the owner answered (word for word)
+  commit the logos; then step 2, the tab itself (TODO). Then the new Add a wish (TODO; decided, one question left).
+
 ### 16 December 2026: handoff lines replaced later the same day (word for word)
   commit the logos; then step 2, the tab itself (TODO). Then the picture picker (TODO; interview first).
 Reports password missing here. Owner also wants Giftful's picture picker in Add a wish (TODO, not interviewed).
