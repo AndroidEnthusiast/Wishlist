@@ -1,3 +1,7 @@
+### 16 December 2026: handoff lines replaced later the same day (word for word)
+  commit the logos; then step 2, the tab itself (TODO). Then the picture picker (TODO; interview first).
+Reports password missing here. Owner also wants Giftful's picture picker in Add a wish (TODO, not interviewed).
+
 ### 16 December 2026 (first part): the flaky web check fixed (no new app version)
 Owner: "Anything to fix?" All GitHub runs green, no open issues. Fixed TODO's flaky `tests/e2e/t4.js` check: it read
 the occasion line before the refresh after the save had arrived. Now the pretend server refreshes slowly on purpose
