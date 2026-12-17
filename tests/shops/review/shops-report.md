@@ -1,0 +1,1056 @@
+578 of 583 shops work in the app's shop browser (142 of them couldn't be opened from GitHub's computers, see below).
+
+**Hidden until they work again:**
+- Circle of Trust (https://circleoftrust.com/): did not open: page.goto: net::ERR_CONNECTION_REFUSED at https://circleoftrust.com/
+- Padelgigant (https://padelgigant.nl/): did not open: page.goto: net::ERR_SSL_UNRECOGNIZED_NAME_ALERT at https://padelgigant.nl/
+- Christian Horloges (https://www.christian.nl/): did not open: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://www.christian.nl/
+- Menu (https://audo.com/): error 404
+- Bart Smit (https://www.bartsmit.com/): did not open: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://www.bartsmit.com/
+
+**Still shown: GitHub couldn't open them, most likely because shops refuse data centres (a phone gets in):**
+- Zalando: error 403
+- H&M: error 403
+- Zara: error 403
+- Mango: error 429
+- Bershka: error 403
+- Pull&Bear: error 403
+- Stradivarius: error 403
+- Massimo Dutti: error 403
+- Uniqlo: error 403
+- COS: error 403
+- & Other Stories: error 403
+- Arket: error 403
+- Weekday: error 403
+- Monki: error 403
+- Scotch & Soda: empty page
+- Tommy Hilfiger: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://nl.tommy.com/
+- Calvin Klein: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.calvinklein.nl/
+- Levi's: error 403
+- Diesel: error 403
+- Ralph Lauren: error 403
+- Lacoste: error 403
+- Esprit: too slow (30 s)
+- Asos: error 403
+- Expresso: error 403
+- Michael Kors: error 403
+- Furla: error 403
+- Coach: error 403
+- Kate Spade: error 403
+- Gucci: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.gucci.com/nl/nl/
+- Prada: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.prada.com/nl/nl.html
+- Louis Vuitton: error 403
+- Moncler: error 403
+- Stone Island: error 403
+- Farfetch: error 403
+- The North Face: error 403
+- Columbia: error 403
+- Timberland: error 403
+- Olymp: empty page
+- Peak Performance: error 403
+- Ugg: error 403
+- Ecco: error 429
+- Vans: error 403
+- Converse: error 403
+- Adidas: error 403
+- New Balance: too slow (30 s)
+- Asics: error 403
+- Hoka: error 403
+- Salomon: error 403
+- Zeeman: error 403
+- Decathlon: error 403
+- Perry Sport: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.perrysport.nl/
+- Sportdirect: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://nl.sportsdirect.com/
+- Fietsenwinkel.nl: error 403
+- Wiggle: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.wiggle.com/
+- Bike24: error 403
+- Helly Hansen: error 403
+- Tennis Direct: error 403
+- Voetbalshop.nl: error 403
+- Unisport: error 405
+- Douglas: error 403
+- Kruidvat: error 403
+- Etos: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.etos.nl/
+- ICI Paris XL: error 403
+- Kiehl's: error 403
+- L'Occitane: robot check (DataDome)
+- Clinique: error 403
+- Estée Lauder: error 403
+- MAC Cosmetics: error 403
+- Jo Malone: error 403
+- Yankee Candle: empty page
+- Holland & Barrett: empty page
+- Typology: empty page
+- Yves Rocher: error 403
+- Lancôme: error 403
+- Chanel: error 403
+- Too Faced: error 403
+- Swarovski: error 403
+- Mostert: error 403
+- Brillenstore: error 403
+- Ace & Tate: error 403
+- Ray-Ban: error 403
+- Casio: error 403
+- Tag Heuer: error 403
+- Rolex: error 403
+- Cartier: error 403
+- HEMA: error 403
+- Zara Home: error 403
+- Goossens: error 403
+- Swiss Sense: error 403
+- Le Creuset: error 403
+- Kookpunt: error 429
+- Gamma: error 429
+- Karwei: error 429
+- Fleurop: error 403
+- Nespresso: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.nespresso.com/nl/nl/
+- Moccamaster: error 403
+- De'Longhi: error 403
+- Miele: error 403
+- Woonexpress: error 403
+- Home24: error 403
+- Kave Home: error 429
+- Urban Outfitters: error 403
+- Anthropologie: error 403
+- Desenio: error 429
+- Poster Store: error 429
+- Juniqe: empty page
+- Werkaandemuur: error 403
+- Muji: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.muji.com/nl/
+- Bol.com: error 403
+- Azerty: error 403
+- Sony: error 403
+- JBL: too slow (30 s)
+- Xiaomi: error 403
+- Canon: error 403
+- Nedgame: error 403
+- Top1Toys: error 403
+- Smyths: empty page
+- Nijntje: empty page
+- Vertbaudet: error 403
+- Maxi-Cosi: error 403
+- Pokémon Center: empty page
+- Bruna: error 403
+- Libris: error 403
+- Donner: error 403
+- Readshop: error 403
+- Games Workshop: error 403
+- Van Beek: error 403
+- Montblanc: did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.montblanc.com/nl-nl
+- Pathé: error 403
+- Ticketmaster: error 403
+- Wonderbox: error 403
+- VVV Cadeaukaart: error 403
+- Etsy: error 403
+- Catawiki: error 403
+- Albert Heijn: error 403
+- Jumbo Supermarkten: too slow (30 s)
+- Drankdozijn: error 403
+- Leonidas: error 403
+- Venchi: access denied
+- Lyon Coffee: error 403
+- Galeries Lafayette: error 403
+- Allekabels: error 403
+
+**No sharp logo yet (hidden until Claude finds one):**
+- Zalando
+- H&M
+- Zara
+- Mango
+- Primark
+- Pieces
+- Name It
+- Bershka
+- Pull&Bear
+- Stradivarius
+- Massimo Dutti
+- Uniqlo
+- COS
+- & Other Stories
+- Arket
+- Weekday
+- Monki
+- Scotch & Soda
+- Tommy Hilfiger
+- Calvin Klein
+- Diesel
+- Ralph Lauren
+- Lacoste
+- Superdry
+- Esprit
+- Vila
+- Object
+- Samsøe Samsøe
+- Ganni
+- Loavies
+- Otto
+- Miss Etam
+- Didi
+- America Today
+- Score
+- Open32
+- Expresso
+- Fabienne Chapot
+- Ba&sh
+- Sandro
+- The Kooples
+- Michael Kors
+- Furla
+- Coach
+- Kate Spade
+- Gucci
+- Louis Vuitton
+- Moncler
+- Stone Island
+- Mytheresa
+- Farfetch
+- Patagonia
+- Columbia
+- Napapijri
+- Rains
+- Intimissimi
+- Calzedonia
+- Tezenis
+- Olymp
+- Vanguard
+- Blue Industry
+- Peak Performance
+- Carhartt WIP
+- Wrangler
+- Lee
+- Mexx
+- Ilse Jacobsen
+- Catwalk Junkie
+- Studio Anneloes
+- Mart Visser
+- King Louie
+- Daily Paper
+- Wehkamp
+- Ugg
+- Ecco
+- Converse
+- New Balance
+- Asics
+- Reebok
+- Hoka
+- Salomon
+- Veja
+- Floris van Bommel
+- Mascotte
+- Snipes
+- JD Sports
+- Bristol
+- Zeeman
+- Decathlon
+- Perry Sport
+- Bever
+- A.S. Adventure
+- Sportdirect
+- Runnersworld
+- Under Armour
+- Lululemon
+- Fietsenwinkel.nl
+- Gazelle
+- VanMoof
+- Wiggle
+- Jack Wolfskin
+- Helly Hansen
+- Tennis Direct
+- Voetbalshop.nl
+- Unisport
+- Kitesurfshop
+- Myprotein
+- Body & Fit
+- Douglas
+- Kruidvat
+- Etos
+- ICI Paris XL
+- Lookfantastic
+- Deloox
+- Boozyshop
+- The Body Shop
+- Lush
+- Kiehl's
+- L'Occitane
+- Fenty Beauty
+- Glossier
+- Rhode
+- Paula's Choice
+- Dyson
+- Ghd
+- Braun
+- Le Labo
+- Byredo
+- Holland & Barrett
+- Zoë Organics
+- Typology
+- Marie-Stella-Maris
+- Yves Rocher
+- Lancôme
+- Chanel
+- Urban Decay
+- Nars
+- Olaplex
+- Kérastase
+- Pandora
+- Swarovski
+- Mostert
+- Siebel
+- Bijou Brigitte
+- Ana Luisa
+- Ti Sento
+- Buddha to Buddha
+- Kalli
+- Brillenstore
+- Ace & Tate
+- Ray-Ban
+- Daniel Wellington
+- Casio
+- Tissot
+- Tag Heuer
+- Rolex
+- Cluse
+- Sif Jakobs
+- Tiffany & Co.
+- Cartier
+- HEMA
+- Blokker
+- fonQ
+- Flying Tiger
+- Zara Home
+- Goossens
+- Swiss Sense
+- Auping
+- Beddenreus
+- Iittala
+- Le Creuset
+- Villeroy & Boch
+- WMF
+- Kookpunt
+- Joseph Joseph
+- Bloomingville
+- Kartell
+- Gubi
+- Lampenlicht
+- Gamma
+- Karwei
+- Hornbach
+- Intratuin
+- Fleurop
+- Plantje.nl
+- Plantsome
+- Weber
+- Smeg
+- Nespresso
+- Moccamaster
+- De'Longhi
+- Tefal
+- Princess
+- Sage
+- Miele
+- Electrolux
+- iRobot
+- Roborock
+- Duux
+- Woonexpress
+- Home24
+- Kave Home
+- Urban Outfitters
+- Anthropologie
+- Desenio
+- Poster Store
+- Juniqe
+- Werkaandemuur
+- Muji
+- Coolblue
+- Amazon
+- Azerty
+- Apple
+- Samsung
+- Sony
+- Bose
+- Sonos
+- JBL
+- Sennheiser
+- OnePlus
+- Xiaomi
+- Lenovo
+- HP
+- Logitech
+- Razer
+- GoPro
+- Instax
+- Kobo
+- Nintendo
+- Game Mania
+- Nedgame
+- Ring
+- Ugreen
+- Mous
+- Rhinoshield
+- Swappie
+- Bax Music
+- Gear4music
+- Intertoys
+- Top1Toys
+- Smyths
+- Prenatal
+- Baby-Dump
+- Kidsroom
+- Little Dutch
+- Jellycat
+- Djeco
+- Hape
+- Tonies
+- Nijntje
+- Jumbo
+- Vertbaudet
+- Noppies
+- Z8
+- Tumble 'n Dry
+- Liewood
+- Konges Sløjd
+- Joolz
+- Maxi-Cosi
+- Squishmallows
+- Pokémon Center
+- Bruna
+- Boekenwereld
+- Libris
+- Athenaeum
+- Donner
+- Readshop
+- Spellenspektakel
+- 999 Games
+- Games Workshop
+- Pipoos
+- Wolplein
+- Van Beek
+- Winsor & Newton
+- Montblanc
+- Kikki.K
+- Brother
+- Plato
+- Pathé
+- Ticketmaster
+- Wonderbox
+- VVV Cadeaukaart
+- Walibi
+- Center Parcs
+- Van Gogh Museum
+- Etsy
+- Marktplaats
+- Albert Heijn
+- Picnic
+- Drankdozijn
+- Wijnvoordeel
+- Grapedistrict
+- Whisky.nl
+- Bierloods22
+- Tony's Chocolonely
+- Leonidas
+- Godiva
+- Lindt
+- Venchi
+- Patisserie Holtkamp
+- Lyon Coffee
+- Kusmi Tea
+- HelloFresh
+- Marley Spoon
+- Ekomenu
+- Kaaskoppen
+- Kerstpakket.nl
+- Albelli
+- Hema Foto
+- Vistaprint
+- Spreadshirt
+- Stickermule
+- Galeries Lafayette
+- KaDeWe
+- Allekabels
+- Trendhopper
+- Pets Place
+
+**Changed since the last check:**
+- Zalando: works again
+- H&M: works again
+- Zara: works again
+- Mango: works again
+- C&A: works again
+- Primark: works again
+- WE Fashion: works again
+- Only: works again
+- Vero Moda: works again
+- Jack & Jones: works again
+- Selected: works again
+- Pieces: works again
+- Name It: works again
+- Bershka: works again
+- Pull&Bear: works again
+- Stradivarius: works again
+- Massimo Dutti: works again
+- Uniqlo: works again
+- COS: works again
+- & Other Stories: works again
+- Arket: works again
+- Weekday: works again
+- Monki: works again
+- Scotch & Soda: works again
+- G-Star RAW: works again
+- Tommy Hilfiger: works again
+- Calvin Klein: works again
+- Levi's: works again
+- Diesel: works again
+- Guess: works again
+- Hugo Boss: works again
+- Ralph Lauren: works again
+- Lacoste: works again
+- Fred Perry: works again
+- GANT: works again
+- Superdry: works again
+- Pepe Jeans: works again
+- Tom Tailor: works again
+- Esprit: works again
+- s.Oliver: works again
+- Vila: works again
+- Object: works again
+- Mos Mosh: works again
+- Gestuz: works again
+- Samsøe Samsøe: works again
+- Ganni: works again
+- Loavies: works again
+- Nakd: works again
+- About You: works again
+- Asos: works again
+- Shein: works again
+- Bonprix: works again
+- Otto: works again
+- Miss Etam: works again
+- Didi: works again
+- Costes: works again
+- America Today: works again
+- Sissy-Boy: works again
+- The Sting: works again
+- Score: works again
+- Open32: works again
+- Expresso: works again
+- Fabienne Chapot: works again
+- Josh V: works again
+- Alix the Label: works again
+- Ba&sh: works again
+- Sandro: works again
+- Maje: works again
+- The Kooples: works again
+- Karl Lagerfeld: works again
+- Michael Kors: works again
+- Furla: works again
+- Coach: works again
+- Kate Spade: works again
+- Longchamp: works again
+- Burberry: works again
+- Gucci: works again
+- Prada: works again
+- Louis Vuitton: works again
+- Moncler: works again
+- Stone Island: works again
+- Acne Studios: works again
+- Filippa K: works again
+- Mytheresa: works again
+- Farfetch: works again
+- End.: works again
+- Ssense: works again
+- Patagonia: works again
+- The North Face: works again
+- Columbia: works again
+- Napapijri: works again
+- Timberland: works again
+- Barbour: works again
+- Rains: works again
+- Hunkemöller: works again
+- Intimissimi: works again
+- Calzedonia: works again
+- Tezenis: works again
+- Triumph: works again
+- Happy Socks: works again
+- Muchachomalo: works again
+- Björn Borg: works again
+- Suitsupply: works again
+- Olymp: works again
+- Vanguard: works again
+- Cast Iron: works again
+- No Excess: works again
+- Blue Industry: works again
+- Peak Performance: works again
+- Carhartt WIP: works again
+- Stüssy: works again
+- Wrangler: works again
+- Lee: works again
+- Mexx: works again
+- Ilse Jacobsen: works again
+- Essentiel Antwerp: works again
+- Catwalk Junkie: works again
+- Studio Anneloes: works again
+- Mart Visser: works again
+- King Louie: works again
+- Circle of Trust: stopped working
+- Colourful Rebel: works again
+- Daily Paper: works again
+- Patta: works again
+- Off-White: works again
+- Wehkamp: works again
+- Omoda: works again
+- Sacha: works again
+- Van Haren: works again
+- Nelson: works again
+- Schuurman Schoenen: works again
+- Manfield: works again
+- Dr. Martens: works again
+- Birkenstock: works again
+- Ugg: works again
+- Clarks: works again
+- Ecco: works again
+- Skechers: works again
+- Crocs: works again
+- Vans: works again
+- Converse: works again
+- Nike: works again
+- Adidas: works again
+- Puma: works again
+- New Balance: works again
+- Asics: works again
+- Reebok: works again
+- On: works again
+- Hoka: works again
+- Salomon: works again
+- Veja: works again
+- Floris van Bommel: works again
+- Mascotte: works again
+- Tamaris: works again
+- Rieker: works again
+- Snipes: works again
+- Foot Locker: works again
+- JD Sports: works again
+- Sneakerdistrict: works again
+- Bristol: works again
+- Shoeby: works again
+- Zeeman: works again
+- Action: works again
+- Decathlon: works again
+- Intersport: works again
+- Perry Sport: works again
+- Bever: works again
+- A.S. Adventure: works again
+- Sportdirect: works again
+- Runnersworld: works again
+- Gymshark: works again
+- Under Armour: works again
+- Lululemon: works again
+- Alo Yoga: works again
+- Sweaty Betty: works again
+- Garmin: works again
+- Polar: works again
+- Fitshop: works again
+- Bike Totaal: works again
+- Fietsenwinkel.nl: works again
+- Gazelle: works again
+- VanMoof: works again
+- Cowboy: works again
+- Wiggle: works again
+- Bike24: works again
+- Fjällräven: works again
+- Jack Wolfskin: works again
+- Arc'teryx: works again
+- Mammut: works again
+- Helly Hansen: works again
+- Tennis Direct: works again
+- Padelgigant: stopped working
+- Voetbalshop.nl: works again
+- Unisport: works again
+- Kitesurfshop: works again
+- Rogue Fitness: works again
+- Myprotein: works again
+- Body & Fit: works again
+- Xenos: works again
+- Douglas: works again
+- Rituals: works again
+- Kruidvat: works again
+- Etos: works again
+- ICI Paris XL: works again
+- Lookfantastic: works again
+- Notino: works again
+- Parfumdreams: works again
+- Deloox: works again
+- Boozyshop: works again
+- Skins: works again
+- The Body Shop: works again
+- Lush: works again
+- Kiehl's: works again
+- L'Occitane: works again
+- Clinique: works again
+- Estée Lauder: works again
+- MAC Cosmetics: works again
+- Charlotte Tilbury: works again
+- Kiko Milano: works again
+- Rare Beauty: works again
+- Fenty Beauty: works again
+- Glossier: works again
+- Rhode: works again
+- The Ordinary: works again
+- Paula's Choice: works again
+- La Roche-Posay: works again
+- Dyson: works again
+- Ghd: works again
+- Philips: works again
+- Braun: works again
+- Oral-B: works again
+- Jo Malone: works again
+- Le Labo: works again
+- Diptyque: works again
+- Byredo: works again
+- Yankee Candle: works again
+- Holland & Barrett: works again
+- Medpex: works again
+- Dille & Kamille: works again
+- Zoë Organics: works again
+- Typology: works again
+- Huygens: works again
+- Marie-Stella-Maris: works again
+- Yves Rocher: works again
+- Lancôme: works again
+- Dior: works again
+- Chanel: works again
+- Benefit: works again
+- Too Faced: works again
+- Urban Decay: works again
+- Nars: works again
+- Olaplex: works again
+- Kérastase: works again
+- Pandora: works again
+- Swarovski: works again
+- Lucardi: works again
+- Mostert: works again
+- Siebel: works again
+- Bijou Brigitte: works again
+- Ana Luisa: works again
+- Mejuri: works again
+- Thomas Sabo: works again
+- Ti Sento: works again
+- Buddha to Buddha: works again
+- Isabel Bernard: works again
+- Kalli: works again
+- Brillenstore: works again
+- Ace & Tate: works again
+- Ray-Ban: works again
+- Daniel Wellington: works again
+- Fossil: works again
+- Casio: works again
+- Seiko: works again
+- Tissot: works again
+- Swatch: works again
+- Tag Heuer: works again
+- Rolex: works again
+- Horloges.nl: works again
+- Christian Horloges: stopped working
+- Cluse: works again
+- Sif Jakobs: works again
+- Monica Vinader: works again
+- Tiffany & Co.: works again
+- Cartier: works again
+- Gassan: works again
+- Pernille Corydon: works again
+- Maria Black: works again
+- IKEA: works again
+- HEMA: works again
+- Blokker: works again
+- fonQ: works again
+- Kwantum: works again
+- Leen Bakker: works again
+- Jysk: works again
+- Casa: works again
+- Søstrene Grene: works again
+- Flying Tiger: works again
+- Riviera Maison: works again
+- Zara Home: works again
+- Westwing: works again
+- Vtwonen: works again
+- Loods 5: works again
+- Goossens: works again
+- Swiss Sense: works again
+- Auping: works again
+- Emma: works again
+- Beddenreus: works again
+- Hay: works again
+- Muuto: works again
+- Normann Copenhagen: works again
+- Ferm Living: works again
+- Menu: stopped working
+- Iittala: works again
+- Le Creuset: works again
+- Villeroy & Boch: works again
+- WMF: works again
+- Rosti: works again
+- Bodum: works again
+- Alessi: works again
+- Kookpunt: works again
+- Cookinglife: works again
+- Brabantia: works again
+- Joseph Joseph: works again
+- Pip Studio: works again
+- Rice: works again
+- Bloomingville: works again
+- Kartell: works again
+- Vitra: works again
+- Moooi: works again
+- Gubi: works again
+- Lumens: works again
+- Lampenlicht: works again
+- Philips Hue: works again
+- Gamma: works again
+- Karwei: works again
+- Praxis: works again
+- Hornbach: works again
+- Intratuin: works again
+- Fleurop: works again
+- Bloomon: works again
+- Plantje.nl: works again
+- Plantsome: works again
+- Weber: works again
+- Big Green Egg: works again
+- Smeg: works again
+- KitchenAid: works again
+- Nespresso: works again
+- Moccamaster: works again
+- De'Longhi: works again
+- Tefal: works again
+- Ninja: works again
+- Princess: works again
+- Sage: works again
+- Miele: works again
+- Bosch: works again
+- Electrolux: works again
+- iRobot: works again
+- Roborock: works again
+- Kärcher: works again
+- Duux: works again
+- Woonexpress: works again
+- Home24: works again
+- Fatboy: works again
+- Kave Home: works again
+- Urban Outfitters: works again
+- Anthropologie: works again
+- Desenio: works again
+- Poster Store: works again
+- Juniqe: works again
+- Werkaandemuur: works again
+- Muji: works again
+- Coolblue: works again
+- MediaMarkt: works again
+- Bol.com: works again
+- Amazon: works again
+- Alternate: works again
+- Azerty: works again
+- Megekko: works again
+- Paradigit: works again
+- Centralpoint: works again
+- Expert: works again
+- EP: works again
+- BCC: works again
+- Belsimpel: works again
+- Mobiel.nl: works again
+- Apple: works again
+- Samsung: works again
+- Google Store: works again
+- Sony: works again
+- Bose: works again
+- Sonos: works again
+- JBL: works again
+- Bang & Olufsen: works again
+- Marshall: works again
+- Sennheiser: works again
+- Nothing: works again
+- OnePlus: works again
+- Xiaomi: works again
+- Fairphone: works again
+- Lenovo: works again
+- HP: works again
+- Dell: works again
+- Asus: works again
+- Logitech: works again
+- Razer: works again
+- Canon: works again
+- Nikon: works again
+- Fujifilm: works again
+- Kamera Express: works again
+- Foto Konijnenberg: works again
+- CameraNU: works again
+- GoPro: works again
+- DJI: works again
+- Polaroid: works again
+- Instax: works again
+- Kobo: works again
+- Nintendo: works again
+- PlayStation: works again
+- Xbox: works again
+- Game Mania: works again
+- Nedgame: works again
+- Steam: works again
+- Tado: works again
+- Ring: works again
+- Eufy: works again
+- Anker: works again
+- Ugreen: works again
+- Belkin: works again
+- Mous: works again
+- Burga: works again
+- Ideal of Sweden: works again
+- Casetify: works again
+- Rhinoshield: works again
+- Back Market: works again
+- Swappie: works again
+- Refurbed: works again
+- Kabelshop: works again
+- Bax Music: works again
+- Thomann: works again
+- Gear4music: works again
+- Teenage Engineering: works again
+- Intertoys: works again
+- Top1Toys: works again
+- LEGO: works again
+- Lobbes: works again
+- Bart Smit: stopped working
+- Playmobil: works again
+- Fun.nl: works again
+- Smyths: works again
+- Babypark: works again
+- Prenatal: works again
+- Baby-Dump: works again
+- Kidsroom: works again
+- Little Dutch: works again
+- Jellycat: works again
+- Djeco: works again
+- Hape: works again
+- Tonies: works again
+- Vtech: works again
+- Nijntje: works again
+- Schleich: works again
+- Ravensburger: works again
+- Jumbo: works again
+- Vertbaudet: works again
+- Noppies: works again
+- Z8: works again
+- Tumble 'n Dry: works again
+- Mini Rodini: works again
+- Liewood: works again
+- Konges Sløjd: works again
+- Stokke: works again
+- Bugaboo: works again
+- Joolz: works again
+- Maxi-Cosi: works again
+- Micro Step: works again
+- Squishmallows: works again
+- Pokémon Center: works again
+- Funko: works again
+- Bruna: works again
+- Boekenwereld: works again
+- Libris: works again
+- Paagman: works again
+- Athenaeum: works again
+- Donner: works again
+- Readshop: works again
+- Spellenrijk: works again
+- Spellenspektakel: works again
+- 999 Games: works again
+- Games Workshop: works again
+- Pipoos: works again
+- Hobbydoos: works again
+- Pontiac: works again
+- Wolplein: works again
+- Stoffen Online: works again
+- Van Beek: works again
+- Gerstaecker: works again
+- Winsor & Newton: works again
+- Moleskine: works again
+- Leuchtturm1917: works again
+- Lamy: works again
+- Montblanc: works again
+- Kikki.K: works again
+- Cricut: works again
+- Brother: works again
+- Plato: works again
+- Concerto: works again
+- Rough Trade: works again
+- Discogs: works again
+- Pathé: works again
+- Ticketmaster: works again
+- Vakantieveilingen: works again
+- Groupon: works again
+- Social Deal: works again
+- Bongo: works again
+- Wonderbox: works again
+- Belevenissen: works again
+- Cadeaubon.nl: works again
+- VVV Cadeaukaart: works again
+- Efteling: works again
+- Walibi: works again
+- Center Parcs: works again
+- Rijksmuseum: works again
+- Van Gogh Museum: works again
+- Etsy: works again
+- Marktplaats: works again
+- Vinted: works again
+- Catawiki: works again
+- Albert Heijn: works again
+- Jumbo Supermarkten: works again
+- Picnic: works again
+- Gall & Gall: works again
+- Mitra: works again
+- Drankdozijn: works again
+- Wijnvoordeel: works again
+- Grapedistrict: works again
+- Whisky.nl: works again
+- Bierloods22: works again
+- Beerwulf: works again
+- Hopt: works again
+- Tony's Chocolonely: works again
+- Leonidas: works again
+- Neuhaus: works again
+- Godiva: works again
+- Lindt: works again
+- Venchi: works again
+- Patisserie Holtkamp: works again
+- Simon Lévelt: works again
+- Douwe Egberts: works again
+- Peeze: works again
+- Lyon Coffee: works again
+- Kusmi Tea: works again
+- HelloFresh: works again
+- Marley Spoon: works again
+- Ekomenu: works again
+- Crisp: works again
+- Kaaskoppen: works again
+- Cheese & More: works again
+- Kerstpakket.nl: works again
+- YourSurprise: works again
+- Smartphoto: works again
+- Albelli: works again
+- Hema Foto: works again
+- Vistaprint: works again
+- Spreadshirt: works again
+- Stickermule: works again
+- Greetz: works again
+- Hallmark: works again
+- de Bijenkorf: works again
+- Galeries Lafayette: works again
+- KaDeWe: works again
+- Lidl: works again
+- Aldi: works again
+- Temu: works again
+- AliExpress: works again
+- Allekabels: works again
+- Conrad: works again
+- Big Bazar: works again
+- Trendhopper: works again
+- Nanoleaf: works again
+- Zooplus: works again
+- Pets Place: works again
+- Medpets: works again
+- Jumper: works again
