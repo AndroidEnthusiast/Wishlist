@@ -95,3 +95,15 @@ Built in 2.361 (16 December 2026): `WishPhotoRow.kt` (the row), `FetchPhotos.kt`
 `web/parse-product.js` (the same photos from both readers, Rule 2; pages in `tests/shared/same-answers.json`),
 `WishFormModel.kt` (`photoChoices`, `sizeChips`, `linkKnown`, `loadPhotos` for Edit wish). A chosen photo that can't
 load keeps saying "The shop’s picture couldn’t load" (owner, 16 November 2026), now on the big photo in the row.
+
+## The first logo run, and what counts as broken (owner, 17 December 2026)
+The first logo run (16 December) said 376 of 603 shops work; 104 "failed" with error 403 (Zara, H&M, bol.com, Albert
+Heijn, Adidas…), 8 with 429. Most likely GitHub's data-centre computers are refused, not phones. Owner chose "Keep
+them": only clear breaks hide a shop (the page is gone: 404, 410; the address doesn't exist; a wrong certificate;
+nobody answers; `breaks` in `tests/shops/tile.js`). A refusal, robot check, slow or empty page keeps the shop shown,
+marked `unsure` in `status.json` and listed in the report; its icons are asked for directly (a hand-picked `logo`, the
+usual icon addresses). Not chosen: the owner's phone reporting failures (more parts), hiding them anyway.
+Owner chose "Commit them to the repo": the logo run commits `web/shops/logos/` and `tests/shops/review/`
+(`shops-sheet.png`, `shops-report.md`), because Claude's sessions can't fetch a run's downloads. Not chosen: the owner
+downloading and sending the sheet. Claude fixed the list: shops whose page was gone now open the shop's main address
+(it sends you to your country), 20 shops whose address doesn't exist or that don't sell here were taken out (583 left).

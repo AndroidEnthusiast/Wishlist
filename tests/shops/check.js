@@ -47,11 +47,17 @@ async function checkShop(browser, shop) {
       manifest: (document.querySelector('link[rel="manifest"]') || {}).href || ''
     }));
     out.why = T.blocked({ status: res ? res.status() : 0, title: seen.title, text: seen.text, html: seen.html });
-    out.ok = !out.why;
+    out.ok = !T.breaks(out.why);
     out.landed = page.url();
-    if (out.ok && WANT_LOGOS) out.logo = await makeLogo(ctx, shop, seen);
+    if (WANT_LOGOS && !out.why) out.logo = await makeLogo(ctx, shop, seen);
   } catch (e) {
     out.why = /timeout/i.test(String(e)) ? 'too slow (30 s)' : 'did not open: ' + String(e.message || e).split('\n')[0].slice(0, 120);
+    out.ok = !T.breaks(out.why);
+  }
+  // A shop GitHub couldn't open but that isn't broken (owner, 17 December 2026: "Keep them"): its icons are asked
+  // for directly (a picked `logo`, the usual icon addresses), often served even when the page refuses.
+  if (WANT_LOGOS && out.ok && out.why) {
+    try { out.logo = await makeLogo(ctx, shop, { links: [], manifest: '' }); } catch (e) { out.logo = { sharp: false, why: 'no icon found' }; }
   }
   await ctx.close();
   return out;
@@ -65,7 +71,8 @@ async function makeLogo(ctx, shop, seen) {
   }
   const origin = new URL(shop.url).origin;
   const tries = (shop.logo ? [{ href: shop.logo, size: 1024, kind: 'chosen' }] : []).concat(
-    T.rankIcons(seen.links, manifest), [{ href: origin + '/apple-touch-icon.png', size: 180, kind: 'apple' }]);
+    T.rankIcons(seen.links, manifest), [{ href: origin + '/apple-touch-icon.png', size: 180, kind: 'apple' }],
+    seen.links.length ? [] : [{ href: origin + '/favicon.svg', size: 1024, kind: 'svg' }, { href: origin + '/apple-touch-icon-precomposed.png', size: 180, kind: 'apple' }]);
   const page = await ctx.newPage();
   await page.setContent('<canvas id="c"></canvas>');
   await page.addScriptTag({ path: path.join(__dirname, 'tile.js') });
@@ -122,12 +129,13 @@ async function sheet(browser, list, results) {
     const r = results[s.id] || {};
     const f = path.join(LOGOS, s.id + '.webp');
     const src = fs.existsSync(f) ? 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64') : '';
-    const bad = !r.ok ? 'blocked: ' + r.why : r.logo && !r.logo.sharp ? 'NOT SHARP' : '';
-    return `<div class="c${bad ? ' bad' : ''}">${src ? `<img src="${src}">` : '<div class="none">no logo</div>'}<b>${esc(s.name)}</b><i>${esc(bad)}</i></div>`;
+    const bad = !r.ok ? 'HIDDEN: ' + r.why : r.logo && !r.logo.sharp ? 'NOT SHARP' : !src ? 'NO LOGO' : '';
+    const unsure = r.ok && r.why ? 'unsure: ' + r.why : '';
+    return `<div class="c${bad ? ' bad' : ''}">${src ? `<img src="${src}">` : '<div class="none">no logo</div>'}<b>${esc(s.name)}</b><i>${esc(bad)}</i><u>${esc(unsure)}</u></div>`;
   }).join('');
   await page.setContent(`<style>body{background:#111;color:#eee;font:11px sans-serif;margin:8px;display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
     .c{display:flex;flex-direction:column;align-items:center;gap:3px}.c img,.none{width:88px;height:88px;border-radius:20px}
-    .none{background:#333;display:flex;align-items:center;justify-content:center}.bad i{color:#ff6b6b}b{font-weight:600;text-align:center}</style>${cells}`);
+    .none{background:#333;display:flex;align-items:center;justify-content:center}.bad i{color:#ff6b6b}u{color:#f5c04a;text-decoration:none}b{font-weight:600;text-align:center}</style>${cells}`);
   await page.screenshot({ path: path.join(OUT, 'shops-sheet.png'), fullPage: true });
   await page.close();
 }
@@ -144,7 +152,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
       const shop = list[next++];
       let r = await checkShop(browser, shop);
       // One more try a minute later before calling a shop broken (a hiccup is not a block).
-      if (!r.ok) { if (!process.env.WL_SHOPS_NO_WAIT) await new Promise(f => setTimeout(f, 60000)); r = await checkShop(browser, shop); }
+      if (r.why) { if (!process.env.WL_SHOPS_NO_WAIT) await new Promise(f => setTimeout(f, 60000)); r = await checkShop(browser, shop); }
       results[shop.id] = r;
       console.log((r.ok ? 'ok   ' : 'FAIL ') + shop.name + (r.why ? '  (' + r.why + ')' : '') + (r.logo ? '  logo: ' + (r.logo.sharp ? 'sharp' : 'NOT SHARP') : ''));
     }
@@ -157,14 +165,18 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
   const shops = Object.assign({}, old.shops);
   for (const s of list) {
     const r = results[s.id], was = old.shops[s.id] || {};
-    shops[s.id] = { ok: r.ok, why: r.why || undefined, logo: r.logo ? r.logo.sharp && fs.existsSync(path.join(LOGOS, s.id + '.webp')) : was.logo, fill: r.logo ? r.logo.fill : was.fill };
+    shops[s.id] = { ok: r.ok, why: r.why || undefined, unsure: r.ok && r.why ? true : undefined, logo: r.logo ? r.logo.sharp && fs.existsSync(path.join(LOGOS, s.id + '.webp')) : was.logo, fill: r.logo ? r.logo.fill : was.fill };
   }
   const changed = list.filter(s => (old.shops[s.id] || {}).ok !== shops[s.id].ok);
   fs.writeFileSync(STATUS, JSON.stringify({ about: 'Written by tests/shops/check.js; the app shows only shops with ok: true and a logo.', shops }, null, 0).replace(/},"/g, '},\n"') + '\n');
   const broken = list.filter(s => !shops[s.id].ok);
   const notSharp = list.filter(s => shops[s.id].ok && !shops[s.id].logo);
-  const md = [`${list.length - broken.length} of ${list.length} shops work in the app's shop browser.`, ''];
+  const unsure = list.filter(s => shops[s.id].unsure);
+  const md = [`${list.length - broken.length} of ${list.length} shops work in the app's shop browser` +
+    (unsure.length ? ` (${unsure.length} of them couldn't be opened from GitHub's computers, see below).` : '.'), ''];
   if (broken.length) md.push('**Hidden until they work again:**', ...broken.map(s => `- ${s.name} (${s.url}): ${shops[s.id].why}`), '');
+  if (unsure.length) md.push("**Still shown: GitHub couldn't open them, most likely because shops refuse data centres (a phone gets in):**",
+    ...unsure.map(s => `- ${s.name}: ${shops[s.id].why}`), '');
   if (notSharp.length) md.push('**No sharp logo yet (hidden until Claude finds one):**', ...notSharp.map(s => `- ${s.name}`), '');
   if (changed.length) md.push('**Changed since the last check:**', ...changed.map(s => `- ${s.name}: ${shops[s.id].ok ? 'works again' : 'stopped working'}`));
   fs.writeFileSync(path.join(OUT, 'shops-report.md'), md.join('\n') + '\n');

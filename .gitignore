@@ -12,6 +12,6 @@ package-lock.json
 tests/s_*.png
 tests/shot_*.png
 # What the shop check writes next to the project (tests/shops/check.js)
-shops-sheet.png
-shops-report.md
-shops-changed.txt
+/shops-sheet.png
+/shops-report.md
+/shops-changed.txt

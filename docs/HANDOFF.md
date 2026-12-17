@@ -5,9 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **Shopping tab (16 December 2026, `docs/decisions/shopping.md`):** first ask the owner about the logo run's result
-  (TODO "Shopping tab, step 1": 403s from GitHub's computers, the download host); then fix the 404 / unknown
-  addresses, check the sheet, commit the logos; then step 2, the tab itself (TODO). Ask how 2.361 feels (TODO).
+- **Shopping tab (17 December 2026, `docs/decisions/shopping.md` last section):** a logo run was started; read
+  `tests/shops/review/shops-report.md` and look at `shops-sheet.png` (committed by the run), fix every logo that isn't
+  crisp (`logo` in `shops.json`) and addresses still hidden; then step 2, the tab itself (TODO). Ask how 2.361 feels.
 - **After 2.360 (13 December 2026):** ask whether the GANT and Gestuz polos now show €139.95 / €83.95 (TODO "Try
   2.360"); then `node tests/watch/reports.js list`: new reports now carry "app's notes:" (the cause). The weekly backup
   failed 22 Nov–13 Dec (restore check raced the scratch database's restart); fixed and proven 13 December.
@@ -216,10 +216,10 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 16 December 2026 (latest): flaky check fixed; shopping tab step 1; the new Add a wish (2.361)
+### 16–17 December 2026 (latest): flaky check fixed; shopping tab step 1; the new Add a wish (2.361)
 Fixed TODO's flaky `t4.js` check. Owner showed Giftful's shops; decided (`shopping.md`): Rule 7 broken for shop
 logos, full-colour blocks, ~500 NL shops, kinds. Built step 1 (`shops.json` 603, tile maker, daily `shops.yml`); first
-logo run: 376 work, but 104 403s look like GitHub being blocked (ask). Built 2.361, the new Add a wish: photo row,
+logo run: 376 work; 403s were GitHub being refused: owner chose to keep those shops shown (17 Dec, `shopping.md`). Built 2.361, the new Add a wish: photo row,
 labels above, Price | Save to, size chips, Private; photos read by both readers (`same-answers.json`).
 
 ### 13 December 2026: confirmed prices win; reports fix; the backup works again (2.360)

@@ -97,6 +97,15 @@ check('an error page is a block', T.blocked(page('Not found', shopText, { status
 check('an empty page is a block', T.blocked(page('Shop', '  ')) === 'empty page');
 check('no answer is a block', T.blocked(null) === 'no answer');
 check('a shop that only mentions "captcha" in its scripts is fine', T.blocked(page('HEMA', shopText.repeat(6), { html: '<script>var datadome=1</script>' })) === '');
+// Only clear breaks hide a shop (owner, 17 December 2026: "Keep them": GitHub's data-centre computers are refused by
+// Zara, H&M, bol.com and ~100 more that work on a phone).
+['error 403', 'error 429', 'error 401', 'error 503', 'access denied', 'robot check (Cloudflare)', 'robot check (DataDome)',
+  'empty page', 'too slow (30 s)', 'did not open: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://x.nl/', 'not in this country', '']
+  .forEach(w => check('"' + w + '" keeps the shop shown', T.breaks(w) === false));
+['error 404', 'error 410', 'did not open: page.goto: net::ERR_NAME_NOT_RESOLVED at https://x.nl/',
+  'did not open: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://x.nl/', 'did not open: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://x.nl/',
+  'did not open: page.goto: net::ERR_CONNECTION_REFUSED at https://x.nl/']
+  .forEach(w => check('"' + w + '" hides the shop', T.breaks(w) === true));
 
 console.log(fails ? `${fails} FAILED of ${n}` : `ALL PASSED (${n} checks)`);
 process.exit(fails ? 1 : 0);

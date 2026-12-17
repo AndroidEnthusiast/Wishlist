@@ -7,12 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Shopping tab, step 1 (shops and logos, 16 December 2026; `docs/decisions/shopping.md`):** built: 603 candidate
-  shops, the full-colour tile maker and the daily "Shop check" on GitHub. The first logo run (16 December) said 376 of
-  603 work, 167 of those without a sharp logo; 104 "failed" with error 403 (Zara, H&M, Bol.com, Albert Heijn…): most
-  likely GitHub's data-centre computers are blocked, not phones. Ask the owner how to tell (not hide them on that
-  alone); 52 gave 404 and 17 an unknown address: wrong addresses in the list, fix. The `shop-logos` download is on a
-  host this session can't reach: ask the owner how Claude gets `shops-sheet.png`, then fix logos and commit them.
+- **Shopping tab, step 1 (shops and logos; `docs/decisions/shopping.md`, last section):** built: 583 shops, the
+  full-colour tile maker and the daily "Shop check". Owner chose (17 December): refused shops stay shown, only clear
+  breaks hide one; the logo run commits the logos and `tests/shops/review/shops-sheet.png`. Left: Claude starts the
+  logo run again, checks the sheet by eye, fixes every logo that isn't crisp (`logo` in `shops.json`).
 - **Shopping tab, step 2 (the new tab, its own session):** full-colour logo blocks without names, shelves by kind
   (10 kinds), A–Z with a big letter bubble, search that never dead-ends, Recently opened, broken shops hidden,
   "Add shop" makes its logo at once (the shop's own icon, a drawn name tile if none is sharp). Quiet only.

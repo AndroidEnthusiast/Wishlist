@@ -169,6 +169,13 @@
     return '';
   }
 
-  var api = { plan: plan, rankIcons: rankIcons, blocked: blocked, MIN_SHARP: MIN_SHARP, TILE: TILE };
+  // Which answers mean the shop itself is broken for everyone (owner, 17 December 2026: "Keep them"). GitHub's
+  // computers sit in a data centre and many shops refuse data centres (403, 429, robot checks, slow or empty pages)
+  // while a phone gets in: those shops stay shown and are only listed as "couldn't check from GitHub". Hidden only:
+  // the page is gone (404, 410), the address doesn't exist, its certificate is wrong or nobody answers.
+  var BREAKS = /^error (404|410)$|ERR_NAME_NOT_RESOLVED|ERR_CERT_|ERR_SSL_|ERR_CONNECTION_REFUSED|ERR_ADDRESS_UNREACHABLE/;
+  function breaks(why) { return !!why && BREAKS.test(String(why)); }
+
+  var api = { plan: plan, rankIcons: rankIcons, blocked: blocked, breaks: breaks, MIN_SHARP: MIN_SHARP, TILE: TILE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ShopTile = api;
 })(this);

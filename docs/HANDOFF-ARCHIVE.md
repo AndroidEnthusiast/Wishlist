@@ -601,3 +601,16 @@ Reports password missing here. Then decided the new Add a wish (Giftful-like lab
   Both readers give the photos (Rule 2). Its own session; screenshots before and after.
 - **Shopping tab (16 December 2026, `docs/decisions/shopping.md`):** download the "Shop check" logo run's
 - **The new Add a wish (owner, 16 December 2026; `docs/decisions/shopping.md` "Add a wish, the new form"):** decided:
+
+### Replaced notes, 17 December 2026 (kept word for word)
+- **Shopping tab (16 December 2026, `docs/decisions/shopping.md`):** first ask the owner about the logo run's result
+  (TODO "Shopping tab, step 1": 403s from GitHub's computers, the download host); then fix the 404 / unknown
+  addresses, check the sheet, commit the logos; then step 2, the tab itself (TODO). Ask how 2.361 feels (TODO).
+### 16 December 2026 (latest): flaky check fixed; shopping tab step 1; the new Add a wish (2.361)
+logo run: 376 work, but 104 403s look like GitHub being blocked (ask). Built 2.361, the new Add a wish: photo row,
+- **Shopping tab, step 1 (shops and logos, 16 December 2026; `docs/decisions/shopping.md`):** built: 603 candidate
+  shops, the full-colour tile maker and the daily "Shop check" on GitHub. The first logo run (16 December) said 376 of
+  603 work, 167 of those without a sharp logo; 104 "failed" with error 403 (Zara, H&M, Bol.com, Albert Heijn…): most
+  likely GitHub's data-centre computers are blocked, not phones. Ask the owner how to tell (not hide them on that
+  alone); 52 gave 404 and 17 an unknown address: wrong addresses in the list, fix. The `shop-logos` download is on a
+  host this session can't reach: ask the owner how Claude gets `shops-sheet.png`, then fix logos and commit them.

@@ -34,7 +34,9 @@ server.listen(0, '127.0.0.1', () => {
   fs.writeFileSync(path.join(dir, 'shops.json'), JSON.stringify({ shops: [
     { id: 'rim', name: 'Rim shop', url: base + '/rim/', kinds: ['home'] },
     { id: 'small', name: 'Small shop', url: base + '/small/', kinds: ['home'] },
-    { id: 'blocked', name: 'Blocked shop', url: base + '/blocked/', kinds: ['home'] },
+    // A hand-picked logo: the page refuses, the icon is asked for directly.
+    { id: 'blocked', name: 'Blocked shop', url: base + '/blocked/', kinds: ['home'], logo: base + '/rim.png' },
+    { id: 'gone', name: 'Gone shop', url: base + '/gone/', kinds: ['home'] },
     { id: 'svg', name: 'Swoosh', url: base + '/svg/', kinds: ['sport'] }
   ] }));
   // The retry waits a minute in real runs; not here.
@@ -50,11 +52,15 @@ function verify(dir, out) {
   check('a working shop with a framed icon: ok, sharp logo in its own blue', st.rim && st.rim.ok && st.rim.logo === true && st.rim.fill === '#0090e3', st.rim);
   check('… its tile file exists', fs.existsSync(path.join(dir, 'logos', 'rim.webp')));
   check('a shop with only a 32 px icon works, but has no sharp logo (so it stays hidden)', st.small && st.small.ok && st.small.logo === false, st.small);
-  check('"Toegang tijdelijk geblokkeerd" is hidden with its reason', st.blocked && !st.blocked.ok && st.blocked.why === 'access denied', st.blocked);
+  // Owner, 17 December 2026 ("Keep them"): a refusal may only be GitHub's data centre, so the shop stays shown.
+  check('"Toegang tijdelijk geblokkeerd" stays shown, marked unsure with its reason', st.blocked && st.blocked.ok && st.blocked.unsure === true && st.blocked.why === 'access denied', st.blocked);
+  check('… and still gets its logo, asked for directly', st.blocked && st.blocked.logo === true && fs.existsSync(path.join(dir, 'logos', 'blocked.webp')), st.blocked);
+  check('a page that is gone (404) is hidden', st.gone && !st.gone.ok && st.gone.why === 'error 404', st.gone);
   check('a see-through drawing (SVG) gives a sharp logo on white', st.svg && st.svg.ok && st.svg.logo === true && st.svg.fill === '#ffffff', st.svg);
   check('the big picture of all tiles is made', fs.existsSync(path.join(dir, 'shops-sheet.png')));
   const md = fs.readFileSync(path.join(dir, 'shops-report.md'), 'utf8');
-  check('the report names the hidden shop and the one without a sharp logo', /Blocked shop/.test(md) && /Small shop/.test(md), md);
+  check('the report names the hidden shop, the unsure one and the one without a sharp logo',
+    /Hidden until[^]*Gone shop/.test(md) && /Still shown[^]*Blocked shop/.test(md) && /Small shop/.test(md), md);
   if (fails) console.log(out);
   console.log(fails ? `${fails} FAILED of ${n}` : `ALL PASSED (${n} checks)`);
   process.exit(fails ? 1 : 0);
