@@ -178,7 +178,18 @@ object ShopCatalog {
         if (mobileData || onWifi(c)) fetchLogos(c)
     }
 
-    private fun fetchLogos(c: Context) {
+    private fun fetchLogos(c: Context) = fetchLogos(c) { id ->
+        val res = org.jsoup.Jsoup.connect(BASE + "logos/$id.webp").ignoreContentType(true).ignoreHttpErrors(true)
+            .timeout(8000).maxBodySize(256 * 1024).execute()
+        res.bodyAsBytes().takeIf { res.statusCode() == 200 && it.size >= 100 }
+    }
+
+    /**
+     * Downloads the logos the phone lacks with [fetch] (the logo file, or null when the web pages have none). A
+     * missing logo skips only that one; a lost connection (IOException) stops the rest until next time (17 December
+     * 2026: an error answer used to end the whole download). Returns how many were saved.
+     */
+    internal fun fetchLogos(c: Context, fetch: (String) -> ByteArray?): Int {
         val have = prefs(c).getString("shop_logo_v", "{}")!!.let { try { JSONObject(it) } catch (e: org.json.JSONException) { JSONObject() } }
         var got = 0
         for (s in shown(c)) {
@@ -186,15 +197,15 @@ object ShopCatalog {
             val f = File(logos(c), "${s.id}.webp")
             if (!needsLogo(st, have.optString(s.id).ifEmpty { null }, f.exists())) continue
             try {
-                val res = org.jsoup.Jsoup.connect(BASE + "logos/${s.id}.webp").ignoreContentType(true).timeout(8000).maxBodySize(256 * 1024).execute()
-                if (res.statusCode() != 200) continue
-                f.writeBytes(res.bodyAsBytes())
+                val bytes = fetch(s.id) ?: continue
+                f.writeBytes(bytes)
                 st?.v?.let { have.put(s.id, it) }
                 if (++got % 20 == 0) version++
             } catch (e: java.io.IOException) { break } // the connection went: the rest next time
         }
         prefs(c).edit().putString("shop_logo_v", have.toString()).apply()
         if (got > 0) version++
+        return got
     }
 
     private fun get(u: String): String? {

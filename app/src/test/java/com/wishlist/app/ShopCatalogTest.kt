@@ -90,4 +90,20 @@ class ShopCatalogTest {
         assertEquals(listOf("kruidvat.nl"), Shops.added(c).map { it.host })
         assertTrue("a shop in the list counts as known in the shop browser", Shops.has(c, "www.zalando.nl"))
     }
+
+    // 17 December 2026: one missing logo (an error answer) ended the whole download, so later shops kept their name.
+    @Test fun aMissingLogoSkipsOnlyThatOneALostConnectionStopsTheRest() {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        val want = ShopCatalog.shown(app).filter { ShopCatalog.state(app, it.id)?.logo == true }.map { it.id }
+        assertTrue("the built-in list has logos to fetch", want.size > 10)
+        val logo = ByteArray(200) { 1 }
+        var asked = 0
+        assertEquals("a lost connection stops the rest (2 saved first)", 2,
+            ShopCatalog.fetchLogos(app) { asked++; if (asked == 3) throw java.io.IOException("gone") else logo })
+        asked = 0
+        val got = ShopCatalog.fetchLogos(app) { asked++; if (asked == 1) null else logo }
+        assertEquals("a missing one is skipped, all the others are saved", want.size - 3, got)
+        assertEquals("the missing one is asked for again next time", 1, ShopCatalog.fetchLogos(app) { logo })
+        assertEquals("nothing left to fetch", 0, ShopCatalog.fetchLogos(app) { logo })
+    }
 }

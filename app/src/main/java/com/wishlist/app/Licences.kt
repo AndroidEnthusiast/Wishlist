@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.sp
  *  - jsoup (reads product pages): MIT License; it was missing here until 2.183.
  *  - Emoji names for the reaction picker (2.142, assets/emoji.txt): Unicode's emoji list (Unicode License V3) through the
  *    unicode-emoji-json package (MIT License). The emoji themselves are the phone's own.
+ *  - Shop logos in the Shopping tab (2.363): some are drawn from Simple Icons (CC0 1.0, simpleicons.org); every logo
+ *    belongs to its shop (docs/decisions/shopping.md, Rule 7's exception).
  * The full texts are in res/raw (license_apache.txt, license_ofl.txt, license_unicode.txt).
  */
 
@@ -62,6 +64,8 @@ fun LicencesDialog(onClose: () -> Unit) {
                 // jsoup reads product pages (Fetch.kt); MIT License, its notice is in license_unicode.txt (2.183).
                 Credit(tr("Reading shop pages"), "jsoup, Jonathan Hedley — MIT License")
                 // The emoji picker's names (2.142): Unicode's emoji list, through the unicode-emoji-json package.
+                // Some shop logos are drawn from Simple Icons (owner, 17 December 2026; tests/shops/check.js).
+                Credit(tr("Shop logos"), tr("Some drawn from Simple Icons — CC0 1.0. Every logo belongs to its shop."))
                 Credit(tr("Emoji names"), "Unicode emoji data, Unicode, Inc. — Unicode License V3; unicode-emoji-json, Mu-An Chiou — MIT License")
                 Text(
                     // Since 2.210 (owner, 15 November 2026) every icon of the app's menus, bars and buttons is our own drawing;

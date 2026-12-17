@@ -7,10 +7,10 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Shopping tab, step 1 (shops and logos; `docs/decisions/shopping.md`, last section):** built: 583 shops, the
-  full-colour tile maker and the daily "Shop check". Owner chose (17 December): refused shops stay shown, only clear
-  breaks hide one; the logo run commits the logos and `tests/shops/review/shops-sheet.png`. Left: Claude starts the
-  logo run again, checks the sheet by eye, fixes every logo that isn't crisp (`logo` in `shops.json`).
+- **Every shop a crisp logo (owner, 17 December 2026: "I want all the logos"; `shopping.md`, last section):** 2.363
+  adds Simple Icons, the homepage logo and Google's logo service, asks Wikipedia slowly and keeps the run's results.
+  Left: Claude starts the logo run, reads the report and the sheet, and picks a logo by hand (`logo`, `wiki` or `si`
+  in `shops.json`) for every shop still without a sharp one, run after run, until every shop has one.
 - **Try 2.362 (the Shopping tab):** tap "Shopping" at the bottom: Popular, then a shelf per kind (swipe sideways,
   "See all"), and "All shops A–Z" at the end (drag the letters on the right). Type "bol" or "coolblue.nl" in the
   search; type something that isn't a shop: "Search the web" and "Add it by its link" are there. Add a shop of your

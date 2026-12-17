@@ -40,12 +40,40 @@ async function checkShop(browser, shop) {
     // Robot checks often answer first and swap the page a moment later: wait for it to settle.
     await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(3000);
-    const seen = await page.evaluate(() => ({
+    const seen = await page.evaluate(() => {
+      // The logo at the top of the homepage (owner, 17 December 2026): an <img> or a drawing (<svg>) near the top
+      // whose own markup or wrapper says "logo" or "brand", or the picture in the header's link home.
+      function homeLogo() {
+        const els = Array.from(document.querySelectorAll('img, svg')).filter(el => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 40 || r.height < 12 || r.top > 260 || r.bottom < 0) return false;
+          if (el.tagName.toLowerCase() === 'svg' && el.parentElement && el.parentElement.closest('svg')) return false;
+          const wrap = el.closest('a, div, span, header, figure');
+          const said = (el.outerHTML.slice(0, 300) + ' ' + (wrap ? wrap.className + ' ' + wrap.id + ' ' + (wrap.getAttribute('aria-label') || '') : '')).toLowerCase();
+          const home = el.closest('header a[href]');
+          return /logo|brand/.test(said) || (home && /^\/$|^https?:\/\/[^/]+\/?$/.test(home.getAttribute('href')));
+        });
+        for (const el of els) {
+          if (el.tagName.toLowerCase() === 'img') { const src = el.currentSrc || el.src; if (/^https?:/.test(src)) return src; continue; }
+          if (el.querySelector('use')) continue; // a sprite: the drawing is elsewhere
+          const c = el.cloneNode(true), r = el.getBoundingClientRect();
+          c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          if (!c.getAttribute('viewBox')) c.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+          c.setAttribute('width', String(Math.round(r.width * 8))); c.setAttribute('height', String(Math.round(r.height * 8)));
+          const ink = getComputedStyle(el).color || '#000';
+          const text = c.outerHTML.replace(/currentColor/g, ink);
+          return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(text)));
+        }
+        return '';
+      }
+      return {
       title: document.title, text: (document.body && document.body.innerText) || '',
       html: document.documentElement.outerHTML.slice(0, 200000),
       links: Array.from(document.querySelectorAll('link[rel]')).map(l => ({ rel: l.rel, href: l.href, sizes: l.getAttribute('sizes') || '', type: l.type || '' })),
-      manifest: (document.querySelector('link[rel="manifest"]') || {}).href || ''
-    }));
+      manifest: (document.querySelector('link[rel="manifest"]') || {}).href || '',
+      home: homeLogo()
+    };
+    });
     out.why = T.blocked({ status: res ? res.status() : 0, title: seen.title, text: seen.text, html: seen.html });
     out.ok = !T.breaks(out.why);
     out.landed = page.url();
@@ -70,22 +98,33 @@ async function makeLogo(ctx, shop, seen) {
     try { const r = await ctx.request.get(seen.manifest, { timeout: 15000 }); const m = await r.json(); manifest = (m.icons || []).map(i => Object.assign({}, i, { src: new URL(i.src, seen.manifest).href })); } catch (e) { /* no manifest */ }
   }
   const origin = new URL(shop.url).origin;
-  const wiki = await wikiLogo(ctx, shop);
+  // The order (owner, 17 December 2026, "I want all the logos"): a hand pick, Wikipedia, the shop's own icons,
+  // Simple Icons, the logo on the homepage, Google's logo service; the first sharp one wins, else the name tile.
+  const wiki = shop.logo ? null : await wikiLogo(ctx, shop);
+  const si = simpleIcon(shop);
   const tries = (shop.logo ? [{ href: shop.logo, size: 1024, kind: 'chosen' }] : []).concat(
+    si && shop.si ? [{ href: si, size: 1024, kind: 'chosen' }] : [],
     wiki ? [{ href: wiki, size: 1024, kind: 'wiki' }] : [],
     T.rankIcons(seen.links, manifest), [{ href: origin + '/apple-touch-icon.png', size: 180, kind: 'apple' }],
-    seen.links.length ? [] : [{ href: origin + '/favicon.svg', size: 1024, kind: 'svg' }, { href: origin + '/apple-touch-icon-precomposed.png', size: 180, kind: 'apple' }]);
+    seen.links.length ? [] : [{ href: origin + '/favicon.svg', size: 1024, kind: 'svg' }, { href: origin + '/apple-touch-icon-precomposed.png', size: 180, kind: 'apple' }],
+    si && !shop.si ? [{ href: si, size: 1024, kind: 'simpleicons' }] : [],
+    seen.home ? [{ href: seen.home, size: 1024, kind: 'homepage' }] : [],
+    [{ href: googleIcon(shop.url), size: 256, kind: 'google' }]);
   const page = await ctx.newPage();
   await page.setContent('<canvas id="c"></canvas>');
   await page.addScriptTag({ path: path.join(__dirname, 'tile.js') });
   let best = null;
-  for (const t of tries.slice(0, 8)) {
+  for (const t of tries.slice(0, 14)) {
     let body, type;
     try {
-      const r = await ctx.request.get(t.href, { timeout: 15000 });
-      if (!r.ok()) continue;
-      body = await r.body(); type = (r.headers()['content-type'] || '').split(';')[0];
-    } catch (e) { continue; }
+      const m = /^data:([^;,]+)(;base64)?,(.*)$/.exec(t.href);
+      if (m) { body = Buffer.from(m[2] ? m[3] : decodeURIComponent(m[3]), m[2] ? 'base64' : 'utf8'); type = m[1]; }
+      else {
+        const r = isWiki(t.href) ? await wikiGet(ctx, t.href) : await ctx.request.get(t.href, { timeout: 15000 });
+        if (!r.ok()) { if (t.kind === 'wiki') said('picture ' + r.status()); continue; }
+        body = await r.body(); type = (r.headers()['content-type'] || '').split(';')[0];
+      }
+    } catch (e) { if (t.kind === 'wiki') said('picture failed'); continue; }
     if (!/image|svg|octet/.test(type) || body.length < 100) continue;
     if (/svg/.test(type) || /\.svg(\?|$)/i.test(t.href)) type = 'image/svg+xml';
     const made = await page.evaluate(async ({ b64, type, TILE }) => {
@@ -123,7 +162,7 @@ async function makeLogo(ctx, shop, seen) {
     made.kind = t.kind;
     const score = (made.plan.sharp ? 10000 : 0) + Math.min(made.plan.src.w, made.plan.src.h);
     if (!best || score > best.score) best = Object.assign({ score, href: t.href }, made);
-    if (t.kind === 'wiki' && !made.plan.sharp) wikiSaid['logo not sharp'] = (wikiSaid['logo not sharp'] || 0) + 1;
+    if (t.kind === 'wiki' && !made.plan.sharp) said('logo not sharp');
     if (made.plan.sharp) break;
   }
   await page.close();
@@ -139,12 +178,73 @@ async function makeLogo(ctx, shop, seen) {
 // picture of the drawing. Wikipedia answers GitHub even when the shop refuses it.
 // What Wikipedia answered, counted for the report (so a refusal shows up instead of silently giving no logos).
 const wikiSaid = {};
+const said = (k) => { wikiSaid[k] = (wikiSaid[k] || 0) + 1; };
 const WIKI_UA = { 'User-Agent': 'ShopLogoCheck/1.0 (GitHub Actions; logo lookup once a day at most)' };
+// Wikipedia refused 507 lookups with "too many requests" when six shops asked at once (17 December 2026): its
+// requests now go one at a time, a little over a second apart, and wait (longer each time) when it says "too many".
+const isWiki = (u) => /(^|\.)(wikidata|wikimedia)\.org\//.test(u.replace(/^https?:\/\//, '')) || (!!process.env.WL_WIKI && u.startsWith(process.env.WL_WIKI));
+const WIKI_GAP = process.env.WL_WIKI ? 20 : 1100;
+let wikiChain = Promise.resolve(), wikiLast = 0;
+const sleep = (ms) => new Promise(f => setTimeout(f, ms));
+function wikiGet(ctx, url) {
+  const p = wikiChain.then(async () => {
+    let r;
+    for (let i = 0; i < 5; i++) {
+      const wait = wikiLast + WIKI_GAP - Date.now();
+      if (wait > 0) await sleep(wait);
+      wikiLast = Date.now();
+      r = await ctx.request.get(url, { headers: WIKI_UA, timeout: 20000 });
+      if (r.status() !== 429 && r.status() !== 503) return r;
+      said('waited after ' + r.status());
+      await sleep(Math.max((+r.headers()['retry-after'] || 0) * 1000, (process.env.WL_WIKI ? 50 : 5000) * 2 ** i));
+    }
+    return r;
+  });
+  wikiChain = p.catch(() => {});
+  return p;
+}
+// The name of a shop's website without www., shop., the country or .co.uk ("zalando" for www.zalando.co.uk).
 function siteCore(u) {
   try {
-    const parts = new URL(/^https?:/.test(u) ? u : 'https://' + u).hostname.toLowerCase().split('.').filter(p => !/^(www\d?|nl|shop|store|m)$/.test(p));
+    let parts = new URL(/^https?:/.test(u) ? u : 'https://' + u).hostname.toLowerCase().split('.');
+    if (parts.length >= 3 && /^(co|com|org|net)$/.test(parts[parts.length - 2]) && parts[parts.length - 1].length === 2) parts = parts.slice(0, -1);
+    parts = parts.filter(p => !/^(www\d?|nl|shop|store|m)$/.test(p));
     return parts.length >= 2 ? parts[parts.length - 2] : parts[0] || '';
   } catch (e) { return ''; }
+}
+
+// Simple Icons (owner, 17 December 2026): the open (CC0) set of brand drawings with each brand's colour, credited in
+// the app's Licences. Matched by the shop's name, and only when the drawing's source is the shop's own website (its
+// "Pandora" is the music service, not the jewellery shop); `si: "slug"` in shops.json picks one by hand, `si: false`
+// never uses one. Drawn in the brand's colour, so a one-colour logo becomes a block in that colour (tile.js).
+const SI_DIR = path.join(__dirname, '..', 'node_modules', 'simple-icons');
+let siIndex = null;
+const fold = (x) => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+function simpleIcon(shop) {
+  if (shop.si === false) return null;
+  if (!siIndex) {
+    siIndex = { byName: {}, bySlug: {} };
+    try {
+      const d = JSON.parse(fs.readFileSync(path.join(SI_DIR, 'data', 'simple-icons.json'), 'utf8'));
+      for (const i of (Array.isArray(d) ? d : d.icons)) {
+        siIndex.bySlug[i.slug] = i;
+        for (const n of [i.title].concat((i.aliases || {}).aka || [])) siIndex.byName[fold(n)] = siIndex.byName[fold(n)] || i;
+      }
+    } catch (e) { /* not installed: no Simple Icons */ }
+  }
+  const i = shop.si ? siIndex.bySlug[shop.si] : siIndex.byName[fold(shop.name)];
+  if (!i || !i.slug || (!shop.si && siteCore(i.source || '') !== siteCore(shop.url))) return null;
+  let svg;
+  try { svg = fs.readFileSync(path.join(SI_DIR, 'icons', i.slug + '.svg'), 'utf8'); } catch (e) { return null; }
+  svg = svg.replace('<svg ', '<svg width="1024" height="1024" fill="#' + i.hex + '" ');
+  return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+}
+
+// Google's logo service (owner, 17 December 2026): answers even when a shop refuses GitHub; up to 256 px, and only
+// a sharp one is kept. WL_GOOGLE: a pretend one (run-local.js).
+function googleIcon(site) {
+  const base = process.env.WL_GOOGLE || 'https://t1.gstatic.com';
+  return base + '/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=256&url=' + encodeURIComponent(site);
 }
 async function wikiLogo(ctx, shop) {
   // WL_WIKI: a pretend Wikidata and Commons (tests/shops/run-local.js).
@@ -152,13 +252,14 @@ async function wikiLogo(ctx, shop) {
   try {
     let ids = shop.wiki ? [shop.wiki] : [];
     if (!ids.length) {
-      const r = await ctx.request.get(api + 'action=wbsearchentities&type=item&limit=7&language=en&uselang=en&search=' + encodeURIComponent(shop.name), { headers: WIKI_UA, timeout: 15000 });
-      if (!r.ok()) { wikiSaid['search ' + r.status()] = (wikiSaid['search ' + r.status()] || 0) + 1; return null; }
+      const r = await wikiGet(ctx, api + 'action=wbsearchentities&type=item&limit=7&language=en&uselang=en&search=' + encodeURIComponent(shop.name));
+      if (!r.ok()) { said('search ' + r.status()); return null; }
       ids = ((await r.json()).search || []).map(x => x.id);
-      if (!ids.length) { wikiSaid['not found'] = (wikiSaid['not found'] || 0) + 1; return null; }
+      if (!ids.length) { said('not found'); return null; }
     }
     if (!ids.length) return null;
-    const r = await ctx.request.get(api + 'action=wbgetentities&props=claims&ids=' + ids.join('|'), { headers: WIKI_UA, timeout: 15000 });
+    const r = await wikiGet(ctx, api + 'action=wbgetentities&props=claims&ids=' + ids.join('|'));
+    if (!r.ok()) { said('item ' + r.status()); return null; }
     const ents = (await r.json()).entities || {};
     const want = siteCore(shop.url);
     for (const id of ids) {
@@ -167,11 +268,11 @@ async function wikiLogo(ctx, shop) {
       const logo = val('P154')[0];
       if (!logo) continue;
       if (!shop.wiki && !val('P856').some(site => siteCore(site) === want)) continue;
-      wikiSaid['logo found'] = (wikiSaid['logo found'] || 0) + 1;
+      said('logo found');
       return (process.env.WL_WIKI || 'https://commons.wikimedia.org') + '/wiki/Special:FilePath/' + encodeURIComponent(logo) + '?width=1024';
     }
-    wikiSaid['no matching item'] = (wikiSaid['no matching item'] || 0) + 1;
-  } catch (e) { wikiSaid['error: ' + String(e.message || e).split('\n')[0].slice(0, 60)] = 1; }
+    said('no matching item');
+  } catch (e) { said('error: ' + String(e.message || e).split('\n')[0].slice(0, 60)); }
   return null;
 }
 
@@ -183,7 +284,7 @@ async function sheet(browser, list, results) {
     const f = path.join(LOGOS, s.id + '.webp');
     const src = fs.existsSync(f) ? 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64') : '';
     const bad = !r.ok ? 'HIDDEN: ' + r.why : r.logo && !r.logo.sharp ? 'NOT SHARP' : !src ? 'NO LOGO' : '';
-    const unsure = r.ok && r.why ? 'unsure: ' + r.why : '';
+    const unsure = (r.ok && r.why ? 'unsure: ' + r.why : '') + (r.logo && r.logo.kind ? ' [' + r.logo.kind + ']' : '');
     return `<div class="c${bad ? ' bad' : ''}">${src ? `<img src="${src}">` : '<div class="none">no logo</div>'}<b>${esc(s.name)}</b><i>${esc(bad)}</i><u>${esc(unsure)}</u></div>`;
   }).join('');
   await page.setContent(`<style>body{background:#111;color:#eee;font:11px sans-serif;margin:8px;display:grid;grid-template-columns:repeat(12,1fr);gap:8px}

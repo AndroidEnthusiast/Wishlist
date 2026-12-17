@@ -1,3 +1,19 @@
+### 17 December 2026 (later): lines replaced when every shop got more logo sources (word for word)
+- **After 2.362 (17 December 2026, the Shopping tab; `shopping.md` "Step 2"):** ask how the tab feels (TODO "Try
+  2.362"). Push nothing to `shops.json` without a logo run: start Actions > "Shop check" with logos on, then read
+  `tests/shops/review/shops-report.md` ("Where the sharp logos came from", "What Wikipedia answered") and the sheet,
+  and fix every logo that isn't crisp (`logo` in `shops.json`). Wikipedia only anonymously (owner). Ask how 2.361 feels.
+- **Shopping tab, step 1 (shops and logos; `docs/decisions/shopping.md`, last section):** built: 583 shops, the
+  full-colour tile maker and the daily "Shop check". Owner chose (17 December): refused shops stay shown, only clear
+  breaks hide one; the logo run commits the logos and `tests/shops/review/shops-sheet.png`. Left: Claude starts the
+  logo run again, checks the sheet by eye, fixes every logo that isn't crisp (`logo` in `shops.json`).
+
+### 16–17 December 2026: flaky check fixed; shopping tab step 1; the new Add a wish (2.361)
+Fixed TODO's flaky `t4.js` check. Owner showed Giftful's shops; decided (`shopping.md`): Rule 7 broken for shop
+logos, full-colour blocks, ~500 NL shops, kinds. Built step 1 (`shops.json` 603, tile maker, daily `shops.yml`); first
+logo run: 376 work; 403s were GitHub being refused: owner chose to keep those shops shown (17 Dec, `shopping.md`). Built 2.361, the new Add a wish: photo row,
+labels above, Price | Save to, size chips, Private; photos read by both readers (`same-answers.json`).
+
 ### 17 December 2026: lines replaced when the Shopping tab was built (word for word)
 - **Shopping tab (17 December 2026, `docs/decisions/shopping.md` last section):** a logo run was started; read
   `tests/shops/review/shops-report.md` and look at `shops-sheet.png` (committed by the run), fix every logo that isn't

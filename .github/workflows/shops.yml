@@ -5,7 +5,7 @@ name: Shop check
 # pages part only, no new app) and the issue "Shops that stopped working" tells the owner.
 # Run it by hand with "Make the logos" ticked to make the full-colour tiles too. They are committed with the big
 # picture of every tile (tests/shops/review/shops-sheet.png) for Claude to check by eye (owner, 17 December 2026:
-# Claude's sessions can't fetch a run's downloads); the app doesn't use the logos until step 2 is built.
+# Claude's sessions can't fetch a run's downloads). Where logos come from: check.js `makeLogo`.
 on:
   schedule:
     - cron: '17 3 * * *'
@@ -27,7 +27,11 @@ jobs:
       issues: write
       actions: write
     steps:
+      # The newest main, not the commit the run was asked from (17 December 2026: a logo run started from an older
+      # commit clashed with the daily check's save and its logos were lost).
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -50,7 +54,15 @@ jobs:
           fi
           if git diff --cached --quiet; then echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -q -m "Shop check: which shops work today${{ inputs.logos && ', and the logos' || '' }}"
-          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*10)); done
+          # This run's own findings win a clash (-X theirs keeps them when replaying onto newer main); a save that
+          # still fails makes the run fail, so lost logos show up as a red run.
+          saved=no
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then saved=yes; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*10))
+          done
+          if [ "$saved" != yes ]; then echo "::error::Couldn't save the results to main"; exit 1; fi
           echo "pushed=yes" >> "$GITHUB_OUTPUT"
       # A push by this job doesn't start other jobs by itself: ask for the pages only (no new app).
       - name: Publish the web pages again

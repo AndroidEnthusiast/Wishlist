@@ -13,7 +13,12 @@ const pages = {
   '/rim/': `<title>Rim shop</title><link rel="apple-touch-icon" href="/rim.png"><p>${shopText}</p>`,
   '/small/': `<title>Small shop</title><link rel="icon" href="/small.png" sizes="32x32"><p>${shopText}</p>`,
   '/blocked/': '<title>bol.com</title><p>Toegang tijdelijk geblokkeerd</p>',
-  '/svg/': `<title>Swoosh</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><p>${shopText}</p>`
+  '/svg/': `<title>Swoosh</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><p>${shopText}</p>`,
+  // No icons, only the logo at the top of the homepage: a picture, or a drawing in the text colour (currentColor).
+  '/homeimg/': `<title>Home picture</title><header><a href="/"><img class="site-logo" src="/brand.svg" width="200" height="60"></a></header><p>${shopText}</p>`,
+  '/homesvg/': `<title>Home drawing</title><header><a href="/" class="header__logo" style="color:#dd001a"><svg viewBox="0 0 300 100" width="150" height="50"><rect x="10" y="20" width="60" height="60" fill="currentColor"/><rect x="90" y="20" width="60" height="60" fill="currentColor"/><rect x="170" y="20" width="120" height="60" fill="currentColor"/></svg></a></header><p>${shopText}</p>`,
+  // Nothing on the page: only Google's logo service knows it.
+  '/gonly/': `<title>Google only</title><p>${shopText}</p>`
 };
 // A pretend Wikidata: "Wiki shop" has two items; only the second has this shop's website, so only its logo (a blue
 // word) may be used. The first is another brand with the same name.
@@ -37,6 +42,12 @@ const server = http.createServer((q, r) => {
     r.writeHead(200, { 'content-type': 'image/svg+xml' });
     return r.end(decodeURIComponent(q.url).includes('Other brand') ? redWord : blueWord);
   }
+  if (q.url.startsWith('/faviconV2')) {
+    // A pretend Google logo service: only the shop at /gonly/ has a logo there.
+    if (!decodeURIComponent(q.url).includes('/gonly')) { r.writeHead(404); return r.end(); }
+    r.writeHead(200, { 'content-type': 'image/svg+xml' }); return r.end(blueWord.replace(/#0090e3/g, '#2e7d32'));
+  }
+  if (q.url === '/brand.svg') { r.writeHead(200, { 'content-type': 'image/svg+xml' }); return r.end(blueWord.replace(/#0090e3/g, '#6a1b9a')); }
   if (q.url === '/logo.svg') { r.writeHead(200, { 'content-type': 'image/svg+xml' }); return r.end(svg); }
   const f = path.join(FIX, path.basename(q.url));
   if (/\.png$/.test(q.url) && fs.existsSync(f)) { r.writeHead(200, { 'content-type': 'image/png' }); return r.end(fs.readFileSync(f)); }
@@ -56,12 +67,18 @@ server.listen(0, '127.0.0.1', () => {
     { id: 'blocked', name: 'Blocked shop', url: base + '/blocked/', kinds: ['home'], logo: base + '/rim.png' },
     { id: 'gone', name: 'Gone shop', url: base + '/gone/', kinds: ['home'] },
     { id: 'svg', name: 'Swoosh', url: base + '/svg/', kinds: ['sport'] },
-    { id: 'wikishop', name: 'Wiki shop', url: base + '/small/', kinds: ['home'] }
+    { id: 'wikishop', name: 'Wiki shop', url: base + '/small/', kinds: ['home'] },
+    { id: 'homeimg', name: 'Home picture', url: base + '/homeimg/', kinds: ['home'] },
+    { id: 'homesvg', name: 'Home drawing', url: base + '/homesvg/', kinds: ['home'] },
+    { id: 'gonly', name: 'Google only', url: base + '/gonly/', kinds: ['home'] },
+    // Simple Icons picked by hand (`si`), and a name Simple Icons has for another brand (its Pandora is music).
+    { id: 'sipick', name: 'Picked drawing', url: base + '/small/', kinds: ['fashion'], si: 'zalando' },
+    { id: 'pandora', name: 'Pandora', url: base + '/small/', kinds: ['jewellery'] }
   ] }));
   // The retry waits a minute in real runs; not here.
   // Not execFileSync: the pretend shops must keep answering while the check runs.
   execFile('node', [path.join(__dirname, 'check.js'), '--logos', '--jobs', '4'],
-    { env: Object.assign({}, process.env, { WL_SHOPS_DIR: dir, WL_SHOPS_NO_WAIT: '1', WL_WIKI: base }), encoding: 'utf8', timeout: 240000 },
+    { env: Object.assign({}, process.env, { WL_SHOPS_DIR: dir, WL_SHOPS_NO_WAIT: '1', WL_WIKI: base, WL_GOOGLE: base }), encoding: 'utf8', timeout: 240000 },
     (err, out, errOut) => { server.close(); verify(dir, (out || '') + (errOut || '')); });
 });
 
@@ -81,10 +98,16 @@ function verify(dir, out) {
   check('Wikipedia\'s logo is used when the item\'s website is the shop\'s (not the other brand with the same name)',
     st.wikishop && st.wikishop.logo === true && /^#0[0-9a-f]{5}$/.test(st.wikishop.fill) && st.wikishop.fill !== '#dd001a', st.wikishop);
   check('… a one-colour blue word becomes a blue block', st.wikishop && parseInt(st.wikishop.fill.slice(5, 7), 16) > 180, st.wikishop);
+  // Owner, 17 December 2026 ("I want all the logos"): Simple Icons, the homepage logo and Google's logo service too.
+  check('the homepage logo picture is used when the shop has no icons', st.homeimg && st.homeimg.logo === true && st.homeimg.fill !== '#ffffff', st.homeimg);
+  check('… and a homepage logo drawing in the text colour', st.homesvg && st.homesvg.logo === true && st.homesvg.fill !== '#ffffff', st.homesvg);
+  check('Google\'s logo service gives the logo when nothing else has one', st.gonly && st.gonly.logo === true, st.gonly);
+  check('a Simple Icons drawing picked by hand gives a sharp logo in the brand\'s colour', st.sipick && st.sipick.logo === true && st.sipick.fill !== '#ffffff', st.sipick);
+  check('Simple Icons\' "Pandora" (music) is not used for a shop on another website', st.pandora && st.pandora.logo === false, st.pandora);
   check('the big picture of all tiles is made', fs.existsSync(path.join(dir, 'shops-sheet.png')));
   const md = fs.readFileSync(path.join(dir, 'shops-report.md'), 'utf8');
   check('the report says where the sharp logos came from and what Wikipedia answered',
-    /Where the sharp logos came from:.*"wiki":1/.test(md) && /What Wikipedia answered:.*"logo found":1/.test(md), md);
+    /Where the sharp logos came from:.*"wiki":1/.test(md) && /"homepage":2/.test(md) && /"google":1/.test(md) && /What Wikipedia answered:.*"logo found":1/.test(md), md);
   check('the report names the hidden shop, the unsure one and the one without a sharp logo',
     /Hidden until[^]*Gone shop/.test(md) && /Still shown[^]*Blocked shop/.test(md) && /Small shop/.test(md), md);
   if (fails) console.log(out);

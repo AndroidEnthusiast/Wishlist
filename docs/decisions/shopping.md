@@ -141,3 +141,13 @@ downloading and sending the sheet. Claude fixed the list: shops whose page was g
   their colours; the logo on the shop's own homepage) the owner chose neither, only "Wikipedia, anonymously". The
   report now says what Wikipedia answered and where the sharp logos came from (the third logo run, 17 December, got
   258 sharp, about as many as before; it didn't yet say where they came from). Never send the owner's or the project's details with these requests.
+- **Every shop gets a logo: four more sources** (owner, 17 December 2026, after 2.362: "I want all the logos why
+  aren't they there?"). Told: only about 270 of 583 were sharp, because Wikipedia refused 507 lookups (asked too
+  fast), the logo run's results were never saved (a clash with the daily check), and many big shops refuse GitHub's
+  computers. Both bugs are fixed (Wikipedia is asked slowly, one at a time, and waits when it says "too many"; the
+  logo run keeps its own results when the daily check saved first). The owner chose all four extra sources: Simple
+  Icons (the open CC0 set of brand drawings with their colours, credited in Licences), Google's logo service (256 px,
+  works when a shop refuses GitHub; only sharp ones kept), the logo on the shop's own homepage, and Claude picking the
+  rest by hand from the sheet after each run (`logo`, `wiki` or `si` in `shops.json`). Order: a hand pick, Wikipedia,
+  the shop's own icons, Simple Icons, the homepage logo, Google; then the name tile. Still crisp only (owner: "all of
+  them need to be crisp"): a blurry logo is never shown.
