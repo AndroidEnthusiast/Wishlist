@@ -98,7 +98,10 @@ private fun NameTile(name: String, bg: Color, size: Dp) {
         androidx.compose.foundation.text.BasicText(
             name, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = ink),
             maxLines = if (name.trim().contains(' ')) 2 else 1, softWrap = name.trim().contains(' '),
-            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = (size.value * 0.2f).sp)
+            // Sized to the tile, not the phone's text size: a tile is a logo block (large text broke "Michael" in two).
+            autoSize = with(androidx.compose.ui.platform.LocalDensity.current) {
+                androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 7.dp.toSp(), maxFontSize = (size * 0.2f).toSp())
+            }
         )
     }
 }
