@@ -21,7 +21,8 @@ concurrency: shop-check
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # Logo runs ask Wikipedia slowly (one request a second): about 2½ hours for 583 shops (17 December 2026).
+    timeout-minutes: 330
     permissions:
       contents: write
       issues: write
