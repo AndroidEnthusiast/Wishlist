@@ -5,9 +5,10 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **Shopping tab (17 December 2026, `docs/decisions/shopping.md` last section):** a logo run was started; read
-  `tests/shops/review/shops-report.md` and look at `shops-sheet.png` (committed by the run), fix every logo that isn't
-  crisp (`logo` in `shops.json`) and addresses still hidden; then step 2, the tab itself (TODO). Ask how 2.361 feels.
+- **After 2.362 (17 December 2026, the Shopping tab; `shopping.md` "Step 2"):** ask how the tab feels (TODO "Try
+  2.362"). Push nothing to `shops.json` without a logo run: start Actions > "Shop check" with logos on, then read
+  `tests/shops/review/shops-report.md` ("Where the sharp logos came from", "What Wikipedia answered") and the sheet,
+  and fix every logo that isn't crisp (`logo` in `shops.json`). Wikipedia only anonymously (owner). Ask how 2.361 feels.
 - **After 2.360 (13 December 2026):** ask whether the GANT and Gestuz polos now show €139.95 / €83.95 (TODO "Try
   2.360"); then `node tests/watch/reports.js list`: new reports now carry "app's notes:" (the cause). The weekly backup
   failed 22 Nov–13 Dec (restore check raced the scratch database's restart); fixed and proven 13 December.
@@ -216,7 +217,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 16–17 December 2026 (latest): flaky check fixed; shopping tab step 1; the new Add a wish (2.361)
+### 17 December 2026 (latest): the Shopping tab (2.362)
+Owner: "Start building the shopping tab while you wait"; chose (`shopping.md` "Step 2"): shelves + A–Z, Recently opened
+(last 5 + Clear), Popular, Added by you, search as you type, logos all at once on Wi-Fi, name tiles until then, broken
+shops hidden, logos from Wikipedia only anonymously. Built 2.362: `ShopTab*.kt`, `ShopCatalog.kt`, `ShopTiles.kt` (the
+`tile.js` port, `tile-cases.json`), `ShopOwnLogo.kt`. Pictures checked: an address search and black tiles fixed.
+
+### 16–17 December 2026: flaky check fixed; shopping tab step 1; the new Add a wish (2.361)
 Fixed TODO's flaky `t4.js` check. Owner showed Giftful's shops; decided (`shopping.md`): Rule 7 broken for shop
 logos, full-colour blocks, ~500 NL shops, kinds. Built step 1 (`shops.json` 603, tile maker, daily `shops.yml`); first
 logo run: 376 work; 403s were GitHub being refused: owner chose to keep those shops shown (17 Dec, `shopping.md`). Built 2.361, the new Add a wish: photo row,
@@ -226,9 +233,3 @@ labels above, Price | Save to, size chips, Private; photos read by both readers 
 Owner: wrong prices again ("ALWAYS correct"), and backup error e-mails. Reports #10–11: right reading, wrong price kept.
 Owner chose: a confirmed price (data + name agree) always wins; a report fixes the wish at once; reports carry the
 app's notes (`PriceFix.kt`, `prices.md`). Backups (Wishlist-backups): failing since 22 Nov, fixed, run proven.
-
-### 11 December 2026: a size's price (2.358); library alerts (2.359)
-Owner: "Fix the price error". Report #9: the LEANNE blazer read Zalando's "Vanaf € 84,43" (cheapest size) in the
-hidden browser. Owner: expected their size's price; chose "keep my size's price". Both readers skip a "from" price
-when the wish has a size (`Near.now`, `isNow`); three pages in `same-answers.json`. Alerts: `alerts.yml` + osv.dev;
-only jsoup ships (updated, 2.359); 56 build-tool alerts wait for their own session (`sharing.md`).

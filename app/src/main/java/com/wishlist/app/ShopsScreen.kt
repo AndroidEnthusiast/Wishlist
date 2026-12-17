@@ -79,15 +79,10 @@ fun DiscoverScreen(snack: androidx.compose.material3.SnackbarHostState, onProfil
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            TopAppBar(
-                title = { ScreenTitle(tr("My shops"), big = true) }, large = false,
-                navigationIcon = { MenuSlot(back = false) },
-                actions = {
-                    if (m.editing) TextButton(onClick = { m.editing = false }) { Text(tr("Done")) }
-                    else ProfileButton(onProfile)
-                },
-                colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(containerColor = cs.background)
-            )
+            ShopsTop(tr("My shops")) {
+                if (m.editing) TextButton(onClick = { m.editing = false }) { Text(tr("Done")) }
+                else ProfileButton(onProfile)
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
@@ -276,9 +271,11 @@ fun ShopIcon(s: Shop, sizeDp: Int) {
 }
 
 @Composable
-private fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Unit) {
-    var name by remember { mutableStateOf("") }
-    var address by remember { mutableStateOf("") }
+internal fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Unit, start: String = "", inTab: Boolean = false) {
+    // "Add it by its link" with a shop's name typed: it fills in the name.
+    var name by remember { mutableStateOf(start.takeIf { !(it.contains('.') && !it.contains(' ')) }.orEmpty().take(30)) }
+    // "Add it by its link" (the shopping tab's search, 17 December 2026): what you typed, when it looks like an address.
+    var address by remember { mutableStateOf(start.takeIf { it.contains('.') && !it.contains(' ') }.orEmpty()) }
     var bad by remember { mutableStateOf(false) }
     var twice by remember { mutableStateOf<String?>(null) }
     AlertDialog(
@@ -291,7 +288,8 @@ private fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Uni
                     placeholder = { Text("shop.nl") }, isError = bad || twice != null,
                     supportingText = when {
                         bad -> ({ Text(tr("That isn’t a web address.")) })
-                        twice != null -> ({ Text(tr("%s is already in your shops.", twice!!)) })
+                        // In the shopping tab most shops are already in its list, not "yours": say where to find it.
+                        twice != null -> ({ Text(if (inTab) tr("%s is already here: search for it above.", twice!!) else tr("%s is already in your shops.", twice!!)) })
                         else -> null
                     },
                     modifier = Modifier.fillMaxWidth()
@@ -312,5 +310,17 @@ private fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Uni
             }) { Text(tr("Add")) }
         },
         dismissButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } }
+    )
+}
+
+/** The one-line bar with the big title, like Home (big round, 5 December 2026): My shops and the Shopping tab. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+internal fun ShopsTop(title: String, actions: @Composable () -> Unit) {
+    TopAppBar(
+        title = { ScreenTitle(title, big = true) }, large = false,
+        navigationIcon = { MenuSlot(back = false) },
+        actions = { actions() },
+        colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
     )
 }

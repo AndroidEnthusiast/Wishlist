@@ -131,12 +131,12 @@ class NavigationTest : NavigationBase() {
     }
 
     @Test fun profileBackArrow() {
-        tap("My shops")
-        tabOn("My shops")
+        tap("Shopping")
+        tabOn("Shopping")
         fromSheet("Profile")
         noBar()
         tap("Back")
-        tabOn("My shops")
+        tabOn("Shopping")
     }
 
     @Test fun bellOpensNotificationsAndBackReturns() {
@@ -179,8 +179,8 @@ class NavigationTest : NavigationBase() {
         compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
         tap("Messages")
         tabOn("Messages")
-        tap("My shops")
-        tabOn("My shops")
+        tap("Shopping")
+        tabOn("Shopping")
         phoneBack()
         tabOn("Home")
     }

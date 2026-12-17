@@ -69,6 +69,7 @@ function verify(dir, out) {
   const st = JSON.parse(fs.readFileSync(path.join(dir, 'status.json'), 'utf8')).shops;
   check('the page is asked for as the app\'s shop browser (an Android WebView)', /; wv\)/.test(ua) && /Version\/4\.0/.test(ua), ua);
   check('a working shop with a framed icon: ok, sharp logo in its own blue', st.rim && st.rim.ok && st.rim.logo === true && st.rim.fill === '#0090e3', st.rim);
+  check('… with a fingerprint, so phones fetch only changed logos', st.rim && /^[0-9a-f]{10}$/.test(st.rim.v) && !st.small.v, st);
   check('… its tile file exists', fs.existsSync(path.join(dir, 'logos', 'rim.webp')));
   check('a shop with only a 32 px icon works, but has no sharp logo (so it stays hidden)', st.small && st.small.ok && st.small.logo === false, st.small);
   // Owner, 17 December 2026 ("Keep them"): a refusal may only be GitHub's data centre, so the shop stays shown.
@@ -82,6 +83,8 @@ function verify(dir, out) {
   check('… a one-colour blue word becomes a blue block', st.wikishop && parseInt(st.wikishop.fill.slice(5, 7), 16) > 180, st.wikishop);
   check('the big picture of all tiles is made', fs.existsSync(path.join(dir, 'shops-sheet.png')));
   const md = fs.readFileSync(path.join(dir, 'shops-report.md'), 'utf8');
+  check('the report says where the sharp logos came from and what Wikipedia answered',
+    /Where the sharp logos came from:.*"wiki":1/.test(md) && /What Wikipedia answered:.*"logo found":1/.test(md), md);
   check('the report names the hidden shop, the unsure one and the one without a sharp logo',
     /Hidden until[^]*Gone shop/.test(md) && /Still shown[^]*Blocked shop/.test(md) && /Small shop/.test(md), md);
   if (fails) console.log(out);

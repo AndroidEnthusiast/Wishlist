@@ -135,3 +135,9 @@ downloading and sending the sheet. Claude fixed the list: shops whose page was g
   icons, then the drawn name tile. A logo in one strong colour becomes a block in that colour with the logo in white
   ("set on the brand's own colour"); black or many-coloured logos stay on white or near-black. Not chosen: stricter
   shop icons, name tiles for all.
+- **Wikipedia only anonymously** (owner, 17 December 2026): asked whether the check may name the project's public
+  GitHub address to Wikipedia (its rules ask tools for a contact), the owner said no: "I don't want companies
+  potentially reaching out to me". Of the other sources offered (Simple Icons, an open CC0 set of brand drawings with
+  their colours; the logo on the shop's own homepage) the owner chose neither, only "Wikipedia, anonymously". The
+  report now says what Wikipedia answered and where the sharp logos came from (the third logo run, 17 December, got
+  258 sharp, about as many as before; it didn't yet say where they came from). Never send the owner's or the project's details with these requests.

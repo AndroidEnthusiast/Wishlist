@@ -34,7 +34,7 @@ class EntryTest : NavigationBase() {
     }
 
     @Test fun friendRequest() {
-        tap("My shops")
+        tap("Shopping")
         send(Intent(app, MainActivity::class.java).putExtra(MainActivity.OPEN_FRIENDS, true))
         tabOn("Friends")
         phoneBack()

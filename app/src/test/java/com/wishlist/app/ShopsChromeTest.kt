@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -21,14 +22,17 @@ class ShopsChromeTest : NavigationBase() {
     private fun shops() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
         compose.runOnUiThread { (Shops.starters + Shop("x", "https://www.google.com/")).forEach { ShopIcons.reject(app, it.host, ShopIcons.google(it.host)) } }
-        compose.mainClock.autoAdvance = false; settle(); tap("My shops"); settle()
+        compose.mainClock.autoAdvance = false; settle(); tap("Shopping"); settle()
     }
     private fun chromeButtons() = compose.onAllNodes(hasContentDescription("Open in Chrome") and hasClickAction()).fetchSemanticsNodes().size
     private fun chromeWords() = compose.onAllNodes(hasText("Open in Chrome")).fetchSemanticsNodes().size
 
     @Test fun aShopOpenedFromItsTileCanOpenInChrome() {
         shops()
-        compose.onAllNodes(hasText("HEMA") and hasClickAction()).onFirst().performClick(); settle()
+        // HEMA is off screen to the right on the Popular shelf: scroll to it first (with the clock running).
+        val hema = compose.onAllNodes(hasContentDescription("HEMA") and hasClickAction()).onFirst()
+        compose.mainClock.autoAdvance = true; hema.performScrollTo(); compose.waitForIdle(); compose.mainClock.autoAdvance = false
+        hema.performClick(); settle()
         assertEquals("one Open in Chrome button", 1, chromeButtons())
     }
 

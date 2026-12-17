@@ -133,8 +133,19 @@ object Shops {
         save(c, l)
     }
 
-    /** True when a site with host [h] ("www." or not) is in your shops. */
-    fun has(c: Context, h: String): Boolean = h.removePrefix("www.").let { x -> stored(c).any { it.host == x } }
+    /**
+     * Added by you (owner, 17 December 2026: "My shops" goes; the shopping tab lists every shop): the shops you added
+     * yourself. The starter shops of before are in the tab's list now, so they aren't "yours" (a phone that never
+     * changed its shops has none).
+     */
+    fun added(c: Context): List<Shop> {
+        if (prefs(c).getString("shops", null) == null) return emptyList()
+        val st = starters.map { it.host }.toSet()
+        return stored(c).filter { it.host !in st }
+    }
+
+    /** True when a site with host [h] ("www." or not) is one of yours or in the shopping tab's list. */
+    fun has(c: Context, h: String): Boolean = h.removePrefix("www.").let { x -> added(c).any { it.host == x } || ShopCatalog.byHost(c, x) != null }
 
     /** A Google search (owner, 7 November 2026), the last shop in the search row. */
     fun searchUrl(q: String): String = "https://www.google.com/search?q=" + java.net.URLEncoder.encode(q.trim(), "UTF-8")

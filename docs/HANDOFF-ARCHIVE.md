@@ -1,3 +1,17 @@
+### 17 December 2026: lines replaced when the Shopping tab was built (word for word)
+- **Shopping tab (17 December 2026, `docs/decisions/shopping.md` last section):** a logo run was started; read
+  `tests/shops/review/shops-report.md` and look at `shops-sheet.png` (committed by the run), fix every logo that isn't
+  crisp (`logo` in `shops.json`) and addresses still hidden; then step 2, the tab itself (TODO). Ask how 2.361 feels.
+- **Shopping tab, step 2 (the new tab, its own session):** full-colour logo blocks without names, shelves by kind
+  (10 kinds), A–Z with a big letter bubble, search that never dead-ends, Recently opened, broken shops hidden,
+  "Add shop" makes its logo at once (the shop's own icon, a drawn name tile if none is sharp). Quiet only.
+
+### 11 December 2026: a size's price (2.358); library alerts (2.359)
+Owner: "Fix the price error". Report #9: the LEANNE blazer read Zalando's "Vanaf € 84,43" (cheapest size) in the
+hidden browser. Owner: expected their size's price; chose "keep my size's price". Both readers skip a "from" price
+when the wish has a size (`Near.now`, `isNow`); three pages in `same-answers.json`. Alerts: `alerts.yml` + osv.dev;
+only jsoup ships (updated, 2.359); 56 build-tool alerts wait for their own session (`sharing.md`).
+
 ### 16 December 2026: a handoff line replaced once the owner answered (word for word)
   commit the logos; then step 2, the tab itself (TODO). Then the new Add a wish (TODO; decided, one question left).
 

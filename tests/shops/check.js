@@ -120,9 +120,10 @@ async function makeLogo(ctx, shop, seen) {
       return { plan, w, h, webp: o.toDataURL('image/webp', 0.92) };
     }, { b64: body.toString('base64'), type, TILE: T.TILE });
     if (!made) continue;
+    made.kind = t.kind;
     const score = (made.plan.sharp ? 10000 : 0) + Math.min(made.plan.src.w, made.plan.src.h);
     if (!best || score > best.score) best = Object.assign({ score, href: t.href }, made);
-    made.kind = t.kind;
+    if (t.kind === 'wiki' && !made.plan.sharp) wikiSaid['logo not sharp'] = (wikiSaid['logo not sharp'] || 0) + 1;
     if (made.plan.sharp) break;
   }
   await page.close();
@@ -136,6 +137,8 @@ async function makeLogo(ctx, shop, seen) {
 // image" (P154) of the item whose official website (P856) is this shop's site, so a shop called "Only" or "Menu"
 // never gets another brand's logo. `wiki: "Q…"` in shops.json picks the item by hand. Commons gives a 1024 px
 // picture of the drawing. Wikipedia answers GitHub even when the shop refuses it.
+// What Wikipedia answered, counted for the report (so a refusal shows up instead of silently giving no logos).
+const wikiSaid = {};
 const WIKI_UA = { 'User-Agent': 'ShopLogoCheck/1.0 (GitHub Actions; logo lookup once a day at most)' };
 function siteCore(u) {
   try {
@@ -150,7 +153,9 @@ async function wikiLogo(ctx, shop) {
     let ids = shop.wiki ? [shop.wiki] : [];
     if (!ids.length) {
       const r = await ctx.request.get(api + 'action=wbsearchentities&type=item&limit=7&language=en&uselang=en&search=' + encodeURIComponent(shop.name), { headers: WIKI_UA, timeout: 15000 });
+      if (!r.ok()) { wikiSaid['search ' + r.status()] = (wikiSaid['search ' + r.status()] || 0) + 1; return null; }
       ids = ((await r.json()).search || []).map(x => x.id);
+      if (!ids.length) { wikiSaid['not found'] = (wikiSaid['not found'] || 0) + 1; return null; }
     }
     if (!ids.length) return null;
     const r = await ctx.request.get(api + 'action=wbgetentities&props=claims&ids=' + ids.join('|'), { headers: WIKI_UA, timeout: 15000 });
@@ -162,9 +167,11 @@ async function wikiLogo(ctx, shop) {
       const logo = val('P154')[0];
       if (!logo) continue;
       if (!shop.wiki && !val('P856').some(site => siteCore(site) === want)) continue;
+      wikiSaid['logo found'] = (wikiSaid['logo found'] || 0) + 1;
       return (process.env.WL_WIKI || 'https://commons.wikimedia.org') + '/wiki/Special:FilePath/' + encodeURIComponent(logo) + '?width=1024';
     }
-  } catch (e) { /* Wikipedia didn't answer: the shop's own icons are next */ }
+    wikiSaid['no matching item'] = (wikiSaid['no matching item'] || 0) + 1;
+  } catch (e) { wikiSaid['error: ' + String(e.message || e).split('\n')[0].slice(0, 60)] = 1; }
   return null;
 }
 
@@ -211,7 +218,10 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
   const shops = Object.assign({}, old.shops);
   for (const s of list) {
     const r = results[s.id], was = old.shops[s.id] || {};
-    shops[s.id] = { ok: r.ok, why: r.why || undefined, unsure: r.ok && r.why ? true : undefined, logo: r.logo ? r.logo.sharp && fs.existsSync(path.join(LOGOS, s.id + '.webp')) : was.logo, fill: r.logo ? r.logo.fill : was.fill };
+    const logo = r.logo ? r.logo.sharp && fs.existsSync(path.join(LOGOS, s.id + '.webp')) : was.logo;
+    // v: the logo file's fingerprint, so phones fetch only logos that changed (ShopCatalog.kt).
+    const v = logo ? require('crypto').createHash('sha1').update(fs.readFileSync(path.join(LOGOS, s.id + '.webp'))).digest('hex').slice(0, 10) : undefined;
+    shops[s.id] = { ok: r.ok, why: r.why || undefined, unsure: r.ok && r.why ? true : undefined, logo, fill: r.logo ? r.logo.fill : was.fill, v };
   }
   const changed = list.filter(s => (old.shops[s.id] || {}).ok !== shops[s.id].ok);
   fs.writeFileSync(STATUS, JSON.stringify({ about: 'Written by tests/shops/check.js; the app shows only shops with ok: true and a logo.', shops }, null, 0).replace(/},"/g, '},\n"') + '\n');
@@ -224,6 +234,11 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
   if (unsure.length) md.push("**Still shown: GitHub couldn't open them, most likely because shops refuse data centres (a phone gets in):**",
     ...unsure.map(s => `- ${s.name}: ${shops[s.id].why}`), '');
   if (notSharp.length) md.push('**No sharp logo yet (hidden until Claude finds one):**', ...notSharp.map(s => `- ${s.name}`), '');
+  if (WANT_LOGOS) {
+    const kinds = {};
+    for (const s of list) { const k = results[s.id] && results[s.id].logo && results[s.id].logo.sharp ? results[s.id].logo.kind : null; if (k) kinds[k] = (kinds[k] || 0) + 1; }
+    md.push('**Where the sharp logos came from:** ' + JSON.stringify(kinds), '**What Wikipedia answered:** ' + JSON.stringify(wikiSaid), '');
+  }
   if (changed.length) md.push('**Changed since the last check:**', ...changed.map(s => `- ${s.name}: ${shops[s.id].ok ? 'works again' : 'stopped working'}`));
   fs.writeFileSync(path.join(OUT, 'shops-report.md'), md.join('\n') + '\n');
   console.log('\n' + md.join('\n'));

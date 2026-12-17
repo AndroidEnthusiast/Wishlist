@@ -206,10 +206,12 @@ internal class ShopBrowserState(private val ctx: Context, shop: Shop, search: St
                 ?.trim()?.take(30).orEmpty()
             val raw = if (here) cur!! else h
             Shops.add(ctx, named.ifEmpty { h.removePrefix("www.") }, "https://$raw/")
+            // Its logo at once (owner, 16 December 2026), made from the shop's own icons (ShopOwnLogo).
+            scope.launch { ShopOwnLogo.make(ctx, "https://$raw/") }
             shopsVersion++
             justAdded = h
             offer = null
-            addedNote = tr("%s is in My shops", named.ifEmpty { h.removePrefix("www.") })
+            addedNote = tr("%s is in your shops", named.ifEmpty { h.removePrefix("www.") })
             kotlinx.coroutines.delay(2500)
             addedNote = null
         }

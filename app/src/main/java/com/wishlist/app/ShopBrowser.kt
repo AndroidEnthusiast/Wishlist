@@ -122,7 +122,7 @@ fun ShopBrowser(shop: Shop, onClose: () -> Unit, onFound: (String, Meta?) -> Uni
                     if (!known || st.justAdded == st.host) {
                         val added = st.justAdded == st.host
                         // A filled accent button: the plain text was barely visible on a shop's page (owner, 7 November 2026).
-                        if (added) Text("✓ " + tr("In My shops"), style = MaterialTheme.typography.labelLarge, color = cs.primary, maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp))
+                        if (added) Text("✓ " + tr("In your shops"), style = MaterialTheme.typography.labelLarge, color = cs.primary, maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp))
                         else Button(onClick = { st.addSite(st.host) }) { Text("+ " + tr("Add shop"), maxLines = 1) }
                     }
                 }
@@ -213,7 +213,7 @@ fun ShopBrowser(shop: Shop, onClose: () -> Unit, onFound: (String, Meta?) -> Uni
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            tr("Add %s to My shops?", h), color = cs.inverseOnSurface, style = MaterialTheme.typography.bodyMedium,
+                            tr("Add %s to your shops?", h), color = cs.inverseOnSurface, style = MaterialTheme.typography.bodyMedium,
                             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(vertical = 12.dp)
                         )
                         // A filled accent button, so it stands out on the dark bar (owner, 7 November 2026).

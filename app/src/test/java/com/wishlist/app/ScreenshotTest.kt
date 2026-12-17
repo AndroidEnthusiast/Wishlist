@@ -138,7 +138,7 @@ abstract class ScreenshotBase(private val mode: String, private val tag: String 
         name.performTouchInput { click(androidx.compose.ui.geometry.Offset(centerX, top - px)) }
     }
     // "My shops" took the place of Price watch on the bar (7 November 2026).
-    @Test fun shops() { tap("My shops"); shot("shops") }
+    @Test fun shops() { tap("Shopping"); shot("shops") }
     // The wish's ⋮ sheet and selecting several wishes (owner, 12 November 2026).
     @Test fun wishSheet() {
         tapAbove("My wishlist", 150f); compose.mainClock.advanceTimeBy(1000)

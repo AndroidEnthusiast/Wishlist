@@ -24,6 +24,10 @@ for (const s of list.shops) {
   if (s.logo !== undefined) check('shop ' + s.name + ': a hand-picked logo is an https link', /^https:\/\//.test(s.logo), s.logo);
   ids.add(s.id); hosts.add(host);
 }
+// The app carries a copy of the list (ShopCatalog.kt, assets/shops): it must be this one.
+check('the app\'s built-in shop list is the same as web/shops/shops.json',
+  fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'src', 'main', 'assets', 'shops', 'shops.json'), 'utf8') ===
+  fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'shops', 'shops.json'), 'utf8'));
 for (const k of kinds) check('kind ' + k + ' has shops', list.shops.filter(s => s.kinds.includes(k)).length >= 10);
 
 // ---- tiles from made-up icons ----
@@ -85,6 +89,25 @@ check('a 32 px favicon is never called sharp', p && p.sharp === false, p);
 // 8. A photo-like icon (no single edge colour).
 p = T.plan(img(256, 256, (x, y) => [x, y, (x * y) % 255]), 256, 256);
 check('a picture that fills its square is used whole', p && p.scale === 'cover', p);
+
+// ---- the shared cases: ShopTilesTest.kt checks the app's tile maker against the same file ----
+const cases = JSON.parse(fs.readFileSync(path.join(__dirname, 'tile-cases.json'), 'utf8')).cases;
+function paintCase(c) {
+  return img(c.w, c.h, (x, y) => {
+    let col = c.bg;
+    for (const l of c.layers) {
+      const [x0, y0, x1, y1] = l.rect;
+      const inside = l.round ? inRound(x, y, x0, y0, x1, y1, l.round) : inRect(x, y, x0, y0, x1, y1);
+      if (inside && (!l.stripe || (x % l.stripe[0]) < l.stripe[1])) col = l.colour;
+    }
+    return col;
+  });
+}
+for (const c of cases) {
+  const q = T.plan(paintCase(c), c.w, c.h);
+  const got = q && { fill: q.fill, scale: q.scale, sharp: q.sharp, recolour: q.recolour || null };
+  check('shared case: ' + c.name, JSON.stringify(got) === JSON.stringify(c.expect), got);
+}
 
 // ---- picking the icon ----
 const r = T.rankIcons([

@@ -11,9 +11,11 @@ Details of each item are in the doc named after it.
   full-colour tile maker and the daily "Shop check". Owner chose (17 December): refused shops stay shown, only clear
   breaks hide one; the logo run commits the logos and `tests/shops/review/shops-sheet.png`. Left: Claude starts the
   logo run again, checks the sheet by eye, fixes every logo that isn't crisp (`logo` in `shops.json`).
-- **Shopping tab, step 2 (the new tab, its own session):** full-colour logo blocks without names, shelves by kind
-  (10 kinds), A–Z with a big letter bubble, search that never dead-ends, Recently opened, broken shops hidden,
-  "Add shop" makes its logo at once (the shop's own icon, a drawn name tile if none is sharp). Quiet only.
+- **Try 2.362 (the Shopping tab):** tap "Shopping" at the bottom: Popular, then a shelf per kind (swipe sideways,
+  "See all"), and "All shops A–Z" at the end (drag the letters on the right). Type "bol" or "coolblue.nl" in the
+  search; type something that isn't a shop: "Search the web" and "Add it by its link" are there. Add a shop of your
+  own: it shows under "Added by you" with its own logo (hold it to remove it). On Wi-Fi the logos download by
+  themselves; on mobile data tap "Download now". Tell Claude which logos look blurry or wrong.
 - **Try 2.361 (the new Add a wish):** share a shop link (for example a cardigan): the shop's photos side by side,
   the first big with a ring and a tick; tap another to choose it; at the end the camera block with + ("Take a photo",
   "Choose from your photos"). Below: Name, Price with "Save to" next to it, the sizes as chips (only when the shop

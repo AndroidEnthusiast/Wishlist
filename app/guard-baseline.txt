@@ -205,7 +205,11 @@ state Safety
 state ServerNotice
 state Shared
 state SharedReservations
+# ShopCatalog (17 December 2026, the Shopping tab): the shop list, its states and Recently opened; saves them in files and the phone's settings (its version only redraws).
+state ShopCatalog
 state ShopIcons
+# ShopOwnLogo (17 December 2026): logos of shops you add; saves them as files (its version only redraws).
+state ShopOwnLogo
 # ShopSizes (7 December 2026, sizes with their own price): a data service for the shop's sizes per link; saves them in the phone's settings (works offline).
 state ShopSizes
 # ShopPlaces (7 December 2026, learn each shop): where each shop's price was confirmed, kept in the phone's settings with a copy in memory.

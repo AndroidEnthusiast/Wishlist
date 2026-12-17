@@ -214,7 +214,8 @@ fun App(deep: Deep?, onDeepUsed: () -> Unit) {
         }
         screen(Route.SHOPS, navKind, bar = true) {
             BackHandler { a.goHome() }
-            DiscoverScreen(
+            // The shopping tab (owner, 17 December 2026; Gen Z chaos keeps My shops, old/AppScreen.kt).
+            ShopTabScreen(
                 snack, onProfile = { nav.openOnTop(Route.PROFILE) },
                 onFound = { u, m -> a.addTarget = null; a.prefillMeta = m; a.fromShop = true; a.prefill = u; a.adding = true }
             )
