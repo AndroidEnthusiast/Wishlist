@@ -70,7 +70,9 @@ async function makeLogo(ctx, shop, seen) {
     try { const r = await ctx.request.get(seen.manifest, { timeout: 15000 }); const m = await r.json(); manifest = (m.icons || []).map(i => Object.assign({}, i, { src: new URL(i.src, seen.manifest).href })); } catch (e) { /* no manifest */ }
   }
   const origin = new URL(shop.url).origin;
+  const wiki = await wikiLogo(ctx, shop);
   const tries = (shop.logo ? [{ href: shop.logo, size: 1024, kind: 'chosen' }] : []).concat(
+    wiki ? [{ href: wiki, size: 1024, kind: 'wiki' }] : [],
     T.rankIcons(seen.links, manifest), [{ href: origin + '/apple-touch-icon.png', size: 180, kind: 'apple' }],
     seen.links.length ? [] : [{ href: origin + '/favicon.svg', size: 1024, kind: 'svg' }, { href: origin + '/apple-touch-icon-precomposed.png', size: 180, kind: 'apple' }]);
   const page = await ctx.newPage();
@@ -97,6 +99,13 @@ async function makeLogo(ctx, shop, seen) {
       const g = c.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
       const plan = window.ShopTile.plan(g.getImageData(0, 0, w, h).data, w, h);
       if (!plan) return null;
+      // A one-colour logo on its own colour is drawn in white (tile.js `recolour`).
+      if (plan.recolour) {
+        const r = document.createElement('canvas'); r.width = w; r.height = h;
+        const rg = r.getContext('2d'); rg.drawImage(c, 0, 0);
+        rg.globalCompositeOperation = 'source-in'; rg.fillStyle = plan.recolour; rg.fillRect(0, 0, w, h);
+        g.clearRect(0, 0, w, h); g.drawImage(r, 0, 0);
+      }
       const o = document.createElement('canvas'); o.width = TILE; o.height = TILE;
       const og = o.getContext('2d'); og.imageSmoothingQuality = 'high';
       og.fillStyle = plan.fill; og.fillRect(0, 0, TILE, TILE);
@@ -113,13 +122,50 @@ async function makeLogo(ctx, shop, seen) {
     if (!made) continue;
     const score = (made.plan.sharp ? 10000 : 0) + Math.min(made.plan.src.w, made.plan.src.h);
     if (!best || score > best.score) best = Object.assign({ score, href: t.href }, made);
+    made.kind = t.kind;
     if (made.plan.sharp) break;
   }
   await page.close();
   if (!best) return { sharp: false, why: 'no icon found' };
   fs.mkdirSync(LOGOS, { recursive: true });
   fs.writeFileSync(path.join(LOGOS, shop.id + '.webp'), Buffer.from(best.webp.split(',')[1], 'base64'));
-  return { sharp: best.plan.sharp, fill: best.plan.fill, from: best.href, size: best.w + 'x' + best.h, why: best.plan.why };
+  return { sharp: best.plan.sharp, fill: best.plan.fill, from: best.href, kind: best.kind, size: best.w + 'x' + best.h, why: best.plan.why };
+}
+
+// The brand's official logo on Wikipedia (owner, 17 December 2026: "Wikipedia's logo files"): Wikidata's "logo
+// image" (P154) of the item whose official website (P856) is this shop's site, so a shop called "Only" or "Menu"
+// never gets another brand's logo. `wiki: "Q…"` in shops.json picks the item by hand. Commons gives a 1024 px
+// picture of the drawing. Wikipedia answers GitHub even when the shop refuses it.
+const WIKI_UA = { 'User-Agent': 'ShopLogoCheck/1.0 (GitHub Actions; logo lookup once a day at most)' };
+function siteCore(u) {
+  try {
+    const parts = new URL(/^https?:/.test(u) ? u : 'https://' + u).hostname.toLowerCase().split('.').filter(p => !/^(www\d?|nl|shop|store|m)$/.test(p));
+    return parts.length >= 2 ? parts[parts.length - 2] : parts[0] || '';
+  } catch (e) { return ''; }
+}
+async function wikiLogo(ctx, shop) {
+  // WL_WIKI: a pretend Wikidata and Commons (tests/shops/run-local.js).
+  const api = (process.env.WL_WIKI || 'https://www.wikidata.org') + '/w/api.php?format=json&';
+  try {
+    let ids = shop.wiki ? [shop.wiki] : [];
+    if (!ids.length) {
+      const r = await ctx.request.get(api + 'action=wbsearchentities&type=item&limit=7&language=en&uselang=en&search=' + encodeURIComponent(shop.name), { headers: WIKI_UA, timeout: 15000 });
+      ids = ((await r.json()).search || []).map(x => x.id);
+    }
+    if (!ids.length) return null;
+    const r = await ctx.request.get(api + 'action=wbgetentities&props=claims&ids=' + ids.join('|'), { headers: WIKI_UA, timeout: 15000 });
+    const ents = (await r.json()).entities || {};
+    const want = siteCore(shop.url);
+    for (const id of ids) {
+      const cl = (ents[id] || {}).claims || {};
+      const val = (p) => (cl[p] || []).map(c => c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value).filter(Boolean);
+      const logo = val('P154')[0];
+      if (!logo) continue;
+      if (!shop.wiki && !val('P856').some(site => siteCore(site) === want)) continue;
+      return (process.env.WL_WIKI || 'https://commons.wikimedia.org') + '/wiki/Special:FilePath/' + encodeURIComponent(logo) + '?width=1024';
+    }
+  } catch (e) { /* Wikipedia didn't answer: the shop's own icons are next */ }
+  return null;
 }
 
 // One picture of every tile with its name and verdict, to check by eye (an artifact of the run).

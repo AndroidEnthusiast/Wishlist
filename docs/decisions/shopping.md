@@ -107,3 +107,31 @@ Owner chose "Commit them to the repo": the logo run commits `web/shops/logos/` a
 (`shops-sheet.png`, `shops-report.md`), because Claude's sessions can't fetch a run's downloads. Not chosen: the owner
 downloading and sending the sheet. Claude fixed the list: shops whose page was gone now open the shop's main address
 (it sends you to your country), 20 shops whose address doesn't exist or that don't sell here were taken out (583 left).
+
+## Step 2, the shopping tab (owner, 17 December 2026, interview)
+- **Shelves + an A–Z page**: search at the top, then the shelves (one per kind, swiped sideways, each with "See
+  all"), at the bottom "All shops A–Z (583)" opening a full list with a big letter bubble while dragging.
+- **"My shops" goes** (owner chose "Only Recently opened" over Claude's "keep, plus Recently"): no starter shops to
+  remove any more. **Recently opened**: the last 5 opened, with a small "Clear" (owner: "Last 5 + clear").
+- **"Added by you" shelf** under Recently opened, only once you added a shop; also in A–Z and search. Add shop is a +
+  tile at the end of that shelf (or of Recently opened when you have none), and in search when nothing matches. Long
+  press your own shop to remove it. Shops people added before step 2 become their "Added by you".
+- **A "Popular" shelf** first for a new person (bol.com, Amazon, Coolblue, Zalando, IKEA…); once a shop was opened,
+  Recently opened comes first and Popular below it.
+- **The tab is called "Shopping"** (owner's own word, instead of Claude's "Shops").
+- **Search: shops as you type** (name and kind) at once; under them "Search for 'x' in shops" (today's product
+  search); with no match also "Search the web for 'x'" and "Add it by its link".
+- **Logos all at once on Wi-Fi** (owner chose this over Claude's "as you scroll"): downloaded once and kept. Until a
+  logo is there, the tile shows the shop's name drawn in the shop's own colour; a small line "Logos download on
+  Wi-Fi" with "Download now" (mobile data).
+- **The shop list comes with the app, plus updates**: a copy is built in (works offline on day one); opening the tab
+  fetches the latest list, which shops work, and new or changed logos, at most once a day.
+- **A broken shop is hidden in Recently opened too**, and comes back where it was once it works.
+- **Tiles about 72 dp, 4½ across**, so the half tile shows there is more.
+- **Logos from Wikipedia first** (owner, 17 December 2026, after the second logo run: 261 of 578 sharp, many only a
+  letter or symbol): the logo run takes the brand's official logo from Wikidata ("logo image", P154, a drawing on
+  Wikimedia Commons, drawn at 1024 px), only from the item whose official website is the shop's own site (so "Only"
+  or "Menu" never get another brand's logo; `wiki: "Q…"` in `shops.json` picks one by hand). Then the shop's own
+  icons, then the drawn name tile. A logo in one strong colour becomes a block in that colour with the logo in white
+  ("set on the brand's own colour"); black or many-coloured logos stay on white or near-black. Not chosen: stricter
+  shop icons, name tiles for all.

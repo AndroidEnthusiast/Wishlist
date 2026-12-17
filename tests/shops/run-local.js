@@ -15,10 +15,28 @@ const pages = {
   '/blocked/': '<title>bol.com</title><p>Toegang tijdelijk geblokkeerd</p>',
   '/svg/': `<title>Swoosh</title><link rel="icon" href="/logo.svg" type="image/svg+xml"><p>${shopText}</p>`
 };
+// A pretend Wikidata: "Wiki shop" has two items; only the second has this shop's website, so only its logo (a blue
+// word) may be used. The first is another brand with the same name.
+const blueWord = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100"><rect x="10" y="20" width="60" height="60" fill="#0090e3"/><rect x="90" y="20" width="60" height="60" fill="#0090e3"/><rect x="170" y="20" width="120" height="60" fill="#0090e3"/></svg>';
+const redWord = blueWord.replace(/#0090e3/g, '#dd001a');
 let ua = '';
 const server = http.createServer((q, r) => {
   ua = ua || q.headers['user-agent'];
   if (pages[q.url]) { r.writeHead(200, { 'content-type': 'text/html' }); return r.end(pages[q.url]); }
+  if (q.url.startsWith('/w/api.php')) {
+    const u = new URL(q.url, 'http://x');
+    r.writeHead(200, { 'content-type': 'application/json' });
+    if (u.searchParams.get('action') === 'wbsearchentities') return r.end(JSON.stringify({ search: u.searchParams.get('search') === 'Wiki shop' ? [{ id: 'Q1' }, { id: 'Q2' }] : [] }));
+    const site = 'http://' + q.headers.host + '/';
+    const claim = (v) => [{ mainsnak: { datavalue: { value: v } } }];
+    return r.end(JSON.stringify({ entities: {
+      Q1: { claims: { P154: claim('Other brand.svg'), P856: claim('https://other.example/') } },
+      Q2: { claims: { P154: claim('Wiki shop logo.svg'), P856: claim(site) } } } }));
+  }
+  if (q.url.startsWith('/wiki/Special:FilePath/')) {
+    r.writeHead(200, { 'content-type': 'image/svg+xml' });
+    return r.end(decodeURIComponent(q.url).includes('Other brand') ? redWord : blueWord);
+  }
   if (q.url === '/logo.svg') { r.writeHead(200, { 'content-type': 'image/svg+xml' }); return r.end(svg); }
   const f = path.join(FIX, path.basename(q.url));
   if (/\.png$/.test(q.url) && fs.existsSync(f)) { r.writeHead(200, { 'content-type': 'image/png' }); return r.end(fs.readFileSync(f)); }
@@ -37,12 +55,13 @@ server.listen(0, '127.0.0.1', () => {
     // A hand-picked logo: the page refuses, the icon is asked for directly.
     { id: 'blocked', name: 'Blocked shop', url: base + '/blocked/', kinds: ['home'], logo: base + '/rim.png' },
     { id: 'gone', name: 'Gone shop', url: base + '/gone/', kinds: ['home'] },
-    { id: 'svg', name: 'Swoosh', url: base + '/svg/', kinds: ['sport'] }
+    { id: 'svg', name: 'Swoosh', url: base + '/svg/', kinds: ['sport'] },
+    { id: 'wikishop', name: 'Wiki shop', url: base + '/small/', kinds: ['home'] }
   ] }));
   // The retry waits a minute in real runs; not here.
   // Not execFileSync: the pretend shops must keep answering while the check runs.
   execFile('node', [path.join(__dirname, 'check.js'), '--logos', '--jobs', '4'],
-    { env: Object.assign({}, process.env, { WL_SHOPS_DIR: dir, WL_SHOPS_NO_WAIT: '1' }), encoding: 'utf8', timeout: 240000 },
+    { env: Object.assign({}, process.env, { WL_SHOPS_DIR: dir, WL_SHOPS_NO_WAIT: '1', WL_WIKI: base }), encoding: 'utf8', timeout: 240000 },
     (err, out, errOut) => { server.close(); verify(dir, (out || '') + (errOut || '')); });
 });
 
@@ -57,6 +76,10 @@ function verify(dir, out) {
   check('… and still gets its logo, asked for directly', st.blocked && st.blocked.logo === true && fs.existsSync(path.join(dir, 'logos', 'blocked.webp')), st.blocked);
   check('a page that is gone (404) is hidden', st.gone && !st.gone.ok && st.gone.why === 'error 404', st.gone);
   check('a see-through drawing (SVG) gives a sharp logo on white', st.svg && st.svg.ok && st.svg.logo === true && st.svg.fill === '#ffffff', st.svg);
+  // Owner, 17 December 2026: Wikipedia's logo files first, matched by the shop's website, on the brand's colour.
+  check('Wikipedia\'s logo is used when the item\'s website is the shop\'s (not the other brand with the same name)',
+    st.wikishop && st.wikishop.logo === true && /^#0[0-9a-f]{5}$/.test(st.wikishop.fill) && st.wikishop.fill !== '#dd001a', st.wikishop);
+  check('… a one-colour blue word becomes a blue block', st.wikishop && parseInt(st.wikishop.fill.slice(5, 7), 16) > 180, st.wikishop);
   check('the big picture of all tiles is made', fs.existsSync(path.join(dir, 'shops-sheet.png')));
   const md = fs.readFileSync(path.join(dir, 'shops-report.md'), 'utf8');
   check('the report names the hidden shop, the unsure one and the one without a sharp logo',

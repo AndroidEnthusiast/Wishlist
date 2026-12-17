@@ -60,6 +60,16 @@ check('a dark see-through logo goes on white', p && p.fill === '#ffffff' && p.sc
 p = T.plan(img(256, 256, (x, y) => inRect(x, y, 60, 60, 196, 196) ? WHITE : CLEAR), 256, 256);
 check('a light see-through logo goes on near-black', p && p.fill === '#111111', p);
 
+// 4b. A see-through logo in one strong colour (bol.'s blue word): a full blue block, the logo in white (owner,
+// 17 December 2026: Wikipedia's logos "set on the brand's own colour").
+p = T.plan(img(400, 160, (x, y) => inRect(x, y, 40, 40, 360, 120) && (x % 40) < 30 ? BLUE : CLEAR), 400, 160);
+check('a one-colour blue logo becomes a blue block with the logo in white', p && p.fill === '#0090e3' && p.recolour === '#ffffff' && p.sharp, p);
+// … but a black or many-coloured logo stays on white, as before.
+p = T.plan(img(400, 160, (x, y) => inRect(x, y, 40, 40, 360, 120) ? (x < 200 ? BLUE : RED) : CLEAR), 400, 160);
+check('a logo in two colours stays on white, its colours kept', p && p.fill === '#ffffff' && !p.recolour, p);
+p = T.plan(img(400, 160, (x, y) => inRect(x, y, 40, 40, 360, 120) ? BLACK : CLEAR), 400, 160);
+check('a black logo is not recoloured', p && p.fill === '#ffffff' && !p.recolour, p);
+
 // 5. A rounded app icon (see-through corners): the block's own colour, no corners showing.
 p = T.plan(img(256, 256, (x, y) => inRound(x, y, 0, 0, 256, 256, 56) ? (inRect(x, y, 100, 100, 156, 156) ? WHITE : RED) : CLEAR), 256, 256);
 check('a rounded app icon becomes a full red block', p && p.fill === '#dd001a' && /rounded block/.test(p.why), p);

@@ -58,6 +58,21 @@
     return n ? [s[0] / n, s[1] / n, s[2] / n, 255] : [0, 0, 0, 255];
   }
 
+  // Whether nearly all of the logo's pixels are its average colour (one-colour logo).
+  function oneColour(d, w, box, bg, ink) {
+    var same = 0, n = 0;
+    for (var y = box.y; y < box.y + box.h; y++) for (var x = box.x; x < box.x + box.w; x++) {
+      var c = px(d, w, x, y);
+      if (c[3] >= 200 && !near(c, bg, 40)) { n++; if (near(c, ink, 48)) same++; }
+    }
+    return n > 0 && same / n >= 0.85;
+  }
+  // A colour strong enough to be a block with white on it: saturated, not too light.
+  function strong(c) {
+    var sat = (Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2])) / 255;
+    return sat >= 0.3 && light(c) <= 0.6 && light(c) >= 0.08;
+  }
+
   /*
    * Decides how the tile is made from an icon of w × h pixels:
    *  { fill: '#rrggbb', src: {x,y,w,h}, scale: 'cover' | 'fit', pad, sharp, why }
@@ -87,6 +102,14 @@
         var solid = !inner.clear && inner.share >= 0.6 && cb.w >= box.w * 0.7 && cb.h >= box.h * 0.7;
         if (solid && depth < 2) { box = inset(cb, 0.08); why.push('rounded block'); continue; }
         var ink = inkColour(d, w, cb, edge.colour);
+        // A logo in one strong colour (bol.'s blue, HEMA's red) becomes a full-colour block in that colour with the
+        // logo in white (owner, 17 December 2026: "set on the brand's own colour"); black, grey or many colours: on
+        // white or near-black as before.
+        if (oneColour(d, w, cb, edge.colour, ink) && strong(ink)) {
+          var t = done(cb, ink, 'fit', 0.18, why.concat('one-colour logo, in white on its colour'));
+          t.recolour = '#ffffff';
+          return t;
+        }
         var fill = light(ink) < 0.55 ? [255, 255, 255, 255] : [17, 17, 17, 255];
         return done(cb, fill, 'fit', 0.18, why.concat('see-through logo'));
       }
