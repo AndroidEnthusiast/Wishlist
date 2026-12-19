@@ -92,7 +92,7 @@
       if (!edge.clear && edge.clearShare >= 0.15) edge = { colour: [0, 0, 0, 0], share: edge.clearShare, clear: true };
       if (edge.share < 0.6 && !edge.clear) {
         // No single edge colour: a photo-like icon that fills its square already.
-        return done(box, edge.colour, 'cover', 0, why.concat('full picture'));
+        return block(box, edge.colour, why.concat('full picture'));
       }
       if (edge.clear) {
         var cb = contentBox(d, w, box, edge.colour);
@@ -106,25 +106,41 @@
         // logo in white (owner, 17 December 2026: "set on the brand's own colour"); black, grey or many colours: on
         // white or near-black as before.
         if (oneColour(d, w, cb, edge.colour, ink) && strong(ink)) {
-          var t = done(cb, ink, 'fit', 0.18, why.concat('one-colour logo, in white on its colour'));
+          var t = done(cb, ink, 'fit', padFor(cb), why.concat('one-colour logo, in white on its colour'));
           t.recolour = '#ffffff';
           return t;
         }
         var fill = light(ink) < 0.55 ? [255, 255, 255, 255] : [17, 17, 17, 255];
-        return done(cb, fill, 'fit', 0.18, why.concat('see-through logo'));
+        return done(cb, fill, 'fit', padFor(cb), why.concat('see-through logo'));
       }
       var c = contentBox(d, w, box, edge.colour);
-      if (!c) return done(box, edge.colour, 'cover', 0, why.concat('one colour'));
+      // Nothing on it (owner, 19 December 2026: Uniqlo was a plain red tile, Napapijri a black one): never a tile.
+      if (!c) return null;
       // A frame: the content is a block of another solid colour that fills most of the icon.
       var big = c.w >= box.w * 0.6 && c.h >= box.h * 0.6;
       var innerEdge = big ? edgeColour(d, w, inset(c, 0.1)) : null;
       if (big && innerEdge && !innerEdge.clear && innerEdge.share >= 0.6 && !near(innerEdge.colour, edge.colour, 40) && depth < 2) {
         box = inset(c, 0.08); why.push('rim removed'); continue;
       }
+      // A small logo in a big block (Primark's word on black): drawn bigger, but only when it stays sharp.
+      if (Math.max(c.w / box.w, c.h / box.h) < 0.45) {
+        var z = done(c, edge.colour, 'fit', padFor(c), why.concat('small logo drawn bigger'));
+        if (z.sharp) return z;
+      }
       // The edge colour is the logo's own background: the whole block is the tile, as the shop laid it out.
-      return done(box, edge.colour, 'cover', 0, why.concat('logo on its colour'));
+      return block(box, edge.colour, why.concat('logo on its colour'));
     }
-    return done(box, edgeColour(d, w, box).colour, 'cover', 0, why);
+    return block(box, edgeColour(d, w, box).colour, why);
+  }
+
+  // Room around a logo drawn with room: a wide word (Massimo Dutti, Fenty Beauty) gets less, so it reads bigger.
+  function padFor(b) { return b.w >= b.h * 2.5 ? 0.08 : 0.18; }
+
+  // A whole block as the tile: cut to a square only when it is about square (owner, 19 December 2026: Mango's wide
+  // logo lost its "M"); a wide or tall one is shown whole on its own colour.
+  function block(box, fill, why) {
+    if (Math.max(box.w, box.h) <= Math.min(box.w, box.h) * 1.2) return done(box, fill, 'cover', 0, why);
+    return done(box, fill, 'fit', 0.06, why.concat('wide, shown whole'));
   }
 
   function inset(b, f) {

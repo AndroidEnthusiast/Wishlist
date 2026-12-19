@@ -83,7 +83,7 @@ p = T.plan(img(192, 192, (x, y) => inRect(x, y, 60, 70, 132, 122) ? WHITE : BLUE
 check('a block to the edge keeps its colour', p && p.fill === '#0090e3' && p.sharp, p);
 
 // 7. Too small to look sharp.
-p = T.plan(img(32, 32, (x, y) => inRect(x, y, 4, 4, 28, 28) ? RED : WHITE), 32, 32);
+p = T.plan(img(32, 32, (x, y) => inRect(x, y, 12, 13, 20, 19) ? WHITE : inRect(x, y, 4, 4, 28, 28) ? RED : WHITE), 32, 32);
 check('a 32 px favicon is never called sharp', p && p.sharp === false, p);
 
 // 8. A photo-like icon (no single edge colour).

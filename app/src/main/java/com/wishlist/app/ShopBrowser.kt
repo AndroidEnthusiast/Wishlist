@@ -118,8 +118,22 @@ fun ShopBrowser(shop: Shop, onClose: () -> Unit, onFound: (String, Meta?) -> Uni
                     // "Open in Chrome" for every shop opened from its tile too (owner, 30 November 2026: a shop that refuses
                     // the app's browser, like bol.com, was a dead end there). In a search it sits at the end of the row.
                     if (search == null) IconButton(onClick = { st.openOutside() }) { Icon(AppIcons.OpenOutside, tr("Open in Chrome")) }
+                    // Quiet (owner, 19 December 2026): a bookmark saves the shop on screen to My shops, filled once saved;
+                    // tap it again to take it out. Never on a search engine's page. Gen Z chaos keeps "+ Add shop".
+                    if (LocalLook.current.design != "chaos") {
+                        if (st.host.isNotEmpty() && !Shops.isSearch(st.host)) {
+                            val saved = st.inMyShops()
+                            IconButton(onClick = { st.toggleSaved() }) {
+                                Icon(
+                                    if (saved) AppIcons.BookmarkFilled else AppIcons.Bookmark,
+                                    if (saved) tr("Take this shop out of My shops") else tr("Save this shop to My shops"),
+                                    tint = if (saved) cs.primary else androidx.compose.material3.LocalContentColor.current
+                                )
+                            }
+                        }
+                    }
                     // "+ Add shop" while the site isn't one of yours; "✓ In My shops" right after adding it.
-                    if (!known || st.justAdded == st.host) {
+                    else if (!known || st.justAdded == st.host) {
                         val added = st.justAdded == st.host
                         // A filled accent button: the plain text was barely visible on a shop's page (owner, 7 November 2026).
                         if (added) Text("✓ " + tr("In your shops"), style = MaterialTheme.typography.labelLarge, color = cs.primary, maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp))
@@ -213,11 +227,11 @@ fun ShopBrowser(shop: Shop, onClose: () -> Unit, onFound: (String, Meta?) -> Uni
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            tr("Add %s to your shops?", h), color = cs.inverseOnSurface, style = MaterialTheme.typography.bodyMedium,
+                            tr("Save %s to My shops?", h), color = cs.inverseOnSurface, style = MaterialTheme.typography.bodyMedium,
                             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(vertical = 12.dp)
                         )
                         // A filled accent button, so it stands out on the dark bar (owner, 7 November 2026).
-                        Button(onClick = { st.addSite(h) }) { Text(tr("Add shop")) }
+                        Button(onClick = { st.addSite(h) }) { Text(tr("Save shop")) }
                         IconButton(onClick = { st.offer = null }) { Icon(AppIcons.Close, tr("Not now"), tint = cs.inverseOnSurface) }
                     }
                 }

@@ -205,16 +205,37 @@ internal class ShopBrowserState(private val ctx: Context, shop: Shop, search: St
             val named = if (!here || w == null) "" else js(w, "(document.querySelector('meta[property=\"og:site_name\"]')||{}).content||''")
                 ?.trim()?.take(30).orEmpty()
             val raw = if (here) cur!! else h
-            Shops.add(ctx, named.ifEmpty { h.removePrefix("www.") }, "https://$raw/")
-            // Its logo at once (owner, 16 December 2026), made from the shop's own icons (ShopOwnLogo).
-            scope.launch { ShopOwnLogo.make(ctx, "https://$raw/") }
+            // A shop of the Shopping tab's list is simply saved to My shops (owner, 19 December 2026: the bookmark);
+            // another site becomes your own shop, with its logo at once (ShopOwnLogo).
+            val cat = ShopCatalog.byHost(ctx, h)
+            val name = cat?.name ?: named.ifEmpty { h.removePrefix("www.") }
+            if (cat != null) MyShops.add(ctx, cat.shop)
+            else Shops.add(ctx, name, "https://$raw/")?.let { s ->
+                MyShops.add(ctx, s)
+                scope.launch { ShopOwnLogo.make(ctx, s.url) }
+            }
             shopsVersion++
             justAdded = h
             offer = null
-            addedNote = tr("%s is in your shops", named.ifEmpty { h.removePrefix("www.") })
+            addedNote = tr("Saved to My shops")
             kotlinx.coroutines.delay(2500)
             addedNote = null
         }
+    }
+
+    /** Whether the site on screen is in My shops (the bookmark is filled). */
+    fun inMyShops(): Boolean { @Suppress("UNUSED_VARIABLE") val v = MyShops.version; return host.isNotEmpty() && MyShops.has(ctx, host) }
+
+    /** The bookmark: saves the site on screen to My shops, or takes it out again (a shop of your own leaves too). */
+    fun toggleSaved() {
+        val h = host.removePrefix("www.")
+        if (h.isEmpty()) return
+        if (!MyShops.has(ctx, h)) { addSite(h); return }
+        MyShops.remove(ctx, h)
+        Shops.added(ctx).firstOrNull { it.host == h }?.let { Shops.remove(ctx, it) }
+        shopsVersion++
+        justAdded = ""
+        scope.launch { addedNote = tr("Taken out of My shops"); kotlinx.coroutines.delay(2500); addedNote = null }
     }
 
     fun back(onClose: () -> Unit) {

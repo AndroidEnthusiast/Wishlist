@@ -41,8 +41,10 @@ class ShopTilesTest {
                 col
             }
             val p = ShopTiles.plan(px, w, h)
-            val e = c.getJSONObject("expect")
             val name = c.getString("name")
+            // expect null: no tile at all (a picture with nothing on it, 19 December 2026).
+            if (c.isNull("expect")) { assertEquals(name, null, p); continue }
+            val e = c.getJSONObject("expect")
             assertEquals(name, e.getString("fill"), p?.fill)
             assertEquals(name, e.getString("scale"), p?.scale)
             assertEquals(name, e.getBoolean("sharp"), p?.sharp)

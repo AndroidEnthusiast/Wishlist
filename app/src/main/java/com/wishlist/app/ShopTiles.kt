@@ -124,7 +124,7 @@ object ShopTiles {
         for (depth in 0 until 3) {
             var edge = edgeColour(px, w, box)
             if (!edge.clear && edge.clearShare >= 0.15) edge = Edge(intArrayOf(0, 0, 0, 0), edge.clearShare, true, edge.clearShare)
-            if (edge.share < 0.6 && !edge.clear) return done(box, d(edge.colour), "cover", 0.0, why + "full picture")
+            if (edge.share < 0.6 && !edge.clear) return block(box, d(edge.colour), why + "full picture")
             if (edge.clear) {
                 val cb = contentBox(px, w, box, edge.colour) ?: return null
                 val inner = edgeColour(px, w, inset(cb, 0.12))
@@ -132,20 +132,34 @@ object ShopTiles {
                 if (solid && depth < 2) { box = inset(cb, 0.08); why += "rounded block"; continue }
                 val ink = inkColour(px, w, cb, edge.colour)
                 if (oneColour(px, w, cb, edge.colour, ink) && strong(ink))
-                    return done(cb, ink, "fit", 0.18, why + "one-colour logo, in white on its colour", "#ffffff")
+                    return done(cb, ink, "fit", padFor(cb), why + "one-colour logo, in white on its colour", "#ffffff")
                 val fill = if (light(ink) < 0.55) doubleArrayOf(255.0, 255.0, 255.0, 255.0) else doubleArrayOf(17.0, 17.0, 17.0, 255.0)
-                return done(cb, fill, "fit", 0.18, why + "see-through logo")
+                return done(cb, fill, "fit", padFor(cb), why + "see-through logo")
             }
-            val c = contentBox(px, w, box, edge.colour) ?: return done(box, d(edge.colour), "cover", 0.0, why + "one colour")
+            // Nothing on it (owner, 19 December 2026: Uniqlo was a plain red tile): never a tile.
+            val c = contentBox(px, w, box, edge.colour) ?: return null
             val big = c.w >= box.w * 0.6 && c.h >= box.h * 0.6
             val innerEdge = if (big) edgeColour(px, w, inset(c, 0.1)) else null
             if (big && innerEdge != null && !innerEdge.clear && innerEdge.share >= 0.6 && !near(innerEdge.colour, edge.colour, 40) && depth < 2) {
                 box = inset(c, 0.08); why += "rim removed"; continue
             }
-            return done(box, d(edge.colour), "cover", 0.0, why + "logo on its colour")
+            // A small logo in a big block: drawn bigger, but only when it stays sharp.
+            if (max(c.w.toDouble() / box.w, c.h.toDouble() / box.h) < 0.45) {
+                val z = done(c, d(edge.colour), "fit", padFor(c), why + "small logo drawn bigger")
+                if (z.sharp) return z
+            }
+            return block(box, d(edge.colour), why + "logo on its colour")
         }
-        return done(box, d(edgeColour(px, w, box).colour), "cover", 0.0, why)
+        return block(box, d(edgeColour(px, w, box).colour), why)
     }
+
+    /** As tile.js `padFor`: a wide word gets less room around it, so it reads bigger. */
+    private fun padFor(b: TileBox): Double = if (b.w >= b.h * 2.5) 0.08 else 0.18
+
+    /** As tile.js `block`: cut to a square only when about square; a wide or tall block is shown whole. */
+    private fun block(box: TileBox, fill: DoubleArray, why: List<String>): TilePlan =
+        if (max(box.w, box.h) <= min(box.w, box.h) * 1.2) done(box, fill, "cover", 0.0, why)
+        else done(box, fill, "fit", 0.06, why + "wide, shown whole")
 
     /** An icon a page offers: its address, its size (a drawing counts as 1024), whether the page said the size. */
     data class Icon(val href: String, val size: Int, val said: Boolean, val kind: String)

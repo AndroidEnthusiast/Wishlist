@@ -1,35 +1,37 @@
 package com.wishlist.app
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 /*
- * The shopping tab (owner, 17 December 2026; docs/decisions/shopping.md "Step 2"), Quiet only (Gen Z chaos keeps
- * My shops, ShopsScreen.kt). Only draws; ShopTabModel holds what it shows and does. The kind and A–Z pages are in
- * ShopTabPages.kt, the tiles and shelves in ShopTabParts.kt.
+ * The Shopping tab (owner, 19 December 2026; docs/decisions/shopping.md "Step 3"), Quiet only (Gen Z chaos keeps
+ * My shops, ShopsScreen.kt). Only draws; ShopTabModel holds what it shows and does. Two tabs, "All shops | My shops",
+ * with the underline that glides and a swipe between them, as on Home (STYLE.md: the same thing works the same
+ * everywhere). All shops is ShopTabGrid.kt; the tiles are in ShopTabParts.kt.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,83 +42,85 @@ fun ShopTabScreen(snack: SnackbarHostState, onProfile: () -> Unit, onFound: (Str
     val m = remember { ShopTabModel(ctx, scope, snack) }
     m.onFound = onFound
     LaunchedEffect(Unit) { m.start() }
-    BackHandler(enabled = m.query.isNotEmpty()) { m.query = "" }
+    val pager = rememberPagerState { 2 }
+    // The model's tab and the pager follow each other (a swipe, a tap on a tab, "Browse all shops", a shop added).
+    LaunchedEffect(m.tab) { if (pager.currentPage != m.tab) pager.animateScrollToPage(m.tab) }
+    LaunchedEffect(pager.currentPage) { m.tab = pager.currentPage }
+    BackHandler(enabled = m.query.isNotEmpty() || m.tab == 1) { if (m.query.isNotEmpty()) m.query = "" else m.tab = 0 }
     Scaffold(
         containerColor = cs.background,
         topBar = {
-            ShopsTop(tr("Shopping")) { ProfileButton(onProfile) }
+            ShopsTop(tr("Shopping")) {
+                // The second way to add a shop by its link (owner: "a + sign somewhere else"), on My shops only, so
+                // it can't be mixed up with the + on the tiles.
+                if (m.tab == 1) IconButton(onClick = { m.addNew() }) { Icon(AppIcons.Add, tr("Add a shop by its link")) }
+                ProfileButton(onProfile)
+            }
         },
         snackbarHost = { AppSnackbarHost(snack) }
     ) { pad ->
-        // Redraws when the list, a state or a logo changes.
-        val v = ShopCatalog.version + ShopOwnLogo.version + Shops.version
-        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
-            SearchBox(m)
-            if (m.offline) EmptyState(AppIcons.Search, tr("You’re offline. Search again when you’re connected."), tr("Try again"), onAction = { m.search(m.query) })
-            if (m.query.isNotBlank()) Results(m)
-            else Browse(m, v)
+        // Redraws when the list, a state, a logo or your shops change.
+        val v = ShopCatalog.version + ShopOwnLogo.version + Shops.version + MyShops.version
+        Column(Modifier.padding(pad).fillMaxSize()) {
+            UnderlineTabs(listOf(tr("All shops"), tr("My shops")), pager.targetPage, { i -> scope.launch { pager.animateScrollToPage(i) } })
+            HorizontalPager(pager, verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxSize(), key = { it }) { p ->
+                if (p == 0) AllShops(m, v) else MyShopsPage(m, v)
+            }
         }
     }
-    // A shop opened from a full page opens over that page (ShopTabPages.kt).
-    if (m.page == null) m.open?.let { s -> ShopBrowser(s, onClose = { m.close() }, onFound = onFound, search = m.searched) }
-    m.page?.let { p -> ShopTabPage(m, p) }
-    if (m.adding) AddShopDialog(start = m.addStart, inTab = true, onAdd = { n, a -> m.addShop(n, a) }, onClose = { m.adding = false; m.addStart = "" })
-}
-
-@Composable
-private fun SearchBox(m: ShopTabModel) {
-    val focus = LocalFocusManager.current
-    OutlinedTextField(
-        m.query, { m.query = it.take(200); m.offline = false }, singleLine = true,
-        placeholder = { Text(tr("Search shops or products")) },
-        leadingIcon = { Icon(AppIcons.Search, null) },
-        trailingIcon = if (m.query.isNotEmpty()) ({ IconButton(onClick = { m.query = "" }) { Icon(AppIcons.Close, tr("Clear search")) } }) else null,
-        shape = RoundedCornerShape(28.dp),
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { if (m.query.isNotBlank()) { focus.clearFocus(); m.search(m.query) } }),
-        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp)
+    m.open?.let { s -> ShopBrowser(s, onClose = { m.close() }, onFound = onFound, search = m.searched) }
+    if (m.adding) AddShopDialog(
+        start = m.addStart, inTab = true, onAdd = { n, a -> m.addShop(n, a) }, onAddLogo = { n, a, l -> m.addShop(n, a, l) },
+        onClose = { m.adding = false; m.addStart = "" }
     )
+    m.sheetFor?.let { t -> ShopSheet(m, t) }
+    m.logoFor?.let { s -> ShopLogoPick(onPicked = { m.logoChosen(s, it) }, onCancel = { m.logoFor = null }) }
 }
 
-/** What is typed: the matching shops at once, then today's product search; never a dead end (owner). */
+/** My shops: your shops as a grid, newest first, then "Add a shop"; empty: a tip and "Browse all shops". */
 @Composable
-private fun Results(m: ShopTabModel) {
-    val q = m.query.trim()
-    val found = m.results()
-    Column(Modifier.fillMaxWidth()) {
-        found.take(30).forEach { ShopRow(it, { s -> m.openShop(s) }, if (it.own) tr("Added by you") else null) }
-        if (found.isEmpty()) Text(
-            tr("No shop called “%s” in the list.", q), style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+private fun MyShopsPage(m: ShopTabModel, v: Int) {
+    val mine = remember(v) { m.mine() }
+    LazyVerticalGrid(
+        GridCells.Fixed(4), Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        if (mine.isEmpty()) {
+            item(span = { GridItemSpan(maxLineSpan) }, key = "empty") {
+                EmptyState(AppIcons.Bookmark, tr("Open a shop you like and tap the bookmark to keep it here."), tr("Browse all shops"), onAction = { m.tab = 0 })
+            }
+            return@LazyVerticalGrid
+        }
+        items(mine, key = { "m" + it.shop.host }) { t ->
+            GridShop(t, { m.tap(it) }, { m.sheetFor = it })
+        }
+        item(key = "add") { AddShopTile { m.addNew() } }
+    }
+}
+
+/**
+ * A shop's sheet, from holding its tile (owner, 19 December 2026): Save to My shops, or Remove from My shops (red;
+ * Undo after); a shop that doesn't work now explains itself and offers "Open in Chrome"; your own shop "Change logo".
+ */
+@Composable
+private fun ShopSheet(m: ShopTabModel, t: ShopTileData) {
+    DropdownMenu(true, onDismissRequest = { m.sheetFor = null }) {
+        if (t.broken) Text(
+            tr("%s isn’t working in the app right now. It comes back here by itself once it works again.", t.shop.name),
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(16.dp)
         )
-        SheetRow({ Icon(AppIcons.Search, null) }, tr("Search for “%s” in shops", q), { m.search(q) })
-        if (found.isEmpty()) {
-            SheetRow({ Icon(AppIcons.OpenOutside, null) }, tr("Search the web for “%s”", q), { m.searchWeb(q) })
-            SheetRow({ Icon(AppIcons.Add, null) }, tr("Add it by its link"), { m.addByLink() })
-        }
-    }
-}
-
-/** Shelves: Recently opened or Popular first, Added by you, then the kinds; All shops A–Z last. */
-@Composable
-private fun Browse(m: ShopTabModel, v: Int) {
-    val recent = remember(v) { m.recent() }
-    val popular = remember(v) { m.popular() }
-    val added = remember(v) { m.added() }
-    val missing = remember(v) { m.missingLogos() }
-    val open: (Shop) -> Unit = { m.openShop(it) }
-    if (missing > 0) LogosLine(m.downloading) { m.downloadNow() }
-    if (recent.isNotEmpty()) Shelf(tr("Recently opened"), recent, open, tr("Clear"), { m.clearRecent() }, onLong = { m.removeOwn(it) },
-        onAdd = if (added.isEmpty()) ({ m.adding = true }) else null)
-    Shelf(tr("Popular"), popular, open, onAdd = if (recent.isEmpty() && added.isEmpty()) ({ m.adding = true }) else null)
-    if (added.isNotEmpty()) Shelf(tr("Added by you"), added, open, onLong = { m.removeOwn(it) }, onAdd = { m.adding = true })
-    m.kinds().forEach { k ->
-        val tiles = remember(v, k.id) { m.ofKind(k.id) }
-        if (tiles.isNotEmpty()) Shelf(k.name, tiles.take(15), open, tr("See all"), { m.page = k.id })
-    }
-    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
-        FilledTonalButton({ m.page = "az" }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text(tr("All shops A–Z (%d)", remember(v) { m.shopCount() }))
-        }
+        if (!t.saved) DropdownMenuItem(
+            text = { Text(tr("Save to My shops")) }, onClick = { m.sheetFor = null; m.toggle(t) }, leadingIcon = { Icon(AppIcons.Bookmark, null) }
+        )
+        if (t.broken) DropdownMenuItem(text = { Text(tr("Open in Chrome")) }, onClick = { m.openInChrome(t.shop) }, leadingIcon = { Icon(AppIcons.OpenOutside, null) })
+        if (t.own) DropdownMenuItem(
+            text = { Text(tr("Change logo")) }, onClick = { m.sheetFor = null; m.logoFor = t.shop }, leadingIcon = { Icon(AppIcons.Gallery, null) }
+        )
+        if (t.saved) DropdownMenuItem(
+            text = { Text(tr("Remove from My shops")) }, onClick = { m.sheetFor = null; m.toggle(t) },
+            leadingIcon = { Icon(AppIcons.Delete, null) }, danger = true
+        )
     }
 }

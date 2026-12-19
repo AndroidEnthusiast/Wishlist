@@ -168,6 +168,10 @@ class OwnIcons(private val stroke: Float) {
         // The awning filled, the shop's front still a line with its door: one clear shop, not a blob.
         icon("StoreFilled", solid(awning), line(shopBody), line("M10,20v-4h4v4"))
     }
+    // A bookmark ribbon (owner, 19 December 2026: "save this shop"; not the heart, which is a wish's "Love it").
+    private val ribbon = "M7,4.5h10A1,1 0 0,1 18,5.5v14l-6,-4l-6,4v-14A1,1 0 0,1 7,4.5z"
+    val bookmark by lazy { icon("Bookmark", line(ribbon)) }
+    val bookmarkFilled by lazy { icon("BookmarkFilled", solid(ribbon)) }
     private val bubble = "M4.5,7A2.5,2.5 0 0,1 7,4.5h10A2.5,2.5 0 0,1 19.5,7v7a2.5,2.5 0 0,1 -2.5,2.5H11.5l-4,3.5v-3.5H7A2.5,2.5 0 0,1 4.5,14z"
     val chat by lazy { icon("Chat", line(bubble), line("M8.5,9h7"), line("M8.5,12h4.5")) }
     val chatFilled by lazy { icon("ChatFilled", solid(bubble)) }
@@ -186,7 +190,7 @@ class OwnIcons(private val stroke: Float) {
     /** Every icon, for the checks (all drawn, none empty). */
     val all: List<ImageVector> get() = listOf(
         add, close, check, back, chevron, palette, dropDown, bin, edit, heart, heartFilled, home, homeFilled, lock, lockOpen, list, bell, more,
-        person, personFilled, friends, friendsFilled, refresh, search, gear, share, group, gift, bag, cart, swap, store, storeFilled, chat, chatFilled, eye, eyeOff, gallery,
+        person, personFilled, friends, friendsFilled, refresh, search, gear, share, group, gift, bag, cart, swap, store, storeFilled, bookmark, bookmarkFilled, chat, chatFilled, eye, eyeOff, gallery,
         moveOut, openOutside, copy, camera, flag, block, leave
     )
 }

@@ -163,9 +163,17 @@ ones were a tiny word on a white block, unreadable at tile size.
   then a grid of every shop. Replaces the shelves, "Popular", "Added by you" and the separate A–Z page.
 - **The name under every logo** (owner chose Claude's pushback over the 16 December "logo only"): one line, "…" when
   long. **4 across**, tiles about 72 dp.
-- **A + on every shop** (owner chose the + over Claude's heart; Claude warned it can be mixed up with the + that adds a
-  wish inside a shop). Saved, it becomes a tick; tapping the tick takes it out at once, with Undo (no question).
-- **My shops** = the shops you saved with +, plus the shops you added by their link (saved by themselves), as a grid.
+- ~~A + on every shop~~ (first chosen over Claude's heart; replaced the same day, below).
+- **Saving a shop: a bookmark inside the shop, and holding a tile** (owner, 19 December 2026, after seeing the + and
+  tick: "It's as if the user is obligated to do something in either screen. My shops should simply show the shops you
+  added"). Claude's critique: a + on 580 tiles asks for action 580 times; long press alone is hidden (STYLE: never only
+  behind a long press); the moment of intent is inside the shop. Chosen: no icons on the tiles; the shop's top bar has
+  a **bookmark ribbon** (owner chose it; Claude had first suggested a heart, rightly refused: the heart is a wish's
+  "Love it", and the star is "most wanted"), outline → filled "Saved to My shops", tap again to take it out; holding
+  a tile offers "Save to My shops" / "Remove from My shops" (its sheet). All shops shows **a tiny check mark** on saved
+  shops (owner). Empty My shops: "Open a shop you like and tap the bookmark to keep it here." + "Browse all shops".
+  Removing: the filled bookmark, or hold the tile; at once, with Undo. Gen Z chaos keeps its "+ Add shop".
+- **My shops** = the shops you saved, plus the shops you added by their link (saved by themselves), as a grid.
   Empty: "Tap + on any shop to keep it here" and "Browse all shops". Nothing pre-filled. Kept on the phone and in
   the backup (the "wishlist" preferences). A saved shop that breaks or leaves the list stays, faded, with "Not
   working right now" and "Open in Chrome"; back to normal by itself.
@@ -175,7 +183,21 @@ ones were a tiny word on a white block, unreadable at tile size.
   Simple Icons, the shop's own site, Google). Only if every source fails is the blurry real logo used (owner: "if it
   really really fails and there is only a blurry version, use the blurry version"); this replaces "a blurry logo is
   never shown" (17 December). Not chosen: a drawn wordmark, removing those shops.
-- **A shop you add by its link**: its logo if crisp, else the name tile; and **"Add the logo yourself"** from your
+- **Adding a shop by its link**: a "+" in the top bar of My shops (owner: "a + sign somewhere else that will show a
+  form"), the "Add a shop" tile at the end of My shops, and "Add it by its link" when a search finds nothing. A shop
+  of the list typed there is simply saved. Its logo if crisp (its own icons, then Google's logo service), else the
+  name tile; and **"Add the logo yourself"** from your
   photos, through the same crop-and-perfect editor as a wish's photo (`HeroEditor`), cut to the square tile.
 - Built all in one session (owner: "make sure it's not harder to pick up"): the plan and each finished part are
   pushed on their own, the open steps are in HANDOFF "Next session".
+- **A letter strip on All shops** (owner chose it; "make sure that the effect of scrolling is smooth and pure app
+  experience"): only with "All" chosen and nothing typed; the grid is lazy, each logo decoded at its tile's size.
+  **Search results are the same grid.**
+- **Found while building (19 December 2026), fixed for every shop:** 21 tiles were blank (Uniqlo a plain red square,
+  Napapijri black…): a picture with nothing on it is never a tile now; Mango's wide logo was cut to "ANGO": a wide
+  block is shown whole; a small word in a big block (Primark) is drawn bigger when it stays sharp; wide words get less
+  room around them. Both tile makers (`tile.js`, `ShopTiles.kt`) with shared cases in `tile-cases.json`. Most missing
+  logos weren't on Commons (not free), but on the shop's Wikipedia article: the logo run now takes that picture when
+  the item is the shop's (`logo from the article`), and accepts an item without a website when its name is exactly
+  the shop's and it says it is a shop, brand or company. Wikidata refused Claude's session ("too many requests"), so
+  hand picks happen from the sheet after the logo run.

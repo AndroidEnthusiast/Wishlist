@@ -7,7 +7,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -29,10 +28,8 @@ class ShopsChromeTest : NavigationBase() {
 
     @Test fun aShopOpenedFromItsTileCanOpenInChrome() {
         shops()
-        // HEMA is off screen to the right on the Popular shelf: scroll to it first (with the clock running).
-        val hema = compose.onAllNodes(hasContentDescription("HEMA") and hasClickAction()).onFirst()
-        compose.mainClock.autoAdvance = true; hema.performScrollTo(); compose.waitForIdle(); compose.mainClock.autoAdvance = false
-        hema.performClick(); settle()
+        // Action is one of the first shops of All shops (A–Z), on screen at once.
+        compose.onAllNodes(hasContentDescription("Action") and hasClickAction()).onFirst().performClick(); settle()
         assertEquals("one Open in Chrome button", 1, chromeButtons())
     }
 

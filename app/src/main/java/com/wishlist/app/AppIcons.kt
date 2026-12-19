@@ -60,6 +60,8 @@ object AppIcons {
     val Exchange: ImageVector get() = exchangeIcon
     val Store: ImageVector @Composable get() = set.store
     val StoreFilled: ImageVector @Composable get() = set.storeFilled
+    val Bookmark: ImageVector @Composable get() = set.bookmark
+    val BookmarkFilled: ImageVector @Composable get() = set.bookmarkFilled
     val Chevron: ImageVector @Composable get() = set.chevron
     val Palette: ImageVector @Composable get() = set.palette
     val Chat: ImageVector @Composable get() = set.chat

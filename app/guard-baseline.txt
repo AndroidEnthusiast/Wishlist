@@ -207,6 +207,8 @@ state Shared
 state SharedReservations
 # ShopCatalog (17 December 2026, the Shopping tab): the shop list, its states and Recently opened; saves them in files and the phone's settings (its version only redraws).
 state ShopCatalog
+# MyShops (19 December 2026, the Shopping tab's My shops): your saved shops; saves them in the phone's settings (its version only redraws).
+state MyShops
 state ShopIcons
 # ShopOwnLogo (17 December 2026): logos of shops you add; saves them as files (its version only redraws).
 state ShopOwnLogo

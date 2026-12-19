@@ -5,11 +5,13 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **Shopping tab step 3 (19 December 2026, `shopping.md` last section), in progress; pick up here.** Steps, each
-  pushed on its own: (1) decisions written ✔; (2) the tab: All shops | My shops, chips, grid with names, + / tick with
-  Undo, My shops greyed broken shops, Recently opened row; (3) "Add the logo yourself" (HeroEditor, square);
-  (4) the logo hunt: every shop without a sharp logo or with an unreadable one gets a hand pick (`logo`, `wiki`, `si`
-  in `web/shops/shops.json`), then the "Shop check" run with "Make the logos", read the sheet, repeat. Tick each step.
+- **After 2.364 (19 December 2026, the Shopping tab redone; `shopping.md` "Step 3"), pick up here:** built and pushed:
+  All shops | My shops, chips, the lazy grid with names and letter strip, saving with the bookmark in a shop or by
+  holding a tile (the + was tried and dropped the same day), My shops with faded broken shops, Add shop with "Choose a
+  logo" (HeroEditor). Left: the logo hunt (TODO "Every shop a crisp logo"): a "Shop check" run with "Make the logos"
+  was started after the push; when it finishes read `tests/shops/review/shops-report.md` ("No logo at all", "Only a
+  blurry logo") and the sheet, then hand-pick (`logo`, `wiki`, `si` in `web/shops/shops.json`) and run again. Wikidata
+  refuses Claude's sessions ("too many requests"): pick from the sheet and known Commons files. Ask how 2.364 feels.
 - **After 2.363 (17 December 2026, every shop a logo; `shopping.md` last section):** a logo run was started with
   the new sources. Read `tests/shops/review/shops-report.md` ("Where the sharp logos came from", "What Wikipedia
   answered") and the sheet (each tile shows its source), and pick a logo by hand for every shop still missing one
@@ -222,7 +224,13 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 17 December 2026 (later, latest): every shop a logo (2.363)
+### 19 December 2026: the Shopping tab redone (2.364)
+Owner unhappy with the tab; interviewed: All shops | My shops, chips, names under logos, ~600 checked shops, every logo
+crisp (blurry real logo only as a last resort). Built; then the owner dropped the + on every tile ("obligated to do
+something"): a bookmark in the shop + hold a tile, a tiny check mark. Found and fixed: 21 blank tiles, Mango cut off,
+tiny words; logos from Wikipedia articles. Logo run started for the hunt.
+
+### 17 December 2026 (later): every shop a logo (2.363)
 Owner: "I want all the logos why aren't they there?" Found: Wikipedia refused 507 lookups (asked too fast), the logo
 run's results were lost (it started from an old commit and clashed with the daily save), and one missing logo stopped
 a phone's download. All fixed; owner chose all four extra sources (Simple Icons, Google, homepage logo, Claude's hand
@@ -233,8 +241,3 @@ Owner: "Start building the shopping tab while you wait"; chose (`shopping.md` "S
 (last 5 + Clear), Popular, Added by you, search as you type, logos all at once on Wi-Fi, name tiles until then, broken
 shops hidden, logos from Wikipedia only anonymously. Built 2.362: `ShopTab*.kt`, `ShopCatalog.kt`, `ShopTiles.kt` (the
 `tile.js` port, `tile-cases.json`), `ShopOwnLogo.kt`. Pictures checked: an address search and black tiles fixed.
-
-### 13 December 2026: confirmed prices win; reports fix; the backup works again (2.360)
-Owner: wrong prices again ("ALWAYS correct"), and backup error e-mails. Reports #10–11: right reading, wrong price kept.
-Owner chose: a confirmed price (data + name agree) always wins; a report fixes the wish at once; reports carry the
-app's notes (`PriceFix.kt`, `prices.md`). Backups (Wishlist-backups): failing since 22 Nov, fixed, run proven.

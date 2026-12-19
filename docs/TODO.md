@@ -7,6 +7,11 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Try 2.364 (the Shopping tab redone; `shopping.md` "Step 3"):** tap "Shopping": All shops opens with the search,
+  Recently opened, the category chips (tap "Tech") and every shop with its name; drag the letters on the right. Open a
+  shop and tap the bookmark next to "Open in Chrome": "Saved to My shops"; back in All shops it has a tiny check mark.
+  Hold another tile: "Save to My shops". Swipe to My shops: your shops; hold one: "Remove from My shops" with Undo. Tap
+  + at the top of My shops: add a shop by its link and "Choose a logo (optional)". Tell me how saving feels.
 - **Every shop a crisp logo (owner, 17 December 2026: "I want all the logos"; `shopping.md`, last section):** 2.363
   adds Simple Icons, the homepage logo and Google's logo service, asks Wikipedia slowly and keeps the run's results.
   Left: Claude starts the logo run, reads the report and the sheet, and picks a logo by hand (`logo`, `wiki` or `si`

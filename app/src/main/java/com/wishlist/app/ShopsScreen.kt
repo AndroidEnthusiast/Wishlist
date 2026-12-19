@@ -271,7 +271,16 @@ fun ShopIcon(s: Shop, sizeDp: Int) {
 }
 
 @Composable
-internal fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Unit, start: String = "", inTab: Boolean = false) {
+internal fun AddShopDialog(
+    onAdd: (String, String) -> String?, onClose: () -> Unit, start: String = "", inTab: Boolean = false,
+    // The Shopping tab (owner, 19 December 2026): "Choose a logo" from your photos, cropped in the photo editor.
+    onAddLogo: ((String, String, String?) -> String?)? = null
+) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var logo by remember { mutableStateOf<String?>(null) }
+    var picking by remember { mutableStateOf(false) }
+    // A chosen picture that wasn't used (Cancel) goes.
+    val close = { logo?.let { ImageStore.delete(ctx, it) }; onClose() }
     // "Add it by its link" with a shop's name typed: it fills in the name.
     var name by remember { mutableStateOf(start.takeIf { !(it.contains('.') && !it.contains(' ')) }.orEmpty().take(30)) }
     // "Add it by its link" (the shopping tab's search, 17 December 2026): what you typed, when it looks like an address.
@@ -279,7 +288,7 @@ internal fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Un
     var bad by remember { mutableStateOf(false) }
     var twice by remember { mutableStateOf<String?>(null) }
     AlertDialog(
-        onDismissRequest = onClose,
+        onDismissRequest = close,
         title = { Text(tr("Add shop")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -289,7 +298,7 @@ internal fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Un
                     supportingText = when {
                         bad -> ({ Text(tr("That isn’t a web address.")) })
                         // In the shopping tab most shops are already in its list, not "yours": say where to find it.
-                        twice != null -> ({ Text(if (inTab) tr("%s is already here: search for it above.", twice!!) else tr("%s is already in your shops.", twice!!)) })
+                        twice != null -> ({ Text(if (inTab) tr("%s is already in My shops.", twice!!) else tr("%s is already in your shops.", twice!!)) })
                         else -> null
                     },
                     modifier = Modifier.fillMaxWidth()
@@ -298,19 +307,26 @@ internal fun AddShopDialog(onAdd: (String, String) -> String?, onClose: () -> Un
                     name, { name = it.take(30) }, label = { Text(tr("Name (optional)")) }, singleLine = true,
                     keyboardOptions = Capitalised, modifier = Modifier.fillMaxWidth()
                 )
+                if (onAddLogo != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    logo?.let { l ->
+                        coil.compose.AsyncImage(l, tr("Your logo"), Modifier.size(48.dp).clip(tileShape), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                    }
+                    TextButton(onClick = { picking = true }) { Text(if (logo == null) tr("Choose a logo (optional)") else tr("Change logo")) }
+                }
             }
         },
         confirmButton = {
             TextButton(onClick = {
-                when (val r = onAdd(name, address)) {
-                    null -> onClose()
+                when (val r = if (onAddLogo != null) onAddLogo(name, address, logo) else onAdd(name, address)) {
+                    null -> { logo = null; onClose() }
                     "" -> bad = true
                     else -> twice = r
                 }
             }) { Text(tr("Add")) }
         },
-        dismissButton = { TextButton(onClick = onClose) { Text(tr("Cancel")) } }
+        dismissButton = { TextButton(onClick = close) { Text(tr("Cancel")) } }
     )
+    if (picking) ShopLogoPick(onPicked = { p -> logo?.let { ImageStore.delete(ctx, it) }; logo = p; picking = false }, onCancel = { picking = false })
 }
 
 /** The one-line bar with the big title, like Home (big round, 5 December 2026): My shops and the Shopping tab. */

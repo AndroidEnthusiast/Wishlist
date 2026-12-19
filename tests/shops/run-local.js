@@ -31,12 +31,19 @@ const server = http.createServer((q, r) => {
   if (q.url.startsWith('/w/api.php')) {
     const u = new URL(q.url, 'http://x');
     r.writeHead(200, { 'content-type': 'application/json' });
-    if (u.searchParams.get('action') === 'wbsearchentities') return r.end(JSON.stringify({ search: u.searchParams.get('search') === 'Wiki shop' ? [{ id: 'Q1' }, { id: 'Q2' }] : [] }));
+    const said = u.searchParams.get('search');
+    if (u.searchParams.get('action') === 'wbsearchentities') return r.end(JSON.stringify({ search: said === 'Wiki shop' ? [{ id: 'Q1' }, { id: 'Q2' }] : said === 'Article shop' ? [{ id: 'Q3' }] : [] }));
     const site = 'http://' + q.headers.host + '/';
     const claim = (v) => [{ mainsnak: { datavalue: { value: v } } }];
     return r.end(JSON.stringify({ entities: {
       Q1: { claims: { P154: claim('Other brand.svg'), P856: claim('https://other.example/') } },
-      Q2: { claims: { P154: claim('Wiki shop logo.svg'), P856: claim(site) } } } }));
+      Q2: { claims: { P154: claim('Wiki shop logo.svg'), P856: claim(site) } },
+      // No free logo on Commons, but the Wikipedia article shows one (19 December 2026: Coolblue, HEMA…).
+      Q3: { claims: { P856: claim(site) }, sitelinks: { enwiki: { title: 'Article shop' } } } } }));
+  }
+  if (q.url.startsWith('/api/rest_v1/page/summary/')) {
+    r.writeHead(200, { 'content-type': 'application/json' });
+    return r.end(JSON.stringify({ originalimage: { source: 'http://' + q.headers.host + '/wiki/Special:FilePath/Article_shop_logo.svg' } }));
   }
   if (q.url.startsWith('/wiki/Special:FilePath/')) {
     r.writeHead(200, { 'content-type': 'image/svg+xml' });
@@ -68,6 +75,7 @@ server.listen(0, '127.0.0.1', () => {
     { id: 'gone', name: 'Gone shop', url: base + '/gone/', kinds: ['home'] },
     { id: 'svg', name: 'Swoosh', url: base + '/svg/', kinds: ['sport'] },
     { id: 'wikishop', name: 'Wiki shop', url: base + '/small/', kinds: ['home'] },
+    { id: 'artshop', name: 'Article shop', url: base + '/small/', kinds: ['home'] },
     { id: 'homeimg', name: 'Home picture', url: base + '/homeimg/', kinds: ['home'] },
     { id: 'homesvg', name: 'Home drawing', url: base + '/homesvg/', kinds: ['home'] },
     { id: 'gonly', name: 'Google only', url: base + '/gonly/', kinds: ['home'] },
@@ -86,9 +94,11 @@ function verify(dir, out) {
   const st = JSON.parse(fs.readFileSync(path.join(dir, 'status.json'), 'utf8')).shops;
   check('the page is asked for as the app\'s shop browser (an Android WebView)', /; wv\)/.test(ua) && /Version\/4\.0/.test(ua), ua);
   check('a working shop with a framed icon: ok, sharp logo in its own blue', st.rim && st.rim.ok && st.rim.logo === true && st.rim.fill === '#0090e3', st.rim);
-  check('… with a fingerprint, so phones fetch only changed logos', st.rim && /^[0-9a-f]{10}$/.test(st.rim.v) && !st.small.v, st);
+  check('… with a fingerprint, so phones fetch only changed logos', st.rim && /^[0-9a-f]{10}$/.test(st.rim.v), st);
   check('… its tile file exists', fs.existsSync(path.join(dir, 'logos', 'rim.webp')));
-  check('a shop with only a 32 px icon works, but has no sharp logo (so it stays hidden)', st.small && st.small.ok && st.small.logo === false, st.small);
+  // Owner, 19 December 2026: "if it really really fails and there is only a blurry version, use the blurry version".
+  check('a shop with only a 32 px icon works and shows that blurry logo, marked soft for a hand pick', st.small && st.small.ok && st.small.logo === true && st.small.soft === true, st.small);
+  check('a shop\'s Wikipedia article gives the logo when Commons has none', st.artshop && st.artshop.logo === true && !st.artshop.soft, st.artshop);
   // Owner, 17 December 2026 ("Keep them"): a refusal may only be GitHub's data centre, so the shop stays shown.
   check('"Toegang tijdelijk geblokkeerd" stays shown, marked unsure with its reason', st.blocked && st.blocked.ok && st.blocked.unsure === true && st.blocked.why === 'access denied', st.blocked);
   check('… and still gets its logo, asked for directly', st.blocked && st.blocked.logo === true && fs.existsSync(path.join(dir, 'logos', 'blocked.webp')), st.blocked);
@@ -103,13 +113,13 @@ function verify(dir, out) {
   check('… and a homepage logo drawing in the text colour', st.homesvg && st.homesvg.logo === true && st.homesvg.fill !== '#ffffff', st.homesvg);
   check('Google\'s logo service gives the logo when nothing else has one', st.gonly && st.gonly.logo === true, st.gonly);
   check('a Simple Icons drawing picked by hand gives a sharp logo in the brand\'s colour', st.sipick && st.sipick.logo === true && st.sipick.fill !== '#ffffff', st.sipick);
-  check('Simple Icons\' "Pandora" (music) is not used for a shop on another website', st.pandora && st.pandora.logo === false, st.pandora);
+  check('Simple Icons\' "Pandora" (music) is not used for a shop on another website (only its own blurry icon)', st.pandora && st.pandora.soft === true, st.pandora);
   check('the big picture of all tiles is made', fs.existsSync(path.join(dir, 'shops-sheet.png')));
   const md = fs.readFileSync(path.join(dir, 'shops-report.md'), 'utf8');
   check('the report says where the sharp logos came from and what Wikipedia answered',
-    /Where the sharp logos came from:.*"wiki":1/.test(md) && /"homepage":2/.test(md) && /"google":1/.test(md) && /What Wikipedia answered:.*"logo found":1/.test(md), md);
+    /Where the sharp logos came from:.*"wiki":2/.test(md) && /"homepage":2/.test(md) && /"google":1/.test(md) && /What Wikipedia answered:.*"logo found":1.*"logo from the article":1/.test(md), md);
   check('the report names the hidden shop, the unsure one and the one without a sharp logo',
-    /Hidden until[^]*Gone shop/.test(md) && /Still shown[^]*Blocked shop/.test(md) && /Small shop/.test(md), md);
+    /Hidden until[^]*Gone shop/.test(md) && /Still shown[^]*Blocked shop/.test(md) && /Only a blurry logo[^]*Small shop/.test(md), md);
   if (fails) console.log(out);
   console.log(fails ? `${fails} FAILED of ${n}` : `ALL PASSED (${n} checks)`);
   process.exit(fails ? 1 : 0);

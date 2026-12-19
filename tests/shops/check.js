@@ -166,7 +166,8 @@ async function makeLogo(ctx, shop, seen) {
     if (made.plan.sharp) break;
   }
   await page.close();
-  if (!best) return { sharp: false, why: 'no icon found' };
+  // Nothing usable: an old tile (a blank one from before 19 December 2026) must not stay.
+  if (!best) { fs.rmSync(path.join(LOGOS, shop.id + '.webp'), { force: true }); return { sharp: false, why: 'no icon found' }; }
   fs.mkdirSync(LOGOS, { recursive: true });
   fs.writeFileSync(path.join(LOGOS, shop.id + '.webp'), Buffer.from(best.webp.split(',')[1], 'base64'));
   return { sharp: best.plan.sharp, fill: best.plan.fill, from: best.href, kind: best.kind, size: best.w + 'x' + best.h, why: best.plan.why };
@@ -182,7 +183,7 @@ const said = (k) => { wikiSaid[k] = (wikiSaid[k] || 0) + 1; };
 const WIKI_UA = { 'User-Agent': 'ShopLogoCheck/1.0 (GitHub Actions; logo lookup once a day at most)' };
 // Wikipedia refused 507 lookups with "too many requests" when six shops asked at once (17 December 2026): its
 // requests now go one at a time, a little over a second apart, and wait (longer each time) when it says "too many".
-const isWiki = (u) => /(^|\.)(wikidata|wikimedia)\.org\//.test(u.replace(/^https?:\/\//, '')) || (!!process.env.WL_WIKI && u.startsWith(process.env.WL_WIKI));
+const isWiki = (u) => /(^|\.)(wikidata|wikimedia|wikipedia)\.org\//.test(u.replace(/^https?:\/\//, '')) || (!!process.env.WL_WIKI && u.startsWith(process.env.WL_WIKI));
 const WIKI_GAP = process.env.WL_WIKI ? 20 : 1100;
 let wikiChain = Promise.resolve(), wikiLast = 0;
 const sleep = (ms) => new Promise(f => setTimeout(f, ms));
@@ -258,18 +259,36 @@ async function wikiLogo(ctx, shop) {
       if (!ids.length) { said('not found'); return null; }
     }
     if (!ids.length) return null;
-    const r = await wikiGet(ctx, api + 'action=wbgetentities&props=claims&ids=' + ids.join('|'));
+    const r = await wikiGet(ctx, api + 'action=wbgetentities&props=claims|sitelinks|labels|descriptions&languages=en|nl&ids=' + ids.join('|'));
     if (!r.ok()) { said('item ' + r.status()); return null; }
     const ents = (await r.json()).entities || {};
     const want = siteCore(shop.url);
     for (const id of ids) {
-      const cl = (ents[id] || {}).claims || {};
+      const ent = ents[id] || {}, cl = ent.claims || {};
       const val = (p) => (cl[p] || []).map(c => c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value).filter(Boolean);
+      const sites = val('P856');
+      // The item is this shop when its website is the shop's; an item without a website counts only when its name is
+      // exactly the shop's and it says it is a shop, brand or company (owner, 19 December 2026: "go above and beyond").
+      const label = ((ent.labels || {}).en || (ent.labels || {}).nl || {}).value || '';
+      const about = (((ent.descriptions || {}).en || {}).value || '') + ' ' + (((ent.descriptions || {}).nl || {}).value || '');
+      const named = !sites.length && fold(label) === fold(shop.name) && /retail|shop|store|brand|company|chain|e-commerce|webshop|manufacturer|fashion label|winkel|bedrijf|merk|keten/i.test(about);
+      if (!shop.wiki && !sites.some(site => siteCore(site) === want) && !named) continue;
       const logo = val('P154')[0];
-      if (!logo) continue;
-      if (!shop.wiki && !val('P856').some(site => siteCore(site) === want)) continue;
-      said('logo found');
-      return (process.env.WL_WIKI || 'https://commons.wikimedia.org') + '/wiki/Special:FilePath/' + encodeURIComponent(logo) + '?width=1024';
+      if (logo) {
+        said('logo found');
+        return (process.env.WL_WIKI || 'https://commons.wikimedia.org') + '/wiki/Special:FilePath/' + encodeURIComponent(logo) + '?width=1024';
+      }
+      // Most shops' logos aren't free to share on Commons, but their Wikipedia article shows it (Coolblue, HEMA…):
+      // the article's own picture, when its file is a logo or a drawing.
+      for (const wiki of ['enwiki', 'nlwiki']) {
+        const title = ((ent.sitelinks || {})[wiki] || {}).title;
+        if (!title) continue;
+        const host = process.env.WL_WIKI || 'https://' + wiki.slice(0, 2) + '.wikipedia.org';
+        const a = await wikiGet(ctx, host + '/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')));
+        if (!a.ok()) { said('article ' + a.status()); continue; }
+        const img = ((await a.json()).originalimage || {}).source || '';
+        if (/logo|wordmark|\.svg($|\?|\/)/i.test(decodeURIComponent(img))) { said('logo from the article'); return img; }
+      }
     }
     said('no matching item');
   } catch (e) { said('error: ' + String(e.message || e).split('\n')[0].slice(0, 60)); }
@@ -283,7 +302,7 @@ async function sheet(browser, list, results) {
     const r = results[s.id] || {};
     const f = path.join(LOGOS, s.id + '.webp');
     const src = fs.existsSync(f) ? 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64') : '';
-    const bad = !r.ok ? 'HIDDEN: ' + r.why : r.logo && !r.logo.sharp ? 'NOT SHARP' : !src ? 'NO LOGO' : '';
+    const bad = !r.ok ? 'HIDDEN: ' + r.why : !src ? 'NO LOGO' : r.logo && !r.logo.sharp ? 'BLURRY' : '';
     const unsure = (r.ok && r.why ? 'unsure: ' + r.why : '') + (r.logo && r.logo.kind ? ' [' + r.logo.kind + ']' : '');
     return `<div class="c${bad ? ' bad' : ''}">${src ? `<img src="${src}">` : '<div class="none">no logo</div>'}<b>${esc(s.name)}</b><i>${esc(bad)}</i><u>${esc(unsure)}</u></div>`;
   }).join('');
@@ -319,22 +338,28 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
   const shops = Object.assign({}, old.shops);
   for (const s of list) {
     const r = results[s.id], was = old.shops[s.id] || {};
-    const logo = r.logo ? r.logo.sharp && fs.existsSync(path.join(LOGOS, s.id + '.webp')) : was.logo;
+    // A blurry real logo is shown when no sharp one exists anywhere (owner, 19 December 2026: "if it really really
+    // fails and there is only a blurry version, use the blurry version"); soft: true lists it for a hand pick.
+    const file = fs.existsSync(path.join(LOGOS, s.id + '.webp'));
+    const logo = r.logo ? file : was.logo;
+    const soft = r.logo ? (file && !r.logo.sharp) || undefined : was.soft;
     // v: the logo file's fingerprint, so phones fetch only logos that changed (ShopCatalog.kt).
     const v = logo ? require('crypto').createHash('sha1').update(fs.readFileSync(path.join(LOGOS, s.id + '.webp'))).digest('hex').slice(0, 10) : undefined;
-    shops[s.id] = { ok: r.ok, why: r.why || undefined, unsure: r.ok && r.why ? true : undefined, logo, fill: r.logo ? r.logo.fill : was.fill, v };
+    shops[s.id] = { ok: r.ok, why: r.why || undefined, unsure: r.ok && r.why ? true : undefined, logo, soft, fill: r.logo ? r.logo.fill : was.fill, v };
   }
   const changed = list.filter(s => (old.shops[s.id] || {}).ok !== shops[s.id].ok);
   fs.writeFileSync(STATUS, JSON.stringify({ about: 'Written by tests/shops/check.js; the app shows only shops with ok: true and a logo.', shops }, null, 0).replace(/},"/g, '},\n"') + '\n');
   const broken = list.filter(s => !shops[s.id].ok);
   const notSharp = list.filter(s => shops[s.id].ok && !shops[s.id].logo);
+  const blurry = list.filter(s => shops[s.id].ok && shops[s.id].logo && shops[s.id].soft);
   const unsure = list.filter(s => shops[s.id].unsure);
   const md = [`${list.length - broken.length} of ${list.length} shops work in the app's shop browser` +
     (unsure.length ? ` (${unsure.length} of them couldn't be opened from GitHub's computers, see below).` : '.'), ''];
   if (broken.length) md.push('**Hidden until they work again:**', ...broken.map(s => `- ${s.name} (${s.url}): ${shops[s.id].why}`), '');
   if (unsure.length) md.push("**Still shown: GitHub couldn't open them, most likely because shops refuse data centres (a phone gets in):**",
     ...unsure.map(s => `- ${s.name}: ${shops[s.id].why}`), '');
-  if (notSharp.length) md.push('**No sharp logo yet (hidden until Claude finds one):**', ...notSharp.map(s => `- ${s.name}`), '');
+  if (notSharp.length) md.push('**No logo at all yet (the app draws the name tile until Claude finds one):**', ...notSharp.map(s => `- ${s.name}`), '');
+  if (blurry.length) md.push('**Only a blurry logo found (shown for now; Claude keeps hunting):**', ...blurry.map(s => `- ${s.name}`), '');
   if (WANT_LOGOS) {
     const kinds = {};
     for (const s of list) { const k = results[s.id] && results[s.id].logo && results[s.id].logo.sharp ? results[s.id].logo.kind : null; if (k) kinds[k] = (kinds[k] || 0) + 1; }

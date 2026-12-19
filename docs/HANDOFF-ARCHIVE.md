@@ -644,3 +644,15 @@ logo run: 376 work, but 104 403s look like GitHub being blocked (ask). Built 2.3
   likely GitHub's data-centre computers are blocked, not phones. Ask the owner how to tell (not hide them on that
   alone); 52 gave 404 and 17 an unknown address: wrong addresses in the list, fix. The `shop-logos` download is on a
   host this session can't reach: ask the owner how Claude gets `shops-sheet.png`, then fix logos and commit them.
+
+### 13 December 2026: confirmed prices win; reports fix; the backup works again (2.360)
+Owner: wrong prices again ("ALWAYS correct"), and backup error e-mails. Reports #10–11: right reading, wrong price kept.
+Owner chose: a confirmed price (data + name agree) always wins; a report fixes the wish at once; reports carry the
+app's notes (`PriceFix.kt`, `prices.md`). Backups (Wishlist-backups): failing since 22 Nov, fixed, run proven.
+
+### The plan at the start of the 19 December 2026 session (done in 2.364)
+- **Shopping tab step 3 (19 December 2026, `shopping.md` last section), in progress; pick up here.** Steps, each
+  pushed on its own: (1) decisions written ✔; (2) the tab: All shops | My shops, chips, grid with names, + / tick with
+  Undo, My shops greyed broken shops, Recently opened row; (3) "Add the logo yourself" (HeroEditor, square);
+  (4) the logo hunt: every shop without a sharp logo or with an unreadable one gets a hand pick (`logo`, `wiki`, `si`
+  in `web/shops/shops.json`), then the "Shop check" run with "Make the logos", read the sheet, repeat. Tick each step.

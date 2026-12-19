@@ -37,17 +37,54 @@ object ShopOwnLogo {
     fun fill(c: Context, host: String): String? =
         c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).getString("own_logo_fill_" + key(host), null)
 
+    /** As tests/shops/check.js `googleIcon`: Google's logo service, up to 256 px. */
+    internal fun googleIcon(site: String): String =
+        "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=256&url=" + java.net.URLEncoder.encode(site, "UTF-8")
+
     fun forget(c: Context, host: String) {
         File(dir(c), key(host) + ".webp").delete()
-        c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit().remove("own_logo_fill_" + key(host)).apply()
+        c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit().remove("own_logo_fill_" + key(host)).remove("own_logo_mine_" + key(host)).apply()
         version++
     }
 
-    /** Asks the shop for its icons and makes the tile. True when a sharp logo was made. */
+    /** Whether the logo is a picture you chose yourself (then the shop's own icons never replace it). */
+    fun isMine(c: Context, host: String): Boolean =
+        c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).getBoolean("own_logo_mine_" + key(host), false) && file(c, host) != null
+
+    /**
+     * Your own picture as the shop's logo (owner, 19 December 2026: "add the logo yourself"; ShopLogoPick.kt): the
+     * square from the photo editor, made 256 px like every tile. The picture itself is deleted afterwards.
+     */
+    suspend fun useOwn(c: Context, host: String, picture: String): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val path = android.net.Uri.parse(picture).path ?: return@withContext false
+            val bmp = BitmapFactory.decodeFile(path) ?: return@withContext false
+            val t = ShopTiles.TILE
+            val tile = Bitmap.createBitmap(t, t, Bitmap.Config.ARGB_8888)
+            val side = minOf(bmp.width, bmp.height)
+            val from = Rect((bmp.width - side) / 2, (bmp.height - side) / 2, (bmp.width + side) / 2, (bmp.height + side) / 2)
+            Canvas(tile).drawBitmap(bmp, from, Rect(0, 0, t, t), Paint(Paint.FILTER_BITMAP_FLAG))
+            File(dir(c), key(host) + ".webp").outputStream().use { tile.compress(Bitmap.CompressFormat.WEBP, 92, it) }
+            c.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit().putBoolean("own_logo_mine_" + key(host), true).apply()
+            save(c, host, null)
+            true
+        } catch (e: java.io.IOException) {
+            false
+        } finally {
+            ImageStore.delete(c, picture)
+        }
+    }
+
+    /**
+     * Asks the shop for its icons and makes the tile; then Google's logo service (owner, 19 December 2026: "Logo if
+     * crisp", the shop's own icons and Google's logo service; it answers for shops that refuse the phone's request).
+     * Only a sharp one is used. True when a sharp logo was made. A picture you chose yourself is kept.
+     */
     suspend fun make(c: Context, url: String): Boolean = withContext(Dispatchers.IO) {
         if (Crash.onComputer) return@withContext false
         val host = try { URI(url).host.orEmpty() } catch (e: java.net.URISyntaxException) { "" }
         if (host.isEmpty()) return@withContext false
+        if (isMine(c, host)) return@withContext true
         val origin = "https://$host"
         val links = mutableListOf<ShopTiles.LinkTag>()
         val manifest = mutableListOf<Pair<String, String>>()
@@ -63,9 +100,10 @@ object ShopOwnLogo {
                 } catch (e: java.io.IOException) { /* no manifest: the page's own icons */ } catch (e: org.json.JSONException) { /* not a manifest */ } catch (e: IllegalArgumentException) { /* a bad address in it */ }
             }
         } catch (e: java.io.IOException) { /* the page refused: the usual icon address below */ } catch (e: IllegalArgumentException) { /* not a web page */ }
-        val tries = ShopTiles.rankIcons(links, manifest).map { it.href } + "$origin/apple-touch-icon.png"
+        val tries = (ShopTiles.rankIcons(links, manifest).map { it.href } + "$origin/apple-touch-icon.png")
+            .filter { it.startsWith("https://") }.distinct().take(8) + googleIcon(origin)
         var bestFill: String? = null
-        for (href in tries.filter { it.startsWith("https://") }.distinct().take(8)) {
+        for (href in tries) {
             val bmp = try {
                 val bytes = org.jsoup.Jsoup.connect(href).ignoreContentType(true).timeout(8000).maxBodySize(1024 * 1024).execute().bodyAsBytes()
                 BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
