@@ -5,6 +5,11 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **Shopping tab step 3 (19 December 2026, `shopping.md` last section), in progress; pick up here.** Steps, each
+  pushed on its own: (1) decisions written ✔; (2) the tab: All shops | My shops, chips, grid with names, + / tick with
+  Undo, My shops greyed broken shops, Recently opened row; (3) "Add the logo yourself" (HeroEditor, square);
+  (4) the logo hunt: every shop without a sharp logo or with an unreadable one gets a hand pick (`logo`, `wiki`, `si`
+  in `web/shops/shops.json`), then the "Shop check" run with "Make the logos", read the sheet, repeat. Tick each step.
 - **After 2.363 (17 December 2026, every shop a logo; `shopping.md` last section):** a logo run was started with
   the new sources. Read `tests/shops/review/shops-report.md` ("Where the sharp logos came from", "What Wikipedia
   answered") and the sheet (each tile shows its source), and pick a logo by hand for every shop still missing one

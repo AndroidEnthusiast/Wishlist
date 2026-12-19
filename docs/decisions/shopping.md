@@ -151,3 +151,31 @@ downloading and sending the sheet. Claude fixed the list: shops whose page was g
   rest by hand from the sheet after each run (`logo`, `wiki` or `si` in `shops.json`). Order: a hand pick, Wikipedia,
   the shop's own icons, Simple Icons, the homepage logo, Google; then the name tile. Still crisp only (owner: "all of
   them need to be crisp"): a blurry logo is never shown.
+
+## Step 3, the Shopping tab redone: All shops | My shops (owner, 19 December 2026, interview)
+Owner: "I'm not happy with the layout, functionality and user friendliness … the logo should always be shown without
+exception … the default view should always be all shops with a search function at the top. And a tab with 'My
+shops'. Every shop should have a plus icon … push back". Told: this brings back My shops, removed on 17 December
+(step 2) at the owner's choice; and 104 of 583 shops had no sharp logo (Coolblue, Amazon, HEMA…), and many "sharp"
+ones were a tiny word on a white block, unreadable at tile size.
+- **Two tabs at the top: "All shops | My shops"; All shops opens first, always.** All shops: search at the top, then
+  "Recently opened" as one small row, then category chips (All, Fashion, Beauty, Tech…; tapping one filters at once),
+  then a grid of every shop. Replaces the shelves, "Popular", "Added by you" and the separate A–Z page.
+- **The name under every logo** (owner chose Claude's pushback over the 16 December "logo only"): one line, "…" when
+  long. **4 across**, tiles about 72 dp.
+- **A + on every shop** (owner chose the + over Claude's heart; Claude warned it can be mixed up with the + that adds a
+  wish inside a shop). Saved, it becomes a tick; tapping the tick takes it out at once, with Undo (no question).
+- **My shops** = the shops you saved with +, plus the shops you added by their link (saved by themselves), as a grid.
+  Empty: "Tap + on any shop to keep it here" and "Browse all shops". Nothing pre-filled. Kept on the phone and in
+  the backup (the "wishlist" preferences). A saved shop that breaks or leaves the list stays, faded, with "Not
+  working right now" and "Open in Chrome"; back to normal by itself.
+- **About 600 checked shops, quality first** (owner chose this over 1,500 or thousands from a directory): grow only
+  with shops that pass the daily check.
+- **Every logo crisp, no exceptions; "go above and beyond"**: Claude hunts every missing or weak logo by hand (Wikipedia,
+  Simple Icons, the shop's own site, Google). Only if every source fails is the blurry real logo used (owner: "if it
+  really really fails and there is only a blurry version, use the blurry version"); this replaces "a blurry logo is
+  never shown" (17 December). Not chosen: a drawn wordmark, removing those shops.
+- **A shop you add by its link**: its logo if crisp, else the name tile; and **"Add the logo yourself"** from your
+  photos, through the same crop-and-perfect editor as a wish's photo (`HeroEditor`), cut to the square tile.
+- Built all in one session (owner: "make sure it's not harder to pick up"): the plan and each finished part are
+  pushed on their own, the open steps are in HANDOFF "Next session".
