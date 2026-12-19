@@ -1,4 +1,4 @@
-578 of 583 shops work in the app's shop browser (143 of them couldn't be opened from GitHub's computers, see below).
+578 of 583 shops work in the app's shop browser (144 of them couldn't be opened from GitHub's computers, see below).
 
 **Hidden until they work again:**
 - Circle of Trust (https://circleoftrust.com/): did not open: page.goto: net::ERR_CONNECTION_REFUSED at https://circleoftrust.com/
@@ -47,7 +47,6 @@
 - Timberland: error 403
 - Olymp: empty page
 - Peak Performance: error 403
-- Studio Anneloes: too slow (30 s)
 - Ugg: error 403
 - Ecco: error 429
 - Vans: error 403
@@ -83,6 +82,7 @@
 - Typology: empty page
 - Yves Rocher: error 403
 - Lancôme: error 403
+- Dior: error 403
 - Chanel: error 403
 - Too Faced: error 403
 - Swarovski: error 403
@@ -149,31 +149,39 @@
 - Leonidas: error 403
 - Venchi: access denied
 - Lyon Coffee: error 403
+- Spreadshirt: error 403
 - Galeries Lafayette: error 403
 - Allekabels: error 403
 
-**No sharp logo yet (hidden until Claude finds one):**
+**No logo at all yet (the app draws the name tile until Claude finds one):**
+- Esprit
+- Object
+- Otto
+- Bristol
+- Urban Decay
+- Mostert
+- Siebel
+- Brillenstore
+- Boekenwereld
+
+**Only a blurry logo found (shown for now; Claude keeps hunting):**
+- Mango
 - Pieces
 - Name It
 - Stradivarius
 - Diesel
-- Esprit
 - Vila
-- Object
 - Samsøe Samsøe
-- Otto
 - Score
 - Furla
 - Louis Vuitton
-- Olymp
 - Blue Industry
 - Peak Performance
-- Studio Anneloes
 - Ecco
+- Vans
 - Converse
 - Salomon
 - Snipes
-- Bristol
 - Lululemon
 - Fietsenwinkel.nl
 - Gazelle
@@ -183,25 +191,17 @@
 - Lush
 - Glossier
 - Paula's Choice
-- Le Labo
-- Urban Decay
 - Pandora
 - Swarovski
-- Mostert
-- Siebel
 - Buddha to Buddha
 - Kalli
-- Brillenstore
 - Ray-Ban
 - Casio
 - Cluse
 - Tiffany & Co.
 - HEMA
-- Blokker
 - fonQ
-- Auping
 - Beddenreus
-- Le Creuset
 - Kookpunt
 - Bloomingville
 - Nespresso
@@ -220,7 +220,7 @@
 - Logitech
 - Instax
 - Kobo
-- Game Mania
+- Nedgame
 - Rhinoshield
 - Swappie
 - Smyths
@@ -228,9 +228,7 @@
 - Little Dutch
 - Djeco
 - Jumbo
-- Vertbaudet
 - Z8
-- Liewood
 - Joolz
 - Maxi-Cosi
 - Athenaeum
@@ -240,19 +238,16 @@
 - Van Beek
 - Montblanc
 - Kikki.K
-- Center Parcs
 - Marktplaats
-- Bierloods22
 - Tony's Chocolonely
 - Venchi
 - Patisserie Holtkamp
 - Lyon Coffee
-- HelloFresh
 - Marley Spoon
 - Albelli
-- Spreadshirt
 - Stickermule
+- Trendhopper
 
-**Where the sharp logos came from:** {"simpleicons":23,"wiki":55,"icon":137,"homepage":92,"apple":69,"manifest":35,"google":68}
-**What Wikipedia answered:** {"no matching item":268,"logo found":371,"waited after 429":134,"logo not sharp":15,"not found":83}
+**Where the sharp logos came from:** {"simpleicons":25,"icon":134,"homepage":85,"apple":60,"manifest":35,"google":66,"wiki":82}
+**What Wikipedia answered:** {"logo found":366,"waited after 429":144,"no matching item":241,"not found":94,"logo from the article":22,"logo not sharp":3}
 
