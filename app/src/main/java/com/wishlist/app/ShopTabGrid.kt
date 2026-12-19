@@ -43,6 +43,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -173,7 +174,14 @@ private fun LetterStrip(tiles: List<ShopTileData>, heads: Int, m: ShopTabModel, 
                 .pointerInput(letters) { detectTapGestures(onPress = { jump(it.y); tryAwaitRelease(); bubble = null }) },
             verticalArrangement = Arrangement.SpaceEvenly, horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            letters.forEach { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            // With big text not every letter fits: show every second (or third) one, like the phone's contacts app;
+            // a drag still reaches every letter and the bubble names it.
+            val style = MaterialTheme.typography.labelSmall
+            val lineH = rememberTextMeasurer().measure("W", style).size.height.coerceAtLeast(1)
+            val step = (letters.size + (h / lineH).coerceAtLeast(1) - 1) / (h / lineH).coerceAtLeast(1)
+            letters.filterIndexed { i, _ -> i % step.coerceAtLeast(1) == 0 }.forEach {
+                Text(it, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
         }
         bubble?.let { l ->
             Box(
