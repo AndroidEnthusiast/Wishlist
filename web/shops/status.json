@@ -395,7 +395,7 @@
 "sennheiser":{"ok":true,"logo":true,"fill":"#ffffff","v":"550c2fd709"},
 "nothing":{"ok":true,"logo":true,"fill":"#ffffff","v":"6b1059aefc"},
 "oneplus":{"ok":true,"logo":true,"fill":"#f5000b","v":"9c37baa947"},
-"xiaomi":{"ok":true,"why":"error 403","unsure":true,"logo":true,"fill":"#ff6900","v":"0059374dc0"},
+"xiaomi":{"ok":true,"logo":true,"fill":"#ff6900","v":"0059374dc0"},
 "fairphone":{"ok":true,"logo":true,"fill":"#ffffff","v":"55a81eb481"},
 "lenovo":{"ok":true,"logo":true,"fill":"#e12219","v":"a4c34bbabf"},
 "hp":{"ok":true,"logo":true,"fill":"#0095d5","v":"1d29d00937"},
