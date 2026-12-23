@@ -262,3 +262,6 @@ may skip it. The seven points:
   today. Mock-up with A "Clear cards", B "Picture tiles", C "One big wish", and today's sheet, dark and light:
   https://claude.ai/artifact/JqhwS451mEAdQCEafHBS6K. In all three, Import wishes becomes a small line at the bottom
   (it was above gift exchange, owner 6 December 2026) and the names lose "New". Build only after the owner picks.
+- **Owner on round 1 (23 December 2026):** likes A most "for now", and "generally designs that aren't trying too hard",
+  which B and C do; "the images are massive". So: no illustrations, small icons, calm. Round 2 in the same mock-up:
+  A1 "Same shape", A2 "Outlined", A3 "No boxes", A4 "Short"; not picked yet.
