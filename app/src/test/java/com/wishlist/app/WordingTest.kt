@@ -42,7 +42,7 @@ class WordingTest {
     }
 
     @Test fun groupsExplainedAndFriendsLowerCase() {
-        assertTrue(texts.getValue("BottomBar.kt").contains("Family or friends sharing wishlists in a private group."))
+        assertTrue(texts.getValue("PlusMenu.kt").contains("Always know what to give each other"))
         // "Friends" with a capital only as the tab's name or at the start of a sentence.
         val bad = all().filter { (_, t) -> Regex("(?<![.?!] |^)(?<!the |Open |Go to |page under )Friends\\b(?! tab)").containsMatchIn(t) && t != "Friends" }
         assertTrue("friends in lower case mid-sentence: $bad", bad.isEmpty())
