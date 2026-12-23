@@ -7,6 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
+- **Pick a + sheet (mock-up, 23 December 2026):** https://claude.ai/artifact/JqhwS451mEAdQCEafHBS6K: A, B or C? Then
+  Claude builds it (`docs/decisions/design-reset.md`, last section).
+- **Take out the "Got it!" stamp and the piggy bank** (owner, 23 December 2026): first choose what shows instead.
 - **Try 2.364 (the Shopping tab redone; `shopping.md` "Step 3"):** tap "Shopping": All shops opens with the search,
   Recently opened, the category chips (tap "Tech") and every shop with its name; drag the letters on the right. Open a
   shop and tap the bookmark next to "Open in Chrome": "Saved to My shops"; back in All shops it has a tiny check mark.

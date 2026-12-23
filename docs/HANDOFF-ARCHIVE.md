@@ -1,3 +1,9 @@
+### 17 December 2026: the Shopping tab (2.362)
+Owner: "Start building the shopping tab while you wait"; chose (`shopping.md` "Step 2"): shelves + A–Z, Recently opened
+(last 5 + Clear), Popular, Added by you, search as you type, logos all at once on Wi-Fi, name tiles until then, broken
+shops hidden, logos from Wikipedia only anonymously. Built 2.362: `ShopTab*.kt`, `ShopCatalog.kt`, `ShopTiles.kt` (the
+`tile.js` port, `tile-cases.json`), `ShopOwnLogo.kt`. Pictures checked: an address search and black tiles fixed.
+
 ### 17 December 2026 (later): lines replaced when every shop got more logo sources (word for word)
 - **After 2.362 (17 December 2026, the Shopping tab; `shopping.md` "Step 2"):** ask how the tab feels (TODO "Try
   2.362"). Push nothing to `shops.json` without a logo run: start Actions > "Shop check" with logos on, then read

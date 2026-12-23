@@ -252,3 +252,13 @@ may skip it. The seven points:
   Wishlist settings had it centred), in line with the fields, the X top right. Gen Z chaos keeps them centred.
 - Not chosen (so not built): "Wishlist name" without the *. Check: `PictureSweepTest.formSheetTitlesOnTheLeftInQuiet`.
 
+## The + sheet looks different from a ⋮ menu; stamp and piggy go (owner, 23 December 2026; mock-up, nothing built yet)
+- Owner: the + sheet "has a lot of text", Giftful's has "big clear buttons and a short description"; the app's buttons
+  and menus "don't really carry a distinct style. It feels stocky" (stock).
+- **Decided: the "Got it!" stamp and the pink piggy bank go** (replaces look.md "little real objects" and prices.md "The
+  piggy bank"). Still in the app: ask first what shows instead (wish leaves with the Undo bar only? "Saved €65" as plain
+  words?), and whether the padlock stays (the owner didn't name it). Every use: search `Piggy` and `Stamp` in the code.
+- **Claude's proposal, not decided:** choosing what to make = big cards with a short line; a ⋮ menu = the calm rows of
+  today. Mock-up with A "Clear cards", B "Picture tiles", C "One big wish", and today's sheet, dark and light:
+  https://claude.ai/artifact/JqhwS451mEAdQCEafHBS6K. In all three, Import wishes becomes a small line at the bottom
+  (it was above gift exchange, owner 6 December 2026) and the names lose "New". Build only after the owner picks.

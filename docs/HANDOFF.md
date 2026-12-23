@@ -5,6 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **After the + sheet mock-up (23 December 2026; `design-reset.md`, last section):** ask which version (A, B or C) the
+  owner picks, then build it. Also ask what replaces the "Got it!" stamp and the piggy bank (both go) and if the padlock stays.
 - **After 2.364 (19 December 2026, the Shopping tab redone; `shopping.md` "Step 3"), pick up here:** built and pushed:
   All shops | My shops, chips, the lazy grid with names and letter strip, saving with the bookmark in a shop or by
   holding a tile (the + was tried and dropped the same day), My shops with faded broken shops, Add shop with "Choose a
@@ -224,6 +226,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 23 December 2026: the + sheet, mock-up only
+Owner compared the + sheet with Giftful's: too much text, and the app's menus feel "stock". Claude: a choice deserves
+cards, a ⋮ menu calm rows. Made a mock-up with three versions, dark and light. Owner: the stamp and the piggy bank go
+(noted, not removed yet). No app code changed.
+
 ### 19 December 2026: the Shopping tab redone (2.364)
 Owner unhappy with the tab; interviewed: All shops | My shops, chips, names under logos, ~600 checked shops, every logo
 crisp (blurry real logo only as a last resort). Built; then the owner dropped the + on every tile ("obligated to do
@@ -235,9 +242,3 @@ Owner: "I want all the logos why aren't they there?" Found: Wikipedia refused 50
 run's results were lost (it started from an old commit and clashed with the daily save), and one missing logo stopped
 a phone's download. All fixed; owner chose all four extra sources (Simple Icons, Google, homepage logo, Claude's hand
 picks). Pretend shops check each source (`run-local.js`, 19 checks).
-
-### 17 December 2026: the Shopping tab (2.362)
-Owner: "Start building the shopping tab while you wait"; chose (`shopping.md` "Step 2"): shelves + A–Z, Recently opened
-(last 5 + Clear), Popular, Added by you, search as you type, logos all at once on Wi-Fi, name tiles until then, broken
-shops hidden, logos from Wikipedia only anonymously. Built 2.362: `ShopTab*.kt`, `ShopCatalog.kt`, `ShopTiles.kt` (the
-`tile.js` port, `tile-cases.json`), `ShopOwnLogo.kt`. Pictures checked: an address search and black tiles fixed.
