@@ -292,3 +292,11 @@ may skip it. The seven points:
   as a soft pill (now a blue underline), rounder covers, people straight on the page with bigger photos, friends above
   "Add a friend" and the friend code, no "1 chat" / "1 friend", "28 Nov" for a date, "Add your first wish" on an empty
   list. Ask each by pop-up before building; Quiet only, unless the owner says otherwise.
+- **Owner's picks (23 December 2026, pop-ups):** **warm grey**, "as long as it doesn't look like a weird dark brown amber
+  colour": nearly all colour taken out (dark page #141413, cards and bar #232322; light page #f8f7f6, soft parts #edecea);
+  add a check that keeps it from turning brown. **The blue underline under the chosen tab stays** (no pill). **People on
+  the page without boxes**, friends first, then "Add a friend", then the code. **All details:** rounder covers with more
+  space, no "1 friend" / "1 chat", "28 Nov" dates, "Add your first wish" with a quiet + on an empty list.
+- **Round 2 in the mock-up ("Your choices")**, the owner asked to see it before building. New in it, not decided: friend
+  requests stay at the very top; with no friends one big "Add a friend"; behind your photo one row "4 wishes · €762.00
+  total · €30.00 saved" (tap: the levels), so "Saved" leaves the Bought & received row.
