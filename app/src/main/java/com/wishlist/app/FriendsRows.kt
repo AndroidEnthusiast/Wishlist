@@ -96,52 +96,82 @@ internal fun Notice(text: String, button: String, onClick: () -> Unit) {
 }
 
 /**
- * Your friend code, with Share and Add a friend. Before your first friend: a white block with the code big; once you
- * have friends: two rows in a white group ("Add a friend", and your code with Share on the row; a tap on the code
- * opens Copy / Make a new code, owner 18 November 2026).
+ * Your friend code with Share, a soft shape under the people (owner, 23 December 2026: friends first, then "Add a
+ * friend", then your code); a tap on the code opens Copy / Make a new code (owner, 18 November 2026). Grey shapes
+ * while the code comes; [offline]: says so, with Try again.
  */
 @Composable
-internal fun CodeCard(code: String, offline: Boolean, onAdd: () -> Unit, onRetry: () -> Unit, small: Boolean = false) {
+internal fun CodeCard(code: String, offline: Boolean, onRetry: () -> Unit) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
     var codeMenu by remember { mutableStateOf(false) }
     if (codeMenu) CodeDialog(code) { codeMenu = false }
-    if (small && !offline && code.isNotEmpty()) {
-        SheetGroup(onPage = true, rows = listOf(
-            { SheetRow({ Icon(AppIcons.Friends, null) }, tr("Add a friend"), onAdd) },
-            {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f)) {
-                        SheetRow({ Icon(AppIcons.Share, null) }, tr("Your friend code"), { codeMenu = true }, detail = Friends.pretty(code))
-                    }
-                    Spacer(Modifier.width(8.dp))
-                    TextButton(onClick = { Friends.shareCode(ctx, code) }, modifier = Modifier.padding(end = 6.dp)) { Text(tr("Share")) }
-                }
-            }
-        ))
-        return
-    }
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(LocalLook.current.pageGroupFill()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+    Row(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp).clip(Squircle(24.dp)).background(LocalLook.current.softFill()),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(tr("Your friend code"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
-        when {
-            code.isNotEmpty() -> Text(
-                Friends.pretty(code), style = MaterialTheme.typography.headlineMedium.copy(shadow = null),
-                fontWeight = FontWeight.Bold, color = cs.onSurface, letterSpacing = 2.sp,
-                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = tr("Copy or make a new code")) { codeMenu = true }
-            )
-            offline -> Text(tr("Couldn’t reach the server. Check your connection."), color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-            // Grey shapes while the code comes (no spinner, owner 5 December 2026).
-            else -> Box(Modifier.width(180.dp).height(32.dp).clip(RoundedCornerShape(8.dp)).shimmer())
+        Column(
+            Modifier.weight(1f).heightIn(min = 72.dp)
+                .then(if (code.isNotEmpty()) Modifier.clickable(onClickLabel = tr("Copy or make a new code"), role = Role.Button) { codeMenu = true } else Modifier)
+                .padding(start = 20.dp, top = 14.dp, bottom = 14.dp),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(tr("Your friend code"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
+            when {
+                code.isNotEmpty() -> Text(Friends.pretty(code), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                offline -> Text(tr("Couldn’t reach the server. Check your connection."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                else -> Box(Modifier.padding(top = 4.dp).width(96.dp).height(16.dp).clip(RoundedCornerShape(8.dp)).shimmer())
+            }
         }
-        Text(tr("Share it with friends. You approve them first."), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (offline) Button(onClick = onRetry) { Text(tr("Try again")) }
-            else Button(onClick = { Friends.shareCode(ctx, code) }, enabled = code.isNotEmpty()) { Text(tr("Share code")) }
-            OutlinedButton(onClick = onAdd) { Text(tr("Add a friend")) }
+        Spacer(Modifier.width(8.dp))
+        if (code.isEmpty() && offline) TextButton(onClick = onRetry, modifier = Modifier.padding(end = 14.dp)) { Text(tr("Try again")) }
+        else if (code.isNotEmpty()) TextButton(onClick = { Friends.shareCode(ctx, code) }, modifier = Modifier.padding(end = 14.dp)) { Text(tr("Share")) }
+    }
+}
+
+/** A small grey heading above people on the page ("Your friends", only when something else is above them). */
+@Composable
+internal fun PeopleLabel(text: String) {
+    Text(
+        text, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)
+    )
+}
+
+/** "Add a friend" as the last person in the list: a + in a soft circle of your colour. */
+@Composable
+internal fun AddFriendRow(onAdd: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 76.dp).clickable(role = Role.Button, onClick = onAdd).padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(56.dp).clip(androidx.compose.foundation.shape.CircleShape).background(cs.primaryContainer), contentAlignment = Alignment.Center) {
+            Icon(AppIcons.Add, null, tint = cs.primary, modifier = Modifier.size(26.dp))
         }
+        Text(
+            tr("Add a friend"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = cs.onSurface,
+            modifier = Modifier.padding(start = 16.dp)
+        )
+    }
+}
+
+/** Nobody yet: the soft icon, one line and one big "Add a friend" (your code stands under it). */
+@Composable
+internal fun NoFriends(onAdd: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxWidth().padding(start = 32.dp, end = 32.dp, top = 40.dp, bottom = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Box(Modifier.size(88.dp).clip(androidx.compose.foundation.shape.CircleShape).background(cs.primaryContainer), contentAlignment = Alignment.Center) {
+            Icon(AppIcons.Friends, null, tint = cs.primary, modifier = Modifier.size(40.dp))
+        }
+        Text(
+            tr("No friends here yet. Share your friend code, or add someone with theirs."), style = MaterialTheme.typography.bodyMedium,
+            color = cs.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+        Button(onClick = onAdd) { Text(tr("Add a friend")) }
     }
 }
 
@@ -179,23 +209,23 @@ internal fun CodeDialog(code: String, onClose: () -> Unit) {
     )
 }
 
-/** Someone in a request, a row in a white group: picture, name, a line, and the buttons under them. */
+/** Someone in a request, straight on the page: picture, name, a line, and the buttons under the name. */
 @Composable
 internal fun PersonRow(p: Person, line: String, meeting: (() -> Unit)? = null, buttons: @Composable () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Approve (owner, 25 November 2026): your picture slides in until it overlaps theirs, with a small bump,
             // then [meeting] goes on (the request becomes a friend).
-            if (meeting != null) MeetingPictures(p, meeting) else Avatar(Friends.photos[p.id], p.name, 44.dp, ring = Iconic.ringFor(p.id))
+            if (meeting != null) MeetingPictures(p, meeting) else Avatar(Friends.photos[p.id], p.name, 56.dp, ring = Iconic.ringFor(p.id))
             // The name steps aside while the pictures meet, so yours never slides over it.
             val words by androidx.compose.animation.core.animateFloatAsState(if (meeting != null) 0f else 1f, androidx.compose.animation.core.tween(120), label = "words")
-            Column(Modifier.weight(1f).padding(start = 12.dp).graphicsLayer { alpha = words }) {
-                Text(p.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Column(Modifier.weight(1f).padding(start = 16.dp).graphicsLayer { alpha = words }) {
+                Text(p.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(line, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { buttons() }
+        Row(Modifier.fillMaxWidth().padding(start = 72.dp, top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { buttons() }
     }
 }
 
@@ -209,7 +239,7 @@ internal fun friendLine(f: Person, days: Int?, fresh: Int): String {
 }
 
 /**
- * A friend, a row in a white group: tap opens their page; long press or ⋮ opens a small menu (Unfriend, Block,
+ * A friend, straight on the page (owner, 23 December 2026: no box, a bigger picture): tap opens their page; long press or ⋮ opens a small menu (Unfriend, Block,
  * Report). New wishes show in bold (owner, 2.139; no red dot, owner 23 November 2026).
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -221,13 +251,13 @@ internal fun FriendRow(f: Person, onOpen: () -> Unit, onUnfriend: () -> Unit, on
     Box {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(
-                Modifier.weight(1f).heightIn(min = 64.dp).combinedClickable(role = Role.Button, onClick = onOpen, onLongClick = { menu = true })
-                    .padding(start = 14.dp, top = 10.dp, bottom = 10.dp),
+                Modifier.weight(1f).heightIn(min = 76.dp).combinedClickable(role = Role.Button, onClick = onOpen, onLongClick = { menu = true })
+                    .padding(start = 16.dp, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Avatar(Friends.photos[f.id], f.name, 44.dp, ring = Iconic.ringFor(f.id))
-                Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text(f.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Avatar(Friends.photos[f.id], f.name, 56.dp, ring = Iconic.ringFor(f.id))
+                Column(Modifier.weight(1f).padding(start = 16.dp)) {
+                    Text(f.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         friendLine(f, Friends.daysUntil(f.birthday), fresh), style = MaterialTheme.typography.bodySmall,
                         fontWeight = if (fresh > 0) FontWeight.SemiBold else null, color = if (fresh > 0) cs.onSurface else cs.onSurfaceVariant,
@@ -236,7 +266,7 @@ internal fun FriendRow(f: Person, onOpen: () -> Unit, onUnfriend: () -> Unit, on
                 }
             }
             Spacer(Modifier.width(8.dp))
-            IconButton(onClick = { menu = true }, modifier = Modifier.padding(end = 4.dp)) { Icon(AppIcons.MoreVert, tr("More"), tint = cs.onSurfaceVariant) }
+            IconButton(onClick = { menu = true }, modifier = Modifier.padding(end = 8.dp)) { Icon(AppIcons.MoreVert, tr("More"), tint = cs.onSurfaceVariant) }
         }
         Box(Modifier.align(Alignment.TopEnd)) {
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -264,13 +294,13 @@ private fun MeetingPictures(p: Person, done: () -> Unit) {
         }
         done()
     }
-    Box(Modifier.width(44.dp + 30.dp)) {
-        Box(Modifier.graphicsLayer { scaleX = bump.value; scaleY = bump.value }) { Avatar(Friends.photos[p.id], p.name, 44.dp, ring = Iconic.ringFor(p.id)) }
+    Box(Modifier.width(56.dp + 38.dp)) {
+        Box(Modifier.graphicsLayer { scaleX = bump.value; scaleY = bump.value }) { Avatar(Friends.photos[p.id], p.name, 56.dp, ring = Iconic.ringFor(p.id)) }
         Box(
-            Modifier.offset { androidx.compose.ui.unit.IntOffset(((30.dp + 90.dp * x.value).toPx()).toInt(), 0) }
+            Modifier.offset { androidx.compose.ui.unit.IntOffset(((38.dp + 90.dp * x.value).toPx()).toInt(), 0) }
                 .graphicsLayer { alpha = ((1f - x.value) * 1.6f).coerceIn(0f, 1f); scaleX = bump.value; scaleY = bump.value }
-                // A ring in the group's colour sets your picture apart where the two overlap.
-                .border(3.dp, LocalLook.current.pageGroupFill(), androidx.compose.foundation.shape.CircleShape)
-        ) { Avatar(Friends.myPhoto, Shared.lastName, 44.dp, ring = Iconic.myRing) }
+                // A ring in the page's colour sets your picture apart where the two overlap.
+                .border(3.dp, LocalLook.current.page, androidx.compose.foundation.shape.CircleShape)
+        ) { Avatar(Friends.myPhoto, Shared.lastName, 56.dp, ring = Iconic.myRing) }
     }
 }

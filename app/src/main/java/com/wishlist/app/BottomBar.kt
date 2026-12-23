@@ -80,14 +80,14 @@ fun AppBottomBar(
             Box(Modifier.width(78.dp), contentAlignment = Alignment.Center) {
             Box(
                 Modifier.size(if (look.design == "quiet") 52.dp else 50.dp).then(
-                    // Quiet 2.207: a small neutral shadow, no coloured glow.
-                    if (look.design == "quiet") Modifier.shadow(4.dp, CircleShape, clip = false)
-                        .clip(CircleShape).background(look.accent)
+                    // Quiet: a soft shade of your colour with the + in it (owner, 23 December 2026: it was the
+                    // brightest thing on every screen).
+                    if (look.design == "quiet") Modifier.clip(CircleShape).background(look.scheme.primaryContainer)
                     else Modifier.lookSurface(look, look.fabShape, look.accent, depth = 5.dp)
                 ).clickable(onClickLabel = tr("Add wish"), onClick = onAdd),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(AppIcons.Add, tr("Add wish"), tint = look.onAccent, modifier = Modifier.size(30.dp))
+                Icon(AppIcons.Add, tr("Add wish"), tint = if (look.design == "quiet") look.scheme.primary else look.onAccent, modifier = Modifier.size(30.dp))
             }
             }
             BarItem(tr("Shopping"), current == "discover", onDiscover) { Icon(if (current == "discover") AppIcons.StoreFilled else AppIcons.Store, null, tint = it, modifier = Modifier.size(30.dp)) }
@@ -103,15 +103,12 @@ fun AppBottomBar(
 fun FloatingBar(content: @Composable RowScope.() -> Unit) {
     val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
-    // Quiet: nearly opaque with a hairline and a soft shadow, like frosted glass.
+    // Quiet: a soft grey pill, no line and no shadow (owner, 23 December 2026: "a softer app").
     val shape = when (look.design) {
         "chaos" -> RoundedCornerShape(20.dp)
         else -> RoundedCornerShape(32.dp)
     }
-    val frame = if (look.design == "quiet") Modifier
-        .shadow(12.dp, shape, clip = false, ambientColor = Color.Black.copy(alpha = 0.25f), spotColor = Color.Black.copy(alpha = 0.18f))
-        // Quiet 2.207: white (dark: the lifted grey of what floats), a round pill.
-        .clip(shape).background(if (look.dark) look.raised.copy(alpha = 0.96f) else Color.White.copy(alpha = 0.96f)).border(1.dp, look.line, shape)
+    val frame = if (look.design == "quiet") Modifier.clip(shape).background(look.softFill())
     else Modifier.lookSurface(look, shape, cs.surfaceVariant, depth = 7.dp)
     Box(
         Modifier.fillMaxWidth().background(cs.background).windowInsetsPadding(WindowInsets.navigationBars)

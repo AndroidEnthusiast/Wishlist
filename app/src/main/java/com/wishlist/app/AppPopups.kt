@@ -36,7 +36,8 @@ internal fun AppPopups(a: AppState, snack: SnackbarHostState, goStable: (Deep) -
         onSettings = { a.account = false; a.nav.openOnTop(Route.SETTINGS) },
         onNotes = { a.account = false; a.nav.openOnTop(Route.NOTES) },
         onTheme = { a.account = false; a.nav.openOnTop(Route.THEME) },
-        onShopping = { a.account = false; a.go(Deep.Shopping(null)) }
+        onShopping = { a.account = false; a.go(Deep.Shopping(null)) },
+        onLevels = { a.account = false; a.go(Deep.Levels) }
     )
     a.importing?.let { start -> key(start) { ImportSheet(start, onOpen = { a.openMine(it) }, onClose = { a.importing = null }) } }
     // Screenshot to wish: at the end one message, with "Open the list" when the wishes went to one list.

@@ -146,12 +146,24 @@ internal fun hueOf(col: Color): Float {
     return if (hh < 0) hh + 360f else hh
 }
 
-/** A group of rows inside a panel (a sheet's menu): a step lighter than the panel in the theme's own colour. */
-fun Look.groupFill(): Color = if (dark) lerp(raised, scheme.onSurface, 0.07f) else page
+/** The hue of Quiet's grey: warm, but with next to no colour in it. */
+private const val WARM = 45f
 
 /**
- * A group of rows on a page instead of a sheet (Gifts I reserved, 2.328): in light the page is the grey [groupFill],
- * so the group is white like the cards; in dark the same as in a sheet.
+ * A group of rows inside a panel (a sheet's menu): a step lighter than the panel; in light white on the soft
+ * grey (Gen Z chaos: its cream on white).
+ */
+fun Look.groupFill(): Color = if (dark) lerp(raised, scheme.onSurface, 0.07f) else if (design == "quiet") card else page
+
+/**
+ * The soft grey of Quiet's quiet shapes on a page (owner, 23 December 2026, "a softer app"): the bottom bar, an empty
+ * list's cover, your friend code. One step from the page, no line around it.
+ */
+fun Look.softFill(): Color = if (dark) raised else lerp(page, scheme.onSurface, 0.05f)
+
+/**
+ * A group of rows on a page instead of a sheet (Gifts I reserved, 2.328): white in light, like the cards; the same as
+ * in a sheet since panels have the page's grey (23 December 2026).
  */
 fun Look.pageGroupFill(): Color = if (dark) groupFill() else card
 
@@ -250,7 +262,10 @@ fun lookFor(style: String, accentKey: String, mode: String): Look {
         else -> {
             // Quiet (polished in 2.207, docs/styles/quiet.md): the text on your colour is whichever of white and ink
             // reads better; photos sit on a light surface in light and dark (owner, 14 November 2026).
-            val onQ = bestInk(a)
+            // Ocean a little softer (owner, 23 December 2026, the mock-up): lighter in dark, deeper in light. The other
+            // themes were not in it and keep their own colour (Berry turned a dull wine red this way).
+            val soft = if (ac.key != "blue") a else if (dark) mix(a, white, 0.2f) else mix(a, c(0xFF1D1C1B), 0.14f)
+            val onQ = bestInk(soft)
             // Warm neutrals (owner, 15 November 2026, docs/styles/identity.md): a warm off-white page and a warm
             // charcoal instead of the phone-settings grey and pure black.
             // The backdrop is neutral and only the elements carry the theme's colour (owner, 18 November 2026, after the
@@ -258,31 +273,34 @@ fun lookFor(style: String, accentKey: String, mode: String): Look {
             // few per cent towards the theme's hue, so they read as grey but sit in harmony with it. Light: a soft
             // grey page with white cards (not glaring); Dark: dark grey like most apps; Black: a pure black page.
             // Every text stays at least 4.5 : 1 (ThemesTest).
-            val h = hueOf(c(ac.light))
+            // Since 23 December 2026 the grey is the same in every theme and leans a hair warm instead of towards the
+            // theme (owner: Ocean's blue-grey felt cold), "as long as it doesn't look like a weird dark brown amber
+            // colour": so little that it reads as plain grey (ThemesTest keeps it that way).
+            val h = WARM
             fun t(sat: Float, light: Float) = Color.hsl(h, sat, light)
-            val bg = when { black -> Color.Black; dark -> t(0.05f, 0.075f); else -> t(0.12f, 0.953f) }
+            val bg = when { black -> Color.Black; dark -> t(0.025f, 0.077f); else -> t(0.12f, 0.966f) }
             // Your colour as text and lines (text buttons, links, chosen tabs): in light the same colour, darkened just
             // enough to read at 4.5 : 1 on the page (green, orange and pink were too light, found 14 November
             // 2026). Filled buttons keep the colour itself ([Look.accent]).
-            val inkText = if (dark) t(0.04f, 0.96f) else t(0.08f, 0.10f)
-            val readable = (0..20).map { mix(a, inkText, it / 20f) }.first { col ->
+            val inkText = if (dark) t(0.12f, 0.96f) else t(0.04f, 0.11f)
+            val readable = (0..20).map { mix(soft, inkText, it / 20f) }.first { col ->
                 (maxOf(col.luminance(), bg.luminance()) + 0.05f) / (minOf(col.luminance(), bg.luminance()) + 0.05f) >= 4.6f
             }
-            val surface = when { black -> t(0.05f, 0.075f); dark -> t(0.05f, 0.12f); else -> white }
-            val raised = when { black -> t(0.05f, 0.11f); dark -> t(0.05f, 0.155f); else -> white }
+            val surface = when { black -> t(0.025f, 0.075f); dark -> t(0.025f, 0.12f); else -> white }
+            val raised = when { black -> t(0.025f, 0.11f); dark -> t(0.025f, 0.14f); else -> white }
             val text = inkText
-            val muted = if (dark) t(0.05f, 0.68f) else t(0.06f, 0.40f)
-            val hair = when { black -> t(0.05f, 0.17f); dark -> t(0.05f, 0.21f); else -> t(0.08f, 0.885f) }
+            val muted = if (dark) t(0.03f, 0.68f) else t(0.03f, 0.38f)
+            val hair = when { black -> t(0.025f, 0.17f); dark -> t(0.025f, 0.21f); else -> t(0.06f, 0.885f) }
             Look(
                 "quiet", dark,
                 // The outline (fields, tick boxes) at least 3 : 1 on the cards, so they can be found (13 November 2026).
                 scheme(dark, readable, bestInk(readable), mix(a, surface, if (dark) 0.78f else 0.88f), mix(a, text, if (dark) 0.25f else 0.35f), bg, surface, text, muted,
-                    if (dark) t(0.05f, 0.52f) else t(0.06f, 0.55f), hair,
+                    if (dark) t(0.03f, 0.52f) else t(0.03f, 0.55f), hair,
                     // A real red for Delete and errors (owner, 17 November 2026: Material's red was pink), 4.5 : 1.
                     error = if (dark) c(0xFFFF6B5E) else c(0xFFC62828)),
                 listOf(surface), listOf(if (dark) c(0xFFECE8E4) else mix(c(0xFFF4F1ED), a, 0.10f)), hair,
                 listOf(Color.Black.copy(alpha = if (dark) 0.5f else 0.06f)), emptyList(),
-                jakarta, drop, muted, accent = a, onAccent = onQ, page = bg, card = surface, raised = raised
+                jakarta, drop, muted, accent = soft, onAccent = onQ, page = bg, card = surface, raised = raised
             )
         }
     }

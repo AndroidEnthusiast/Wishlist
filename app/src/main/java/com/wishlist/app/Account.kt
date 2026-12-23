@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 /**
  * You and your settings (owner, 17 November 2026: a tall sheet from your picture top right). Quiet (big round, owner
  * 5 December 2026: "Rows in groups"): you at the top (photo, name, About me; tap: Profile; Share gives your friend
- * code), then one white group with Gifts I reserved, Shopping list, Bought & received (with "Saved"), Notifications and Bin, and one
+ * code) and your numbers under it, then one white group with Gifts I reserved, Shopping list, Bought & received, Notifications and Bin, and one
  * with Theme and App settings, bare icons as in every sheet; the version at the bottom. Gen Z chaos keeps its tiles
  * (old/Account.kt).
  */
@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 fun AccountSheet(
     onClose: () -> Unit, onProfile: () -> Unit, onReserved: () -> Unit, onReceived: () -> Unit,
     onBin: () -> Unit, onSettings: () -> Unit, onNotes: () -> Unit = {}, onTheme: () -> Unit = onSettings,
-    onShopping: () -> Unit = {}
+    onShopping: () -> Unit = {}, onLevels: () -> Unit = {}
 ) {
     val ctx = LocalContext.current
     val cs = MaterialTheme.colorScheme
@@ -55,35 +55,33 @@ fun AccountSheet(
         // A menu: no ✕ (owner, 21 November 2026); swipe it down or tap outside.
         Column(Modifier.fillMaxWidth().height(tall).verticalScroll(rememberScrollState()).navigationBarsPadding()) {
             // You: photo, name and About me; tap for Profile. Share gives your friend code.
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(look.groupFill()),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    Modifier.weight(1f).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onProfile).padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Avatar(Friends.myPhoto, Shared.lastName, 56.dp, ring = Iconic.myRing)
-                    Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                        Text(Shared.lastName.ifBlank { tr("Add your name") }, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(Friends.myBio.ifBlank { tr("Profile") }, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(look.groupFill())) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier.weight(1f).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onProfile).padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Avatar(Friends.myPhoto, Shared.lastName, 56.dp, ring = Iconic.myRing)
+                        Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                            Text(Shared.lastName.ifBlank { tr("Add your name") }, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(Friends.myBio.ifBlank { tr("Profile") }, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                    val code = Friends.state?.code.orEmpty()
+                    if (Config.enabled && code.isNotEmpty()) {
+                        androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
+                        LinkButton(onClick = { Friends.shareCode(ctx, code) }, modifier = Modifier.padding(end = 6.dp)) { Text(tr("Share")) }
                     }
                 }
-                val code = Friends.state?.code.orEmpty()
-                if (Config.enabled && code.isNotEmpty()) {
-                    androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
-                    TextButton(onClick = { Friends.shareCode(ctx, code) }, modifier = Modifier.padding(end = 6.dp)) { Text(tr("Share")) }
-                }
+                // Your numbers and level (owner, 23 December 2026: they left the top of Home; YourNumbers.kt).
+                androidx.compose.foundation.layout.Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(look.groupLine()))
+                YourNumbers(onLevels)
             }
-            val saved = savedTotal(Repo.myBin)
             SheetGroup(listOf(
                 { SheetRow({ Icon(AppIcons.Bag, null) }, tr("Gifts I reserved"), onReserved) },
                 // Your open wishes by shop (owner, 6 December 2026), next to what you bought.
                 { SheetRow({ Icon(AppIcons.Cart, null) }, tr("Shopping list"), onShopping) },
-                {
-                    // "Saved €65.00" (owner, 4 December 2026; without the piggy since 23 December).
-                    SheetRow({ Icon(AppIcons.Gift, null) }, tr("Bought & received"), onReceived, detail = saved?.let { tr("Saved %s", it) })
-                },
+                { SheetRow({ Icon(AppIcons.Gift, null) }, tr("Bought & received"), onReceived) },
                 { SheetRow({ Icon(AppIcons.Notifications, null) }, tr("Notifications"), onNotes) },
                 { SheetRow({ Icon(AppIcons.Delete, null) }, tr("Bin"), onBin) }
             ))

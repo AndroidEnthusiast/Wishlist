@@ -103,6 +103,8 @@ Older sections ("Look and feel", "Premium identity") were moved word for word to
   wish card. The owner chose to skip a preview ("just build it").
 
 ## Neutral backdrop, colour on the elements (owner, 18 November 2026, after trying 2.227; replaces the deep tint above)
+- **Since 2.366 (owner, 23 December 2026) the grey leans a hair warm in every theme** instead of towards the theme, never
+  brown: `design-reset.md`, last section.
 - 2.227's deep tint went wrong: a deep shade of orange is brown, Forest's dark page went green ("not pretty"), light
   mode was "super bright", dark showed faint colours on the backdrop. Owner: "I don't want the backdrop to be coloured
   but only the elements"; it must be "slick and polished and pleasant for the eyes".

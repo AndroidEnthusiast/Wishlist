@@ -52,7 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.width
@@ -151,13 +151,6 @@ internal data class FriendsAt(val person: Person?, val list: FriendList?, val pa
     }
 }
 
-/** Under the big title: how many friends, and requests waiting for you. */
-internal fun friendsLine(s: FriendsState?): String {
-    if (s == null) return ""
-    val n = when (s.friends.size) { 0 -> tr("No friends yet"); 1 -> tr("1 friend"); else -> tr("%d friends", s.friends.size) }
-    return if (s.incoming.isEmpty()) n else n + " · " + if (s.incoming.size == 1) tr("1 request") else tr("%d requests", s.incoming.size)
-}
-
 @Composable
 internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpenLink: (String) -> Unit) {
     val places = LocalPlaces.current
@@ -208,8 +201,8 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
     val s = Friends.state
     var nameGone by remember { mutableStateOf(false) }
     var barBottom by remember { mutableStateOf(0f) }
-    // Quiet (big round, owner 5 December 2026: "Like Gifts I reserved"): the screen top with the big title, small
-    // headings, people in white groups. Gen Z chaos keeps its page (old/FriendsTab.kt, old/FriendsRows.kt).
+    // Quiet (big round, owner 5 December 2026: "Like Gifts I reserved"): the screen top with the big title. Since
+    // 23 December 2026 ("a softer app") people straight on the page, no boxes and no "1 friend". Gen Z chaos keeps its page (old/FriendsTab.kt, old/FriendsRows.kt).
     Scaffold(
         containerColor = cs.background,
         topBar = {
@@ -228,13 +221,12 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
         LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
             item(key = "title") {
                 Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp)) {
-                    BigTitle(tr("Friends"), friendsLine(s), null, null, emptyList(), barBottom) { nameGone = it }
+                    BigTitle(tr("Friends"), "", null, null, emptyList(), barBottom) { nameGone = it }
                 }
             }
             if (Shared.lastName.isBlank()) item(key = "name") {
                 Notice(tr("Add your name and photo so friends recognise you."), tr("Go to profile"), onProfile)
             }
-            item(key = "code") { CodeCard(s?.code.orEmpty(), problem && s == null, onAdd = { adding = true }, onRetry = { tick++ }, small = s?.friends?.isNotEmpty() == true) }
             // With a way on (the review of 20 November 2026: the message stood there without one).
             if (problem && s != null) item(key = "problem") {
                 Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -242,65 +234,56 @@ internal fun FriendsHome(snack: SnackbarHostState, onProfile: () -> Unit, onOpen
                     TextButton(onClick = { tick++ }) { Text(tr("Try again")) }
                 }
             }
+            // Someone waits for your answer: always first, so nobody misses it (23 December 2026).
             if (s != null && s.incoming.isNotEmpty()) {
-                item(key = "inTitle") { GroupLabel(tr("Waiting for your approval")) }
-                itemsIndexed(s.incoming, key = { _, r -> "in" + r.id }) { i, r ->
-                    GroupItem(i, s.incoming.size) {
-                        // Approve: your two pictures meet first, then they become a friend (owner, 25 November 2026).
-                        PersonRow(r, tr("wants to be your friend"), meeting = if (meeting == r.id) ({
-                            meeting = null
-                            act(tr("You and %s are friends now", r.name)) { people.answer(r.id, true) }
-                        }) else null) {
-                            TextButton(enabled = meeting == null, onClick = { act(tr("Request declined")) { people.answer(r.id, false) } }) { Text(tr("Decline")) }
-                            Button(enabled = meeting == null, onClick = { meeting = r.id }) { Text(tr("Approve")) }
-                        }
-                    }
-                }
-            }
-            if (s != null && s.outgoing.isNotEmpty()) {
-                item(key = "outTitle") { GroupLabel(tr("Sent requests")) }
-                itemsIndexed(s.outgoing, key = { _, r -> "out" + r.id }) { i, r ->
-                    GroupItem(i, s.outgoing.size) {
-                        PersonRow(r, tr("Waiting for approval")) {
-                            TextButton(onClick = { act(tr("Request withdrawn")) { people.withdraw(r.id) } }) { Text(tr("Withdraw")) }
-                        }
+                item(key = "inTitle") { PeopleLabel(tr("Waiting for your approval")) }
+                items(s.incoming, key = { "in" + it.id }) { r ->
+                    // Approve: your two pictures meet first, then they become a friend (owner, 25 November 2026).
+                    PersonRow(r, tr("wants to be your friend"), meeting = if (meeting == r.id) ({
+                        meeting = null
+                        act(tr("You and %s are friends now", r.name)) { people.answer(r.id, true) }
+                    }) else null) {
+                        Button(enabled = meeting == null, onClick = { meeting = r.id }) { Text(tr("Approve")) }
+                        LinkButton(enabled = meeting == null, onClick = { act(tr("Request declined")) { people.answer(r.id, false) } }) { Text(tr("Decline")) }
                     }
                 }
             }
             if (s != null) {
-                item(key = "fTitle") { GroupLabel(tr("Your friends")) }
-                if (s.friends.isEmpty()) item(key = "none") {
-                    Text(
-                        tr("No friends here yet. Share your friend code, or add someone with theirs."),
-                        color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp)
-                    )
-                }
+                // Friends first, then "Add a friend" (owner, 23 December 2026). The heading only when something else is above.
+                if (s.incoming.isNotEmpty() && s.friends.isNotEmpty()) item(key = "fTitle") { PeopleLabel(tr("Your friends")) }
                 // Friends with new wishes first (owner, 2.139), then by name.
                 val ordered = s.friends.sortedWith(compareByDescending<Person> { FriendNews.counts[it.id] ?: 0 }.thenBy { it.name.lowercase() })
-                itemsIndexed(ordered, key = { _, f -> "f" + f.id }) { i, f ->
-                    GroupItem(i, ordered.size) {
-                        FriendRow(f, onOpen = { places.person = f.id }, onUnfriend = { unfollow = f }, onBlock = { blocking = f }, onReport = { reporting = f })
-                    }
+                items(ordered, key = { "f" + it.id }) { f ->
+                    FriendRow(f, onOpen = { places.person = f.id }, onUnfriend = { unfollow = f }, onBlock = { blocking = f }, onReport = { reporting = f })
+                }
+                item(key = "add") {
+                    if (s.friends.isEmpty() && s.incoming.isEmpty()) NoFriends { adding = true } else AddFriendRow { adding = true }
                 }
             } else if (!problem) item(key = "waiting") {
                 WaitingRows()
+            } else item(key = "add") { AddFriendRow { adding = true } }
+            if (s != null && s.outgoing.isNotEmpty()) {
+                item(key = "outTitle") { PeopleLabel(tr("Sent requests")) }
+                items(s.outgoing, key = { "out" + it.id }) { r ->
+                    PersonRow(r, tr("Waiting for approval")) {
+                        TextButton(onClick = { act(tr("Request withdrawn")) { people.withdraw(r.id) } }) { Text(tr("Withdraw")) }
+                    }
+                }
             }
+            item(key = "code") { CodeCard(s?.code.orEmpty(), problem && s == null, onRetry = { tick++ }) }
             // Lists you opened from a friends' link (before Friends existed, or from people without a profile).
             if (Repo.friends.isNotEmpty()) {
                 item(key = "lTitle") { GroupLabel(tr("Lists from links")) }
-                itemsIndexed(Repo.friends, key = { _, l -> "l" + l.code }) { i, l ->
-                    GroupItem(i, Repo.friends.size) {
-                        Row(
-                            Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(role = Role.Button) { onOpenLink(l.code) }.padding(horizontal = 14.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            WishThumb(Wish(l.code.hashCode().toLong(), "", l.name, "", "", null, null, "", ""), 44.dp)
-                            Text(
-                                l.name, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp)
-                            )
-                        }
+                items(Repo.friends, key = { "l" + it.code }) { l ->
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 76.dp).clickable(role = Role.Button) { onOpenLink(l.code) }.padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        WishThumb(Wish(l.code.hashCode().toLong(), "", l.name, "", "", null, null, "", ""), 56.dp)
+                        Text(
+                            l.name, style = MaterialTheme.typography.bodyLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = cs.onSurface,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp)
+                        )
                     }
                 }
             }

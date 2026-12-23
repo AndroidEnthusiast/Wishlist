@@ -300,3 +300,11 @@ may skip it. The seven points:
 - **Round 2 in the mock-up ("Your choices")**, the owner asked to see it before building. New in it, not decided: friend
   requests stay at the very top; with no friends one big "Add a friend"; behind your photo one row "4 wishes · €762.00
   total · €30.00 saved" (tap: the levels), so "Saved" leaves the Bought & received row.
+- **Built in 2.366 after "Yes, build it like this" (23 December 2026).** The grey: `WARM` in `Design.kt`, the same in every
+  theme (replaces the 3% theme lean of `look.md` "Neutral backdrop"); Black stays pure black; `ThemesTest`: red never
+  below blue and at most 5 of 255 above it. Ocean is a touch softer, as in the mock-up; the
+  other themes keep their colour (Berry turned a dull wine red). Panels in light: soft grey with white groups (were white with grey groups).
+- Numbers behind your photo: `YourNumbers.kt` (total only when something has a price, saved only above 0, the level next
+  to them; they wrap with large text). Iconic is still noticed on Home (`WatchIconic`). Friend rows, requests, "Add a
+  friend" and the code card: `FriendsRows.kt`; the time next to a chat: `chatDate` (another year: "28 Nov 2025"). Gift
+  exchange covers got the same corners and space. Gen Z chaos keeps its screens.

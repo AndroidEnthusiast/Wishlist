@@ -64,6 +64,9 @@ fun Look.pictureBg(id: Long, hasImage: Boolean): Color =
     // Quiet dark: a small icon without a photo (Notifications, Prices) keeps a dark mat; photos get the light surface.
     if (design == "quiet" && dark && !hasImage) raised else tints[pick(id, tints.size)]
 
+/** A list's cover on Home and a friend's page: rounder than a wish's card (owner, 23 December 2026). */
+fun Look.coverShape(id: Long): Shape = if (design == "chaos") cardShape(id, small = true) else Squircle(28.dp)
+
 /**
  * The surface every wish photo sits on (Quiet 2.207: one calm light surface in light and dark, the owner's choice, so
  * white shop photos blend in and dark products stay visible), and the colour of what is drawn on it without a photo.

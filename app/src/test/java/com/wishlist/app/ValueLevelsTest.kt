@@ -56,10 +56,9 @@ class ValueLevelsTest {
         val dir = File("src/main/java/com/wishlist/app")
         val users = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name != "ValueLevelViews.kt" && it.readText().contains("ValueLevelTag(") }.map { it.name }.sorted()
         // Home only since the design reset's part 3 (owner, 4 December 2026: not on a list's grey line); the switch
-        // went with App settings › Display (always on). Owner, 7 December 2026: at the line's right end, under the photo.
-        assertEquals("only Home's grey line", listOf("HomeTop.kt"), users)
-        val line = File(dir, "HomeTop.kt").readText().let { it.substring(it.indexOf("fun HomeLine(")) }
-        assertTrue("the words fill the line, so the badge sits at its right end", line.contains("Modifier.weight(1f))") && line.contains("modifier.fillMaxWidth()"))
+        // went with App settings › Display (always on). Owner, 23 December 2026: with your numbers behind your photo.
+        assertEquals("only your own numbers", listOf("YourNumbers.kt"), users)
+        val line = File(dir, "YourNumbers.kt").readText()
         assertTrue("the level counts what you saved", line.contains("ValueLevels.ofSaved(Repo.myBin)"))
         assertTrue("Gen Z chaos: no level on a list", File(dir, "old/CoverViews.kt").readText().contains("val level: ValueLevel? = null"))
         assertTrue(Show.FIXED.contains(ValueLevels.SHOW))

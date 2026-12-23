@@ -37,7 +37,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -111,16 +111,21 @@ fun MessagesScreen(snack: SnackbarHostState, onProfile: () -> Unit) {
     }
 }
 
-/** Under the big title: how many chats, and how many are unread. */
-internal fun chatsLine(list: List<Conversation>): String {
-    val unread = list.count { it.unread > 0 }
-    val n = if (list.size == 1) tr("1 chat") else tr("%d chats", list.size)
-    return if (unread == 0) n else n + " · " + tr("%d unread", unread)
+/** The time next to a chat in Quiet: "14:05", "Yesterday", "28 Nov", another year "28 Nov 2025" (owner, 23 December 2026). */
+internal fun chatDate(t: Long, now: Long = System.currentTimeMillis()): String {
+    fun day(at: Long) = java.time.Instant.ofEpochMilli(at).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+    val d = day(t)
+    val today = day(now)
+    return when {
+        d == today -> SimpleDateFormat("HH:mm", Locale.UK).format(Date(t))
+        d == today.minusDays(1) -> tr("Yesterday")
+        else -> SimpleDateFormat(if (d.year == today.year) "d MMM" else "d MMM yyyy", Locale.UK).format(Date(t))
+    }
 }
 
 /**
- * The list of chats in Quiet (big round, owner 5 December 2026): the screen top with the big title, the chats in one
- * white group, and a pencil in the bar to start a chat ("Move it into the top bar": nothing floats over the rows).
+ * The list of chats in Quiet (big round, owner 5 December 2026): the screen top with the big title, the chats straight on
+ * the page (owner, 23 December 2026: no boxes around people, no "1 chat"), and a pencil in the bar to start a chat ("Move it into the top bar": nothing floats over the rows).
  * Gen Z chaos keeps its list (old/MessagesList.kt).
  */
 @Composable
@@ -162,7 +167,7 @@ private fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
         LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item(key = "title") {
                 Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
-                    BigTitle(tr("Messages"), if (list.isEmpty()) "" else chatsLine(list), null, null, emptyList(), barBottom) { nameGone = it }
+                    BigTitle(tr("Messages"), "", null, null, emptyList(), barBottom) { nameGone = it }
                 }
             }
             when {
@@ -184,7 +189,7 @@ private fun ConversationList(snack: SnackbarHostState, onProfile: () -> Unit) {
                     Empty(tr("No chats yet. Say hello to a friend."), fill = false) { EmptyAction(tr("Start a chat")) { picking = true } }
                 }
                 else -> {
-                    itemsIndexed(list, key = { _, cv -> cv.id }) { i, cv -> GroupItem(i, list.size) { ConversationRow(cv) { places.chat = cv.id } } }
+                    items(list, key = { it.id }) { cv -> ConversationRow(cv) { places.chat = cv.id } }
                     item(key = "lock") {
                         Text(
                             tr("Messages are end-to-end encrypted: only you and your friend can read them."),
@@ -255,21 +260,21 @@ private fun EmptyAction(label: String, onClick: () -> Unit) {
     Button(onClick = onClick, modifier = Modifier.padding(top = 16.dp)) { Text(label) }
 }
 
-/** One conversation in the white group: picture, name, last message, time and the unread count. */
+/** One conversation, straight on the page: picture, name, last message, time and the unread count. */
 @Composable
 private fun ConversationRow(cv: Conversation, onOpen: () -> Unit) {
     val look = LocalLook.current
     val cs = MaterialTheme.colorScheme
     val unread = cv.unread > 0
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 72.dp).clickable(role = Role.Button, onClick = onOpen).padding(horizontal = 14.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().heightIn(min = 76.dp).clickable(role = Role.Button, onClick = onOpen).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Avatar(Friends.photos[cv.id], cv.name, 44.dp, ring = Iconic.ringFor(cv.id))
-        Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
+        Avatar(Friends.photos[cv.id], cv.name, 56.dp, ring = Iconic.ringFor(cv.id))
+        Column(Modifier.weight(1f).padding(start = 16.dp, end = 8.dp)) {
             Text(
                 cv.name.ifBlank { tr("Someone") }, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface,
-                fontWeight = if (unread) FontWeight.Bold else null, maxLines = 1, overflow = TextOverflow.Ellipsis
+                fontWeight = if (unread) FontWeight.Bold else FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
             cv.last?.let { m ->
                 Text(
@@ -279,7 +284,7 @@ private fun ConversationRow(cv: Conversation, onOpen: () -> Unit) {
             }
         }
         Column(horizontalAlignment = Alignment.End) {
-            cv.last?.let { Text(shortTime(it.at), style = MaterialTheme.typography.labelSmall, color = if (unread) cs.primary else cs.onSurfaceVariant) }
+            cv.last?.let { Text(chatDate(it.at), style = MaterialTheme.typography.bodySmall, color = if (unread) cs.primary else cs.onSurfaceVariant) }
             if (unread) Box(
                 Modifier.padding(top = 4.dp).heightIn(min = 22.dp).widthIn(min = 22.dp).clip(CircleShape).background(look.accent).padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center

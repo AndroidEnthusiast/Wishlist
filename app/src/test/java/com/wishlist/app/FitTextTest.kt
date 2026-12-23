@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.Configuration
@@ -25,7 +26,7 @@ import org.robolectric.annotation.Config as Robo
 /**
  * Amounts are never cut off (2.209, owner 15 November 2026: "€1,434.56" was cut off on Home in Gen Z chaos,
  * "unacceptable"). The real app on the smallest common phone (360 dp) with big text (130 %) and a total of
- * €12,345.67: Home's "Total value" must fit in every style.
+ * €12,345.67: the total must fit in every style.
  */
 @RunWith(RobolectricTestRunner::class)
 @Robo(sdk = [34], qualifiers = "w360dp-h760dp-xxhdpi", fontScale = 1.3f)
@@ -52,12 +53,21 @@ abstract class AmountFitsBase(private val style: String) {
     }
 
     /**
-     * The total value: back on Home next to your photo (owner, 18 November 2026; it was gone since 16 November), in the
-     * list's grey line too (since 2.315), and never cut off.
+     * The total value: behind your photo (Quiet, 2.366) or on Home (Gen Z chaos), in the list's grey line too (since
+     * 2.315), and never cut off.
      */
     @Test fun totalValueOnHomeFits() {
         compose.waitForIdle()
-        org.junit.Assert.assertTrue("the total is on Home again", compose.onAllNodes(hasText("12,345.67", substring = true)).fetchSemanticsNodes().isNotEmpty())
+        // Quiet: behind your photo since 2.366 (owner, 23 December 2026), so that sheet opens first.
+        if (style == "quiet") {
+            compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Profile and settings") and androidx.compose.ui.test.hasClickAction()).onFirst().performClick()
+            compose.waitForIdle()
+            val t = compose.onAllNodes(hasText("€12,345.67"), useUnmergedTree = true).onFirst().fetchSemanticsNode()
+            val l = mutableListOf<TextLayoutResult>()
+            t.config[SemanticsActions.GetTextLayoutResult].action?.invoke(l)
+            assertFalse("your total is cut off or broken", l.single().didOverflowHeight || l.single().lineCount > 1)
+        }
+        org.junit.Assert.assertTrue("the total is there", compose.onAllNodes(hasText("12,345.67", substring = true)).fetchSemanticsNodes().isNotEmpty())
         val app = ApplicationProvider.getApplicationContext<android.app.Application>()
         compose.runOnUiThread {
             compose.activity.handle(android.content.Intent(app, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))

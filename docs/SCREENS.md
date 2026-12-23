@@ -20,7 +20,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 ## Home and your own lists
 | Screen or sheet | Code | Status |
 |---|---|---|
-| Home (top line, tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316) |
+| Home (tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316; 2.366: no numbers on top, rounder covers) |
 | A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | done (checked in the big round (5 December 2026): the ⋮ sheet is rows in white groups with bare icons and the red row apart; Rename and Delete are the app's own pop-ups; pictured) |
 | The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `PlusMenu.kt`, `AddWishParts.kt` | done (2.365: outlined cards, Paste button; 2.319; 2.337: "Import wishes" above gift exchange, Category under More details; 2.340: "Send the shop’s page" under the field when a link can't be read, a small `TextButton`, then the same question as "Price is wrong?"; 2.341: no Note field under More details; 2.357: a Price field under the message when no sure price was read, or for a wish without a link, and "Check this price on the shop’s page." in grey; 2.361: the new form, `docs/decisions/shopping.md` "Add a wish, the new form": photo row `WishPhotoRow.kt`, labels above, Price | Save to, size chips, Private switch, no More details) |
 | New wishlist sheet | `NewWishlist.kt` | done (big round: Privacy as rows with a tick, as wide as the fields; chaos keeps its round buttons) |
@@ -55,7 +55,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 ## Friends, chat, groups and gift exchanges
 | Screen or sheet | Code | Status |
 |---|---|---|
-| The Friends tab | `FriendsTab.kt`, `FriendsRows.kt` | done (big round: the screen top with the big title, your code and Add a friend as rows, requests and friends in white groups; chaos: `old/FriendsTab.kt`, `old/FriendsRows.kt`) |
+| The Friends tab | `FriendsTab.kt`, `FriendsRows.kt` | done (big round: the screen top with the big title, since 2.366 requests, friends, Add a friend and your code, no boxes; chaos: `old/FriendsTab.kt`, `old/FriendsRows.kt`) |
 | Add a friend | `AddFriend.kt` | done (big round: checked, already the app's own pop-up with the code boxes) |
 | A friend's page | `FriendPage.kt`, `PeopleParts.kt` | done (2.317) |
 | A friend's list | `Friend.kt`, `FriendTop.kt`, `FriendCards.kt` | done (2.317) |
@@ -63,7 +63,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 | Shopping list | `ShoppingScreen.kt` | done (2.336, new: the screen top with the big title, one white group per shop, the order bar at the bottom; Quiet only) |
 | Gifts I reserved | `Reserved.kt` | done (2.328: the screen top with the big title, per list a heading and one group of gifts with their photos, checked online without a spinner; Gen Z chaos keeps `old/Reserved.kt`) |
 | Stuck reservations asks | `Asks.kt` | done (2.328: "Still buying …?" a calm white block on Gifts I reserved, its buttons wrap with large text; Gen Z chaos keeps its card) |
-| Messages | `MessagesList.kt` | done (big round: the screen top with the big title, the chats in one white group, the new-chat pencil in the bar; chaos: `old/MessagesList.kt`) |
+| Messages | `MessagesList.kt` | done (big round: the screen top with the big title, the chats straight on the page since 2.366, the new-chat pencil in the bar; chaos: `old/MessagesList.kt`) |
 | A chat, reactions | `ChatScreen.kt`, `ChatBubbles.kt`, `ChatCards.kt`, `ChatParts.kt`, `ReactionViews.kt` | done (big round: calm bubbles, grouped, the time under the last; dates as words; wishes and invitations as white cards; the one-line bar with their picture kept on purpose; menus checked; chaos: `old/ChatBubbles.kt`). Send goes pale while sending, no circle; 2.338: a message waiting to be sent has a small clock under it, one that couldn't go a red "Not sent. Tap to try again." (48 dp tap, then Try again / Delete in a sheet); not pictured |
 | Block and report | `Safety.kt` | done (checked in the big round (5 December 2026): the app's own pop-ups, reasons as rows with a tick, red Block; pictured) |
 | Wishlist groups: a group, join, bring a list, settings | `GroupScreen.kt`, `GroupJoin.kt`, `GroupListPick.kt`, `GroupSettings.kt` | done (big round: the screen top with the big title; Group settings the calm form of a list's settings, saved as you go, "Delete group" a red row; busy buttons say "Joining…"/"Saving…"; chaos: `old/GroupScreen.kt`, `old/GroupSettings.kt`) |
@@ -75,7 +75,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 ## You, settings and the app
 | Screen or sheet | Code | Status |
 |---|---|---|
-| The account panel (you and your settings) | `Account.kt` | done (big round: you on top, then rows in two white groups with bare icons, "Saved" in words; chaos: `old/Account.kt`) |
+| The account panel (you and your settings) | `Account.kt`, `YourNumbers.kt` | done (big round: you on top, your numbers under it since 2.366, then rows in two groups with bare icons; chaos: `old/Account.kt`) |
 | Profile and its small sheets | `Profile.kt`, `ProfileEdit.kt` | done (big round: the screen top with the big title on Profile and Keep your lists safe, delete as a red row; chaos: `old/Profile.kt`, `old/ProfileEdit.kt`) |
 | App settings and its pages (Notifications, Prices, New wishlists, Iconic, About) | `Settings.kt`, `SettingsPages.kt` | done (cuts 2.315; big round: the screen top with the big title, bare icons; chaos: `old/Settings.kt`) |
 | Licences, app info, calls per day | `Licences.kt`, `AppInfo.kt`, `Calls.kt` | checked in the code (big round): no old parts; not looked at in pictures yet |

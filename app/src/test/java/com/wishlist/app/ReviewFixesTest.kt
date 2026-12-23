@@ -297,8 +297,8 @@ class HomeAsProfileTest {
     @Test fun homeIsYourProfile() {
         val screen = File("src/main/java/com/wishlist/app/Home.kt").readText()
         assertFalse("no numbers card", screen.contains("ProfileSummary("))
-        // You at the top went in 2.316 (owner, 4 December 2026): one grey line; your photo top right.
-        assertTrue(screen.contains("HomeLine(") && !screen.contains("HomeHero("))
+        // You at the top went in 2.316, the grey line in 2.366 (owner, 23 December 2026): straight to your lists.
+        assertTrue(!screen.contains("HomeLine(") && !screen.contains("HomeHero("))
         assertTrue("one grid, yours first", screen.contains("byRecent(mineItems) + byRecent(groupItems) + byRecent(groupsOfMine)"))
         assertTrue("no New gift exchange block", screen.contains("ExchangesSection(onNewExchange, withNew = false)"))
     }

@@ -49,6 +49,46 @@ class ThemesTest {
         assertTrue("Light is a soft grey page, not white", lookFor("quiet", "berry", "light").page.luminance() < 0.93f)
     }
 
+    /**
+     * Owner, 23 December 2026: warm grey is fine "as long as it doesn't look like a weird dark brown amber colour".
+     * Warm: red never below blue. Not brown: at most 5 of 255 between them, on every grey Quiet draws, in every theme.
+     */
+    @Test fun theGreyIsWarmButNeverBrown() {
+        for (key in ACCENTS.map { it.key } + "#FF8A00") for (m in listOf("light", "dark", "black")) {
+            val l = lookFor("quiet", key, m)
+            for ((where, bg) in listOf("page" to l.page, "card" to l.card, "panel" to l.raised, "group" to l.groupFill(), "soft" to l.softFill())) {
+                val d = ((bg.red - bg.blue) * 255).toInt()
+                assertTrue("$key $m: $where leans $d of 255 to brown", d in 0..5)
+            }
+            for ((where, bg) in listOf("group" to l.groupFill(), "soft" to l.softFill())) {
+                assertTrue("$key $m: text on $where", ratio(l.scheme.onSurface, bg) >= 4.5f)
+                assertTrue("$key $m: grey text on $where", ratio(l.scheme.onSurfaceVariant, bg) >= 4.5f)
+            }
+        }
+        assertEquals("the same grey in every theme", lookFor("quiet", "berry", "dark").page, lookFor("quiet", "blue", "dark").page)
+    }
+
+    /** A group of rows stands out from its panel in both styles (Gen Z chaos's nearly went white on white, 2.366). */
+    @Test fun groupsStandOutFromTheirPanel() {
+        for (st in listOf("quiet", "chaos")) for (m in listOf("light", "dark", "black")) {
+            val l = lookFor(st, "blue", m)
+            assertTrue("$st $m", l.groupFill() != sheetColor(l, l.scheme.surface))
+        }
+    }
+
+    /** Only Ocean got softer with the mock-up of 23 December 2026: the other themes keep the colour the owner picked. */
+    @Test fun onlyOceanGotSofter() {
+        for (ac in ACCENTS) assertEquals(ac.name, ac.key != "blue", lookFor("quiet", ac.key, "light").accent == Color(ac.light))
+    }
+
+    /** The soft + in the bottom bar and in "Add a friend" stays easy to see (3 : 1 is the rule for icons). */
+    @Test fun theSoftPlusShows() {
+        for (ac in ACCENTS) for (m in listOf("light", "dark", "black")) {
+            val s = lookFor("quiet", ac.key, m).scheme
+            assertTrue("${ac.name} $m: ${ratio(s.primary, s.primaryContainer)}", ratio(s.primary, s.primaryContainer) >= 3f)
+        }
+    }
+
     @Test fun oldColoursMoveToTheClosestTheme() {
         assertEquals("berry", closestTheme("pink"))
         assertEquals("blue", closestTheme("#1E88E5"))

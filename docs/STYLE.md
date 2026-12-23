@@ -35,6 +35,10 @@ Every screen must pass all eight; they come before every other rule here.
 - Dialog text is `bodyMedium` (not `bodySmall`): the buttons in the dialog must never look bigger than its text.
 - Never smaller than `labelSmall` (11 sp). Text must still fit with the phone's font size at 130%: no fixed heights on
   text, let it wrap (`maxLines` + ellipsis only for names in rows and cards).
+- **Soft and calm (2.366, owner, 23 December 2026):** the greys are warm but never brown (`ThemesTest`). A soft shape on a
+  page (bottom bar, an empty cover, the friend code) is `look.softFill()`, no line, no shadow. People sit straight on
+  the page: 56 dp photo, semi-bold name, one grey line, no box, no thin lines. No small counts under a title
+  ("1 friend", "1 chat"). A panel in light is the page's grey with white groups.
 - Contrast: text on its background at least 4.5 : 1 (3 : 1 for 18 sp and up). Grey secondary text uses
   `onSurfaceVariant`, never a lighter grey.
 

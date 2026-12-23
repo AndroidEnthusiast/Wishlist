@@ -670,3 +670,15 @@ cards, a ⋮ menu calm rows. Made a mock-up with three versions, dark and light.
 Next session, as it stood then:
 - **After the + sheet mock-up (23 December 2026; `design-reset.md`, last section):** the owner picked A2
   "Outlined"; once the lines under Wishlist and Group are confirmed, build it. Also ask what replaces the "Got it!" stamp and the piggy bank (both go) and if the padlock stays.
+
+### 17 December 2026 (later): every shop a logo (2.363)
+Owner: "I want all the logos why aren't they there?" Found: Wikipedia refused 507 lookups (asked too fast), the logo
+run's results were lost (it started from an old commit and clashed with the daily save), and one missing logo stopped
+a phone's download. All fixed; owner chose all four extra sources (Simple Icons, Google, homepage logo, Claude's hand
+picks). Pretend shops check each source (`run-local.js`, 19 checks).
+
+### 23 December 2026: line replaced when the softer app was built (word for word)
+- **First: the softer app (23 December 2026; `design-reset.md`, last section):** warm grey and the
+  details are picked; the owner looks at round 2 ("Your choices") of the mock-up. After their yes: build it.
+- **Say yes to the softer look (mock-up, 23 December 2026):** https://claude.ai/artifact/PDXsyd5j5XMreP56GeFMkG, page
+  "Your choices"; then Claude builds it.

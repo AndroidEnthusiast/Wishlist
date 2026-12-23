@@ -44,15 +44,20 @@ class ChatLookTest {
         assertTrue(File(dir, "ChatScreen.kt").readText().contains("next = shown.getOrNull(i + 1)"))
     }
 
-    @Test fun theLineUnderMessages() {
-        fun cv(id: String, unread: Int) = Conversation(id, id, 0L, "", true, unread, null)
-        assertEquals("1 chat", chatsLine(listOf(cv("a", 0))))
-        assertEquals("3 chats · 2 unread", chatsLine(listOf(cv("a", 1), cv("b", 4), cv("c", 0))))
+    /** Owner, 23 December 2026: "28 Nov" instead of "28-11-26". */
+    @Test fun theDateNextToAChat() {
+        val now = at(2026, Calendar.DECEMBER, 23, 15)
+        assertEquals("09:05", chatDate(at(2026, Calendar.DECEMBER, 23, 9, 5), now))
+        assertEquals("Yesterday", chatDate(at(2026, Calendar.DECEMBER, 22, 23), now))
+        assertEquals("28 Nov", chatDate(at(2026, Calendar.NOVEMBER, 28), now))
+        assertEquals("another year says so", "28 Nov 2025", chatDate(at(2025, Calendar.NOVEMBER, 28), now))
+        assertEquals("New Year's Eve, seen on 1 January", "Yesterday", chatDate(at(2026, Calendar.DECEMBER, 31, 23), at(2027, Calendar.JANUARY, 1, 9)))
     }
 
-    @Test fun messagesIsOneWhiteGroupWithThePencilInTheBar() {
+    /** Owner, 23 December 2026: people straight on the page, no box and no "1 chat". */
+    @Test fun messagesHasNoBoxesAndThePencilInTheBar() {
         val m = File(dir, "MessagesList.kt").readText()
-        assertTrue(m.contains("com.wishlist.app.old.ConversationList(") && m.contains("ScreenTop(") && m.contains("GroupItem(i, list.size)"))
+        assertTrue(m.contains("com.wishlist.app.old.ConversationList(") && m.contains("ScreenTop(") && !m.contains("GroupItem(") && !m.contains("chatsLine"))
         assertTrue(m.contains("Icon(AppIcons.Edit, tr(\"Start a chat\"))"))
         assertFalse("nothing floats over the rows", m.contains("floatingActionButton") || m.contains("StartChatButton"))
         assertTrue(File(dir, "old/MessagesList.kt").readText().contains("StartChatButton"))

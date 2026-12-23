@@ -101,7 +101,7 @@ internal fun ExchangeTile(x: Exchange, modifier: Modifier) {
     val look = LocalLook.current
     Column(modifier.cardPress().clip(RoundedCornerShape(16.dp)).clickable { go(Deep.ExchangePage(x.id)) }) {
         Box {
-            GxCover(x.theme, Exchanges.photos[x.id], Modifier.fillMaxWidth().aspectRatio(1f).clip(look.cardShape(x.id.hashCode().toLong(), small = true)))
+            GxCover(x.theme, Exchanges.photos[x.id], Modifier.fillMaxWidth().aspectRatio(1f).clip(look.coverShape(x.id.hashCode().toLong())))
             if (x.me.unreadGiftee + x.me.unreadSanta > 0) RedDot(Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
         Text(
@@ -119,9 +119,11 @@ internal fun ExchangeTile(x: Exchange, modifier: Modifier) {
 /** Home's Exchanges tab (owner, 21 November 2026): your gift exchanges, two per row like the other tabs. */
 @Composable
 internal fun ExchangeGrid() {
-    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    // The same room as the other tabs' covers (BlockGrid).
+    val quiet = LocalLook.current.design == "quiet"
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(if (quiet) 22.dp else 14.dp)) {
         Exchanges.list.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(if (quiet) 14.dp else 12.dp)) {
                 row.forEach { x -> ExchangeTile(x, Modifier.weight(1f)) }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }

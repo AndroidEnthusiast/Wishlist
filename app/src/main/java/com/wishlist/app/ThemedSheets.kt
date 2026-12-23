@@ -94,9 +94,16 @@ internal fun quietRaised(look: Look, asked: Color): Color = when {
     else -> Color.White
 }
 
-/** The colour of a bottom panel: Quiet's raised white or lifted grey, the style's card colour elsewhere. */
+/**
+ * The colour of a bottom panel: in Quiet the page's soft grey with white groups on it (owner, 23 December 2026, "a softer
+ * app"; it was white with grey groups), in dark the lifted grey; the style's card colour elsewhere.
+ */
 internal fun sheetColor(look: Look, asked: Color): Color =
-    if (look.design == "quiet") quietRaised(look, asked) else look.scheme.surfaceVariant
+    when {
+        look.design != "quiet" -> look.scheme.surfaceVariant
+        look.dark -> quietRaised(look, asked)
+        else -> asked
+    }
 
 /**
  * The text and icon colour in a bottom panel of colour [bg]: the scheme's own pair when [bg] is a scheme colour, and the

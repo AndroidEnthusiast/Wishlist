@@ -140,9 +140,9 @@ fun HubScreen(
             ) {
                 // "A new version is ready" (owner, 10 November 2026; AppInfo.kt): only when there is one.
                 UpdateBar()
-                // One grey line "8 wishes · €388.39" with the level's tag (design reset part 4, owner 4 December 2026;
-                // HomeTop.kt): the photo, name and numbers block went; your photo is the small circle top right.
-                HomeLine(Modifier.padding(horizontal = 12.dp))
+                // Straight to your lists (owner, 23 December 2026): the grey line with your numbers and level went
+                // behind your photo (YourNumbers.kt).
+                WatchIconic()
                 GroupInvites()
                 val groupsOfMine = wishGroupItems(onOpenWishGroup)
                 val acts: (HubItem) -> List<Triple<String, Boolean, () -> Unit>> = { item -> if (item.key.startsWith("g:")) emptyList() else actionsOf(item) }

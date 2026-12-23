@@ -5,8 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **First: the softer app (23 December 2026; `design-reset.md`, last section):** warm grey and the
-  details are picked; the owner looks at round 2 ("Your choices") of the mock-up. After their yes: build it.
+- **After 2.366 (23 December 2026, the softer app; `design-reset.md`, last section):** ask how the warm grey feels (not
+  brown?), and Home without numbers, people without boxes and the soft + (TODO "Try 2.366"). Gen Z chaos is untouched.
 - **After 2.365 (23 December 2026; `design-reset.md`, last section):** ask how the + sheet, the Paste button and the
   message instead of the stamp and piggy bank feel. If the outlined cards feel right, ask whether other "choose what to
   make" moments get them; the ⋮ menus stay calm rows. Always ask with pop-up questions, texts too (owner reminded us).
@@ -229,6 +229,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
+### 23 December 2026 (later): the softer app (2.366)
+Owner: Giftful's hub feels soft and calm, ours "a bit colder". Mock-ups first, then "Yes, build it like this": warm
+grey (a check keeps it from turning brown), Home straight on the lists, numbers and level behind your photo, softer
+bottom bar and +, Messages and Friends without boxes, requests first. Panels in light: soft grey with white groups.
+
 ### 23 December 2026: the + sheet, Paste, no stamp or piggy bank (2.365)
 Owner: + sheet too much text, menus feel "stock"; three rounds of mock-ups, chose A2 "Outlined" (nothing "trying too
 hard") and benefit lines by pop-up. Stamp and piggy bank out in both styles, the saving is in the Undo message; found:
@@ -240,9 +245,3 @@ Owner unhappy with the tab; interviewed: All shops | My shops, chips, names unde
 crisp (blurry real logo only as a last resort). Built; then the owner dropped the + on every tile ("obligated to do
 something"): a bookmark in the shop + hold a tile, a tiny check mark. Found and fixed: 21 blank tiles, Mango cut off,
 tiny words; logos from Wikipedia articles. Logo run started for the hunt.
-
-### 17 December 2026 (later): every shop a logo (2.363)
-Owner: "I want all the logos why aren't they there?" Found: Wikipedia refused 507 lookups (asked too fast), the logo
-run's results were lost (it started from an old commit and clashed with the daily save), and one missing logo stopped
-a phone's download. All fixed; owner chose all four extra sources (Simple Icons, Google, homepage logo, Claude's hand
-picks). Pretend shops check each source (`run-local.js`, 19 checks).

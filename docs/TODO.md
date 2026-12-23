@@ -7,8 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Say yes to the softer look (mock-up, 23 December 2026):** https://claude.ai/artifact/PDXsyd5j5XMreP56GeFMkG, page
-  "Your choices"; then Claude builds it.
+- **Try 2.366 (the softer app):** Home opens straight on your lists; tap your photo for your wishes, total and saved
+  (tap those: the levels). An empty list has a grey + and "Add your first wish". Look at Friends, Messages and the
+  bottom bar, in light and dark: is the grey warm enough, and never brown?
 - **Try 2.365 (+ sheet, Paste, no stamp or piggy bank):** tap + on Home: the blue button and three outlined cards. Add
   a wish: copy a shop's link first, then tap Paste in the field; also try it with nothing copied, and with a word. Mark
   a wish that got cheaper as bought: "Saved €… Moved to Bought & received" with Undo, also from Bought & received.

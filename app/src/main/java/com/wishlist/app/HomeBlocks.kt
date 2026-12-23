@@ -182,9 +182,11 @@ internal fun BlockGrid(
     dots: Boolean = false, modifier: Modifier = Modifier
 ) {
     val cells: List<HubItem?> = items + (if (onNew != null) listOf(null) else emptyList())
-    Column(modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    // Quiet: more room around the covers (owner, 23 December 2026: "a softer app").
+    val quiet = LocalLook.current.design == "quiet"
+    Column(modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(if (quiet) 22.dp else 14.dp)) {
         cells.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(if (quiet) 14.dp else 12.dp)) {
                 row.forEach { item ->
                     if (item == null) NewBlock(newLabel.orEmpty(), onNew ?: {}, Modifier.weight(1f))
                     else ListBlock(item, if (onHome) actionsOf(item) else emptyList(), onAddTo, Modifier.weight(1f), small = false, dots = dots)
@@ -260,7 +262,7 @@ internal fun NewBlock(label: String, onClick: () -> Unit, modifier: Modifier) {
 /**
  * A list as a block (owner, 2.91; reworked 7 November 2026 after GoWish and Giftful): its newest wish photos filling
  * the square (a collage of three when it has three, else one photo), its name and "3 wishes" under it. An empty list
- * of yours shows only "+ Add wish" (the wish form with this list chosen); someone else's empty list says "Empty".
+ * of yours shows only a + (the wish form with this list chosen) and "Add your first wish" (Gen Z chaos: "+ Add wish"); someone else's empty list says "Empty".
  * Tap opens the list; a long press, or the ⋮ next to the name ([dots]: your own lists on Home), opens the menu.
  */
 @Composable
@@ -274,7 +276,9 @@ internal fun ListBlock(
     val id = item.key.hashCode().toLong()
     var menu by remember { mutableStateOf(false) }
     Column(modifier) {
-        val shape = look.cardShape(id, small = true)
+        val shape = look.coverShape(id)
+        // An empty list of yours, or one you can add to.
+        val toFill = item.count == 0 && item.addTo.isNotEmpty() && !small
         Box(
             Modifier.fillMaxWidth().aspectRatio(1f).cardPress().lookCard(look, id, shape)
                 // No long press (owner, 15 November 2026: a wishlist can't be moved, so there is nothing to select);
@@ -287,7 +291,7 @@ internal fun ListBlock(
             val mat = if (quiet) shape else RoundedCornerShape(if (small) 12.dp else 16.dp)
             Box(
                 Modifier.fillMaxSize().padding(if (quiet) 0.dp else if (small) 6.dp else 8.dp)
-                    .lookMat(look, mat, look.pictureBg(id, item.picture != null), over = true).clip(mat),
+                    .lookMat(look, mat, if (quiet && item.count == 0) look.softFill() else look.pictureBg(id, item.picture != null), over = true).clip(mat),
                 contentAlignment = Alignment.Center
             ) {
                 val pics = item.pics
@@ -299,7 +303,11 @@ internal fun ListBlock(
                         WishImage(pics[1], Modifier.weight(1f).fillMaxHeight(), ContentScale.Crop)
                     }
                     item.picture != null -> WishImage(item.picture, Modifier.fillMaxSize(), ContentScale.Crop)
-                    item.count == 0 && item.addTo.isNotEmpty() && !small -> Text(
+                    // Quiet: a quiet + (owner, 23 December 2026); the line under the name says what it does.
+                    toFill && quiet -> IconButton(onClick = { onAddTo(item.addTo) }, modifier = Modifier.size(64.dp)) {
+                        Icon(AppIcons.Add, tr("Add a wish to %s", item.name), tint = cs.onSurfaceVariant, modifier = Modifier.size(28.dp))
+                    }
+                    toFill -> Text(
                         "+ " + tr("Add wish"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
                         color = look.chipContent(true),
                         modifier = Modifier.lookChip(look, on = true).clickable { onAddTo(item.addTo) }
@@ -331,7 +339,7 @@ internal fun ListBlock(
                 )
                 // The count under the name (owner, 7 November 2026), not in a circle on the photo.
                 if (!small) Text(
-                    item.sub ?: wishesLabel(item.count), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
+                    if (toFill && look.design == "quiet") tr("Add your first wish") else item.sub ?: wishesLabel(item.count), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
             }
