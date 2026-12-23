@@ -280,3 +280,15 @@ may skip it. The seven points:
   it; replaces the chip "Paste the link you copied" (2.137), which only showed when a link was copied before opening. A
   link is read at once; other text becomes the name; nothing copied: "Nothing to paste yet. Copy a link first."
 - **Owner asked why the pop-up questions had stopped:** always ask choices with AskUserQuestion, wording of texts too.
+
+## A softer app: Home and the other tabs (owner, 23 December 2026; mock-up, nothing built yet)
+- Owner: Giftful's hub feels "peaceful and sleek", "soft and gentle", ours "a bit colder"; the grey line on top of Home
+  should go. Claude's view, measured on the screenshots: our greys lean blue (hue 220) and Giftful's warm (hue 52); the +
+  is the brightest thing on every screen; people sit in grey boxes with lines; small counts everywhere.
+- **Chosen by pop-up:** the line "4 wishes · €762.00 · saved €30.00" and the level badge go **behind your photo**; Home
+  opens **straight on the lists** (no big photo, no greeting); the + becomes **softer, still coloured**; warmth: **see
+  two side by side**: warm grey, or a light tint of the theme (a deep tint was dropped in 2.227, `look.md`).
+- Mock-up: https://claude.ai/artifact/PDXsyd5j5XMreP56GeFMkG. In it, Claude's proposals, **not decided**: the chosen tab
+  as a soft pill (now a blue underline), rounder covers, people straight on the page with bigger photos, friends above
+  "Add a friend" and the friend code, no "1 chat" / "1 friend", "28 Nov" for a date, "Add your first wish" on an empty
+  list. Ask each by pop-up before building; Quiet only, unless the owner says otherwise.

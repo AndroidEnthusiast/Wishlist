@@ -5,6 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
+- **First: the softer app (23 December 2026; `design-reset.md`, last section):** the owner looks at the mock-up; ask
+  warm grey or tint, and each open proposal by pop-up; then build Home first.
 - **After 2.365 (23 December 2026; `design-reset.md`, last section):** ask how the + sheet, the Paste button and the
   message instead of the stamp and piggy bank feel. If the outlined cards feel right, ask whether other "choose what to
   make" moments get them; the ⋮ menus stay calm rows. Always ask with pop-up questions, texts too (owner reminded us).
