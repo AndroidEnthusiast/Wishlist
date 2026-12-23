@@ -96,10 +96,12 @@ Every screen must pass all eight; they come before every other rule here.
   photos and "3 wishes"). A centred pop-up puts the photo in `AlertDialog(icon = …)`, above the title
   ("Delete wish?", now only on a shared wishlist, 2.313).
 - **Every menu is a bottom sheet** (owner, 21 November 2026; `MenuSheet.kt`, `StyleRulesTest`): every ⋮ (a wish, a
-  list, a chat, a group, a gift exchange, a friend), the + menu, a chat message's long press, a photo's "Take a photo /
+  list, a chat, a group, a gift exchange, a friend), a chat message's long press, a photo's "Take a photo /
   Choose a photo". Rows in one group, each with its icon in a tinted tile (`DropdownMenuItem(leadingIcon = …)`), red
   rows (`danger = true`) for leaving, removing and blocking. A tap does it and closes the sheet (switches stay open).
   **No ✕**: swipe it down or tap outside. (The small pop-up menus of 16 November 2026 are gone.)
+- **The + sheet is not a menu** (owner, 23 December 2026; `PlusMenu.kt`): choosing what to make = one filled button and
+  outlined cards, a small icon, a bold name and one line with the benefit. No illustrations, nothing "trying too hard".
 - **Pick one from a list** (Check prices every…, Currency, Category, Size, Sort, View): the same sheet, the options as
   rows with **a tick on the current one** (`selected = true`); a tap chooses and closes. Choice circles only inside a
   form that is confirmed with a button (Leave: who organises after you; New wishlist's Privacy).
@@ -134,8 +136,8 @@ Every screen is built from these; a change to one reaches every screen. Never dr
 ## Motion
 - Animations are short and calm. When the phone's animations are switched off (Settings > Accessibility > Remove
   animations), nothing moves (see `Snow.kt`); information never depends on an animation.
-- **The app's little real objects** (owner, 24 November 2026; `Padlock.kt`, `Objects.kt`): the golden padlock and
-  the "Got it!" stamp are the app's signature, with the pink piggy bank since 2.312 (`Piggy.kt`, about 1.5 s: a rare moment) (the price tag was taken out again on 25 November 2026). A new moment that deserves a flourish gets one of these
+- **The app's little real objects** (owner, 24 November 2026; `Padlock.kt`, `Objects.kt`): the golden padlock is the
+  app's signature (the price tag, the "Got it!" stamp and the pink piggy bank were taken out again by the owner). A new moment that deserves a flourish gets one of these
   (or a new object drawn the same way, asked first), never confetti or a generic animation; at most about five.
 - **Animations show what you did** (owner, 25 November 2026; `CardMotion.kt`, `docs/decisions/look.md`): one per
   family, the same everywhere: leaving (into the bin, to the Home icon), a copy peels off, arriving (drops in),
@@ -163,6 +165,6 @@ Every screen is built from these; a change to one reaches every screen. Never dr
 - **Rows in a group have a thin line between them** (owner, 22 November 2026, after Move and Copy looked like one
   block in dark mode): starting after the icon tile, in the colour `look.groupLine()` (made from the group's own
   colour, visible in every theme; `LookTest` checks it). `SheetGroup` and every menu (`RowLines`) draw it by themselves.
-- Vibration only at a few relevant moments (now: start selecting, reserving, the piggy bank). Celebrations only on
-  reserving, a price drop and buying for less (the pink piggy bank, owner 1 December 2026, `Piggy.kt`).
+- Vibration only at a few relevant moments (now: start selecting, reserving). Celebrations only on
+  reserving and a price drop.
 - Voice: a warm friend, short and kind, never silly or long ("Nothing here yet. Tap + to add the first thing you’d love.").

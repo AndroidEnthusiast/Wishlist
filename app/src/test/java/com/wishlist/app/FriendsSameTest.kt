@@ -68,7 +68,8 @@ class FriendsSameTest {
         prefs.getString("pf_token", null)?.let { t = t.replace(it, "<TOKEN>") }
         t = t.replace(c.filesDir.absolutePath, "<FILES>").replace(c.cacheDir.absolutePath, "<CACHE>")
         t = Regex("(bd(?:14|7)_[A-Za-z0-9]+_)\\d{4}").replace(t, "$1<YEAR>")
-        t = t.replace("birthday=$bday", "birthday=<in 10 days>").replace("\"birthday\":\"$bday\"", "\"birthday\":\"<in 10 days>\"")
+        // Only the friend's: on 23 December "in 10 days" is 01-02, your own fixed birthday in this check.
+        t = t.replace("birthday=$bday, bio=", "birthday=<in 10 days>, bio=").replace("\"birthday\":\"$bday\"", "\"birthday\":\"<in 10 days>\"")
         val names = LinkedHashMap<String, String>()
         return Regex("(?<![0-9])1[0-9]{12}(?![0-9])").replace(t) { m ->
             if (m.value.toLong() < start) m.value else names.getOrPut(m.value) { "T${names.size + 1}" }

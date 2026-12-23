@@ -39,3 +39,6 @@ Replaced by shorter lines when `docs/TODO.md` was added; the full versions are a
 ## From "The notes themselves" (moved 7 December 2026, MAP's size limit)
 - "Put back the notes from before the tidy-up": MAP "Undoing the notes tidy-up" (commit `ef02546`).
   (Moved here from CLAUDE.md on 18 November 2026 for its size limit.)
+
+## Line shortened on 23 December 2026 (size limit)
+- `AddWish.kt` (Add/Edit wish, 2.319; was `WishForm.kt`) + `AddWishParts.kt` + `PlusSheet.kt` (+ menu ⇄ Add) + state `WishFormModel.kt`; ⋮ Category: `WishCategory.kt`; checks `AddWishSheetTest`, `WishFormModelTest`, `WishFormScreenshotTest`

@@ -53,8 +53,7 @@ fun ReceivedList(modifier: Modifier = Modifier) {
                 "received" -> tr("No received gifts yet. After a wishlist’s occasion you can mark the wishes you got, and they show up here.")
                 else -> tr("Nothing here yet. Tap ⋮ on a wish to mark it as bought or received.")
             },
-            tr("Back"), { back?.onBackPressedDispatcher?.onBackPressed() },
-            art = { RestingStamp() }
+            tr("Back"), { back?.onBackPressedDispatcher?.onBackPressed() }
         )
         items.forEach { w ->
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -91,8 +90,10 @@ fun ReceivedScreen(onClose: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     // The app's own frame and top bar (owner, 22 November 2026): the big title that shrinks as you scroll, like every
     // screen; it had its own small header with Android's own back button before.
+    val snack = LocalAppSnack.current
     Scaffold(
         containerColor = cs.background,
+        snackbarHost = { snack?.let { AppSnackbarHost(it) } },
         topBar = {
             TopAppBar(
                 title = { ScreenTitle(tr("Bought & received")) },
@@ -102,11 +103,10 @@ fun ReceivedScreen(onClose: () -> Unit) {
         }
     ) { pad ->
             Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState())) {
-                // What you saved in all (owner, 1 December 2026), with the piggy, once above 0.
+                // What you saved in all (owner, 1 December 2026), once above 0.
                 savedTotal(Repo.myBin)?.let { t ->
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        PiggyIcon(40.dp)
-                        Text(tr("You saved %s", t), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 12.dp))
+                        Text(tr("You saved %s", t), style = MaterialTheme.typography.titleMedium)
                     }
                 }
                 // All, Bought, Received: only once something was bought (before, everything here was received).

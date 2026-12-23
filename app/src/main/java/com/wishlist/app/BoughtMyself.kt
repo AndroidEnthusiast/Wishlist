@@ -10,8 +10,8 @@ import androidx.compose.ui.platform.LocalContext
 
 /**
  * "Bought myself" on Bought & received (owner, 6 December 2026, `docs/decisions/experience-review.md`): tick what you
- * bought on list [listId] ("What did you buy?"), then "What did you pay?" with today's prices filled in, then the
- * piggy bank when it was cheaper. The same steps and state holder as the Shopping list's "Mark as bought"
+ * bought on list [listId] ("What did you buy?"), then "What did you pay?" with today's prices filled in, then
+ * "Moved to Bought & received" with Undo and what you saved. The same steps and state holder as the Shopping list's "Mark as bought"
  * (ShoppingModel.kt), so both save the same way (Repo.receiveEverywhere, `self`).
  */
 @Composable
@@ -32,8 +32,7 @@ fun BoughtMyselfSheet(listId: String, onClose: () -> Unit) {
             { SheetRow({ PickWishPhoto(w) }, w.label, { st.toggle(w.id) }, chosen = w.id in st.ticked, tile = false) }
         })
     }
-    else if (st.marking != null) MarkSheet(st) { st.saveMarks() }
-    else st.piggy?.let { PiggyDialog(it) { st.piggyDone(); onClose() } }
-    // Cancelled "What did you pay?", or saved without a saving: done.
-    if (!choosing && st.marking == null && st.piggy == null) LaunchedEffect(Unit) { onClose() }
+    else if (st.marking != null) MarkSheet(st) { ReceivedFlow.tell(st.saveMarks(), st.saved) }
+    // Cancelled "What did you pay?", or saved: done.
+    if (!choosing && st.marking == null) LaunchedEffect(Unit) { onClose() }
 }

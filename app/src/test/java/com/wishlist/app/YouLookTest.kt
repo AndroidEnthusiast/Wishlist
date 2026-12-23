@@ -17,7 +17,7 @@ class YouLookTest {
 
     @Test fun theProfileSheetIsRowsInGroups() {
         val a = read("Account.kt")
-        assertTrue(a.contains("SheetGroup(listOf(") && a.contains("tr(\"Gifts I reserved\")") && a.contains("PiggyIcon(16.dp)"))
+        assertTrue(a.contains("SheetGroup(listOf(") && a.contains("tr(\"Gifts I reserved\")") && a.contains("tr(\"Saved %s\", it)"))
         assertFalse("no tiles", a.contains("fun Tile("))
         assertTrue(read("old/Account.kt").contains("fun Tile("))
     }

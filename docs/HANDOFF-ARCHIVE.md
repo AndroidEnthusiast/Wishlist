@@ -662,3 +662,11 @@ app's notes (`PriceFix.kt`, `prices.md`). Backups (Wishlist-backups): failing si
   Undo, My shops greyed broken shops, Recently opened row; (3) "Add the logo yourself" (HeroEditor, square);
   (4) the logo hunt: every shop without a sharp logo or with an unreadable one gets a hand pick (`logo`, `wiki`, `si`
   in `web/shops/shops.json`), then the "Shop check" run with "Make the logos", read the sheet, repeat. Tick each step.
+
+### 23 December 2026: the + sheet, mock-up only
+Owner compared the + sheet with Giftful's: too much text, and the app's menus feel "stock". Claude: a choice deserves
+cards, a ⋮ menu calm rows. Made a mock-up with three versions, dark and light. Owner: the stamp and the piggy bank go
+(noted, not removed yet). No app code changed.
+Next session, as it stood then:
+- **After the + sheet mock-up (23 December 2026; `design-reset.md`, last section):** the owner picked A2
+  "Outlined"; once the lines under Wishlist and Group are confirmed, build it. Also ask what replaces the "Got it!" stamp and the piggy bank (both go) and if the padlock stays.

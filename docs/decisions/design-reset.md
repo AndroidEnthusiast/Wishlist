@@ -252,7 +252,7 @@ may skip it. The seven points:
   Wishlist settings had it centred), in line with the fields, the X top right. Gen Z chaos keeps them centred.
 - Not chosen (so not built): "Wishlist name" without the *. Check: `PictureSweepTest.formSheetTitlesOnTheLeftInQuiet`.
 
-## The + sheet looks different from a ⋮ menu; stamp and piggy go (owner, 23 December 2026; mock-up, nothing built yet)
+## The + sheet looks different from a ⋮ menu; stamp and piggy go; Paste (owner, 23 December 2026; built in 2.365)
 - Owner: the + sheet "has a lot of text", Giftful's has "big clear buttons and a short description"; the app's buttons
   and menus "don't really carry a distinct style. It feels stocky" (stock).
 - **Decided: the "Got it!" stamp and the pink piggy bank go** (replaces look.md "little real objects" and prices.md "The
@@ -268,3 +268,15 @@ may skip it. The seven points:
 - **Owner picks A2 "Outlined" (23 December 2026)**, with other words: each line "needs to be very concrete" and say
   "exactly what it does". Owner's own: Gift exchange "Draw names and exchange gifts". Claude's proposals, not confirmed
   yet: Wishlist "Save wishes, alone or with others"; Group "Share wishlists and reserve gifts" (round 3 in the mock-up).
+- **Built in 2.365, all chosen with pop-up questions.** Rule: *choosing what to make* = the + sheet's outlined cards; a
+  *⋮ menu* = calm rows. Lines (owner: each says the benefit, never repeats the title): **Wishlist** "Save wishes from any
+  shop", **Wishlist group** "Always know what to give each other", **Gift exchange** "Draw names and exchange gifts";
+  Add a wish the one filled button; "Import wishes from another app" a line of words last. `PlusMenu.kt`. Gen Z chaos
+  keeps its own + sheet.
+- **Stamp and piggy gone in both styles**; the golden padlock stays. A wish leaves at once with "Moved to Bought &
+  received" + Undo, or "Saved €65.00. Moved to Bought & received" when it was cheaper (`movedWords`, `savedNow`). Bought
+  & received had no place for messages: it shows them now, also after "Bought myself" and "Received as a gift".
+- **Paste button inside "Link or name"** (owner, after Giftful), on the right while the field is empty, then ✕ to empty
+  it; replaces the chip "Paste the link you copied" (2.137), which only showed when a link was copied before opening. A
+  link is read at once; other text becomes the name; nothing copied: "Nothing to paste yet. Copy a link first."
+- **Owner asked why the pop-up questions had stopped:** always ask choices with AskUserQuestion, wording of texts too.

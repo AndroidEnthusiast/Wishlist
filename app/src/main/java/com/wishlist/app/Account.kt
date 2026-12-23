@@ -81,13 +81,8 @@ fun AccountSheet(
                 // Your open wishes by shop (owner, 6 December 2026), next to what you bought.
                 { SheetRow({ Icon(AppIcons.Cart, null) }, tr("Shopping list"), onShopping) },
                 {
-                    // "Saved €65.00" with the pink piggy (owner, 4 December 2026).
-                    SheetRow({ Icon(AppIcons.Gift, null) }, tr("Bought & received"), onReceived, under = saved?.let { v -> {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            PiggyIcon(16.dp)
-                            Text(tr("Saved %s", v), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
-                        }
-                    } })
+                    // "Saved €65.00" (owner, 4 December 2026; without the piggy since 23 December).
+                    SheetRow({ Icon(AppIcons.Gift, null) }, tr("Bought & received"), onReceived, detail = saved?.let { tr("Saved %s", it) })
                 },
                 { SheetRow({ Icon(AppIcons.Notifications, null) }, tr("Notifications"), onNotes) },
                 { SheetRow({ Icon(AppIcons.Delete, null) }, tr("Bin"), onBin) }

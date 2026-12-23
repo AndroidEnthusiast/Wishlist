@@ -1,19 +1,17 @@
 package com.wishlist.app
 
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Test
 
 /**
- * The app's little real objects (owner, 24 November 2026; Objects.kt): the empty pages with the open padlock and the
- * stamp; a card with the "Got it!" stamp (the price tag was taken out again on 25 November 2026). Both styles, light, dark and
+ * The app's little real objects (owner, 24 November 2026; Objects.kt): the empty pages, one with the
+ * open padlock (the price tag, the "Got it!" stamp and the piggy bank were taken out again). Both styles, light, dark and
  * large text, checked by the layout inspector. Pictures in app/build/outputs/roborazzi/objects_*.png; only with
  * -Pwl.screens (animations are off there, so each object is shown at rest).
  */
@@ -38,18 +36,7 @@ class ObjectsScreenshotTest : NavigationBase() {
 
     @Test fun emptyPages() = each("empty") {
         EmptyState(AppIcons.Gift, tr("Nothing reserved yet. Open a friend’s wishlist, tap Reserve on a gift you’ll buy, and it shows here. They never see who reserved it."), tr("Go to Friends"), {}, art = { RestingPadlock() })
-        EmptyState(AppIcons.Gift, tr("No received gifts yet. After a wishlist’s occasion you can mark the wishes you got, and they show up here."), tr("Back"), {}, art = { RestingStamp() })
-    }
-
-    @Test fun stampedCard() {
-        val w = Wish(78, "https://example.com/v", "A very long wish name to see the stamp over a full card", "", "", 25.0, null, "EUR", "")
-        each("stamp") {
-            val look = LocalLook.current
-            Box(Modifier.padding(16.dp)) {
-                RowCard(w) {}
-                StampOverlay(Modifier.matchParentSize().clip(look.cardShape(w.id, small = false)))
-            }
-        }
+        EmptyState(AppIcons.Gift, tr("No received gifts yet. After a wishlist’s occasion you can mark the wishes you got, and they show up here."), tr("Back"), {})
     }
 
     // "Unreserve?" (owner, 25 November 2026): the padlock prominent at the top, then the gift's photo and name.

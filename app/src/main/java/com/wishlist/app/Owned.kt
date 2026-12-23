@@ -44,66 +44,35 @@ object OwnedFlow {
 }
 
 /**
- * "I have it" → "Move it to Received gifts" (owner, 12 November 2026): the wish (every copy of it) leaves your lists
- * for Received gifts; the main screen says "Moved to Received gifts" with Undo ([OwnedHost]).
+ * "Mark as received" and "Mark as bought": the wish (every copy of it) leaves your lists for Bought & received at once,
+ * and the main screen says so with Undo ([OwnedHost]). With a saving the message says it in plain words (owner,
+ * 23 December 2026: the "Got it!" stamp of 24 November and the pink piggy bank of 1 December went).
  */
 object ReceivedFlow {
-    /** The wish that just moved, for Undo. */
-    var moved by mutableStateOf<Long?>(null)
+    /** What just moved: the wishes, for Undo, and what was saved on them ("€65.00"), if anything. */
+    class Moved(val ids: List<Long>, val saved: String? = null)
+
+    var moved by mutableStateOf<Moved?>(null)
         private set
 
-    /**
-     * Wishes showing the "Got it!" stamp for a moment before they leave (owner, 24 November 2026; Objects.kt): the
-     * cards draw it on top. Only for that moment; with "Remove animations" on they leave at once.
-     */
-    var stamping by mutableStateOf<Set<Long>>(emptySet())
-        private set
-
-    private fun afterStamp(c: Context, id: Long, move: () -> Unit) {
-        if (animationsOff(c)) { move(); return }
-        stamping = stamping + id
-        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ stamping = stamping - id; move() }, STAMP_MS)
-    }
-
-    /** How long the stamp shows before the wish moves. */
-    const val STAMP_MS = 750L
+    /** Says that [ids] moved, with Undo. */
+    fun tell(ids: Collection<Long>, saved: String? = null) { if (ids.isNotEmpty()) moved = Moved(ids.toList(), saved) }
 
     /** A wish of the list that is open. */
-    fun receive(c: Context, w: Wish) = afterStamp(c, w.id) {
+    fun receive(c: Context, w: Wish) {
         if (Repo.hasCopies(w.id)) Repo.receiveEverywhere(c, w.id) else Repo.receive(c, Repo.openMine, setOf(w.id))
-        moved = w.id
+        tell(listOf(w.id))
     }
 
     /** A wish from All your wishes (on one or more lists). */
-    fun everywhere(c: Context, id: Long) = afterStamp(c, id) {
+    fun everywhere(c: Context, id: Long) {
         Repo.receiveEverywhere(c, id)
-        moved = id
+        tell(listOf(id))
     }
 
-    /**
-     * "Mark as bought" (owner, 1 December 2026; Bought.kt): like [receive], with what you paid. With a saving the piggy
-     * bank is the moment (no stamp) and "Moved to Bought & received" waits for its Done ([tellMoved]).
-     */
-    fun buy(c: Context, w: Wish, paid: Double, everywhere: Boolean, piggy: Boolean) {
-        val move = {
-            if (everywhere || Repo.hasCopies(w.id)) Repo.receiveEverywhere(c, w.id, paid) else Repo.receive(c, Repo.openMine, setOf(w.id), paid)
-        }
-        if (piggy) move() else afterStamp(c, w.id) { move(); moved = w.id }
-    }
-
-    /** "Moved to Bought & received" with Undo, for a wish that already moved. */
-    fun tellMoved(id: Long) { moved = id }
-
-    // "Mark as bought" (owner, 1 December 2026; Bought.kt): the question, then the move and perhaps the piggy bank.
-    /** The wish being asked "What did you pay?", and whether it comes from All your wishes (every copy). */
+    /** The wish being asked "What did you pay?" (Bought.kt), and whether it comes from All your wishes (every copy). */
     var asking by mutableStateOf<Pair<Wish, Boolean>?>(null)
         private set
-
-    /** The piggy bank showing now: the wish as it was, what was paid and saved. */
-    var piggy by mutableStateOf<Piggy?>(null)
-        private set
-
-    class Piggy(val wish: Wish, val paid: Double, val saved: Double)
 
     fun ask(w: Wish, everywhere: Boolean = false) { asking = w to everywhere }
 
@@ -113,28 +82,26 @@ object ReceivedFlow {
         val (w, all) = asking ?: return
         asking = null
         val paid = paidOnSave(w, typed)
-        val saved = w.savedFor(paid)
-        buy(c, w, paid, all, piggy = saved > 0.0)
-        if (saved > 0.0) piggy = Piggy(w, paid, saved)
+        if (all || Repo.hasCopies(w.id)) Repo.receiveEverywhere(c, w.id, paid) else Repo.receive(c, Repo.openMine, setOf(w.id), paid)
+        tell(listOf(w.id), savedNow(listOf(w), mapOf(w.id to paid)))
     }
 
-    /** Done on the piggy bank: then "Moved to Bought & received" with Undo. */
-    fun piggyDone() {
-        val p = piggy ?: return
-        piggy = null
-        tellMoved(p.wish.id)
-    }
-
-    /** Back on its list (the original's list; copies don't come back). */
+    /** Back on their lists (the original's list; copies don't come back). */
     fun undo(c: Context) {
-        val id = moved ?: return
+        val m = moved ?: return
         moved = null
-        Repo.unreceive(c, id)
+        for (id in m.ids) Repo.unreceive(c, id)
     }
 
     fun done() {
         moved = null
     }
+}
+
+/** "Moved to Bought & received", for several "Moved 3 to …", with what was saved in front ("Saved €65.00"). */
+fun movedWords(count: Int, saved: String?): String {
+    val msg = if (count == 1) tr("Moved to Bought & received") else tr("Moved %d to Bought & received", count)
+    return if (saved == null) msg else tr("Saved %s", saved) + ". " + msg
 }
 
 /** The message with Undo after a wish was marked as owned or not. Placed once, in the main screen, like PrivateHost. */
@@ -158,7 +125,7 @@ fun OwnedHost(snack: SnackbarHostState) {
     LaunchedEffect(rc) {
         if (rc == null) return@LaunchedEffect
         snack.currentSnackbarData?.dismiss()
-        val r = snack.showToast(tr("Moved to Bought & received"), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
-        if (r == SnackbarResult.ActionPerformed) ReceivedFlow.undo(ctx) else ReceivedFlow.done()
+        val r = snack.showToast(movedWords(rc.ids.size, rc.saved), actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
+        if (r == SnackbarResult.ActionPerformed) ReceivedFlow.undo(ctx) else if (ReceivedFlow.moved === rc) ReceivedFlow.done()
     }
 }

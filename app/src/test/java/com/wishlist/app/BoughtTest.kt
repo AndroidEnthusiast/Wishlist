@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config as Robo
 
 /**
  * "Mark as bought" and what you saved (owner, 1 December 2026; docs/decisions/prices.md "Bought and saved";
- * Bought.kt, Piggy.kt): saved = the starting price minus what you paid, never below 0; Home's total is the biggest
+ * Bought.kt): saved = the starting price minus what you paid, never below 0; Home's total is the biggest
  * currency; the paid price never goes online; Put back forgets it.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -77,10 +77,22 @@ class BoughtTest {
         assertNull(savedTotal(listOf(perfume.copy(bin = now, paid = null))))
     }
 
-    @Test fun piggyCoinsFollowTheSaving() {
-        assertEquals(6, piggyCoins(104.95, 65.0))
-        assertEquals(1, piggyCoins(100.0, 0.5))
-        assertEquals(8, piggyCoins(100.0, 99.0))
+    /** The message after buying (owner, 23 December 2026, instead of the piggy bank). */
+    @Test fun theMessageSaysWhatYouSaved() {
+        assertEquals(money(65.0, "EUR"), savedNow(listOf(perfume), mapOf(31L to 39.95)))
+        assertNull("no saving", savedNow(listOf(perfume), mapOf(31L to 104.95)))
+        val usd = perfume.copy(id = 33, currency = "USD", price = 5.0, oldPrice = 6.0)
+        assertEquals(money(65.0, "EUR") + "+", savedNow(listOf(usd, perfume), mapOf(31L to 39.95, 33L to 5.0)))
+        assertEquals("Saved €65.00. Moved to Bought & received", movedWords(1, "€65.00"))
+        assertEquals("Moved 3 to Bought & received", movedWords(3, null))
+    }
+
+    /** Every page where you can mark wishes shows the message: Bought & received had no place for it. */
+    @Test fun boughtAndReceivedShowsTheMessage() {
+        for (f in listOf("Reminders.kt", "old/Reminders.kt"))
+            assertTrue(f, java.io.File("src/main/java/com/wishlist/app/$f").readText().contains("snackbarHost = { snack?.let { AppSnackbarHost(it) } }"))
+        for (f in listOf("AppScreen.kt", "old/AppScreen.kt"))
+            assertTrue(f, java.io.File("src/main/java/com/wishlist/app/$f").readText().contains("LocalAppSnack provides snack"))
     }
 
     @Test fun boughtAndReceivedPage() {

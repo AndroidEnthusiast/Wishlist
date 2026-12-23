@@ -188,7 +188,7 @@ fun App(deep: Deep?, onDeepUsed: () -> Unit) {
         composable(Route.THEME) { RouteBox { ThemerScreen { nav.popBackStack() } } }
         composable(Route.BIN) { RouteBox { BinScreen(snack) } }
         composable(Route.NOTES) { RouteBox { NotificationsScreen(snack) { key -> a.openNote(key) } } }
-        composable(Route.RECEIVED) { RouteBox { ReceivedScreen { nav.popBackStack() } } }
+        composable(Route.RECEIVED) { RouteBox { CompositionLocalProvider(LocalAppSnack provides snack) { ReceivedScreen { nav.popBackStack() } } } }
         // "Gifts I reserved" (2.129): tapping a list opens it where it lives (a friend, a group, a gift exchange, a
         // collab wishlist).
         composable(Route.RESERVED) {

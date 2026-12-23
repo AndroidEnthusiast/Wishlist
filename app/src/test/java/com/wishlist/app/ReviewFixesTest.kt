@@ -304,13 +304,14 @@ class HomeAsProfileTest {
     }
 
     @Test fun plusMenuOffersEveryNewThing() {
-        val bar = File("src/main/java/com/wishlist/app/BottomBar.kt").readText()
+        val bar = File("src/main/java/com/wishlist/app/PlusMenu.kt").readText()
         val menu = bar.substring(bar.indexOf("fun PlusMenuPage("))
         // "New collab wishlist" folded into "New wishlist" (owner, 17 November 2026).
-        for (t in listOf("Add a wish", "New wishlist", "New wishlist group", "New gift exchange"))
+        // The names and the owner's lines of 23 December 2026: each says what you get out of it.
+        for (t in listOf("Add a wish", "Wishlist", "Save wishes from any shop", "Wishlist group", "Always know what to give each other", "Gift exchange", "Draw names and exchange gifts"))
             assertTrue(t, menu.contains("tr(\"$t\")"))
         assertFalse(menu.contains("New collab wishlist"))
-        assertTrue(menu.indexOf("Add a wish") < menu.indexOf("New wishlist"))
+        assertTrue(menu.indexOf("PlusAddButton(onWish)") in 0 until menu.indexOf("tr(\"Wishlist\")"))
     }
 
     @Test fun shortMenusArePopUps() {

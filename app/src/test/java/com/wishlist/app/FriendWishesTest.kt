@@ -42,10 +42,10 @@ class FriendWishesTest {
         assertTrue(cb.indexOf("reserve()") < cb.indexOf("icons()") && cb.indexOf("icons()") < cb.indexOf("more()"))
     }
 
-    @Test fun importWishesAboveGiftExchangeInThePlusMenu() {
-        // Owner, 6 December 2026: "Import wishes" (was "Import a list") above "New gift exchange", which is last.
-        val b = src("BottomBar.kt")
-        assertTrue(b.indexOf("tr(\"Import wishes\")") in 0 until b.indexOf("tr(\"New gift exchange\")"))
+    @Test fun importWishesLastInThePlusMenu() {
+        // Owner, 23 December 2026 (mock-up A2): a line of words under the cards (6 December: above gift exchange).
+        val b = src("PlusMenu.kt")
+        assertTrue(b.indexOf("tr(\"Gift exchange\")") in 0 until b.indexOf("tr(\"Import wishes from another app\")"))
         assertTrue(!b.contains("Import a list"))
     }
 

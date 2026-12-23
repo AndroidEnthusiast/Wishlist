@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -151,27 +150,4 @@ private fun BarLabel(text: String) {
         text, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible,
         style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp)
     )
-}
-
-/**
- * The bottom bar's + outside a list (owner, 16 November 2026: Home has no "Create list" tiles any more): Add a wish
- * first, then a new wishlist, collab wishlist, wishlist group or gift exchange, each with one line that says what it is.
- * The menu page of the + sheet (PlusSheet.kt, 2.319): Add a wish opens inside the same sheet.
- */
-@Composable
-fun PlusMenuPage(onWish: () -> Unit, onNew: (String) -> Unit, onImport: () -> Unit = {}) {
-    val cs = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
-        SheetGroup(listOf {
-            SheetRow({ Icon(AppIcons.Add, null, tint = cs.onSurfaceVariant) }, tr("Add a wish"), onWish, detail = tr("From a link, a photo or just a name."))
-        })
-        val more = mutableListOf<@Composable () -> Unit>(
-            { SheetRow({ Icon(AppIcons.ListIcon, null, tint = cs.onSurfaceVariant) }, tr("New wishlist"), { onNew("mine") }, detail = tr("Your own wishes, or a co-op wishlist with others.")) }
-        )
-        if (Config.enabled) more += { SheetRow({ Icon(AppIcons.Group, null, tint = cs.onSurfaceVariant) }, tr("New wishlist group"), { onNew("group") }, detail = tr("Family or friends sharing wishlists in a private group.")) }
-        // "Import wishes" above gift exchange, which goes last (owner, 6 December 2026; it was named after a list and came last).
-        more += { SheetRow({ Icon(AppIcons.Swap, null, tint = cs.onSurfaceVariant) }, tr("Import wishes"), onImport, detail = tr("From another wishlist app, your notes and more.")) }
-        if (Config.enabled) more += { SheetRow({ Icon(AppIcons.Exchange, null, tint = cs.onSurfaceVariant) }, tr("New gift exchange"), { onNew("exchange") }, detail = tr("Draw names and surprise each other.")) }
-        SheetGroup(more)
-    }
 }

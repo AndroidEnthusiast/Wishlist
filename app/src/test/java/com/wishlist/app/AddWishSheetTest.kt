@@ -23,13 +23,13 @@ class AddWishSheetTest : NavigationBase() {
 
     @Test fun theMenuThenAddAWishInTheSameSheet() {
         tap("Add wish")
-        shows("New wishlist")
+        shows("Save wishes from any shop")
         tap("Add a wish")
         shows("Link or name")
-        compose.onAllNodes(hasText("New wishlist")).assertCountEquals(0)
+        compose.onAllNodes(hasText("Save wishes from any shop")).assertCountEquals(0)
         // ← goes back to the menu, without closing the sheet.
         tap("Back to the menu")
-        shows("New wishlist"); shows("Import wishes")
+        shows("Save wishes from any shop"); shows("Import wishes from another app")
     }
 
     @Test fun oneFieldForALinkOrAName() {
@@ -44,6 +44,28 @@ class AddWishSheetTest : NavigationBase() {
         f.typed("Lamp")
         assertEquals("", f.url); assertEquals("Lamp", f.title)
         assertTrue(looksLikeLink("https://shop.example/p")); assertFalse(looksLikeLink("a lamp from https"))
+    }
+
+    // The Paste button (owner, 23 December 2026, after Giftful): always there while the field is empty.
+    @Test fun pasteFillsInTheLinkOrTheName() {
+        assertEquals("https://shop.example/p", pasteInto("Look at this: https://shop.example/p"))
+        assertEquals("Blue scarf", pasteInto("  Blue\n scarf "))
+        assertEquals(null, pasteInto(null)); assertEquals(null, pasteInto("  \n"))
+        val f = form()
+        f.paste(null)
+        assertTrue(f.nothingToPaste); assertEquals("", f.field)
+        f.paste("Blue scarf")
+        assertFalse(f.nothingToPaste); assertEquals("Blue scarf", f.title); assertEquals("", f.url)
+        f.typed("")
+        assertEquals("✕ empties it", "", f.title)
+        f.paste("https://shop.example/p")
+        assertEquals("https://shop.example/p", f.url); assertTrue("reads the page at once", f.busy)
+        f.typed("")
+        assertEquals("", f.url); assertFalse(f.busy)
+        // The clipboard is read on a tap only (Android tells the person each time an app reads it).
+        val s = src("AddWish.kt")
+        assertEquals(1, Regex("copiedText\\(ctx\\)").findAll(s).count())
+        assertTrue(s.contains("PasteButton { st.paste(copiedText(ctx)) }"))
     }
 
     @Test fun theNameFieldFollowsTheLinkOrNameBox() {

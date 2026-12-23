@@ -88,11 +88,9 @@ internal fun ShoppingPage(st: ShoppingState, snack: SnackbarHostState, onClose: 
         val ids = st.saveMarks()
         if (ids.isNotEmpty()) scope.launch {
             snack.currentSnackbarData?.dismiss()
-            val msg = if (ids.size == 1) tr("Moved to Bought & received") else tr("Moved %d to Bought & received", ids.size)
-            if (snack.showToast(msg, tr("Undo")) == SnackbarResult.ActionPerformed) st.undo(ids)
+            if (snack.showToast(movedWords(ids.size, st.saved), tr("Undo")) == SnackbarResult.ActionPerformed) st.undo(ids)
         }
     }
-    st.piggy?.let { PiggyDialog(it) { st.piggyDone() } }
 }
 
 /** One shop: its name, its wishes (a tap ticks), and with ticks the total and the two buttons. */

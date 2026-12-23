@@ -113,34 +113,24 @@ fun ReceivedDialog(listId: String, onClose: () -> Unit) {
         val (withCopies, single) = picked.partition { Repo.hasCopies(it) }
         withCopies.forEach { Repo.receiveEverywhere(ctx, it) }
         Repo.receive(ctx, listId, single.toSet())
+        ReceivedFlow.tell(picked)
         onClose()
-    }
-    // Done stamps "Got it!" on every ticked row at once (one vibration), then they move (owner, 24 November 2026).
-    var stamped by remember { mutableStateOf(emptySet<Long>()) }
-    if (stamped.isNotEmpty()) androidx.compose.runtime.LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(ReceivedFlow.STAMP_MS)
-        receiveTicked()
     }
     // A bottom sheet like every picker (owner, 22 November 2026; PickSheet.kt): tick, then Done.
     PickSheet(
         tr("What did you get?"), onClose = onClose,
         note = tr("Tick the wishes you have. They move to Bought & received, and whoever gave them gets a thank-you."),
         action = tr("Done"), onAction = {
-            if (picked.isEmpty()) onClose()
-            else if (animationsOff(ctx)) receiveTicked()
-            else if (stamped.isEmpty()) stamped = picked
+            if (picked.isEmpty()) onClose() else receiveTicked()
         }
     ) {
         if (wishes.isEmpty()) PickNote(tr("This wishlist has no wishes."))
         else SheetGroup(wishes.map { w ->
             {
-                androidx.compose.foundation.layout.Box {
-                    SheetRow(
-                        { PickWishPhoto(w) }, w.label, { if (stamped.isEmpty()) picked = if (w.id in picked) picked - w.id else picked + w.id },
-                        chosen = w.id in picked, tile = false
-                    )
-                    if (w.id in stamped) StampOverlay(Modifier.matchParentSize(), big = false, buzz = w.id == stamped.first())
-                }
+                SheetRow(
+                    { PickWishPhoto(w) }, w.label, { picked = if (w.id in picked) picked - w.id else picked + w.id },
+                    chosen = w.id in picked, tile = false
+                )
             }
         })
     }
@@ -180,8 +170,7 @@ fun ReceivedList(modifier: Modifier = Modifier) {
                 "received" -> tr("No received gifts yet. After a wishlist’s occasion you can mark the wishes you got, and they show up here.")
                 else -> tr("Nothing here yet. Tap ⋮ on a wish to mark it as bought or received.")
             },
-            tr("Back"), { back?.onBackPressedDispatcher?.onBackPressed() },
-            art = { RestingStamp() }
+            tr("Back"), { back?.onBackPressedDispatcher?.onBackPressed() }
         )
         else SheetGroup(items.map { w -> @Composable { ReceivedRow(w) { more = w } } }, onPage = true)
     }
@@ -235,8 +224,11 @@ fun ReceivedScreen(onClose: () -> Unit) {
     // Home's "Saved" opens it on Bought; leaving starts it on All again next time.
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { places.receivedShow = "all" } }
     val cs = MaterialTheme.colorScheme
+    val snack = LocalAppSnack.current
     Scaffold(
         containerColor = cs.background,
+        // "Saved €65.00. Moved to Bought & received" with Undo shows here too (23 December 2026).
+        snackbarHost = { snack?.let { AppSnackbarHost(it) } },
         topBar = {
             Box(Modifier.onGloballyPositioned { barBottom = it.boundsInRoot().bottom }) {
                 ScreenTop(
@@ -252,14 +244,13 @@ fun ReceivedScreen(onClose: () -> Unit) {
                     tr("Bought & received"), tr("Wishes you bought or got, newest first."), null, null, emptyList(), barBottom
                 ) { nameGone = it }
             }
-            // What you saved, always at the top (owner, 6 December 2026: also at €0, with what to do), with the piggy.
+            // What you saved, always at the top (owner, 6 December 2026: also at €0, with what to do).
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                PiggyIcon(40.dp)
                 val t = savedTotal(Repo.myBin)
                 Text(
                     if (t != null) tr("You saved %s", t) else tr("Mark wishes as bought to see what you saved."),
                     style = if (t != null) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
-                    color = if (t != null) cs.onSurface else cs.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp)
+                    color = if (t != null) cs.onSurface else cs.onSurfaceVariant
                 )
             }
             // "Bought myself" first, then "Received as a gift" (owner, 6 December 2026): what you bought and saved vs

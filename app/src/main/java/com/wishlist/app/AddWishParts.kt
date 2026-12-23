@@ -59,7 +59,7 @@ import coil.compose.AsyncImage
 /*
  * The parts of Add a wish (design reset part 7, owner 4 December 2026; docs/decisions/design-reset.md "Part 7"; the
  * page itself is AddWish.kt), since 16 December 2026 with labels above the boxes (owner, after Giftful's form): Name,
- * Price, Save to, the size chips, Private, Edit's category and how many, the "Paste the link you copied" chip. The
+ * Price, Save to, the size chips, Private, Edit's category and how many, the Paste button. The
  * photo row is WishPhotoRow.kt. They only draw; what they show comes from WishFormState.
  */
 
@@ -152,23 +152,12 @@ internal fun EditExtras(st: WishFormState, modifier: Modifier = Modifier) {
 internal fun shopOf(url: String): String =
     try { java.net.URI(url.trim()).host.orEmpty().removePrefix("www.") } catch (e: java.net.URISyntaxException) { "" }
 
-/** The blue chip under the field: a link copied in another app, pasted with one tap (never by itself). */
+/** Paste, inside "Link or name" while it is empty (owner, 23 December 2026; before, a chip that only sometimes showed). */
 @Composable
-fun PasteLinkChip(link: String, onPaste: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    Row(
-        Modifier.padding(top = 10.dp).fillMaxWidth().pressScale().clip(RoundedCornerShape(16.dp))
-            .background(cs.primary.copy(alpha = 0.10f)).clickable(onClick = onPaste).padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Icon(AppIcons.Copy, null, tint = cs.primary, modifier = Modifier.size(20.dp))
-        Column(Modifier.weight(1f)) {
-            Text(tr("Paste the link you copied"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = cs.primary)
-            Text(
-                link.removePrefix("https://").removePrefix("http://").removePrefix("www."), fontSize = 13.sp,
-                color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp)
-            )
-        }
+fun PasteButton(onPaste: () -> Unit) {
+    TextButton(onClick = onPaste, modifier = Modifier.padding(end = 6.dp)) {
+        Icon(AppIcons.Copy, null, modifier = Modifier.padding(end = 6.dp).size(18.dp))
+        Text(tr("Paste"), maxLines = 1)
     }
 }
 

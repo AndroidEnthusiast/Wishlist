@@ -119,8 +119,8 @@ class ShoppingListTest {
         assertEquals(15.0, bought.single { it.id == 522L }.paid!!, 0.0)
         assertEquals(40.0, bought.single { it.id == 521L }.paid!!, 0.0)
         // Saved €10 on 521 (a drop the app saw); 522's €5 was only typed, so it counts nothing (owner, 7 December 2026:
-        // only drops the app saw). One piggy bank for what was saved.
-        assertEquals(10.0, st.piggy!!.saved, 0.001)
+        // only drops the app saw). The message says it.
+        assertEquals(money(10.0, "EUR"), st.saved)
         assertTrue(st.wishes.none { it.id in ids })
         // Undo: back on the list, no longer bought.
         st.undo(ids)

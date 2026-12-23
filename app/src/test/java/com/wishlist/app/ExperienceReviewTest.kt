@@ -76,7 +76,7 @@ class ExperienceReviewTest {
         assertTrue(page.contains("tr(\"Mark wishes as bought to see what you saved.\")"))
         assertTrue(page.contains("BoughtMyselfSheet(id)"))
         // Bought myself saves as the Shopping list does (ShoppingListTest proves the saving).
-        assertTrue(src("BoughtMyself.kt").contains("MarkSheet(st) { st.saveMarks() }"))
+        assertTrue(src("BoughtMyself.kt").contains("MarkSheet(st) { ReceivedFlow.tell(st.saveMarks(), st.saved) }"))
     }
 
     @Test fun boughtMyselfShowsOnlyWhatIsLeftToBuy() {

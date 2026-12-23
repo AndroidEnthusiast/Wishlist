@@ -22,7 +22,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 |---|---|---|
 | Home (top line, tabs, list blocks, notices) | `Home.kt`, `HomeTop.kt`, `HomeNotices.kt`, `HomeBlocks.kt` | done (2.316) |
 | A list's ⋮ sheet on Home, Rename, Delete list | `HomeMenus.kt` | done (checked in the big round (5 December 2026): the ⋮ sheet is rows in white groups with bare icons and the red row apart; Rename and Delete are the app's own pop-ups; pictured) |
-| The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `BottomBar.kt`, `AddWishParts.kt` | done (2.319; 2.337: "Import wishes" above gift exchange, Category under More details; 2.340: "Send the shop’s page" under the field when a link can't be read, a small `TextButton`, then the same question as "Price is wrong?"; 2.341: no Note field under More details; 2.357: a Price field under the message when no sure price was read, or for a wish without a link, and "Check this price on the shop’s page." in grey; 2.361: the new form, `docs/decisions/shopping.md` "Add a wish, the new form": photo row `WishPhotoRow.kt`, labels above, Price | Save to, size chips, Private switch, no More details) |
+| The + sheet: menu and Add a wish in one sheet | `PlusSheet.kt`, `PlusMenu.kt`, `AddWishParts.kt` | done (2.365: outlined cards, Paste button; 2.319; 2.337: "Import wishes" above gift exchange, Category under More details; 2.340: "Send the shop’s page" under the field when a link can't be read, a small `TextButton`, then the same question as "Price is wrong?"; 2.341: no Note field under More details; 2.357: a Price field under the message when no sure price was read, or for a wish without a link, and "Check this price on the shop’s page." in grey; 2.361: the new form, `docs/decisions/shopping.md` "Add a wish, the new form": photo row `WishPhotoRow.kt`, labels above, Price | Save to, size chips, Private switch, no More details) |
 | New wishlist sheet | `NewWishlist.kt` | done (big round: Privacy as rows with a tick, as wide as the fields; chaos keeps its round buttons) |
 | Your own list (top, cards) | `ListScreen.kt`, `ListTop.kt`, `CoverViews.kt` | done (2.315; cards 2.313) |
 | A list's tools (category chips, sort, view) | `ListTools.kt`, `Browse.kt` (`SortButton`), `ListScreen.kt`, `Friend.kt` | done (2.325: white pills, the category sheet like the sort sheet, the same on friends' lists) |
@@ -44,7 +44,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 |---|---|---|
 | Price changes | `Prices.kt` | done (big round: one white group, biggest drops first, the alert only in the price sheet; chaos: `old/Prices.kt`) |
 | Price history sheet | `PriceHistory.kt`, `PriceChart.kt` | done (big round: clean step chart without grid, slide to read a price and let go for today, only lowest and highest; chaos: `old/PriceHistory.kt`, `old/PriceChart.kt`; 2.340: also on Co-op wishes, from the ⋮ and the wish page, kept on each phone) |
-| Mark as bought, piggy bank | `Bought.kt`, `Piggy.kt` | done (big round: checked, already the app's own pop-ups; nothing changed) |
+| Mark as bought | `Bought.kt` | done (2.365: no piggy bank, the saving in the Undo message; big round: checked, already the app's own pop-ups; nothing changed) |
 | Bought & received | `Reminders.kt`, `BoughtMyself.kt` | done (big round: the screen top, underline tabs, one white group, tap a row for Put back; chaos: `old/Reminders.kt`; 2.337: savings always on top, "Bought myself" / "Received as a gift" buttons, the tabs always) |
 | The Bin | `BinUi.kt` | done (big round: one white group, Restore on each row, tap for more, grey shapes while waiting; chaos: `old/BinUi.kt`) |
 | Value levels page, "You're Iconic" pop-up | `LevelsScreen.kt`, `IconicViews.kt` | done (big round: the app's screen top, still no title; the pop-up was already the app's own; chaos: `old/LevelsScreen.kt`) |
@@ -75,7 +75,7 @@ fails when a screen uses an old part; its known exceptions are the screens below
 ## You, settings and the app
 | Screen or sheet | Code | Status |
 |---|---|---|
-| The account panel (you and your settings) | `Account.kt` | done (big round: you on top, then rows in two white groups with bare icons, "Saved" with the piggy; chaos: `old/Account.kt`) |
+| The account panel (you and your settings) | `Account.kt` | done (big round: you on top, then rows in two white groups with bare icons, "Saved" in words; chaos: `old/Account.kt`) |
 | Profile and its small sheets | `Profile.kt`, `ProfileEdit.kt` | done (big round: the screen top with the big title on Profile and Keep your lists safe, delete as a red row; chaos: `old/Profile.kt`, `old/ProfileEdit.kt`) |
 | App settings and its pages (Notifications, Prices, New wishlists, Iconic, About) | `Settings.kt`, `SettingsPages.kt` | done (cuts 2.315; big round: the screen top with the big title, bare icons; chaos: `old/Settings.kt`) |
 | Licences, app info, calls per day | `Licences.kt`, `AppInfo.kt`, `Calls.kt` | checked in the code (big round): no old parts; not looked at in pictures yet |

@@ -101,7 +101,7 @@ notifications: "Since added" (last section).
 - **Saved** = the starting price (the crossed-out old price, `prices.md` "Since added"; today's price without one) minus
   what you paid, only when above 0. **No saving** (same price or dearer): no piggy, the usual move message with Undo;
   the total never goes down.
-- **The piggy bank** (owner's idea, Claude's labels added): after Save with a saving: the wish's picture left, a pile of
+- **(Taken out in 2.365, owner 23 December 2026: `design-reset.md`, last section.) The piggy bank** (owner's idea, Claude's labels added): after Save with a saving: the wish's picture left, a pile of
   coins in the middle (the starting price above it), a **pink** piggy bank right (owner: "as you'd expect", not gold).
   Most coins slide into the picture ("Paid €39.95" under it), the rest hop into the piggy, which wiggles, and "Saved
   €65.00" counts up under it; then Done. A rare-moment exception to "under a second": about 1.5 s, tap to skip, one

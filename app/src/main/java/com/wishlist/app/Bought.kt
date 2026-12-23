@@ -22,7 +22,7 @@ import java.util.Locale
  * sheet on your own lists has "Mark as bought" next to "Mark as received". Bought asks "What did you pay?" (today's
  * price filled in), then the wish goes to "Bought & received" like a received one. What you saved is the starting
  * price ([startPrice]: the crossed-out old price, or today's price without one) minus what you paid, counting only a
- * drop the app saw ([savedFor], since 7 December 2026); with a saving the pink piggy bank shows it (Piggy.kt). The paid price stays on this phone (Wish.paid). Checks: BoughtTest.
+ * drop the app saw ([savedFor], since 7 December 2026); with a saving the Undo message says it ([savedNow], [movedWords]). The paid price stays on this phone (Wish.paid). Checks: BoughtTest.
  */
 
 /** Bought with "Mark as bought": in Bought & received with the price you paid. */
@@ -33,7 +33,7 @@ val Wish.bought: Boolean get() = recv > 0L && (paid != null || self)
  * Only a drop the app saw counts (owner, 7 December 2026, levels by what you saved; home-and-kinds.md, last section):
  * the starting price (the crossed-out old price; without one, no saving) minus the last price the app checked, and
  * never more than the starting price minus what you paid. A typed €0 or a discount at the till adds nothing. The one
- * number for the piggy, Bought & received, Home's grey line and the levels (ValueLevels.ofSaved).
+ * number for the message, Bought & received, Home's grey line and the levels (ValueLevels.ofSaved).
  */
 fun Wish.savedFor(paidNow: Double? = paid): Double {
     val p = paidNow ?: return 0.0
@@ -57,6 +57,17 @@ fun savedTotal(ws: List<Wish>): String? {
     return money(s[0].second, s[0].first) + if (s.size > 1) "+" else ""
 }
 
+/**
+ * What was saved just now on [ws], bought for [paid] (by id), for the message: the currency with the most saved and a
+ * "+" when there are others, like [savedTotal]; null when nothing was saved.
+ */
+fun savedNow(ws: List<Wish>, paid: Map<Long, Double>): String? {
+    val sums = ws.groupBy { it.currency }.map { (cur, l) -> cur to l.sumOf { it.savedFor(paid[it.id]) } }
+        .filter { it.second > 0.0 }.sortedByDescending { it.second }
+    val top = sums.firstOrNull() ?: return null
+    return money(top.second, top.first) + if (sums.size > 1) "+" else ""
+}
+
 /** The typed price: "39,95" and "39.95" both work; empty or unreadable is null. */
 fun parsePaid(typed: String): Double? = typed.trim().replace(" ", "").replace(',', '.').toDoubleOrNull()?.takeIf { it >= 0.0 && it < 10_000_000 }
 
@@ -69,12 +80,11 @@ fun paidStart(w: Wish): String = w.price?.let { "%.2f".format(Locale.US, it) } ?
  */
 fun paidOnSave(w: Wish, typed: String): Double = parsePaid(typed) ?: startPrice(w) ?: 0.0
 
-/** "What did you pay?" and the piggy bank, placed once next to [OwnedHost]. */
+/** "What did you pay?", placed once next to [OwnedHost]. */
 @Composable
 fun BoughtHost() {
     val ctx = LocalContext.current
     ReceivedFlow.asking?.let { (w, _) -> PaidDialog(w, onSave = { ReceivedFlow.save(ctx, it) }, onCancel = { ReceivedFlow.cancel() }) }
-    ReceivedFlow.piggy?.let { PiggyDialog(it) { ReceivedFlow.piggyDone() } }
 }
 
 /** "What did you pay?": a form with typing, so a centred pop-up with the wish on top (docs/STYLE.md "Dialogs"). */

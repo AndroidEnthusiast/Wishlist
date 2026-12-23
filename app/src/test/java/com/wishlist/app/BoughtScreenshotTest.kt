@@ -1,10 +1,8 @@
 package com.wishlist.app
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,29 +15,14 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * "Mark as bought" (owner, 1 December 2026) for a person to look at before release: the piggy bank frame by frame on
- * the smallest phone width (its dialog's text slot is about 264 dp there), and the wish sheet's three cards on your own
- * list and a Co-op list, in both styles, light and dark. Pictures in app/build/outputs/roborazzi/bought_*.png; only
+ * "Mark as bought" (owner, 1 December 2026) for a person to look at before release: the wish sheet's three cards on
+ * your own list and a Co-op list, in both styles, light and dark. Pictures in app/build/outputs/roborazzi/bought_*.png; only
  * with -Pwl.screens.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-xxhdpi")
 class BoughtScreenshotTest {
     private val perfume = Wish(31, "https://shop.example/p", "Armani Beauty MY WAY - Eau de parfum", "", "", 39.95, 104.95, "EUR", "")
-
-    @Test fun piggyFrameByFrame() {
-        for (st in listOf("quiet", "chaos")) for (m in listOf("light", "dark"))
-        captureRoboImage("build/outputs/roborazzi/bought_piggy_${st}_$m.png") {
-            LookTheme(lookFor(st, "blue", m)) {
-                Column(Modifier.fillMaxWidth().lookPage().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for (t in listOf(0, 300, 650, 950, 1200, PIGGY_MS)) {
-                        Text("$t ms", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground)
-                        Column(Modifier.width(264.dp)) { PiggyScene(perfume, 104.95, 39.95, 65.0, frozenAt = t) }
-                    }
-                }
-            }
-        }
-    }
 
     @Test fun theSheetHasOneShape() {
         val own = sheetGroups(wishSheetRows(perfume, WishActions(onEdit = {}, onMove = {}, own = true, onHistory = {})))

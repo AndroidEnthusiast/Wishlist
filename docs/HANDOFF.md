@@ -5,8 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **After the + sheet mock-up (23 December 2026; `design-reset.md`, last section):** the owner picked A2
-  "Outlined"; once the lines under Wishlist and Group are confirmed, build it. Also ask what replaces the "Got it!" stamp and the piggy bank (both go) and if the padlock stays.
+- **After 2.365 (23 December 2026; `design-reset.md`, last section):** ask how the + sheet, the Paste button and the
+  message instead of the stamp and piggy bank feel. If the outlined cards feel right, ask whether other "choose what to
+  make" moments get them; the ⋮ menus stay calm rows. Always ask with pop-up questions, texts too (owner reminded us).
 - **After 2.364 (19 December 2026, the Shopping tab redone; `shopping.md` "Step 3"), pick up here:** built and pushed:
   All shops | My shops, chips, the lazy grid with names and letter strip, saving with the bookmark in a shop or by
   holding a tile (the + was tried and dropped the same day), My shops with faded broken shops, Add shop with "Choose a
@@ -226,10 +227,11 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 23 December 2026: the + sheet, mock-up only
-Owner compared the + sheet with Giftful's: too much text, and the app's menus feel "stock". Claude: a choice deserves
-cards, a ⋮ menu calm rows. Made a mock-up with three versions, dark and light. Owner: the stamp and the piggy bank go
-(noted, not removed yet). No app code changed.
+### 23 December 2026: the + sheet, Paste, no stamp or piggy bank (2.365)
+Owner: + sheet too much text, menus feel "stock"; three rounds of mock-ups, chose A2 "Outlined" (nothing "trying too
+hard") and benefit lines by pop-up. Stamp and piggy bank out in both styles, the saving is in the Undo message; found:
+Bought & received couldn't show messages (fixed). Paste button in Add a wish replaces the chip. Owner had to remind
+Claude to ask with pop-ups.
 
 ### 19 December 2026: the Shopping tab redone (2.364)
 Owner unhappy with the tab; interviewed: All shops | My shops, chips, names under logos, ~600 checked shops, every logo

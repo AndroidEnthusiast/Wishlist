@@ -236,7 +236,7 @@ class NavigationTest : NavigationBase() {
         // phone settle.) Back closes the menu, Home stays.
         compose.onAllNodes(hasText("Create list", substring = false)).assertCountEquals(0)
         tap("Add wish")
-        for (t in listOf("Add a wish", "New wishlist")) shows(t)
+        for (t in listOf("Add a wish", "Save wishes from any shop")) shows(t)
         phoneBack()
         compose.waitForIdle()
         tabOn("Home")
@@ -451,7 +451,7 @@ class AddWishOrderTest {
         val src = java.io.File("src/main/java/com/wishlist/app/AddWish.kt").readText()
         // Since 16 December 2026 (owner, after Giftful's form; docs/decisions/shopping.md): Link or name (when the link
         // isn't known), the photo row, Name, Price | Save to, size chips, Private, Edit's extras, the button.
-        val order = listOf("tr(\"Link or name\")", "PasteLinkChip(", "WishPhotoRow(", "NameField(", "PriceField(st, Modifier.weight(1f))", "SaveToField(", "SizeChips(", "PrivateRow(", "EditExtras(", "onClick = { saveNow() }")
+        val order = listOf("tr(\"Link or name\")", "PasteButton {", "WishPhotoRow(", "NameField(", "PriceField(st, Modifier.weight(1f))", "SaveToField(", "SizeChips(", "PrivateRow(", "EditExtras(", "onClick = { saveNow() }")
         val at = order.map { src.indexOf(it) }
         org.junit.Assert.assertTrue("in the prototype's order: $at", at.all { it >= 0 } && at == at.sorted())
         for (gone in listOf("Love it", "CategoryField(", "Exactly this", "FormHeading(", "Product link", "AddMoreDetails(", "WishPreview("))
@@ -464,7 +464,7 @@ class AddWishOrderTest {
 
 /**
  * "I have it" (owner, 12 November 2026: it replaces Owned and Received), since 1 December 2026 "Mark as received". It
- * goes straight to Bought & received with no question: the "Got it!" stamp for a moment (24 November 2026), then off
+ * goes straight to Bought & received with no question: at once off
  * the list, the total down, "Moved to Bought & received" + Undo. "Mark as bought" asks what you paid first.
  */
 class HaveItTest : NavigationBase() {
@@ -490,9 +490,9 @@ class HaveItTest : NavigationBase() {
 
     /**
      * "Mark as bought" (owner, 1 December 2026): "What did you pay?" with today's price filled in; cheaper than when
-     * added, the piggy bank ("Worth the wait"), then "Moved to Bought & received", and Home's "Saved".
+     * added, "Saved €65.00. Moved to Bought & received" with Undo (23 December 2026: no piggy bank any more).
      */
-    @Test fun markAsBoughtShowsThePiggy() {
+    @Test fun markAsBoughtSaysWhatYouSaved() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
         compose.runOnUiThread { Repo.addMine(app, Wish(44, "https://example.com/p", "Perfume", "", "", 39.95, 104.95, "EUR", "")) }
         send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
@@ -508,32 +508,30 @@ class HaveItTest : NavigationBase() {
         // Today's price is filled in.
         there("39.95")
         compose.onAllNodes(hasText("Save") and hasClickAction()).onFirst().performClick()
-        step(); there("Worth the wait")
+        step(); there("Saved €65.00. Moved to Bought & received"); there("Undo")
         org.junit.Assert.assertEquals(39.95, Repo.myBin.single { it.id == 44L }.paid!!, 0.0)
-        compose.onAllNodes(hasText("Done") and hasClickAction()).onFirst().performClick()
-        step(); there("Moved to Bought & received")
         org.junit.Assert.assertEquals(money(65.0, "EUR"), savedTotal(Repo.myBin))
+        compose.onAllNodes(hasText("Undo") and hasClickAction()).onFirst().performClick()
+        step()
+        org.junit.Assert.assertTrue("back on its list", Repo.myWishes.any { it.id == 44L && it.paid == null })
+        // Off the list again: these checks share the test phone's lists.
+        compose.runOnUiThread { Repo.receive(app, Repo.openMine, setOf(44L)) }
     }
 
-    /** With animations on (owner, 24 November 2026): first the "Got it!" stamp on the card, the wish still there; then it moves. */
-    @Test fun stampsFirst() {
+    /** With animations on too the wish leaves at once: no "Got it!" stamp any more (owner, 23 December 2026). */
+    @Test fun leavesAtOnceWithoutAStamp() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
         android.provider.Settings.Global.putFloat(app.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
-        compose.runOnUiThread { Repo.addMine(app, Wish(43, "https://example.com/l", "Lamp", "", "", 30.0, null, "EUR", "Home")) }
-        val before = Repo.myWishes.size
-        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
-        compose.waitForIdle()
-        tap("Mark as received")
-        compose.waitForIdle()
-        shows("Got it!")
-        org.junit.Assert.assertEquals("still on the list while stamped", before, Repo.myWishes.size)
-        org.robolectric.shadows.ShadowLooper.idleMainLooper(ReceivedFlow.STAMP_MS + 50, java.util.concurrent.TimeUnit.MILLISECONDS)
-        compose.waitForIdle()
-        org.junit.Assert.assertEquals(before - 1, Repo.myWishes.size)
-        org.junit.Assert.assertTrue(ReceivedFlow.stamping.isEmpty())
-        shows("Moved to Bought & received")
+        val lamp = Wish(43, "https://example.com/l", "Lamp", "", "", 30.0, null, "EUR", "Home")
+        compose.runOnUiThread { Repo.addMine(app, lamp); ReceivedFlow.receive(app, lamp) }
+        org.junit.Assert.assertTrue(Repo.myWishes.none { it.id == 43L })
+        org.junit.Assert.assertEquals(listOf(43L), ReceivedFlow.moved!!.ids)
+        compose.runOnUiThread { ReceivedFlow.undo(app) }
+        org.junit.Assert.assertTrue(Repo.myWishes.any { it.id == 43L })
+        compose.runOnUiThread { Repo.receive(app, Repo.openMine, setOf(43L)) }
+        val main = java.io.File("src/main/java/com/wishlist/app").walk().filter { it.extension == "kt" }.joinToString { it.readText() }
+        for (gone in listOf("StampOverlay(", "PiggyIcon(", "PiggyDialog(")) org.junit.Assert.assertFalse(gone, main.contains(gone))
+        org.junit.Assert.assertTrue("the golden padlock stays", main.contains("fun RestingPadlock("))
     }
 }
 

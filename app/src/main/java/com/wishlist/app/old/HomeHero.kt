@@ -185,7 +185,7 @@ private fun HomeStat(
 }
 
 /**
- * "Saved €65.00" with the little pink piggy, under Total value (owner, 1 December 2026). Its own tap: every wish you
+ * "Saved €65.00", under Total value (owner, 1 December 2026). Its own tap: every wish you
  * bought. 32 dp tall so the block stays compact; Compose widens a small tap area to 48 dp by itself.
  */
 @Composable
@@ -196,7 +196,6 @@ private fun SavedLine(text: String, onClick: () -> Unit) {
             .heightIn(min = 32.dp).padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        PiggyIcon(16.dp)
         FitText(tr("Saved %s", text), MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), look.cardInk(5L))
     }
 }

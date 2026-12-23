@@ -186,8 +186,6 @@ internal fun ListWishItem(
     }
     }
     }
-    // "I have it": the "Got it!" stamp for a moment before the wish leaves (owner, 24 November 2026; Objects.kt).
-    if (w.id in ReceivedFlow.stamping) StampOverlay(Modifier.matchParentSize().clip(look.cardShape(w.id, small = view != "rows")), big = view == "rows")
     }
 }
 

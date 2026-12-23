@@ -94,11 +94,10 @@ fun AccountSheet(
                         Icon(icon, null, tint = cs.primary, modifier = Modifier.size(26.dp))
                         Text(label, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(top = 16.dp))
-                        // "Saved €65.00" with the pink piggy (owner, 4 December 2026: moved here from Home's Total value).
+                        // "Saved €65.00" (owner, 4 December 2026: moved here from Home's Total value).
                         if (saved != null) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            PiggyIcon(16.dp)
                             Text(tr("Saved %s", saved), style = MaterialTheme.typography.labelMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                                color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
+                                color = cs.onSurfaceVariant)
                         }
                     }
                 }

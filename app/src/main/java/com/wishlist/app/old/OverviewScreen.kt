@@ -253,7 +253,5 @@ private fun WishLine(p: Placed, onOpen: () -> Unit, onUnstar: (() -> Unit)?, onL
         }
         IconButton(onClick = { sheet = true }) { Icon(AppIcons.MoreVert, tr("More"), tint = look.cardMuted(id)) }
     }
-    // "I have it": the "Got it!" stamp for a moment before the wish leaves (owner, 24 November 2026).
-    if (id in ReceivedFlow.stamping) StampOverlay(Modifier.matchParentSize().clip(look.cardShape(id, small = true)), big = false)
     }
 }

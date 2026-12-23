@@ -36,6 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -122,8 +125,6 @@ fun WishFormPage(
         else Repo.allMine(ctx).firstOrNull { d -> d.wishes.any { w -> w.bin == 0L && cleanUrl(w.url) == u } }
             ?.let { if (it.name == "My wishlist") tr(it.name) else it.name }
     }
-    // A product link on the clipboard (owner, 2.137): offered with one tap, never pasted by itself.
-    val clip = remember { if (edit != null || initialUrl.isNotEmpty()) null else copiedLink(ctx) }
     val targets = saveTargets(Repo.mineIds.map { it to (Repo.mineNames[it] ?: "My wishlist") }, Shared.lists)
     val here = Shared.active ?: MyLists.saveKey(Repo.openMine, false)
     val hereName = targets.firstOrNull { it.key == here }?.name ?: tr("My wishlist")
@@ -152,13 +153,21 @@ fun WishFormPage(
             OutlinedTextField(
                 st.field, { st.typed(it) },
                 label = { Text(tr("Link or name")) },
-                placeholder = { Text(tr("Paste a link, or type what you’d love"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                placeholder = { Text(tr("Paste a link, or type…"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
                 // A link typed by hand is read with the keyboard's Done; pasting one reads it at once.
                 keyboardActions = KeyboardActions(onDone = { val t = st.field.trim(); if (!st.busy && looksLikeLink(t)) st.go(t) }),
+                // Empty: Paste (owner, 23 December 2026, after Giftful). Filled in: ✕ empties it.
+                trailingIcon = {
+                    if (st.field.isEmpty()) PasteButton { st.paste(copiedText(ctx)) }
+                    else IconButton(onClick = { st.typed("") }) { Icon(AppIcons.Close, tr("Clear"), modifier = Modifier.size(20.dp)) }
+                },
                 singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)
             )
-            if (clip != null && st.field.isBlank() && !st.busy) PasteLinkChip(clip) { st.typed(clip) }
+            if (st.nothingToPaste) Text(
+                tr("Nothing to paste yet. Copy a link first."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
+                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }
+            )
         }
         val status = when {
             st.busy && st.title.isBlank() -> tr("Looking for the name, photo and price…")
@@ -250,10 +259,20 @@ fun WishFormPage(
     if (st.editCats) EditCategoriesScreen(onRenamed = { o, n -> if (st.cat == o) st.cat = n }) { st.editCats = false; if (st.cat.isNotEmpty() && st.cat !in Repo.cats) st.cat = "" }
 }
 
-/** A product link copied in another app ("https://…" in the clipboard's text), or null. */
-internal fun copiedLink(ctx: android.content.Context): String? = try {
+/** What was copied in another app, as text; null when nothing was. Read only when Paste is tapped. */
+internal fun copiedText(ctx: android.content.Context): String? = try {
     val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
     val c = cm.primaryClip
-    val t = if (c != null && c.itemCount > 0) c.getItemAt(0).coerceToText(ctx)?.toString() else null
-    t?.let { Regex("https?://\\S+").find(it)?.value }?.let { cleanUrl(it) }
+    if (c != null && c.itemCount > 0) c.getItemAt(0).coerceToText(ctx)?.toString()?.takeIf { it.isNotBlank() } else null
 } catch (e: SecurityException) { null }
+
+/** The longest name that Paste fills in from copied text. */
+private const val PASTED_NAME = 200
+
+/** What Paste puts in "Link or name": the product link in the copied text, else the text on one line as the name. */
+internal fun pasteInto(copied: String?): String? {
+    val t = copied?.trim().orEmpty()
+    if (t.isEmpty()) return null
+    Regex("https?://\\S+").find(t)?.value?.let { cleanUrl(it) }?.let { return it }
+    return t.replace(Regex("\\s+"), " ").take(PASTED_NAME)
+}

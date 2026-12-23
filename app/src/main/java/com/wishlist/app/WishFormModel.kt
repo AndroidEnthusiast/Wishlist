@@ -238,6 +238,7 @@ internal class WishFormState(
      * keyboard's Done; anything else is the wish's name, and then there is no link.
      */
     fun typed(v: String) {
+        nothingToPaste = false
         val before = field
         field = v
         val t = v.trim()
@@ -251,6 +252,16 @@ internal class WishFormState(
             url = ""
             if (edit == null || edit.url.isBlank()) { title = v; if (v.isNotBlank()) nameErr = false }
         }
+    }
+
+    /** Paste was tapped with nothing copied: said under the field until something is filled in. */
+    var nothingToPaste by mutableStateOf(false)
+        private set
+
+    /** Paste: the copied link reads its page at once, other text is the name ([pasteInto]). */
+    fun paste(copied: String?) {
+        val t = pasteInto(copied)
+        if (t == null) nothingToPaste = true else typed(t)
     }
 
     /** The name changed in its field: with no link, "Link or name" holds the name, so it follows. */

@@ -195,8 +195,8 @@ fun WishSheet(w: Wish, a: WishActions, onClose: () -> Unit) {
                 )
                 // Mark as bought (owner, 1 December 2026; Bought.kt): "What did you pay?", then Bought & received.
                 "bought" -> SheetRow({ Icon(AppIcons.Bag, null, tint = cs.onSurfaceVariant) }, tr("Mark as bought"), then { ReceivedFlow.ask(w, everywhere = a.everywhere != null) })
-                // Mark as received (was "I have it", owner 20 November 2026): straight to Bought & received with the
-                // "Got it!" stamp; "Moved to Bought & received" offers Undo.
+                // Mark as received (was "I have it", owner 20 November 2026): straight to Bought & received;
+                // "Moved to Bought & received" offers Undo.
                 "received" -> SheetRow(
                     { Icon(AppIcons.Gift, null, tint = cs.onSurfaceVariant) }, tr("Mark as received"),
                     then { a.everywhere?.received?.invoke() ?: ReceivedFlow.receive(ctx, w) }
@@ -233,9 +233,7 @@ fun SheetRow(
     detail: String? = null, chosen: Boolean? = null,
     // A picture of its own (a friend's photo, a wish's picture; owner, 22 November 2026: pickers as sheets) instead
     // of an icon in a tinted tile: drawn as it is, 32 dp, so the rows' lines still start after it.
-    tile: Boolean = true, enabled: Boolean = true,
-    // Drawn under the label instead of [detail] (the piggy with "Saved €65.00" on Bought & received).
-    under: (@Composable () -> Unit)? = null
+    tile: Boolean = true, enabled: Boolean = true
 ) {
     val look = LocalLook.current
     val quiet = look.design == "quiet"
@@ -257,8 +255,7 @@ fun SheetRow(
                 label, style = MaterialTheme.typography.bodyLarge.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Start),
                 color = if (danger) look.scheme.error else look.scheme.onSurface
             )
-            if (under != null) under()
-            else if (detail != null) Text(
+            if (detail != null) Text(
                 detail, style = MaterialTheme.typography.bodySmall.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Start),
                 color = look.scheme.onSurfaceVariant
             )

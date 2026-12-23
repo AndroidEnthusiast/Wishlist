@@ -7,9 +7,9 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Pick a + sheet (mock-up, 23 December 2026):** https://claude.ai/artifact/JqhwS451mEAdQCEafHBS6K: A2 "Outlined" is picked; confirm the words (round 3). Then
-  Claude builds it (`docs/decisions/design-reset.md`, last section).
-- **Take out the "Got it!" stamp and the piggy bank** (owner, 23 December 2026): first choose what shows instead.
+- **Try 2.365 (+ sheet, Paste, no stamp or piggy bank):** tap + on Home: the blue button and three outlined cards. Add
+  a wish: copy a shop's link first, then tap Paste in the field; also try it with nothing copied, and with a word. Mark
+  a wish that got cheaper as bought: "Saved €… Moved to Bought & received" with Undo, also from Bought & received.
 - **Try 2.364 (the Shopping tab redone; `shopping.md` "Step 3"):** tap "Shopping": All shops opens with the search,
   Recently opened, the category chips (tap "Tech") and every shop with its name; drag the letters on the right. Open a
   shop and tap the bookmark next to "Open in Chrome": "Saved to My shops"; back in All shops it has a tiny check mark.
@@ -69,7 +69,7 @@ Details of each item are in the doc named after it.
   category). Your photo › Bought & received: savings line at the top, "Bought myself" (tick, then what you paid) and
   "Received as a gift", the three tabs. Home's grey line ends in "saved €…" once you saved something. Gen Z chaos keeps
   its own + menu and Bought & received (as 2.312).
-- **Try 2.336 (Shopping list by shop):** tap your photo, then "Shopping list" (or a list's ⋮ > Shopping list). Tick two wishes from one shop, tap "Order at …": the first opens in Chrome; come back to the app and tap "Next (2 of 2)"; after the last, "Mark these 2 as bought?" shows the prices to check, then the piggy bank if you paid less. Also check: a friend who reserved one of them gets "already owned", not a thank-you.
+- **Try 2.336 (Shopping list by shop):** tap your photo, then "Shopping list" (or a list's ⋮ > Shopping list). Tick two wishes from one shop, tap "Order at …": the first opens in Chrome; come back to the app and tap "Next (2 of 2)"; after the last, "Mark these 2 as bought?" shows the prices to check, then a message with what you saved. Also check: a friend who reserved one of them gets "already owned", not a thank-you.
 - **Try 2.335 (Reservations run out), after running `supabase-together.sql`:** nothing shows at first: questions only come 30 days after this version is installed. Then "Still buying “…”?" (several at once: "Still buying 4 gifts?") opens Gifts I reserved with Still buying / I bought it / Unreserve; I bought it shows a grey "Bought" line. Check Gen Z chaos too.
 - **Try 2.334 (Price drop for givers):** reserve a gift on a friend's list: a message "Get told when it gets cheaper?" with "Turn on" (only the first time). App settings > Notifications has "Price drops on gifts I reserved". When the friend's app finds a lower price (below the price when it was added): a notification, tapping it opens that list on the gift; Gifts I reserved shows "Now €X, was €Y" in red. Gen Z chaos: its settings now also have "Back in stock".
 - **Try 2.333 (Sold out / back in stock):** open a wish whose shop says it is sold out (wait for two price checks, or pull down twice a few minutes apart): a grey "Sold out" label on its picture in every view and "Sold out at <shop>" under the price on its wish page? Back in stock later: one notification ("… is back in stock at €…"), and App settings > Notifications has a "Back in stock" switch. A friend's wish and a reserved gift show the label too. Change a sold-out wish's link: the label goes.
@@ -118,7 +118,7 @@ Details of each item are in the doc named after it.
 - **Design reset, next parts** (owner: one part per version; ask the order): Home, movement and gestures (also pulling a wish's page down) (the phone's back swipe
   follows the finger). `docs/decisions/look.md`, the last sections.
 - **Try 2.312:** the ⋮ of a wish looks the same on your own and Co-op lists (main action on top); "Mark as bought" asks
-  what you paid and shows the pink piggy bank when it was cheaper than when added (does it feel fun, not slow?); Home
+  what you paid; Home
   shows "Saved €…" under Total value; "Bought & received" (was Received gifts) shows the saving per wish. Words to
   check: "Worth the wait" as the piggy's title.
 - **Try 2.311:** a wish that got cheaper since you added it shows that price crossed out and "−20%" in red (on your

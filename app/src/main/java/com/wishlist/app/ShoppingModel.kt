@@ -31,8 +31,8 @@ internal class ShoppingState(private val c: Context, val listId: String?) {
         private set
     val typed = mutableStateMapOf<Long, String>()
 
-    /** The piggy bank after buying for less, as for one wish (Piggy.kt). */
-    var piggy by mutableStateOf<ReceivedFlow.Piggy?>(null)
+    /** What the last [saveMarks] saved ("€65.00"), for the message; null without a saving. */
+    var saved by mutableStateOf<String?>(null)
         private set
 
     val name: String? get() = listId?.let { Repo.mineName(it) }
@@ -122,12 +122,10 @@ internal class ShoppingState(private val c: Context, val listId: String?) {
         val paid = ws.associate { it.id to paidOnSave(it, typed[it.id].orEmpty()) }
         for (w in ws) Repo.receiveEverywhere(c, w.id, paid[w.id])
         ticked = ticked - ws.map { it.id }.toSet()
-        piggy = piggyFor(ws, paid)
+        saved = savedNow(ws, paid)
         load()
         return ws.map { it.id }
     }
-
-    fun piggyDone() { piggy = null }
 
     /** Undo: back on their lists, no longer bought. */
     fun undo(ids: List<Long>) {
@@ -138,20 +136,4 @@ internal class ShoppingState(private val c: Context, val listId: String?) {
     private fun save(o: ShoppingList.Order?) { order = o; ShoppingList.writeOrder(c, o) }
 
     private fun online() = pretendOnline ?: isOnline(c)
-
-    companion object {
-        /**
-         * The piggy bank for several wishes: what was saved in the currency with the most saved, all those wishes
-         * together (a picture of the first). Null when nothing was saved.
-         */
-        fun piggyFor(ws: List<Wish>, paid: Map<Long, Double>): ReceivedFlow.Piggy? {
-            val saved = ws.filter { it.savedFor(paid[it.id]) > 0.0 }
-            val (cur, group) = saved.groupBy { it.currency }.maxByOrNull { (_, l) -> l.sumOf { it.savedFor(paid[it.id]) } } ?: return null
-            val p = group.sumOf { paid[it.id] ?: 0.0 }
-            val s = Math.round(group.sumOf { it.savedFor(paid[it.id]) } * 100) / 100.0
-            // The piggy's starting price is the wish's (startPrice): all of them together.
-            val w = group[0].copy(price = p + s, oldPrice = null, currency = cur)
-            return ReceivedFlow.Piggy(w, p, s)
-        }
-    }
 }
