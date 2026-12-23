@@ -5,8 +5,8 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **After the + sheet mock-up (23 December 2026; `design-reset.md`, last section):** ask which version (A1 to A4) the
-  owner picks, then build it. Also ask what replaces the "Got it!" stamp and the piggy bank (both go) and if the padlock stays.
+- **After the + sheet mock-up (23 December 2026; `design-reset.md`, last section):** the owner picked A2
+  "Outlined"; once the lines under Wishlist and Group are confirmed, build it. Also ask what replaces the "Got it!" stamp and the piggy bank (both go) and if the padlock stays.
 - **After 2.364 (19 December 2026, the Shopping tab redone; `shopping.md` "Step 3"), pick up here:** built and pushed:
   All shops | My shops, chips, the lazy grid with names and letter strip, saving with the bookmark in a shop or by
   holding a tile (the + was tried and dropped the same day), My shops with faded broken shops, Add shop with "Choose a

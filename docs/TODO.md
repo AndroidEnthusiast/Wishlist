@@ -7,7 +7,7 @@ it**, grouped as below, with a recommendation. Add every new open item here the 
 Details of each item are in the doc named after it.
 
 ## Now
-- **Pick a + sheet (mock-up, 23 December 2026):** https://claude.ai/artifact/JqhwS451mEAdQCEafHBS6K: A1, A2, A3 or A4? Then
+- **Pick a + sheet (mock-up, 23 December 2026):** https://claude.ai/artifact/JqhwS451mEAdQCEafHBS6K: A2 "Outlined" is picked; confirm the words (round 3). Then
   Claude builds it (`docs/decisions/design-reset.md`, last section).
 - **Take out the "Got it!" stamp and the piggy bank** (owner, 23 December 2026): first choose what shows instead.
 - **Try 2.364 (the Shopping tab redone; `shopping.md` "Step 3"):** tap "Shopping": All shops opens with the search,

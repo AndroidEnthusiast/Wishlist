@@ -265,3 +265,6 @@ may skip it. The seven points:
 - **Owner on round 1 (23 December 2026):** likes A most "for now", and "generally designs that aren't trying too hard",
   which B and C do; "the images are massive". So: no illustrations, small icons, calm. Round 2 in the same mock-up:
   A1 "Same shape", A2 "Outlined", A3 "No boxes", A4 "Short"; not picked yet.
+- **Owner picks A2 "Outlined" (23 December 2026)**, with other words: each line "needs to be very concrete" and say
+  "exactly what it does". Owner's own: Gift exchange "Draw names and exchange gifts". Claude's proposals, not confirmed
+  yet: Wishlist "Save wishes, alone or with others"; Group "Share wishlists and reserve gifts" (round 3 in the mock-up).
