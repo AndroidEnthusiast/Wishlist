@@ -341,3 +341,19 @@ may skip it. The seven points:
 - **Round 3:** https://claude.ai/artifact/F2BmfZNXVird3g8HCryFkN (copy `docs/designs/round3/index.html`): 1 "Drawer and Logo
   together", 2 "Small drawer", 3 "Only the logo", 4 "Beside the price" (Claude's pick: nothing covers the photo, room for
   Reserve), 5 "Floating logo"; each also as a friend's wish with Reserve; Home as Drawers or Piles. Not picked yet.
+
+### The design book: screen by screen (owner, 1 January 2027)
+- **Picked: "Beside the price"** (round 3, number 4) for the page of a wish: photo free, whole name, price left, soft shop
+  button (logo, name, arrow) right, 2 lines of description with "More" as a word, Price history under the three dots.
+- **Refused:** both Homes of round 3 (Drawers and Piles): they brought a style of their own.
+- **How we work now:** one screen at a time, Claude guides and makes concepts for each; screens may differ but must be one
+  coherent, on-brand family, made the way professional teams do it. Nothing is built before the whole app is clickable.
+- **The book:** https://claude.ai/artifact/VZPKkATSF6vhVfRoke7qXV (slug e74570b5-3d9d-46ed-be62-9726535ab148, copy
+  `docs/designs/book/index.html`; update this same page for each next screen). Proposed by Claude, the owner hasn't
+  answered yet: the family rules (Fraunces only for the large name on a screen; photos free, nothing on them; corners 36,
+  24, 20, panels 32, round buttons; what on the left, who or where on the right; one filled button per screen; warm greys
+  with the theme colour only for chosen, new and the +; 20 from the edge), the route and the checks before a screen's tick.
+- **Route:** a wish (picked), Home (choosing), a wishlist (yours and a friend's), add a wish and menus, friends, messages,
+  shopping, groups and gift exchanges, you/settings/bin/notifications, welcome/empty/offline/pop-ups, clickable app, build.
+- **Home, three concepts:** A "One leads" (Claude's pick: nearest date or last opened is large, the rest rows), B "Gallery",
+  C "Shelves"; each with and without the tabs. To ask: no tabs (shared lists show who), the list's dots move into the list.

@@ -5,9 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE: the overhaul (1 January 2027; `design-reset.md`, last section).** Round 3 of the mock-up (five small
-  shop buttons; Home as Drawers or Piles) is with the owner: get their pick, then a clickable version of
-  the whole app, then one big version. Build nothing before a pick. What they like elsewhere: make it better, say how.
+- **START HERE: the overhaul (1 January 2027; `design-reset.md`, "The design book").** Screen by screen: the wish page is
+  picked ("Beside the price"); Home's three concepts (A, B, C; tabs or not) are with the owner. Then the next screen on the
+  route, in the same book page and only with its rules. Build nothing before the whole app is clickable and approved.
 - **After 2.366 (23 December 2026, the softer app; `design-reset.md`, last section):** ask how the warm grey feels (not
   brown?), and Home without numbers, people without boxes and the soft + (TODO "Try 2.366"). Gen Z chaos is untouched.
 - **After 2.365 (23 December 2026; `design-reset.md`, last section):** ask how the + sheet, the Paste button and the
