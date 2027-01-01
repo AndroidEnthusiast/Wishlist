@@ -386,3 +386,14 @@ may skip it. The seven points:
   New wishlist: 1 "One sheet", 2 "On the page itself" (Claude's pick), 3 "Step by step", 4 "Start with an idea". Menus and
   sheets, ten of them in each style: 1 "Quiet rows", 2 "Quick buttons" (Claude's pick), 3 "Groups". Every menu stays a
   bottom sheet. Still to do in this step: a wishlist's settings, its cover, description, wishes from other lists.
+- **One screen or topic per round** (owner, 1 January 2027: "stop shoehorning in multiple screens per question"). The menus'
+  style is discussed on its own later; then the owner wants advice on a wish's menu: which options to keep or remove.
+- **Picked:** New wishlist = **"One sheet"**. **Share, bin and ⋮ under each wish on a list go**; instead **holding a wish**
+  lifts it up with a small menu next to it, like Giftful (their recording: the wish dips, grows, the rest dims, a menu
+  unfolds below or above it). This replaces "a hold ticks at once" (2.304, `wish-cards.md`) and, for this menu only, "every
+  menu is a bottom sheet". The menu has **"Select"**: then tick boxes on all wishes, and move, copy or delete several.
+- **Hold and select, proposed** (the book; the create screen and menus are `docs/designs/book/create-and-menus-1.html`): the
+  rest blurs, no box around the wish; hold, slide and let go in one movement; Select on top; while selecting: ✕, "3
+  selected", Select all on top, Move / Copy / Delete at the bottom; Undo after moving or deleting (a Co-op list asks).
+  Dragging to reorder leaves the hold: "Change the order" under "Newest first". Claude's advice: keep ⋮ on the opened wish
+  (a hold can't be seen, TalkBack) plus a hint the first time. To keep: a wish someone reserved can't be moved, only copied.
