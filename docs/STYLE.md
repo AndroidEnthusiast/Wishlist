@@ -16,7 +16,7 @@ Every screen must pass all eight; they come before every other rule here.
 8. **A good default beats a setting.** Choice only where people really differ (currency, notifications, privacy, view).
 
 **Never just copy a competitor** (owner, 1 January 2027): build a better version of what the owner likes there, and say what
-is better about it (`docs/decisions/design-reset.md`, last section).
+is better about it (`docs/decisions/overhaul.md`).
 
 ## Use the app's own parts
 - Buttons, dialogs, switches, top bars and icons come from `StyledButtons.kt` / `StyledBars.kt` / `AppIcons.kt` (split from `Styled.kt` in 2.242) (`Button`, `OutlinedButton`, `TextButton`,

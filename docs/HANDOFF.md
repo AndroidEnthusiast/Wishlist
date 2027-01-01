@@ -5,7 +5,7 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE: the overhaul (1 January 2027; `design-reset.md`, "The design book").** Screen by screen: the wish page is
+- **START HERE: the overhaul (1 January 2027; `overhaul.md`, "The design book").** Screen by screen: the wish page is
   picked ("Beside the price"); Home too (One leads, Nunito, slim pill); the wishlist is Loose photos; New wishlist is One sheet; holding a wish (menu, Select) is with the owner; one topic per round. Each step includes its sheets; one build, no test app. Push back when you know better (owner). Then the next screen on the
   route, in the same book page; no rules fixed yet, skip no screen. Build nothing before the whole app is clickable and approved.
 - **After 2.366 (23 December 2026, the softer app; `design-reset.md`, last section):** ask how the warm grey feels (not
