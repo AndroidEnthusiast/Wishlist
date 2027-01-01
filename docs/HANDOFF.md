@@ -6,8 +6,8 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Next session
 - **START HERE: the overhaul (1 January 2027; `design-reset.md`, "The design book").** Screen by screen: the wish page is
-  picked ("Beside the price"); Home's three concepts (A, B, C; tabs or not) are with the owner. Then the next screen on the
-  route, in the same book page and only with its rules. Build nothing before the whole app is clickable and approved.
+  picked ("Beside the price"); Home round 2 (five versions, letters, buttons) is with the owner. Then the next screen on the
+  route, in the same book page; no rules fixed yet, skip no screen. Build nothing before the whole app is clickable and approved.
 - **After 2.366 (23 December 2026, the softer app; `design-reset.md`, last section):** ask how the warm grey feels (not
   brown?), and Home without numbers, people without boxes and the soft + (TODO "Try 2.366"). Gen Z chaos is untouched.
 - **After 2.365 (23 December 2026; `design-reset.md`, last section):** ask how the + sheet, the Paste button and the

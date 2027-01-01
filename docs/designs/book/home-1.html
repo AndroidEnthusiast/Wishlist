@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wishlist design book</title>
+<meta name="claude:search" content="The design book for a wishlist app: the shared rules for type, colour, corners and buttons, the order in which the screens are designed, the chosen wish page, and three clickable concepts for Home to compare in different situations. A design system and redesign prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#171716,#f5f4f2);--mut:light-dark(#5f5d5a,#aaa7a2);--line:light-dark(#e3e1dd,#2b2a29);--soft:light-dark(#f1f0ed,#1f1e1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:700;text-wrap:balance}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px}p{margin:0;max-width:65ch}
+.w{max-width:1160px;margin:auto;padding:28px max(4vw,16px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:inherit}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+#bar{position:sticky;top:0;z-index:20;background:var(--bg);border-block:1px solid var(--line)}#bar>div{max-width:1160px;margin:auto;padding:8px max(4vw,16px);display:flex;gap:6px}
+#bar button{min-height:44px;padding:0 15px;border-radius:22px;background:var(--soft);font-weight:600;font-size:15px;white-space:nowrap}#bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#dk{margin-left:auto}
+#say{min-height:96px;margin-bottom:20px}#say p{color:var(--mut);margin-top:8px}
+#ph{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px}figure{margin:0;flex:none;width:340px;scroll-snap-align:start}figcaption{font-weight:600;margin-bottom:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 40px;margin-top:18px}.two b{display:block}.two p{color:var(--mut)}
+/* phone */
+.p{--pg:#f8f7f6;--ca:#fff;--i:#191918;--m:#62605c;--l:#e2e0dc;--s:#ecebe8;--dr:#c62828;width:340px;height:720px;border-radius:38px;overflow:hidden;position:relative;background:var(--pg);color:var(--i);font-size:15px;line-height:1.45;box-shadow:0 0 0 1px var(--line)}
+.dk .p{--pg:#131313;--ca:#1f1f1f;--i:#f6f5f3;--m:#aaa8a4;--l:#2f2e2e;--s:#272626;--dr:#ff8478}
+.sc{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding-bottom:110px}.sc::-webkit-scrollbar,.deck::-webkit-scrollbar,.shelf::-webkit-scrollbar{display:none}
+.p h3{margin:0;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}.F h3,.F .big{font-family:Fraunces,Georgia,serif;font-weight:600}
+.big{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{color:var(--m)}.sm{font-size:13px}.n{font-weight:600}.pr{font-variant-numeric:tabular-nums}
+.ph{background:var(--t);overflow:hidden;position:relative;display:block}.ph>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:var(--pd,0)}.ph>.cv{object-fit:cover;padding:0}
+.lg{width:var(--z,36px);height:var(--z,36px);border-radius:28%;overflow:hidden;flex:none;display:grid;place-items:center;background:#fff;color:#191918;font-weight:700;font-size:calc(var(--z,36px)*.45);box-shadow:0 0 0 1px #0000001a}.lg img{width:100%;height:100%;display:block}
+.hdr{display:flex;align-items:center;padding:16px 16px 0;height:62px;position:relative;z-index:4}.hdr>*{width:44px;height:44px;display:grid;place-items:center}.hdr>:first-child{margin-right:auto}.hdr .big{width:auto;font-size:26px;padding-left:4px}
+.me{width:34px;height:34px;border-radius:50%;background:var(--s);display:grid;place-items:center;font-weight:600;font-size:14px}
+.nav{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:18px;height:60px;border-radius:30px;background:var(--i);color:var(--pg);display:flex;gap:8px;padding:0 10px;align-items:center}.nav span{width:46px;height:46px;display:grid;place-items:center;opacity:.72}.nav .on{opacity:1}.nav .on svg{fill:currentColor}.nav .pl{opacity:1;border-radius:50%;background:var(--pg);color:var(--i)}
+.ab{color:var(--m);max-width:none;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ab.o{display:block}.mo{font-weight:600;min-height:44px}
+.hi svg{width:100%;height:56px;overflow:visible;display:block;margin-top:8px}.hi .r{display:flex;justify-content:space-between;align-items:baseline}
+.cols{columns:2;column-gap:12px;padding:0 16px}.cols>*{break-inside:avoid;margin-bottom:20px;display:block;width:100%}
+.hd{padding:6px 20px 18px}.cl{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* the shop that slides up */
+.shop{position:absolute;inset:0;z-index:10;transform:translateY(102%);transition:transform .46s cubic-bezier(.32,.72,0,1);background:var(--b);color:#fff;border-radius:34px 34px 0 0;display:flex;flex-direction:column;visibility:hidden}
+.in .shop{transform:translateY(0);visibility:visible}.shop .sh{display:flex;align-items:center;gap:12px;padding:14px 16px;width:100%;min-height:72px}.shop .sh .x{margin-left:auto}
+.site{flex:1;background:#fff;color:#191918;border-radius:26px 26px 0 0;padding:18px;overflow:hidden;display:grid;align-content:start;gap:12px}.site .ph{height:300px;border-radius:12px}.site i{display:block;height:12px;border-radius:6px;background:#e9e7e3}.site u{display:grid;place-items:center;text-decoration:none;height:48px;border-radius:10px;background:#191918;color:#fff;font-weight:600}
+.obj{display:block;position:relative;margin:4px auto 0;width:var(--w1);height:var(--h1)}.obj>.ph{height:100%;border-radius:36px}
+.wide{width:auto;margin:4px 20px 0;height:340px}
+.tx{padding:22px 24px 0}.wish .sc{padding-bottom:40px}.fr .sc{padding-bottom:110px}
+.ab.o{margin-bottom:0}
+.go{display:flex;align-items:center;gap:10px;background:var(--i);color:var(--pg);border-radius:36px;padding:6px 18px 6px 6px;font-weight:600;min-height:60px}.go .lg{--z:48px;border-radius:50%}.go .ic{width:18px;height:18px}
+.on1{position:absolute;right:-4px;bottom:-26px;min-height:72px;box-shadow:0 0 0 6px var(--pg)}.on1 .lg{--z:60px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 18px}.line .go{min-height:52px;background:var(--s);color:var(--i);padding:5px 16px 5px 5px}.line .lg{--z:42px}
+.line>:first-child{flex:none}.line .go>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wide .ph>:not(.cv),.v3 .ph>:not(.cv){padding-bottom:46px}.shop .ph>*{padding-bottom:var(--pd,0)!important}
+.dim{position:absolute;inset:0;z-index:11;background:#0007;opacity:0;visibility:hidden;transition:opacity .25s;width:100%}.sheet{position:absolute;z-index:12;left:0;right:0;bottom:0;background:var(--ca);border-radius:32px 32px 0 0;padding:20px 22px 26px;transform:translateY(102%);visibility:hidden;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.mn .dim{opacity:1;visibility:visible}.mn .sheet{transform:none;visibility:visible}.sheet button{display:flex;gap:14px;align-items:center;width:100%;min-height:50px}.sheet .del{color:var(--dr)}.sheet .m{margin:0 0 8px}
+
+.p{--ac:#0957d0;--tint:#dfe9fb}.dk .p{--ac:#79adff;--tint:#22324d}
+.tx{padding:22px 20px 0}figcaption{font-size:20px;font-weight:700;margin:0}figure>p{color:var(--mut);font-size:14px;margin:2px 0 12px;min-height:84px}
+.nav{background:var(--s);color:var(--i)}.nav .pl{background:var(--tint);color:var(--ac)}
+.nav::before{content:"";position:absolute;inset:0;border-radius:30px;background:var(--s);z-index:-1}.nav::after{content:"";position:absolute;z-index:-2;left:-60px;right:-60px;bottom:-18px;height:112px;background:linear-gradient(transparent,var(--pg) 62%);pointer-events:none}
+@media(max-width:700px){#bar>div{gap:4px}#bar button{padding:0 9px!important;font-size:12.5px!important}figure>p{min-height:0!important}}
+.tabs{display:flex;gap:22px;padding:10px 20px 0;font-weight:600;color:var(--m)}.tabs span{padding:8px 0;min-height:44px;border-bottom:2.5px solid transparent}.tabs .on{color:var(--i);border-color:var(--ac)}
+.hm{padding:16px 20px 0}.hm .ph{border-radius:24px}.ttl{display:flex;align-items:center;gap:12px;justify-content:space-between}.ttl>div{min-width:0}.ttl h3{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.who{display:flex;align-items:center;gap:8px;background:var(--s);border-radius:24px;padding:5px 14px 5px 5px;font-weight:600;font-size:14px;flex:none;min-height:44px}.who i{width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--ac);display:grid;place-items:center;font-style:normal;flex:none}
+.lead .ph{height:300px;border-radius:36px}.lead .ttl{margin:16px 0 26px}.lead h3{font-size:26px}
+.rw{display:flex;gap:16px;align-items:center;padding:8px 0;min-height:88px}.rw .ph{width:72px;height:72px;border-radius:20px;flex:none}.rw>div{flex:1}.rw h4,.two2 h4{margin:0;font-size:16px;font-weight:600}.rw .who{padding-right:5px}.rw .who b{display:none}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:24px 14px}.two2 .ph{height:172px;margin-bottom:10px}.two2 .r{display:flex;justify-content:space-between;gap:8px}.two2 .who{padding:0;min-height:0;background:none}.two2 .who b{display:none}
+.shf{margin:0 -20px 28px}.shf .ttl{padding:0 20px}.shf .rr{display:flex;gap:10px;overflow-x:auto;padding:12px 20px 0;scrollbar-width:none}.shf .ph{flex:none;width:128px;height:160px}
+.none{background:var(--s)!important;display:grid;place-items:center}.none svg.ic{position:static;width:28px;height:28px;padding:0}
+.note{display:flex;align-items:center;gap:10px;margin-top:20px;color:var(--m);font-size:14px;min-height:48px}.note span:last-child{margin-left:auto}
+.soft{display:grid;place-items:center;min-height:52px;border-radius:26px;background:var(--s);font-weight:600;width:100%;margin-top:20px}
+#road{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 32px}#road li{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}#road span{color:var(--mut);font-size:14px;text-align:right}#road .d{font-weight:700}#road .d span{color:inherit}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px 48px;margin-top:24px}.kit h3{font:700 17px/1.3 "Plus Jakarta Sans",sans-serif;margin:0 0 12px}.kit p{color:var(--mut);margin-top:10px;font-size:15px}
+.kit .big1{font:600 32px/1.1 Fraunces,serif}.kit .sw{display:flex;gap:8px}.kit .sw b{flex:1;height:64px;border-radius:20px;box-shadow:inset 0 0 0 1px #8884}.kit .cr{display:flex;gap:10px;align-items:end}.kit .cr b{background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:600;flex:1;height:76px}
+.demo{--s:light-dark(#ecebe8,#272626);--i:var(--ink);--pg:var(--bg);--m:var(--mut);background:none;display:grid;gap:10px;font-size:15px}.demo .go{background:var(--s);color:var(--i);justify-self:start}.fill{min-height:52px;border-radius:26px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600}
+</style></head><body>
+<div class="w"><h1>Wishlist design book</h1><p style="margin-top:10px;color:var(--mut)">The rules that keep every screen in one family, and the screens we choose one by one. Now choosing: Home.</p></div>
+<div id="bar"><div role="group" aria-label="What Home shows"><button id="s0">Usual</button><button id="s1">New user</button><button id="s2">Many lists</button><button id="tb">Tabs</button><button id="dk">Dark</button></div></div>
+<div class="w"><h2>Home, three concepts next to your chosen wish page</h2><p id="say" style="margin:8px 0 22px;color:var(--mut);min-height:0"></p><div id="ph" tabindex="0" aria-label="Four phones, scroll sideways"></div>
+<p style="font-size:14px;color:var(--mut);margin-top:10px">List names, people and some products are made up. One change from today: the three dots of a wishlist move from Home into the wishlist itself.</p></div>
+<div class="w"><h2>The family rules</h2><p style="color:var(--mut);margin-top:8px">All taken from the wish page you picked. A new screen may only use these parts.</p><div class="kit">
+<div><h3>Two kinds of letters</h3><div class="big1">Names have character</div><p style="color:var(--ink);font-size:16px">Everything else is clear and plain.</p><p>The soft letters are only for the large name on a screen: a wish, a wishlist, a person, a page. In rows and under small photos, names are plain too.</p></div>
+<div><h3>Nothing covers a photo</h3><div class="cr"><b style="border-radius:36px">Large, 36</b><b style="border-radius:24px">Small, 24</b><b style="border-radius:38px">Button, round</b></div><p>Photos lie free on the page, with no box around them. These corners, plus 20 for the smallest photos and 32 for panels, replace the 19 of today.</p></div>
+<div><h3>What on the left, who or where on the right</h3><div class="demo"><span class="go"><span class="lg"><img src="lululemon.png" alt=""></span><span>Lululemon</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div><p>This soft button is our signature. On a wish it’s the shop. On Home it’s the person you share a list with.</p></div>
+<div><h3>One filled button per screen</h3><div class="demo"><span class="fill">Reserve</span></div><p>Black, or white at night. Small things like More are just words.</p></div>
+<div><h3>Warm grey, and your colour where it matters</h3><div class="sw"><b style="background:#f8f7f6"></b><b style="background:#ecebe8"></b><b style="background:#191918"></b><b style="background:#0957d0"></b><b style="background:#c62828"></b></div><p>Page, soft button, letters, your theme colour, price drop. Your theme colour marks only what is chosen or new, and the +. Every pair is measured so it reads well.</p></div>
+<div><h3>Same space, same movement</h3><p style="margin:0">Always 20 from the edge of the screen. Things you open slide up and slide back down to where they came from. Everything you tap is big enough for a thumb.</p></div></div></div>
+<div class="w"><h2>The route</h2><p style="color:var(--mut);margin-top:8px">Every screen, grouped into families. For each: concepts, you choose, I check it against the rules, and only then the next.</p><ol id="road"></ol></div>
+<div class="w"><h2>Before a screen gets its tick</h2><div class="two">
+<div><b>It passes the hard cases</b><p>No photo, a very long name, one list or twenty, large letters, a small phone, light and dark.</p></div>
+<div><b>It works when things go wrong</b><p>Offline, still loading, empty, or something a friend has just removed.</p></div>
+<div><b>It sits next to the others</b><p>I put it beside every chosen screen. Anything that looks like a different app goes back.</p></div>
+<div><b>Nothing got lost</b><p>I compare it with today’s screen, so no button or function disappears without you knowing.</p></div>
+<div><b>You try it all together</b><p>At the end you click through the complete app on your phone, before I build it.</p></div>
+<div><b>The code guards it</b><p>Automatic checks refuse a button, corner or colour that isn’t in this book, also in a year’s time.</p></div></div></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const P={down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',back:'M15 5l-7 7 7 7',heart:'M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',bell:'M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4',share:'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',chat:'M4 5h16v11H10l-4 4v-4H4z',plus:'M12 5v14M5 12h14',shop:'M4 9l2-5h12l2 5M5 9v11h14V9M4 9h16M10 20v-6h4v6',ppl:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 4.500a3.500 3.500 0 0 1 0 6M18 14.500c2 .8 3 2.700 3 5.500',edit:'M5 19l1-4L16 5l3 3L9 18z',bag:'M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0',move:'M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3',eye:'M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',bin:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',out:'M7 17L17 7M9 7h8v8',line:'M4 7h6v5h5v5h5',text:'M5 7h14M5 12h14M5 17h9'};
+const ic=n=>`<svg class="ic" ${n=='dots'?'style="stroke-width:3.6"':''} viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const S=b=>`<svg viewBox="0 0 200 200" aria-hidden="true" style="padding:10%">${b}</svg>`;
+const W=[
+{n:'Houten kerstboom // Spira Slim » 190cm / Ø 72cm (Extra groot)',s:'Houtenkerstboom',p:'€170.95',t:'#ece9e4',b:'#5a5147',i:'<img src="tree.jpg" alt="" style="--pd:5%">',w:236,h:300,hc:210,a:'Spira Slim houten kerstboom met een hoogte van 190 cm inclusief standaard en een doorsnede van 72 cm. Deze Spira Slim heeft een groot formaat en staat fantastisch in elk interieur.',c:'Lower in November',q:[36,36,22,22,10,10,26,26]},
+{n:'Lightweight Track Jacket Reflective Effect',s:'Lululemon',l:'lululemon',p:'$168',t:'#e5e5e4',b:'#c8102e',i:'<img class="cv" src="jacket.jpg" alt="">',w:252,h:304,hc:186,a:'A light jacket for running in the evening, with lines that light up in the lamps of a car.',c:'Same as when you added it',q:[24,24,24,24,24,24,24,24]},
+{n:'Tesori D’Oriente Aromatisch Musk, Spray 100 ml',s:'Amazon',l:'amazon',p:'€6.70',o:'€8.91',t:'#f9f9f9',b:'#232f3e',i:'<img src="musk.jpg" alt="" style="--pd:8%">',w:220,h:304,hc:200,a:'Merk Tesori d’Oriente. Geur: witte muskus. Inhoud: 100 ml.',c:'Lowest it has been',q:[44,44,44,32,32,32,12,12]},
+{n:'Table lamp, opal glass',s:'IKEA',l:'ikea',p:'€49.99',t:'#dbe6ea',b:'#0058a3',w:280,h:280,hc:150,a:'A small lamp with a glass shade and a soft, even light.',c:'Same as when you added it',q:[24,24,24,24,24,24,24,24],i:S('<ellipse cx="100" cy="176" rx="46" ry="6" fill="#0001"/><path d="M92 105h16v60H92z" fill="#b98c4a"/><ellipse cx="100" cy="168" rx="36" ry="8" fill="#a87c3d"/><path d="M38 108C38 52 66 26 100 26s62 26 62 82c-30 12-94 12-124 0z" fill="#fffdf6"/><path d="M118 29c28 8 44 34 44 79-14 6-32 8-50 9 22-22 20-62 6-88z" fill="#eadfc8"/>')},
+{n:'2023 Updated Design Hook Eze Fishing Gear Knot Tying Tool',s:'Amazon',l:'amazon',p:'$13.99',t:'#ffffff',b:'#232f3e',i:'<img class="cv" src="hook.jpg" alt="">',w:292,h:286,hc:150,a:'Ties the knot for you, and covers the hook while you walk.',c:'Lower in October',q:[30,12,12,12,26,26,26,26]},
+{n:'Reading chair in moss green',s:'IKEA',l:'ikea',p:'€229.00',t:'#dfe5d7',b:'#0058a3',w:260,h:292,hc:190,a:'A low chair with a deep seat and a high, curved back.',c:'Lowest it has been',q:[44,44,30,30,30,30,14,14],i:S('<ellipse cx="100" cy="182" rx="66" ry="6" fill="#0001"/><path d="M58 146l-10 36M142 146l10 36" stroke="#a87b48" stroke-width="8" stroke-linecap="round"/><path d="M48 92c0-44 20-68 52-68s52 24 52 68v36H48z" fill="#66794f"/><path d="M120 27c20 8 32 30 32 65v36h-26c8-34 6-74-6-101z" fill="#536540"/><rect x="28" y="92" width="30" height="58" rx="15" fill="#72875a"/><rect x="142" y="92" width="30" height="58" rx="15" fill="#5b6e46"/><rect x="50" y="112" width="100" height="40" rx="14" fill="#7d9364"/>')},
+{n:'Stoneware mugs, set of two',s:'Pottery',p:'€34.50',t:'#f0dfe0',b:'#5a4a4c',w:260,h:280,hc:150,a:'Two mugs, thrown by hand.',c:'',q:[1,1],i:S('<ellipse cx="96" cy="172" rx="58" ry="7" fill="#0001"/><path d="M138 84c40-8 44 56-2 58" fill="none" stroke="#a9523a" stroke-width="13"/><path d="M42 56h102v88c0 18-12 28-28 28H70c-16 0-28-10-28-28z" fill="#c8694c"/><path d="M118 56h26v88c0 18-12 28-28 28h-8c8-30 10-80 10-116z" fill="#ad563c"/><ellipse cx="93" cy="56" rx="51" ry="11" fill="#f3e6d8"/><ellipse cx="93" cy="58" rx="43" ry="7" fill="#7d3b28"/>')},
+{n:'Wireless headphones',s:'Sound',p:'€219.00',t:'#e3dfee',b:'#4b4760',w:260,h:280,hc:150,a:'Light, with soft cushions.',c:'',q:[1,1],i:S('<path d="M44 124V98a56 56 0 0 1 112 0v26" fill="none" stroke="#4b4760" stroke-width="11"/><rect x="28" y="106" width="36" height="62" rx="18" fill="#5d5876"/><rect x="136" y="106" width="36" height="62" rx="18" fill="#4b4760"/><rect x="54" y="112" width="15" height="50" rx="7" fill="#2f2c3f"/><rect x="131" y="112" width="15" height="50" rx="7" fill="#2f2c3f"/>')}];
+
+let dark=matchMedia('(prefers-color-scheme:dark)').matches,st=0,tabs=false;
+const lg=w=>`<span class="lg">${w.l?`<img src="${w.l}.png" alt="">`:w.s[0]}</span>`;
+const pic=w=>w?`<span class="ph" style="--t:${w.t}">${w.i}</span>`:`<span class="ph none">${ic('plus')}</span>`;
+const shop=w=>`<div class="shop" style="--b:${w.b}"><button class="sh" data-go aria-label="Back to the wish">${lg(w)}<span><span class="n" style="display:block">${w.s}</span><span class="sm">${w.p} on your list</span></span><span class="x">${ic('down')}</span></button><div class="site">${pic(w)}<i style="width:85%"></i><i style="width:55%"></i><u>Add to basket</u><i></i><i style="width:92%"></i></div></div>`;
+const w1=W[1];
+const wish=`<div class="p wish"><div class="hdr"><button aria-label="Close">${ic('down')}</button><button aria-label="Love it">${ic('heart')}</button><button aria-label="More options">${ic('dots')}</button></div><div class="sc" tabindex="0" style="padding-top:62px"><div class="obj" style="--w1:${w1.w}px;--h1:${w1.h}px">${pic(w1)}</div><div class="tx"><h3>${w1.n}</h3><div class="line"><span class="pr n" style="font-size:22px">${w1.p}</span><button class="go" data-go aria-label="Visit Lululemon">${lg(w1)}<span>${w1.s}</span>${ic('out')}</button></div><p class="ab">${w1.a}</p><button class="mo" data-more>More</button></div></div>${shop(w1)}</div>`;
+// name, line, photos (newest first), shared with
+const A=[['Birthday','6 wishes · in 3 weeks',[1,7,5,6],''],['For the house','9 wishes',[3,6,5],''],['Living together','4 wishes',[5,3,0],'Noor'],['Christmas','3 wishes',[0,2,4],''],['Family','5 people',[2,1,3],'Mum']];
+const N=[['My wishlist','Add your first wish',[],'']];
+const M=[...A,['Books and games for rainy Sundays','12 wishes',[7,4,2],''],['Travel','2 wishes',[4,1],''],['Ideas for Dad','4 wishes',[2,7,0],'Alex'],['Someday','31 wishes',[5,0,3],'']];
+const who=n=>n?`<span class="who"><i>${n[0]}</i><b style="font-weight:600">${n}</b></span>`:'';
+const ttl=([n,c,,p])=>`<div class="ttl"><div><h3>${n}</h3><span class="m sm">${c}</span></div>${who(p)}</div>`;
+const rows=l=>l.map(([n,c,q,p])=>`<div class="rw">${pic(W[q[0]])}<div><h4>${n}</h4><span class="m sm">${c}</span></div>${who(p)}</div>`).join('');
+const C=[
+['One leads','The list that matters now is large: the one with the nearest date, otherwise the one you opened last. The rest are calm rows. My pick.',l=>`<div class="lead">${pic(W[l[0][2][0]])}${ttl(l[0])}</div>${rows(l.slice(1))}`],
+['Gallery','All lists are equal, one photo each, two in a row. The simplest. Nothing tells you where to look first.',l=>`<div class="two2">${l.map(([n,c,q,p])=>`<div>${pic(W[q[0]])}<div class="r"><div><h4>${n}</h4><span class="m sm">${c}</span></div>${who(p)}</div></div>`).join('')}</div>`],
+['Shelves','You see the wishes themselves and can open one straight away. Livelier, but with many lists you scroll a lot.',l=>l.map(x=>`<div class="shf">${ttl(x)}<div class="rr">${(x[2].length?x[2]:[-1]).map(k=>pic(W[k])).join('')}</div></div>`).join('')]];
+const nav=`<div class="nav"><span class="on">${ic('home')}</span><span>${ic('chat')}</span><span class="pl">${ic('plus')}</span><span>${ic('shop')}</span><span>${ic('ppl')}</span></div>`;
+function home(f){let l=[A,N,M][st];const t=tabs&&st!=1;if(t)l=l.filter(x=>!x[3]);
+return `<div class="p"><div class="sc" tabindex="0"><div class="hdr"><p class="big" style="max-width:none">Wishlist</p><span>${ic('bell')}</span><span><span class="me">S</span></span></div>${t?'<div class="tabs"><span class="on">Personal</span><span>Co-op</span><span>Groups</span></div>':''}<div class="hm">${f(l)}${st==1?'<div class="soft">Import from another app</div>':`<div class="note"><span>Keep your wishlists safe</span><span>›</span></div>`}</div></div>${nav}</div>`}
+function draw(){const el=$('ph'),x=el.scrollLeft;el.className='F'+(dark?' dk':'');
+el.innerHTML=C.map(([n,d,f],k)=>`<figure><figcaption>${'ABC'[k]}. ${n}</figcaption><p>${d}</p>${home(f)}</figure>`).join('')+`<figure><figcaption>Your wish page</figcaption><p>Chosen: “Beside the price”. It stands here so you can judge whether Home belongs to the same app.</p>${wish}</figure>`;
+el.scrollLeft=x;const p=el.querySelector('.wish'),sh=p.querySelector('.shop');sh.inert=true;p.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sh.inert=!p.classList.toggle('in')});
+p.querySelector('[data-more]').onclick=e=>{e.target.textContent=p.querySelector('.ab').classList.toggle('o')?'Less':'More'};
+$('say').textContent=tabs?'With tabs, as today: shared lists and groups are behind their own tab.':'Without tabs: all your lists on one page, and the round button says who you share it with. Tap Tabs to compare.';
+for(const k of [0,1,2])$('s'+k).setAttribute('aria-pressed',k==st);$('tb').setAttribute('aria-pressed',tabs);$('dk').setAttribute('aria-pressed',dark)}
+$('road').innerHTML=[['A wish','Chosen',1],['Home','Choosing now',1],['A wishlist, yours and a friend’s','Next'],['Add a wish, and all menus',''],['Friends and a friend’s page',''],['Messages and chat',''],['Shopping',''],['Groups and gift exchanges',''],['You, settings, bin, notifications',''],['Welcome, empty, offline, pop-ups',''],['Click through everything','Together'],['Build and check','One version']].map(([a,b,c])=>`<li ${c?'class="d"':''}>${a}<span>${b}</span></li>`).join('');
+for(const k of [0,1,2])$('s'+k).onclick=()=>{st=k;draw()};$('tb').onclick=()=>{tabs=!tabs;draw()};$('dk').onclick=()=>{dark=!dark;draw()};
+draw();
+}
+</script></body></html>

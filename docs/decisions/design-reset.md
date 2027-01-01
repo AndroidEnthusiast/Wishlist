@@ -357,3 +357,13 @@ may skip it. The seven points:
   shopping, groups and gift exchanges, you/settings/bin/notifications, welcome/empty/offline/pop-ups, clickable app, build.
 - **Home, three concepts:** A "One leads" (Claude's pick: nearest date or last opened is large, the rest rows), B "Gallery",
   C "Shelves"; each with and without the tabs. To ask: no tabs (shared lists show who), the list's dots move into the list.
+- **Owner's answers (1 January 2027):** (1) a wishlist on Home must show **several wishes**, not one photo ("looks a bit
+  like a wish instead of a wishlist"; why they chose the three photos of today). (2) The **full pill and the app's font feel
+  "very stocky"**: wants other button styles and **soft, clear, user-friendly fonts**. (3) **Tabs needn't be shown, but the
+  functions stay**, and people must easily find how to make a wishlist together. (4) **No rules fixed now**: the choices per
+  screen become the rules at the end; until then Claude keeps the screens coherent. (5) **Don't skip any screen** (the book's
+  route of 14 steps covers `docs/SCREENS.md`).
+- **Home, round 2** (same book; the first one is `docs/designs/book/home-1.html`): today next to 1 "Your three, with air",
+  2 "Three in a row", 3 "One leads" (Claude's pick), 4 "Four in a square", 5 "Photos beside the name"; 7 kinds of letters
+  (pick: Figtree), 6 kinds of buttons (pick: soft corners). Co-op without tabs, proposed: a row "Make a wishlist together"
+  on Home, its own choice under the +, inviting on the wishlist screen, faces on shared lists, "All wishlists" as a filter.
