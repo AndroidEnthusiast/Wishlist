@@ -336,3 +336,8 @@ may skip it. The seven points:
   photos), **Full photo** (one glass card on it), **Deck** (swipe from wish to wish). Not picked yet.
 - To solve if Drawer is picked: a colour for every shop (about 580 in `shops.json` have none), shops without a logo (first
   letter), shops that refuse the app's browser (bol.com: opens Chrome, says so first), Reserve next to the shop.
+- **Owner on round 2 (1 January 2027):** leaning towards **Drawer**, but its button is "huge"; wants the **description and More
+  from Drawer with the button from Logo**, plus 4 other variants. **Decided: Price history goes under ⋮**, not on the page.
+- **Round 3:** https://claude.ai/artifact/F2BmfZNXVird3g8HCryFkN (copy `docs/designs/round3/index.html`): 1 "Drawer and Logo
+  together", 2 "Small drawer", 3 "Only the logo", 4 "Beside the price" (Claude's pick: nothing covers the photo, room for
+  Reserve), 5 "Floating logo"; each also as a friend's wish with Reserve; Home as Drawers or Piles. Not picked yet.
