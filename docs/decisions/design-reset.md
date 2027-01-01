@@ -325,3 +325,14 @@ may skip it. The seven points:
   their "general experience and UI of going to the shop". The owner shares screenshots of both: wait for them first.
 - **Decided:** long shop names on a wish's page **stay as they are now** (whole, not split). When a direction is picked:
   **everything in one version** (Claude advised three steps). The main button's look: not chosen, follows from round 2.
+- **Standing rule (owner, 1 January 2027): "I don't want you to simply copy what others do but advice me if I like
+  something how it should be implemented to make it better."** Everything the owner likes in a competitor's app may be
+  used, but always as a better version of our own, and **say what is better about it**.
+- **Round 2, after the owner's screenshots** (two of Giftful's wish page: photo as an object, name, price, one row with the
+  shop's logo, price and arrow; one of GoWish: logo and shop above the name, "Visit Amazon", "Available at" with ads):
+  https://claude.ai/artifact/D5MmLyjA9uxdzTY8ChjD5T, copy `docs/designs/round2/index.html` (without its pictures). Four structures, each as a
+  wish, a list and Home, with the shop sliding up inside the app: **Drawer** (Claude's pick: the shop as a drawer in its own
+  colour at the bottom edge, Home's lists as drawers), **Logo** (the logo on the photo is the button, lists as piles of
+  photos), **Full photo** (one glass card on it), **Deck** (swipe from wish to wish). Not picked yet.
+- To solve if Drawer is picked: a colour for every shop (about 580 in `shops.json` have none), shops without a logo (first
+  letter), shops that refuse the app's browser (bol.com: opens Chrome, says so first), Reserve next to the shop.

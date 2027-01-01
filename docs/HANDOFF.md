@@ -5,9 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE: the overhaul (1 January 2027; `design-reset.md`, last section).** Round 1 of the mock-up was refused
-  ("almost exactly the same"). Round 2: really different structures for a wish's page, the shop's logo and the way to
-  the shop leading, after the owner's GoWish and Giftful screenshots (ask for them). Build nothing before a pick.
+- **START HERE: the overhaul (1 January 2027; `design-reset.md`, last section).** Round 2 of the mock-up (Drawer, Logo,
+  Full photo, Deck) is made after the owner's GoWish and Giftful screenshots: get their pick, then a clickable version of
+  the whole app, then one big version. Build nothing before a pick. What they like elsewhere: make it better, say how.
 - **After 2.366 (23 December 2026, the softer app; `design-reset.md`, last section):** ask how the warm grey feels (not
   brown?), and Home without numbers, people without boxes and the soft + (TODO "Try 2.366"). Gen Z chaos is untouched.
 - **After 2.365 (23 December 2026; `design-reset.md`, last section):** ask how the + sheet, the Paste button and the
@@ -232,10 +232,10 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Last sessions
 
-### 1 January 2027: the overhaul, round 1 (no app change)
+### 1 January 2027: the overhaul, rounds 1 and 2 (no app change)
 Owner finds screens like a wish's page "just don't hit the spot" and wants the app's own sleek design. Claude looked at
-about 20 screens, named seven causes and drew three directions. Owner: none, too alike, be creative; GoWish and Giftful
-screenshots follow. Decided: whole shop names stay, the overhaul comes in one version.
+about 20 screens, named seven causes and drew three directions. Owner: none, too alike, be creative. Then GoWish and
+Giftful screenshots: round 2 with four structures. Decided: whole shop names stay, the overhaul comes in one version.
 
 ### 23 December 2026 (later): the softer app (2.366)
 Owner: Giftful's hub feels soft and calm, ours "a bit colder". Mock-ups first, then "Yes, build it like this": warm
