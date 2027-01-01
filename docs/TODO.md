@@ -156,6 +156,10 @@ Details of each item are in the doc named after it.
   Crashlytics' page; owner asked "What issues?" on 30 November 2026: steps given in the chat).
 - **R4, real shop pages:** whenever a price reads wrong, tap "Price is wrong?" and send the file (ongoing).
 
+## Parking lot (owner, 1 January 2027: implement it better later)
+- **Most wanted:** a better way to show which wishes you want most. The heart goes in the overhaul
+  (`docs/decisions/overhaul.md`). Claude's idea: your own order could say it, the top wish is wanted most.
+
 ## Later (owner said "leave it for now")
 - **An iPhone app** (owner, 26 November 2026): after Google Play (`ideas.md`, last section).
 - **"How many people in the world added this wish"** (owner, 26 November 2026): after Google Play (`ideas.md`).

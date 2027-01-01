@@ -118,6 +118,17 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   Together: "Chat about it" in place of "I got it". A friend's: Add to my wishlist, Chat about it, Share. Category and Private
   ("Only I can see this") go to Edit; Price history opens by tapping the price on the wish; Reserve is already a button.
   Asked: a pencil (Edit) next to the heart on the opened wish, which has no way to edit now the ⋮ is gone.
+- **A wish's menu is done** (owner, 1 January 2027; `docs/designs/book/wish-menu-1.html`), the proposal above with the owner's
+  words: **"Mark as bought or received"** ("I got it" is poor copy), together **no** chat row, a friend's wish **"Ask Noor about
+  this"** (the friend's name; owner suggested "Ask about this wish", Claude added the name so you see who gets it), Reserve
+  out. In Edit: **"Make this wish private"**, when on the line **"Only you can see it."** The opened wish gets a **pencil**.
+- **The heart goes everywhere** (owner, same day: "remove everything related to most wanted or anything that has to do with
+  the heart"): on cards, the opened wish, sorting, friends' pages, tips (`MostWanted.kt`, `LoveTip.kt`, `star`), in the one
+  big build. What people marked stays saved (the field `star` stays, Rule 1). Parked in `docs/TODO.md` "Parking lot".
+- **The top of a wishlist, proposed** (the book): ⋮ = Wishlist settings, Select wishes, Price changes (Delete only in
+  settings); the order = Newest first, Lowest price, Highest price, My own order, and "Change the order": all wishes small in
+  a grid, drag or tap for "Move to the top / end", Done saves, ✕ doesn't. Asked: friends see your own order (today only on your
+  phone; needs server work); the category choice shows only when a wishlist has categories; the switch between views goes.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -136,8 +147,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Holding a wish and selecting several
   - ✅ Wishlist settings
   - ✅ The style of every menu
-  - 👉 A wish’s menu: what stays, what goes
-  - ⬜ A wishlist’s ⋮ menu, sorting and your own order
+  - ✅ A wish’s menu: what stays, what goes
+  - 👉 A wishlist’s ⋮ menu, sorting and your own order
   - ⬜ Sharing a wishlist
   - ⬜ The + and adding a wish
   - ⬜ Editing a wish and its photo
