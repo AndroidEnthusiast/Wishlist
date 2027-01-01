@@ -90,3 +90,39 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   selected", Select all on top, Move / Copy / Delete at the bottom; Undo after moving or deleting (a Co-op list asks).
   Dragging to reorder leaves the hold: "Change the order" under "Newest first". Claude's advice: keep ⋮ on the opened wish
   (a hold can't be seen, TalkBack) plus a hint the first time. To keep: a wish someone reserved can't be moved, only copied.
+- **Holding a wish: picked** (owner, 1 January 2027: "I like it. Look good"; copy kept as `docs/designs/book/hold-1.html`).
+  The menu says **"Move or copy"**, one sheet with Move | Copy on top. **No ⋮ on the opened wish and no hint** "for now":
+  the owner first watches whether their partner finds it. Price history was only under that ⋮, so it needs a place in the
+  hold menu's round. **Reordering wishes is parked**: the owner finds today's way suboptimal; comes back with sorting.
+- **The Shopping list goes entirely** (owner, same day; `ShoppingScreen.kt`, `ShoppingModel.kt`, `ShoppingList.kt`, the
+  side menu and ⋮ rows, their checks): taken out in the one big build, not before.
+- **Wishlist settings, proposed** (the book): 1 the create sheet filled in (Claude's pick), 2 a page, 3 on the wishlist
+  itself. Keeps name, description, date, who can see it, delete/leave; share, invite, export and "from your other lists"
+  move to where you use them; the cover photo becomes "Photo up front" (the big one on Home; own photo still possible).
+- **Show this list after every finished round, in the chat and the book** (owner, 1 January 2027: a green tick when done
+  and what's next, "so I won't lose track"). Keep it up to date here; it replaces the route of 14 steps:
+  - ✅ Home
+  - ✅ A wishlist
+  - ✅ A wish’s page
+  - ✅ New wishlist
+  - ✅ Holding a wish and selecting several
+  - 👉 Wishlist settings
+  - ⬜ The style of every menu
+  - ⬜ A wish’s menu: what stays, what goes
+  - ⬜ A wishlist’s ⋮ menu, sorting and your own order
+  - ⬜ Sharing a wishlist
+  - ⬜ The + and adding a wish
+  - ⬜ Editing a wish and its photo
+  - ⬜ Price history
+  - ⬜ Friends and a friend’s wishlist
+  - ⬜ Reserving and your reserved gifts
+  - ⬜ Messages and chat
+  - ⬜ Notifications
+  - ⬜ Groups
+  - ⬜ Gift exchange
+  - ⬜ Shops and searching them
+  - ⬜ Bought, received and the bin
+  - ⬜ Your profile
+  - ⬜ App settings
+  - ⬜ First time, empty, offline and errors
+  - ⬜ The whole app together, then building it
