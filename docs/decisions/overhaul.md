@@ -131,13 +131,18 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   phone; needs server work); the category choice shows only when a wishlist has categories; the switch between views goes.
 - **The top of a wishlist is done** (owner, 1 January 2027: "looks fine"; `docs/designs/book/top-1.html`). **Friends see your own
   order** too (needs the server and the friends' page). **The view options go completely**, not only the button; parked in
-  `docs/TODO.md`. Open: show one category only where a wishlist uses categories (the owner didn't know what was meant;
-  shown in the book). In every menu **a thin line above Delete**; "Mark as bought or received" has its own icon, **a hand
+  `docs/TODO.md`. **Categories stay, and the button to show one ("All") is only there on
+  wishlists that use them** (owner, same day). In every menu **a thin line above Delete**; "Mark as bought or received" has its own icon, **a hand
   receiving a gift** (drawn by us), because the gift box is used elsewhere.
-- **Sharing, proposed** (the book): 1 a card to send (Claude's pick: cover, name, "Sam's wishlist"; friends' faces to tick, then
-  "Send to Noor"; Copy link and Other apps; Who can see this wishlist), 2 friends in a list, each with Send. Only me or My
-  friends: one question in the sheet before it opens to more people. Your own link opens your own wishlist on your phone, in
-  place of the warning. Together: the same card, "Invite people", and "On this wishlist" (who's on it).
+- **Sharing is done** (owner, same day: "the card to send"; `docs/designs/book/sharing-1.html`): cover, name, "Sam's wishlist";
+  friends' faces to tick, then "Send to Noor"; Copy link and Other apps; Who can see this wishlist. Only me or My friends: one
+  question in the sheet before it opens to more people. **Your own link opens your own wishlist on your phone**, in place of
+  the warning (owner agrees). Together: the same card, "Invite people", and "On this wishlist" (who's on it).
+- **Adding a wish, proposed** (the book; the + menu is its own round after this): 1 one box first ("Paste a link or type a name",
+  Paste, Take photo, Choose photo), then a big photo, name and price without boxes (Claude's pick); 2 three choices first,
+  then a small photo beside the name. Under "Wishlist": another wishlist, and "Make this wish private", so a private
+  wish is never online for a moment. Can't be read / already on a wishlist: one line at the top; adding still works. The
+  question before closing with something typed stays.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -158,8 +163,9 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ The style of every menu
   - ✅ A wish’s menu: what stays, what goes
   - ✅ A wishlist’s ⋮ menu, sorting and your own order
-  - 👉 Sharing a wishlist
-  - ⬜ The + and adding a wish
+  - ✅ Sharing a wishlist
+  - 👉 Adding a wish
+  - ⬜ The + menu
   - ⬜ Editing a wish and its photo
   - ⬜ Price history
   - ⬜ Friends and a friend’s wishlist
