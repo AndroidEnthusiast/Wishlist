@@ -110,6 +110,14 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
 - **Menu style, proposed** (the book): 1 it unfolds where you tap, like holding a wish (Claude's pick; sheets only for what
   you fill in or look at), 2 a loose card at the bottom, 3 round buttons in a sheet. 1 would replace "every menu is a
   bottom sheet" (`docs/STYLE.md`).
+- **Menu style: 1, it unfolds where you tap** (owner, 1 January 2027; `docs/designs/book/menus-2.html`): every menu with a few
+  words to choose from; a sheet from the bottom only for what you fill in or look at (settings, sharing, choosing a list).
+  Replaces "every menu is a bottom sheet" in the big build.
+- **A wish's menu, proposed** (the book; today nine rows on your own wish): Select, Edit, Share, Move or copy, **"I got it"**
+  (Mark as bought + Mark as received; then "How did you get it?": It was a gift / I bought it → What did you pay?), Delete.
+  Together: "Chat about it" in place of "I got it". A friend's: Add to my wishlist, Chat about it, Share. Category and Private
+  ("Only I can see this") go to Edit; Price history opens by tapping the price on the wish; Reserve is already a button.
+  Asked: a pencil (Edit) next to the heart on the opened wish, which has no way to edit now the ⋮ is gone.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -127,8 +135,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ New wishlist
   - ✅ Holding a wish and selecting several
   - ✅ Wishlist settings
-  - 👉 The style of every menu
-  - ⬜ A wish’s menu: what stays, what goes
+  - ✅ The style of every menu
+  - 👉 A wish’s menu: what stays, what goes
   - ⬜ A wishlist’s ⋮ menu, sorting and your own order
   - ⬜ Sharing a wishlist
   - ⬜ The + and adding a wish
