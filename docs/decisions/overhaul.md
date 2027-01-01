@@ -104,14 +104,21 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   three cards in the sheet itself (Only me / My friends / Anyone with the link; also the words in New wishlist), not "Who can
   see it" ("vague"); **"Change cover photo"** in the middle of the cover ("Photo up front" sounds weird). Claude's proposal
   with it: the cover is three wishes you pick in order, or one photo of your own. Waiting for the owner's yes on the details.
+- **Wishlist settings are done** (owner, 1 January 2027; `docs/designs/book/settings-2.html`), with one last change that
+  replaces the words above: the heading is **"Who can see this wishlist"**, the choices only "Only me", "My friends",
+  "Anyone with the link", **no lines under them** ("to keep it clean"). The cover of up to three wishes stays.
+- **Menu style, proposed** (the book): 1 it unfolds where you tap, like holding a wish (Claude's pick; sheets only for what
+  you fill in or look at), 2 a loose card at the bottom, 3 round buttons in a sheet. 1 would replace "every menu is a
+  bottom sheet" (`docs/STYLE.md`).
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
   opened list leads Home. "What did you get?" came after an occasion: marking as received stays by hand. Data already saved
-  isn't deleted from the server. **Open, asked:** does a gift exchange keep its own date?
+  isn't deleted from the server. **A gift exchange keeps its own date** (owner).
 - **Every mock-up shows today's version next to it** (owner, 1 January 2027: "in mockups always show the current version as
   well"): a real picture of the app as the first phone, labelled "Now". Make them with `bash tests/android-setup.sh`, then
-  `gradle testReleaseUnitTest -Pwl.screens --tests '*.ScreenshotTest'` (pictures in `app/build/outputs/roborazzi/`).
+  `gradle testReleaseUnitTest -Pwl.screens --tests '*ScreenshotLight.listTools'` (and `ScreenshotDark`; only the
+  ones you need, or it takes long; a screen without a picture: add a test for it and take it out again; pictures in `app/build/outputs/roborazzi/`).
 - **Show this list after every finished round, in the chat and the book** (owner, 1 January 2027: a green tick when done
   and what's next, "so I won't lose track"). Keep it up to date here; it replaces the route of 14 steps:
   - ✅ Home
@@ -119,8 +126,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ A wish’s page
   - ✅ New wishlist
   - ✅ Holding a wish and selecting several
-  - 👉 Wishlist settings
-  - ⬜ The style of every menu
+  - ✅ Wishlist settings
+  - 👉 The style of every menu
   - ⬜ A wish’s menu: what stays, what goes
   - ⬜ A wishlist’s ⋮ menu, sorting and your own order
   - ⬜ Sharing a wishlist
