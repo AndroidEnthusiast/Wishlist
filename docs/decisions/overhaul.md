@@ -99,6 +99,16 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
 - **Wishlist settings, proposed** (the book): 1 the create sheet filled in (Claude's pick), 2 a page, 3 on the wishlist
   itself. Keeps name, description, date, who can see it, delete/leave; share, invite, export and "from your other lists"
   move to where you use them; the cover photo becomes "Photo up front" (the big one on Home; own photo still possible).
+- **Wishlist settings: version 1** (owner, 1 January 2027; the three versions: `docs/designs/book/settings-1.html`), with:
+  title and ⋮ row **"Wishlist settings"** (Claude: "details" sounds like only reading); **"Who can open this wishlist?"** with
+  three cards in the sheet itself (Only me / My friends / Anyone with the link; also the words in New wishlist), not "Who can
+  see it" ("vague"); **"Change cover photo"** in the middle of the cover ("Photo up front" sounds weird). Claude's proposal
+  with it: the cover is three wishes you pick in order, or one photo of your own. Waiting for the owner's yes on the details.
+- **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
+  occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
+  `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
+  opened list leads Home. "What did you get?" came after an occasion: marking as received stays by hand. Data already saved
+  isn't deleted from the server. **Open, asked:** does a gift exchange keep its own date?
 - **Show this list after every finished round, in the chat and the book** (owner, 1 January 2027: a green tick when done
   and what's next, "so I won't lose track"). Keep it up to date here; it replaces the route of 14 steps:
   - ✅ Home
