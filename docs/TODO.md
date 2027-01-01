@@ -159,6 +159,7 @@ Details of each item are in the doc named after it.
 ## Parking lot (owner, 1 January 2027: implement it better later)
 - **Most wanted:** a better way to show which wishes you want most. The heart goes in the overhaul
   (`docs/decisions/overhaul.md`). Claude's idea: your own order could say it, the top wish is wanted most.
+- **View options** (rows, two per row, large…): the overhaul has one look; the owner thinks they're useful, later.
 
 ## Later (owner said "leave it for now")
 - **An iPhone app** (owner, 26 November 2026): after Google Play (`ideas.md`, last section).

@@ -129,6 +129,15 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   settings); the order = Newest first, Lowest price, Highest price, My own order, and "Change the order": all wishes small in
   a grid, drag or tap for "Move to the top / end", Done saves, ✕ doesn't. Asked: friends see your own order (today only on your
   phone; needs server work); the category choice shows only when a wishlist has categories; the switch between views goes.
+- **The top of a wishlist is done** (owner, 1 January 2027: "looks fine"; `docs/designs/book/top-1.html`). **Friends see your own
+  order** too (needs the server and the friends' page). **The view options go completely**, not only the button; parked in
+  `docs/TODO.md`. Open: show one category only where a wishlist uses categories (the owner didn't know what was meant;
+  shown in the book). In every menu **a thin line above Delete**; "Mark as bought or received" has its own icon, **a hand
+  receiving a gift** (drawn by us), because the gift box is used elsewhere.
+- **Sharing, proposed** (the book): 1 a card to send (Claude's pick: cover, name, "Sam's wishlist"; friends' faces to tick, then
+  "Send to Noor"; Copy link and Other apps; Who can see this wishlist), 2 friends in a list, each with Send. Only me or My
+  friends: one question in the sheet before it opens to more people. Your own link opens your own wishlist on your phone, in
+  place of the warning. Together: the same card, "Invite people", and "On this wishlist" (who's on it).
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -148,8 +157,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Wishlist settings
   - ✅ The style of every menu
   - ✅ A wish’s menu: what stays, what goes
-  - 👉 A wishlist’s ⋮ menu, sorting and your own order
-  - ⬜ Sharing a wishlist
+  - ✅ A wishlist’s ⋮ menu, sorting and your own order
+  - 👉 Sharing a wishlist
   - ⬜ The + and adding a wish
   - ⬜ Editing a wish and its photo
   - ⬜ Price history

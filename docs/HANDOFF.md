@@ -6,7 +6,7 @@ and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest t
 
 ## Next session
 - **START HERE: the overhaul (1 January 2027; `overhaul.md`, "The design book").** Screen by screen: the wish page is
-  picked ("Beside the price"); Home too (One leads, Nunito, slim pill); the wishlist is Loose photos; New wishlist is One sheet; holding a wish is picked; wishlist settings are done; menus unfold where you tap; a wish's menu is done; the top of a wishlist (⋮, sorting, own order) is with the owner; one topic per round. End each round with the ticked list (`overhaul.md`, end). Each step includes its sheets; one build, no test app. Push back when you know better (owner). Then the next screen on the
+  picked ("Beside the price"); Home too (One leads, Nunito, slim pill); the wishlist is Loose photos; New wishlist is One sheet; holding a wish is picked; wishlist settings are done; menus unfold where you tap; a wish's menu is done; the top of a wishlist is done; sharing a wishlist is with the owner; one topic per round. End each round with the ticked list (`overhaul.md`, end). Each step includes its sheets; one build, no test app. Push back when you know better (owner). Then the next screen on the
   route, in the same book page; no rules fixed yet, skip no screen. Build nothing before the whole app is clickable and approved.
 - **After 2.366 (23 December 2026, the softer app; `design-reset.md`, last section):** ask how the warm grey feels (not
   brown?), and Home without numbers, people without boxes and the soft + (TODO "Try 2.366"). Gen Z chaos is untouched.
