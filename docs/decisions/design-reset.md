@@ -367,3 +367,14 @@ may skip it. The seven points:
   2 "Three in a row", 3 "One leads" (Claude's pick), 4 "Four in a square", 5 "Photos beside the name"; 7 kinds of letters
   (pick: Figtree), 6 kinds of buttons (pick: soft corners). Co-op without tabs, proposed: a row "Make a wishlist together"
   on Home, its own choice under the +, inviting on the wishlist screen, faces on shared lists, "All wishlists" as a filter.
+- **Picked for Home (owner, 1 January 2027): "One leads", letters Nunito, buttons slim pill.** **No "Make a wishlist
+  together" button on Home**: it is a choice inside New wishlist, with the same words ("the copy is good": "Make a wishlist
+  together" / "With friends, family or your partner").
+- **"Don't follow my lead without pushing back", above all when Claude knows a better way** (owner, 1 January 2027).
+- **The wishlist screen, round 1** (same book; Home's round 2 is `docs/designs/book/home-2.html`), each for an own, a Co-op,
+  a friend's and an empty list: 1 "One leads", 2 "Loose photos" (Claude's pick: see several wishes at once; One leads would
+  repeat Home's photo), 3 "Calm rows", 4 "One at a time", 5 "By category". Claude's proposals, not answered yet: no share,
+  bin and ⋮ on each card (the owner kept them earlier); order, category and view behind one word; "Let friends add wishes
+  too" under Share on an own list (new: needs server work to turn it into Co-op); Figtree instead of Nunito (a button
+  compares them); a separate test app halfway instead of everything unseen until one big version.
+- To settle for "One leads" on Home: the nearest date only when it is close, otherwise the list opened last; maybe pinning.
