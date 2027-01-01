@@ -308,3 +308,20 @@ may skip it. The seven points:
   to them; they wrap with large text). Iconic is still noticed on Home (`WatchIconic`). Friend rows, requests, "Add a
   friend" and the code card: `FriendsRows.kt`; the time next to a chat: `chatDate` (another year: "28 Nov 2025"). Gift
   exchange covers got the same corners and space. Gen Z chaos keeps its screens.
+
+## An overhaul with the app's own face (owner, 1 January 2027; mock-ups, nothing built yet)
+- Owner, with two pictures of a wish's page: screens "just don't hit the spot"; wants a clean, clear, beautiful design,
+  "unique", "apple-esque giftful-esque", pleasant to look at, for **the whole app**: text, objects, elements, how a screen
+  is presented. Price history and More "clash"; More could be just letters. Not every block of text in a frame. "Be
+  incredibly critical", use UX and UI best practice, suggest, and ask questions.
+- **Claude's diagnosis:** the name and price are two equal headlines; the description is as loud as the rest; three kinds
+  of button on one page; Price history is darker than its page (a hole); the photo ends in a hard edge; the heart's
+  circle is 40 dp next to 44 dp discs, with a shadow they lack; 19 corner sizes in the code; no idea of its own.
+- **Round 1:** https://claude.ai/artifact/JvTNCN7MtqwJWgyhfN7QJS (copy: `docs/designs/round-2027-01-01.html`): "Own
+  light", "Soft sheet", "Catalogue", each as a wish, a list, Home and You. **Owner: "None of these. It looks almost
+  exactly the same. I want you to be creative and show me different ways to show it."** Lesson: all three kept the same
+  layout (photo, name, price, text, button) and only changed the finish; round 2 must differ in structure.
+- **Owner's direction for round 2:** Giftful's "less is more"; how **both GoWish and Giftful show the shop's logo**, and
+  their "general experience and UI of going to the shop". The owner shares screenshots of both: wait for them first.
+- **Decided:** long shop names on a wish's page **stay as they are now** (whole, not split). When a direction is picked:
+  **everything in one version** (Claude advised three steps). The main button's look: not chosen, follows from round 2.

@@ -682,3 +682,9 @@ picks). Pretend shops check each source (`run-local.js`, 19 checks).
   details are picked; the owner looks at round 2 ("Your choices") of the mock-up. After their yes: build it.
 - **Say yes to the softer look (mock-up, 23 December 2026):** https://claude.ai/artifact/PDXsyd5j5XMreP56GeFMkG, page
   "Your choices"; then Claude builds it.
+
+### 19 December 2026: the Shopping tab redone (2.364)
+Owner unhappy with the tab; interviewed: All shops | My shops, chips, names under logos, ~600 checked shops, every logo
+crisp (blurry real logo only as a last resort). Built; then the owner dropped the + on every tile ("obligated to do
+something"): a bookmark in the shop + hold a tile, a tiny check mark. Found and fixed: 21 blank tiles, Mango cut off,
+tiny words; logos from Wikipedia articles. Logo run started for the hunt.
