@@ -378,3 +378,11 @@ may skip it. The seven points:
   too" under Share on an own list (new: needs server work to turn it into Co-op); Figtree instead of Nunito (a button
   compares them); a separate test app halfway instead of everything unseen until one big version.
 - To settle for "One leads" on Home: the nearest date only when it is close, otherwise the list opened last; maybe pinning.
+- **Owner's answers (1 January 2027, second round):** the wishlist = **Loose photos**; letters **Nunito** (final, after seeing
+  Figtree); **no "Let friends add wishes too"**: a shared wishlist is made only in the create screen; **the build in one go,
+  no test app**; **every step includes its menus, bottom sheets and pop-ups**. Not answered (they asked what was meant):
+  whether share, bin and ⋮ under each wish go; now shown side by side.
+- **Create screen and menus, round 1** (same book; the wishlist's five versions are `docs/designs/book/wishlist-1.html`).
+  New wishlist: 1 "One sheet", 2 "On the page itself" (Claude's pick), 3 "Step by step", 4 "Start with an idea". Menus and
+  sheets, ten of them in each style: 1 "Quiet rows", 2 "Quick buttons" (Claude's pick), 3 "Groups". Every menu stays a
+  bottom sheet. Still to do in this step: a wishlist's settings, its cover, description, wishes from other lists.
