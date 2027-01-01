@@ -109,6 +109,9 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
   opened list leads Home. "What did you get?" came after an occasion: marking as received stays by hand. Data already saved
   isn't deleted from the server. **Open, asked:** does a gift exchange keep its own date?
+- **Every mock-up shows today's version next to it** (owner, 1 January 2027: "in mockups always show the current version as
+  well"): a real picture of the app as the first phone, labelled "Now". Make them with `bash tests/android-setup.sh`, then
+  `gradle testReleaseUnitTest -Pwl.screens --tests '*.ScreenshotTest'` (pictures in `app/build/outputs/roborazzi/`).
 - **Show this list after every finished round, in the chat and the book** (owner, 1 January 2027: a green tick when done
   and what's next, "so I won't lose track"). Keep it up to date here; it replaces the route of 14 steps:
   - ✅ Home
