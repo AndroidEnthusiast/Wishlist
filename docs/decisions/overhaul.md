@@ -150,10 +150,14 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
 - **Editing a wish is done** (owner, 2 January 2027: "the same as adding, and keep How many"; `docs/designs/book/edit-1.html`): a sheet exactly
   like adding, with Link, Category, **How many** and Make this wish private as short lines, Save. Closing with changes
   asks "Save your changes?" Save / Don't save. Category: choose, New category, Edit (rename, delete).
-- **The photo editor, proposed** (the book; one editor for a wish, a cover and the profile photo): 1 the photo moves behind a
-  frame, with Zoom, Tall / Square / Wide (wishes only; loose photos no longer need a square), Turn, Whole photo, Reset, Done
-  (Claude's pick); 2 drag the corners. In the app's own colours, not black. Asked: may "Lighter or darker" and "Text on
-  the photo" (covers) go? "New photo" goes: you choose another photo one step before.
+- **The photo editor is done** (owner, 2 January 2027: "move the photo, and yes both can"; `docs/designs/book/photo-1.html`): one editor for a
+  wish, a cover and the profile photo. The photo moves behind a frame; Zoom (two fingers or a slider), Tall / Square / Wide
+  (wishes only), Turn, Whole photo, Reset, Done; in the app's own colours. "Lighter or darker", "Text on the photo" and
+  "New photo" go.
+- **Price history, proposed** (the book; a tap on the price on a wish's page): the price big, one sentence ("€50 cheaper than when you
+  added it"), then 1 a line to slide over (Claude's pick) or 2 a list of dates. No graph when it never changed. "Tell me
+  when it gets cheaper" with Any drop / Below €205 / Below €185 / Other amount; "Checked today"; "Wrong price?". View
+  in shop, All price changes and Close go from it. **Price changes of a whole wishlist gets its own round.**
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -178,8 +182,9 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Adding a wish
   - ✅ The + menu
   - ✅ Editing a wish
-  - 👉 The photo editor
-  - ⬜ Price history
+  - ✅ The photo editor
+  - 👉 Price history
+  - ⬜ Price changes of a whole wishlist
   - ⬜ Friends and a friend’s wishlist
   - ⬜ Reserving and your reserved gifts
   - ⬜ Messages and chat
