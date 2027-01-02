@@ -2,9 +2,7 @@ package com.wishlist.app
 
 import android.content.Context
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-
 
 /** A category name without line breaks or doubled spaces. */
 fun Repo.cleanCatName(name: String): String = name.replace(Regex("\\s+"), " ").trim()
@@ -55,10 +53,4 @@ fun Repo.removeCat(c: Context, name: String): Unit = synchronized(this) {
     otherLists(c) { d ->
         d.copy(cats = d.cats.filter { it != name }, wishes = d.wishes.map { if (it.category == name) it.copy(category = "") else it })
     }
-}
-
-/** How many wishes on how many of your own lists are in category [name] (for the delete question). */
-fun Repo.catUse(c: Context, name: String): Pair<Int, Int> {
-    val per = allMine(c).map { d -> d.wishes.count { it.category == name } }.filter { it > 0 }
-    return per.sum() to per.size
 }

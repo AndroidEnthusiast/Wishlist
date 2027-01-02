@@ -1,42 +1,13 @@
 package com.wishlist.app
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -124,14 +95,6 @@ object RecoveryKey {
 
     /** The card on Home (owner: existing users): until saved; Later hides it a week, at most 3 times. */
     var cardShown by mutableStateOf(true)
-    fun showCard(c: Context, now: Long = System.currentTimeMillis()): Boolean {
-        val p = prefs(c)
-        return cardShown && Config.enabled && !saved(c) && p.getInt("rk_later_n", 0) < 3 && now >= p.getLong("rk_later_until", 0L)
-    }
-    /**
-     * Only when there is something to lose (owner, 4 December 2026): 5 or more wishes in total, or on a Co-op list.
-     */
-    fun worthIt(wishes: Int, coop: Boolean): Boolean = wishes >= 5 || coop
 
     /**
      * ✕ on the Home card: gone for good (owner, 16 November 2026: it stayed on Home; until then "Later" hid it for a
@@ -185,64 +148,3 @@ object RecoveryKey {
         }
     }
 }
-
-/**
- * The key and the three ways to save it (owner, 11 November 2026): "Save to password manager" first, then Share and
- * Copy. Used in Profile (a dialog), on the Home card's "Save your key" and in the welcome.
- */
-@Composable
-fun RecoveryKeyBody(snack: SnackbarHostState?) {
-    val ctx = LocalContext.current
-    val cs = MaterialTheme.colorScheme
-    val scope = rememberCoroutineScope()
-    val clip = LocalClipboardManager.current
-    val key = remember { RecoveryKey.pretty(RecoveryKey.key(ctx)) }
-    var note by remember { mutableStateOf("") }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            tr("With this key you get all your wishlists back on a new phone."),
-            style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, textAlign = TextAlign.Center
-        )
-        Text(
-            key, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().lookSurface(LocalLook.current, MaterialTheme.shapes.small, cs.surfaceVariant, raised = false).padding(16.dp)
-        )
-        Text(
-            tr("Keep your wishes safe: never share this key with anyone."),
-            style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = cs.onSurface, textAlign = TextAlign.Center
-        )
-        Button(onClick = {
-            scope.launch {
-                if (RecoveryKey.saveToPasswordManager(ctx)) { RecoveryKey.markSaved(ctx); note = tr("Saved to your password manager") }
-                else note = tr("Couldn’t open a password manager. Use Share or Copy instead.")
-            }
-        }, modifier = Modifier.fillMaxWidth()) { Text(tr("Save to password manager")) }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = {
-                RecoveryKey.markSaved(ctx)
-                // Only the key and what it is: shared to your own notes or password app (owner, 11 November 2026).
-                shareText(ctx, tr("Save your recovery key"), tr("My Wishlist recovery key: %s", key))
-            }, modifier = Modifier.weight(1f)) { Text(tr("Share")) }
-            OutlinedButton(onClick = {
-                clip.setText(AnnotatedString(key))
-                RecoveryKey.markSaved(ctx)
-                if (android.os.Build.VERSION.SDK_INT < 33) note = tr("Key copied")
-            }, modifier = Modifier.weight(1f)) { Text(tr("Copy")) }
-        }
-        if (note.isNotEmpty()) Text(note, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
-    }
-}
-
-/** Profile > Recovery key: the key in a dialog. */
-@Composable
-fun RecoveryKeyDialog(onClose: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onClose,
-        title = { Text(tr("Recovery key")) },
-        text = { Column(Modifier.verticalScroll(rememberScrollState())) { RecoveryKeyBody(null) } },
-        confirmButton = { TextButton(onClick = onClose) { Text(tr("Done")) } }
-    )
-}
-
-// The card on Home is a one-line notice under the lists since 2.316 (HomeNotices.kt).

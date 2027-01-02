@@ -33,8 +33,6 @@ data class SharedContent(
     val cats: List<String> = emptyList(),
     val about: String = "",
     val wishes: List<Wish> = emptyList(),
-    /** The list's occasion (Occasion.kt), or null. */
-    val occ: Occasion? = null
 )
 
 /**
@@ -88,9 +86,6 @@ object Shared {
     val current: SharedList? get() = lists.firstOrNull { it.code == active }
     /** Your name on gift lists: always your profile name (owner, 2.102: never asked, no other name per list). */
     val me: String get() = lastName
-    val isCreator: Boolean get() = current?.owner?.isNotEmpty() == true
-
-    const val FOR_MAX = 40
 
     internal fun prefs(c: Context) = c.applicationContext.getSharedPreferences("wishlist", Context.MODE_PRIVATE)
 
@@ -140,7 +135,6 @@ object Shared {
                 if (cs == null) emptyList() else (0 until cs.length()).map { cs.getString(it) },
                 o.optString("about", ""),
                 if (items == null) emptyList() else (0 until items.length()).map { wishFromJson(items.getJSONObject(it)) },
-                Occasion.fromJson(o.optJSONObject("occ"))
             )
         } catch (e: Exception) {
             null
@@ -160,7 +154,6 @@ object Shared {
         ct.wishes.forEach { items.put(wishToJson(it)) }
         val o = JSONObject().put("name", ct.name).put("cats", JSONArray(ct.cats))
             .put("about", ct.about).put("items", items)
-        ct.occ?.let { o.put("occ", it.toJson()) }
         prefs(c).edit().putString(cacheKey(code), o.toString()).apply()
     }
 
@@ -212,7 +205,7 @@ object Shared {
         // You're on this list's members (2.128), and maybe its new owner: once per list each time the app starts.
         Members.seen(c, l)
         // Wishes in the bin are not on the list (the Bin screen shows them, see Bin.kt).
-        val nc = SharedContent(r.list.name, r.list.cats, r.list.about, r.list.wishes.filter { it.bin == 0L }, r.list.occ)
+        val nc = SharedContent(r.list.name, r.list.cats, r.list.about, r.list.wishes.filter { it.bin == 0L })
         if (nc != content) content = nc
         writeCache(c, l.code, nc)
         // Its price history and your price alert, on this phone (owner, 6 December 2026).

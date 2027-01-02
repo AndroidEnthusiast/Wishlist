@@ -46,18 +46,14 @@ class Places {
     /** The category filter of the open list ([listCatOf]: which list), so a wish added there gets it (design reset part 7). */
     var listCat by mutableStateOf("")
     var listCatOf by mutableStateOf<String?>(null)
-    /** A page of App settings to open on ("iconic" from the "You're Iconic" pop-up); taken by SettingsScreen. */
+    /** A page of App settings to open on ("notes": Notifications); taken by ui/SettingsPage.kt. */
     var settingsPage by mutableStateOf<String?>(null)
 
     /** Which page of Home is open: null (Home itself), "lists", "wishes" or "top". */
     // Unused since 2.316 (the pages of all your wishes and lists went); kept so saved places still read the same.
     var homePage by mutableStateOf<String?>(null)
 
-    /** What "Bought & received" shows: "all", "bought" (Home's "Saved", 1 December 2026) or "received". */
-    var receivedShow by mutableStateOf("all")
 
-    /** Which list the Shopping list shows: null for all your lists (the side menu), a list's id from its ⋮. */
-    var shoppingList by mutableStateOf<String?>(null)
 
     /** A group or exchange just made (its id): its page opens with "Invite friends" once (was GroupNav/ExchangeNav). */
     var inviteNow by mutableStateOf<String?>(null)

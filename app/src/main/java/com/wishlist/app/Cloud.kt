@@ -39,8 +39,6 @@ data class RemoteList(
     val name: String, val cats: List<String>, val wishes: List<Wish>, val about: String = "", val owner: String = "",
     // The list's cover photo (2.105): its web address and its text (HeroEdit as JSON), or "".
     val cover: String = "", val coverEdit: String = "",
-    // The list's occasion (Occasion.kt), or null.
-    val occ: Occasion? = null,
     /** The owner made their own order; [wishes] are in it. */
     val ordered: Boolean = false
 )
@@ -177,7 +175,7 @@ object Cloud {
      * on 17 November 2026 (owner) and are never sent.
      */
     fun listItems(
-        wishes: List<Wish>, about: String = "", cover: String = "", coverEdit: String = "", occ: Occasion? = null, order: List<Long> = emptyList()
+        wishes: List<Wish>, about: String = "", cover: String = "", coverEdit: String = "", order: List<Long> = emptyList()
     ): JSONArray {
         val items = JSONArray()
         // What you paid ("Mark as bought") never goes online (owner, 1 December 2026).
@@ -185,11 +183,10 @@ object Cloud {
             .forEach { items.put(wishToJson(if (ImageStore.isLocal(it.image)) it.copy(image = "") else it)) }
         // Your own order (owner, 2 January 2027: friends see it too): the wishes' ids, never a private one's.
         val ord = order.filter { id -> wishes.any { it.id == id && !it.priv && it.bin == 0L } }
-        if (about.isNotBlank() || cover.isNotEmpty() || occ != null || ord.isNotEmpty()) {
+        if (about.isNotBlank() || cover.isNotEmpty() || ord.isNotEmpty()) {
             val o = JSONObject().put("id", ABOUT_ITEM_ID).put("kind", "about").put("about", about)
                 .put("url", "").put("title", "")
             if (cover.isNotEmpty()) o.put("cover", cover).put("cedit", coverEdit)
-            if (occ != null) o.put("occ", occ.toJson())
             if (ord.isNotEmpty()) o.put("ord", JSONArray(ord))
             items.put(o)
         }
@@ -263,7 +260,6 @@ object Cloud {
         var about = ""
         var cover = ""
         var coverEdit = ""
-        var occ: Occasion? = null
         var ord = emptyList<Long>()
         val wishes = ArrayList<Wish>()
         for (i in 0 until a.length()) {
@@ -272,14 +268,13 @@ object Cloud {
                 about = item.optString("about", "")
                 cover = item.optString("cover", "")
                 coverEdit = item.optString("cedit", "")
-                occ = Occasion.fromJson(item.optJSONObject("occ"))
                 ord = item.optJSONArray("ord")?.let { o2 -> (0 until o2.length()).map { o2.optLong(it) } }.orEmpty()
             } else wishes.add(wishFromJson(item))
         }
         return RemoteList(
             o.optString("name", "Wishlist"),
             if (cs == null) emptyList() else (0 until cs.length()).map { cs.getString(it) },
-            if (ord.isEmpty()) wishes else sortByOrder(wishes, ord), about, o.optString("owner", ""), cover, coverEdit, occ, ord.isNotEmpty()
+            if (ord.isEmpty()) wishes else sortByOrder(wishes, ord), about, o.optString("owner", ""), cover, coverEdit, ord.isNotEmpty()
         )
     }
 
@@ -322,24 +317,12 @@ object Cloud {
         rpc("wl_sh_del_item", JSONObject().put("p_key", key).put("p_id", id))
     }
 
-    suspend fun shMeta(key: String, name: String, cats: List<String>, about: String) {
-        rpc(
-            "wl_sh_set_meta",
-            JSONObject().put("p_key", key).put("p_name", name).put("p_cats", JSONArray(cats)).put("p_about", about)
-        )
-    }
-
     suspend fun shName(key: String, name: String) {
         rpc("wl_sh_set_name", JSONObject().put("p_key", key).put("p_name", name))
     }
 
     suspend fun shAbout(key: String, about: String) {
         rpc("wl_sh_set_about", JSONObject().put("p_key", key).put("p_about", about))
-    }
-
-    /** A gift list's occasion (null removes it). Needs supabase-shared.sql of 5 November 2026. */
-    suspend fun shOccasion(key: String, occ: Occasion?) {
-        rpc("wl_sh_set_occasion", JSONObject().put("p_key", key).put("p_occ", occ?.toJson() ?: JSONObject.NULL))
     }
 
     suspend fun shCatAdd(key: String, name: String) {
@@ -377,7 +360,6 @@ object Cloud {
      * with your reservations already showing (owner, 26 November 2026: it showed "Reserve" first).
      */
     internal val lastReservations = java.util.concurrent.ConcurrentHashMap<String, String>()
-
 
     /** Reserves [n] of a wish for this phone (0 takes it away). False when that many aren't free any more. */
     suspend fun reserveCount(code: String, item: Long, device: String, n: Int): Boolean =

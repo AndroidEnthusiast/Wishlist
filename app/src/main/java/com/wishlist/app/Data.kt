@@ -44,11 +44,11 @@ object Repo {
     val instantDelete: Boolean get() = AppPrefs.instantDelete
     val notifyDrops: Boolean get() = AppPrefs.notifyDrops
     // The Moodboard was removed (owner, 7 December 2026): a phone that still has it saved shows the grid (also in chaos).
-    val view: String get() = if (chaosApp) AppPrefs.view.let { if (it == "board") "grid" else it } else viewOrGrid(AppPrefs.view)
+    val view: String get() = viewOrGrid(AppPrefs.view)
     val sort: String get() = AppPrefs.sort
-    val intervalHours: Int get() = if (chaosApp) AppPrefs.chosenInterval else AppPrefs.intervalHours
+    val intervalHours: Int get() = AppPrefs.intervalHours
     /** Another check interval was saved before 2.315, so the 6-hourly check is planned again once. */
-    val intervalMoved: Boolean get() = AppPrefs.intervalMoved || chaosApp
+    val intervalMoved: Boolean get() = AppPrefs.intervalMoved
     val lastCheck: Long get() = AppPrefs.lastCheck
     val lastSaveTo: String get() = AppPrefs.lastSaveTo
     val recent: Map<String, Long> get() = AppPrefs.recent

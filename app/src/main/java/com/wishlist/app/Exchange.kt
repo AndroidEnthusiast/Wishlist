@@ -74,21 +74,6 @@ object Exchanges {
         return Repo.allMine(c).firstOrNull { it.code == code }?.id
     }
 
-    /** "12 days to the exchange 🎄", "Tomorrow is the exchange 🎄", "Today is the exchange! 🎄", or null. */
-    fun countdown(x: Exchange, today: LocalDate = LocalDate.now()): String? {
-        val d = x.day ?: return null
-        val n = ChronoUnit.DAYS.between(today, d)
-        val e = GxThemes.emoji(x.theme)
-        return when {
-            n < 0 -> null
-            n == 0L -> tr("Today is the exchange! %s", e)
-            n == 1L -> tr("Tomorrow is the exchange %s", e)
-            else -> tr("%1\$d days to the exchange %2\$s", n.toInt(), e)
-        }
-    }
-
-    fun budgetText(x: Exchange): String? = x.budget?.let { tr("Budget: %s", money(it, x.currency.ifBlank { "EUR" })) }
-
     /** A wish costs more than the budget (only when both are in the same currency, or the wish has none). */
     fun overBudget(x: Exchange, w: Wish): Boolean {
         val b = x.budget ?: return false

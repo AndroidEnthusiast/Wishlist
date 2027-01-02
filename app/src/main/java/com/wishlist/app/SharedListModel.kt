@@ -14,23 +14,16 @@ import androidx.compose.ui.platform.LocalContext
 @Stable
 internal class SharedListModel(private val ctx: Context) {
     /**
-     * A new Co-op wishlist: made online, then its description and its occasion (both best effort: without the newest
-     * server script they can be added later). Its code. No "who it's for" since 23 November 2026 (owner); lists made
+     * A new Co-op wishlist: made online, then its description (best effort: without the newest
+     * server script it can be added later). Its code. No "who it's for" since 23 November 2026 (owner); lists made
      * before keep theirs ([Shared.forName]).
      */
-    suspend fun create(name: String, me: String, notes: String, occ: Occasion?): String {
+    suspend fun create(name: String, me: String, notes: String): String {
         val l = Shared.create(ctx, name, me)
         // The notes become the list's note for everyone on it.
         if (notes.isNotBlank()) {
             try {
                 Cloud.shAbout(l.key, notes.trim().take(ABOUT_MAX))
-            } catch (e: Exception) {
-            }
-        }
-        // The occasion too; without the new script it can be added later in the list's settings.
-        occ?.let {
-            try {
-                Cloud.shOccasion(l.key, it)
             } catch (e: Exception) {
             }
         }

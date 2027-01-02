@@ -2,30 +2,8 @@ package com.wishlist.app
 
 import android.content.Context
 import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 
 /**
  * When the phone's database can't be opened, or its file was lost (ROADMAP R1; owner, 10 November 2026: a stop screen
@@ -75,74 +53,5 @@ object Rescue {
             d.code?.let { MineSync.forget(c, it) }
         }
         return ListStore.rescued(c)
-    }
-}
-
-/** The stop screen (owner, 10 November 2026). Shown over everything while the lists are an old copy. */
-@Composable
-fun RescueScreen() {
-    val ctx = LocalContext.current
-    val cs = MaterialTheme.colorScheme
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
-    var err by remember { mutableStateOf("") }
-    var importing by remember { mutableStateOf<Uri?>(null) }
-    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importing = uri }
-    Column(
-        Modifier.fillMaxSize().background(cs.background).verticalScroll(rememberScrollState()).padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
-    ) {
-        Text(tr("Wishlist couldn’t open your lists"), style = MaterialTheme.typography.headlineSmall, color = cs.onBackground, textAlign = TextAlign.Center)
-        Text(
-            tr("Nothing was deleted, and nothing is sent to your friends until this is solved."),
-            style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, textAlign = TextAlign.Center
-        )
-        if (err.isNotEmpty()) Text(err, style = MaterialTheme.typography.bodyMedium, color = cs.error, textAlign = TextAlign.Center)
-        Button(
-            onClick = {
-                busy = true; err = ""
-                scope.launch {
-                    try {
-                        if (Rescue.run(ctx)) Backup.restart(ctx)
-                    } catch (e: Exception) {
-                        err = tr("Couldn’t reach the server. Check your connection and try again.")
-                    }
-                    busy = false
-                }
-            },
-            enabled = !busy && Config.enabled, modifier = Modifier.fillMaxWidth()
-        ) { Text(if (busy) tr("Getting your lists…") else tr("Get my lists back")) }
-        Text(
-            tr("Brings back every wishlist you shared. Private wishes you added lately may be missing."),
-            style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center
-        )
-        // Only when the database couldn't be read: starting again may be all it needs.
-        if (!ListStore.live) OutlinedButton(onClick = { Backup.restart(ctx) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(tr("Try again")) }
-        OutlinedButton(
-            onClick = { open.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) },
-            enabled = !busy, modifier = Modifier.fillMaxWidth()
-        ) { Text(tr("Import a backup file")) }
-    }
-    importing?.let { uri ->
-        AlertDialog(
-            onDismissRequest = { importing = null },
-            title = { Text(tr("Replace everything on this phone?")) },
-            text = { Text(tr("Everything on this phone will be replaced by the backup. This can’t be undone.")) },
-            confirmButton = {
-                TextButton(danger = true, onClick = {
-                    importing = null; busy = true; err = ""
-                    scope.launch {
-                        try {
-                            Backup.import(ctx, uri)
-                            Backup.restart(ctx)
-                        } catch (e: Exception) {
-                            busy = false
-                            err = tr("That file isn’t a Wishlist backup.")
-                        }
-                    }
-                }) { Text(tr("Import")) }
-            },
-            dismissButton = { TextButton(onClick = { importing = null }) { Text(tr("Cancel")) } }
-        )
     }
 }

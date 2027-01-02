@@ -29,7 +29,6 @@ internal class PeopleModel(private val ctx: Context) {
     fun setName(name: String) = Shared.setAppName(ctx, name)
     /** …and online, so friends' copies follow. */
     suspend fun sendName() = Friends.nameChanged(ctx)
-    suspend fun setBirthday(birthday: String) = Friends.setAbout(ctx, birthday, Friends.myBio)
     suspend fun setBio(bio: String) = Friends.setAbout(ctx, Friends.myBirthday, bio)
     suspend fun setPhoto(src: String, edit: HeroEdit): Boolean = Friends.setPhoto(ctx, src, edit)
     suspend fun removePhoto() = Friends.removePhoto(ctx)

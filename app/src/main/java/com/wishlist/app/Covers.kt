@@ -67,18 +67,6 @@ object ListCovers {
         if (key.startsWith("m:") && key.removePrefix("m:") in Repo.mineIds) sendOnline(c, key)
     }
 
-    /**
-     * Takes the cover of [key] off the list but keeps its pictures, for Undo (2.110). Returns what [restore] needs, or
-     * null when there was none. [forget] then deletes the pictures for good.
-     */
-    fun detach(c: Context, key: String): String? {
-        val raw = prefs(c).getString("cover_$key", null) ?: return null
-        prefs(c).edit().remove("cover_$key").apply()
-        version++
-        if (key.startsWith("m:") && key.removePrefix("m:") in Repo.mineIds) sendOnline(c, key)
-        return raw
-    }
-
     fun restore(c: Context, key: String, raw: String) {
         prefs(c).edit().putString("cover_$key", raw).apply()
         version++

@@ -101,12 +101,6 @@ object ShopCatalog {
     const val BASE = Config.SHARE_URL + "shops/"
     private const val EVERY = 24L * 3600 * 1000
 
-    /** The big ones, first for a new person (owner: "A Popular shelf"), the starter shops of before. */
-    val popular = listOf(
-        "bol-com", "amazon", "coolblue", "zalando", "ikea", "wehkamp", "hema", "de-bijenkorf", "intertoys", "lego",
-        "decathlon", "douglas", "rituals", "nike", "handm", "apple"
-    )
-
     /** Goes up when the list, the states or a logo changed, so the tab redraws. */
     var version by mutableIntStateOf(0)
         private set

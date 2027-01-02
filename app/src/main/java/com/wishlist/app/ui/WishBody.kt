@@ -35,7 +35,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.wishlist.app.BrokenPhotos
-import com.wishlist.app.ImageViewer
 import com.wishlist.app.LocalWishDeco
 import com.wishlist.app.ShopSizes
 import com.wishlist.app.Wish
@@ -121,7 +120,7 @@ private fun BigPhoto(w: Wish) {
             )
         }
     }
-    if (viewing) ImageViewer(w, bare = true) { viewing = false }
+    if (viewing) FullPhoto(w.image, w.label, onClose = { viewing = false })
 }
 
 /** The price (a tap opens its history) and, next to it, the shop. */

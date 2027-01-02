@@ -42,12 +42,6 @@ object NameGate {
         forced = false; then = action; asking = true
     }
 
-    /** At the start of the app: no name yet, so it is asked (and can't be skipped). */
-    fun askAtStart() {
-        if (hasName() || asking) return
-        forced = true; then = null; asking = true
-    }
-
     /** The default name of a new list: "Jorai's wishlist" (or "My wishlist" without a name). */
     fun defaultListName(): String = if (hasName()) tr("%s’s wishlist", Shared.lastName) else tr("My wishlist")
 
@@ -62,70 +56,4 @@ object NameGate {
     fun stop() { asking = false; then = null }
     fun renamed() { renaming = false; val next = renameThen; renameThen = null; next?.invoke() }
     fun stopRename() { renaming = false; renameThen = null }
-
-    @Composable
-    fun Host() {
-        val ctx = LocalContext.current
-        val scope = androidx.compose.runtime.rememberCoroutineScope()
-        if (asking) {
-            var name by remember { mutableStateOf("") }
-            AlertDialog(
-                onDismissRequest = { if (!forced) { asking = false; then = null } },
-                properties = DialogProperties(dismissOnClickOutside = !forced, dismissOnBackPress = !forced),
-                title = { Text(tr("What’s your name?")) },
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            tr("Friends see it on your wishlists, so they know whose list it is."),
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        OutlinedTextField(
-                            name, { name = it.take(30) }, singleLine = true, label = { Text(tr("Your name")) },
-                            keyboardOptions = Capitalised, modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                },
-                confirmButton = {
-                    TextButton(enabled = name.isNotBlank(), onClick = {
-                        Shared.setAppName(ctx, name)
-                        scope.launch { try { Friends.nameChanged(ctx) } catch (e: Exception) {} }
-                        asking = false
-                        val next = then
-                        then = null
-                        next?.invoke()
-                    }) { Text(tr("Save")) }
-                },
-                dismissButton = if (forced) null else ({ TextButton(onClick = { asking = false; then = null }) { Text(tr("Cancel")) } })
-            )
-        }
-        if (renaming) {
-            var n by remember { mutableStateOf(defaultListName()) }
-            AlertDialog(
-                onDismissRequest = { renaming = false; renameThen = null },
-                title = { Text(tr("Name your wishlist?")) },
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            tr("Friends see this name. “My wishlist” would look like their own list."),
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        OutlinedTextField(
-                            n, { n = it.take(60) }, singleLine = true, label = { Text(tr("Name*")) },
-                            keyboardOptions = Capitalised, modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                },
-                confirmButton = {
-                    TextButton(enabled = n.isNotBlank(), onClick = {
-                        Repo.renameMine(ctx, Repo.openMine, n.trim())
-                        renaming = false
-                        val next = renameThen
-                        renameThen = null
-                        next?.invoke()
-                    }) { Text(tr("Save and share")) }
-                },
-                dismissButton = { TextButton(onClick = { renaming = false; renameThen = null }) { Text(tr("Cancel")) } }
-            )
-        }
-    }
 }

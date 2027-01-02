@@ -12,28 +12,13 @@ sealed interface Deep {
     data class Note(val key: String, val ask: AskFocus? = null) : Deep
     /** A bundle of news that lead to different places: the Notifications page. */
     object Notes : Deep
-    /** Several price changes of your own wishes: Price changes. */
-    object Prices : Deep
-    /** The levels page (tapping your Total value with its level, owner 27 November 2026). */
-    object Levels : Deep
-    /** Home's "Saved" (owner, 1 December 2026): Bought & received showing the wishes you bought and what you saved. */
-    object Bought : Deep
-    /** The Shopping list (owner, 6 December 2026): from the side menu (all your lists, null) or a list's ⋮ (that list). */
-    data class Shopping(val listId: String?) : Deep
-    /**
-     * The Theme screen again after switching to or from Gen Z chaos (owner, 6 December 2026): the whole app is swapped
-     * then (MainActivity), so without this you'd land on Home instead of seeing the theme you just picked.
-     */
-    object Theme : Deep
-    /** App settings › Iconic ("Choose what's on" in the "You're Iconic" pop-up). */
-    object IconicSettings : Deep
     /** One price change (or a target price) of your own wish: its price page. */
     data class History(val wishId: Long) : Deep
     /** A new message: Messages, at that conversation ([about]: "Chat about this wish", the wish attached to what you type). */
     data class Chat(val peer: String, val about: ChatWish? = null) : Deep
     /** A wish card in a chat: the wish in its list ([code]: the list's friends' code), glowing (owner, 20 November 2026). */
     data class WishIn(val code: String, val id: Long) : Deep
-    /** A birthday: that friend's page on Friends ([fromChat]: their name at the top of your chat with them, so Back returns there). */
+    /** That friend's page on Friends ([fromChat]: their name at the top of your chat with them, so Back returns there). */
     data class Person(val id: String, val fromChat: Boolean = false) : Deep
     /** A friend request or an approval: the Friends tab, at its first page. */
     object FriendsTab : Deep
@@ -113,7 +98,7 @@ internal fun deepOf(i: Intent): Deep? {
     when {
         i.getBooleanExtra(MainActivity.OPEN_NOTES, false) -> { i.removeExtra(MainActivity.OPEN_NOTES); return Deep.Notes }
         i.hasExtra(MainActivity.OPEN_NOTE) -> str(MainActivity.OPEN_NOTE).also { take(MainActivity.OPEN_NOTE) }.let { return Deep.Note(it) }
-        i.getBooleanExtra(MainActivity.OPEN_PRICES, false) -> { i.removeExtra(MainActivity.OPEN_PRICES); return Deep.Prices }
+        i.getBooleanExtra(MainActivity.OPEN_PRICES, false) -> { i.removeExtra(MainActivity.OPEN_PRICES); return Deep.Notes }
         i.hasExtra(MainActivity.HISTORY_ID) -> i.getLongExtra(MainActivity.HISTORY_ID, 0L).also { take(MainActivity.HISTORY_ID) }.let { return Deep.History(it) }
         i.hasExtra(MainActivity.OPEN_CHAT) -> str(MainActivity.OPEN_CHAT).also { take(MainActivity.OPEN_CHAT) }.let { return Deep.Chat(it) }
         i.hasExtra(MainActivity.OPEN_FRIEND) -> str(MainActivity.OPEN_FRIEND).also { take(MainActivity.OPEN_FRIEND) }.let { return Deep.Person(it) }

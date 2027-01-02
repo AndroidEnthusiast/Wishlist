@@ -2,7 +2,6 @@ package com.wishlist.app
 
 import android.content.Context
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /** One wish on several of your lists (a part of [Repo] since the data rebuild, owner 19 November 2026). */
@@ -37,11 +36,6 @@ internal fun Repo.syncCopies(c: Context, w: Wish, from: String) {
         val has = (if (l == openMine) myWishes else MyLists.read(prefs(c), l).wishes).any { it.id == w.id }
         if (has) updateMine(c, l) { ws -> ws.map { if (it.id == w.id) w.copy(category = it.category, bin = it.bin, binBy = it.binBy) else it } }
     }
-}
-
-/** Changes wish [id] on every list of yours that has it (All your wishes: Private, I have it, Top wish). */
-fun Repo.changeEverywhere(c: Context, id: Long, change: (Wish) -> Wish): Unit = synchronized(this) {
-    for (l in listsWith(c, id)) updateMine(c, l) { ws -> ws.map { if (it.id == id) change(it) else it } }
 }
 
 /**

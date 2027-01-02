@@ -25,17 +25,13 @@ internal class ChatModel(
     var text by mutableStateOf("")
     var sending by mutableStateOf(false)
     var deleting by mutableStateOf<ChatMessage?>(null)
-    var chatMenu by mutableStateOf(false)
     var reporting by mutableStateOf(false)
-    var blocking by mutableStateOf(false)
     var wishPick by mutableStateOf(false)
     // The + next to the text box (owner, 24 November 2026): its menu, the wishlist picker, and an "Only me" list
     // waiting for "Make it visible to friends?".
     var plusMenu by mutableStateOf(false)
     var listPick by mutableStateOf(false)
     var askVisible by mutableStateOf<MineData?>(null)
-    // Reactions and replies (owner, 2.128): the long-press menu, the message being answered, and the emoji per message.
-    var menuFor by mutableStateOf<ChatMessage?>(null)
     var replying by mutableStateOf<ChatMessage?>(null)
     var reacts by mutableStateOf<Map<Long, Pair<String, String>>>(emptyMap())
     // Photos (2.109): picked or taken, then shown full screen with Send (owner: a preview first); [viewing] is a
@@ -188,14 +184,6 @@ internal class ChatModel(
             )
         )
     }
-
-    /** One of your wishes as a card (a photo only kept on this phone isn't sent). */
-    /** A wish from your own list [code] (the gift button): its card opens it in that list (owner, 20 November 2026). */
-    fun sendWish(w: Wish, code: String? = null) =
-        send(ChatContent(
-            true, "wish", "", w.label, w.price, w.currency, if (ImageStore.isLocal(w.image)) "" else w.image, w.url,
-            code = code.orEmpty(), wishId = if (code.isNullOrEmpty()) 0L else w.id
-        ))
 
     /**
      * One of your own wishlists as a card (the +'s "A whole wishlist"). A list only you can see first asks to become

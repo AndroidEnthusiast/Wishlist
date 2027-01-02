@@ -34,7 +34,7 @@ internal fun MoveOrCopy() {
             var name by remember { mutableStateOf("") }
             var wrong by remember { mutableStateOf(false) }
             val f = remember { androidx.compose.ui.focus.FocusRequester() }
-            val make = { if (name.isBlank()) wrong = true else put(createOwnWishlist(ctx, name.trim(), "", null, emptyList(), null)) }
+            val make = { if (name.isBlank()) wrong = true else put(createOwnWishlist(ctx, name.trim(), "", emptyList(), null)) }
             Step(tr("New wishlist")) { naming = false }
             Field(tr("Name"), name, { name = it.take(60); wrong = false }, error = if (wrong) tr("What is this wishlist called?") else null, focus = f, onDone = make)
             FocusSoon(f)

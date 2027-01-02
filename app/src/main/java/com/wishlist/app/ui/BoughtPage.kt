@@ -31,7 +31,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import com.wishlist.app.binnedOf
 import com.wishlist.app.bought
-import com.wishlist.app.boughtLine
 import com.wishlist.app.money
 import com.wishlist.app.receivedItems
 import com.wishlist.app.savedFor

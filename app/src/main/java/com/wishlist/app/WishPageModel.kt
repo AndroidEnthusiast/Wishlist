@@ -8,9 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.combinedClickable
 
 /*
  * A wish's own page (design reset, part 2; owner 4 December 2026, docs/decisions/look.md): tapping a card opens it,
@@ -28,9 +25,8 @@ class WishPageSource(
     val reserve: (Wish) -> Reserving? = { null },
     val actions: (Wish) -> WishActions? = { null },
     val onStar: ((Wish) -> Unit)? = null,
-    // The reactions row and "Jorai loves it", as on the card (Reactions.kt, MostWanted.kt).
+    // The reactions row, as on the card (Reactions.kt).
     val deco: WishDeco? = null,
-    val lover: String? = null,
     /** Whose surprise a reservation is ("Noor"), and reserving a number of them (a wish wanted more than once). */
     val owner: String? = null,
     val setCount: ((Wish, Int) -> Unit)? = null
@@ -81,9 +77,6 @@ class WishPageModel(private val bounds: (Long) -> Rect?) {
     /** Where to shrink back to: the card as it is now, else where it was when the page opened. */
     fun target(): Rect? = open?.let { bounds(it.id) ?: it.from }
 
-    /** Something this phone did from the page's ⋮ (Delete, Move): the wish leaving is then no surprise. */
-    fun ownAction(now: Long = System.currentTimeMillis()) { ownAt = now }
-
     /**
      * The wish left its list while the page was open. Your own lists only change from this phone; on a Co-op or a
      * friend's list someone else may have deleted or moved it (owner: shrink back and say "This wish was removed").
@@ -116,9 +109,3 @@ fun rememberWishOpener(id: Long, src: () -> WishPageSource): (() -> Unit)? {
     }
     return { page.show(id, src()) }
 }
-
-/** The whole card opens the page with a tap ([onOpen]) and still selects with a long press; nothing without [onOpen]. */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-fun Modifier.openOnTap(onOpen: (() -> Unit)?, onLongPress: (() -> Unit)?, shape: androidx.compose.ui.graphics.Shape): Modifier =
-    if (onOpen == null) this
-    else this.clip(shape).combinedClickable(onClickLabel = tr("Open"), onClick = onOpen, onLongClick = onLongPress)

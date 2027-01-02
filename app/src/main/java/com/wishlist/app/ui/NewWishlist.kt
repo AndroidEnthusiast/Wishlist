@@ -38,10 +38,10 @@ internal fun NewWishlist(a: AppState, together: Boolean, onClose: () -> Unit) {
     val friends = friendsByRecent(Friends.state?.friends.orEmpty(), Chat.conversations)
     fun make(st: SheetState) {
         if (name.isBlank()) { wrong = tr("What is this wishlist called?"); return }
-        if (!with) { val id = createOwnWishlist(ctx, name.trim(), about, null, copy, who); st.unsaved = false; onClose(); a.openMine(id); return }
+        if (!with) { val id = createOwnWishlist(ctx, name.trim(), about, copy, who); st.unsaved = false; onClose(); a.openMine(id); return }
         busy = true
         scope.launch {
-            val code = try { model.create(name.trim(), Shared.lastName, about, null) } catch (e: Exception) {
+            val code = try { model.create(name.trim(), Shared.lastName, about) } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 busy = false; wrong = tr("Couldn’t make it. Check your connection and try again."); return@launch
             }

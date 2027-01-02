@@ -1,35 +1,9 @@
 package com.wishlist.app
 
 import android.content.Context
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -221,108 +195,4 @@ object Moved {
         for (n in listOf("wishlist", "chatkeys", "sent", "pulse")) c.getSharedPreferences(n, Context.MODE_PRIVATE).edit().clear().commit()
         Backup.restart(c)
     }
-}
-
-/** "Your wishlists are on your new phone" (owner's words, 12 November 2026), over everything, with Start fresh. */
-@Composable
-fun MovedScreen() {
-    val ctx = LocalContext.current
-    val cs = MaterialTheme.colorScheme
-    Dialog(onDismissRequest = {}, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = false, dismissOnClickOutside = false)) {
-        Surface(Modifier.fillMaxSize().lookPage(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground) {
-            Column(
-                Modifier.statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
-            ) {
-                PlaceholderIcon("gift", 56.dp, LocalLook.current.textAccent)
-                Text(tr("Your wishlists are on your new phone"), style = MaterialTheme.typography.headlineSmall, color = cs.onBackground, textAlign = TextAlign.Center)
-                Text(
-                    tr("You used your recovery key on another phone, so your wishlists, friends and chats moved there. This phone is signed out."),
-                    style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, textAlign = TextAlign.Center
-                )
-                Button(onClick = { Moved.startFresh(ctx) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(tr("Start fresh")) }
-            }
-        }
-    }
-}
-
-/**
- * "Restore your wishlists" (owner's words, 12 November 2026). From the welcome ([confirmFirst] false: nothing to lose
- * yet) or from Profile (asks "Delete the 2 wishlists on this phone?" first when there is something on it).
- */
-@Composable
-fun RestoreDialog(confirmFirst: Boolean, onClose: () -> Unit) {
-    val ctx = LocalContext.current
-    val cs = MaterialTheme.colorScheme
-    val scope = rememberCoroutineScope()
-    var text by remember { mutableStateOf("") }
-    var err by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(false) }
-    var asking by remember { mutableStateOf(false) }
-    // The password manager offers the saved key by itself (owner, 11 November 2026).
-    LaunchedEffect(Unit) { Restore.fromPasswordManager(ctx)?.let { text = RecoveryKey.pretty(it) } }
-    fun go() {
-        val k = RecoveryKey.parse(text)
-        if (k == null) { err = tr("This key doesn’t match any saved wishlists. Check it and try again."); return }
-        busy = true; err = ""
-        scope.launch {
-            when (Restore.run(ctx, k)) {
-                Restore.Outcome.DONE -> Backup.restart(ctx)
-                Restore.Outcome.NOT_FOUND -> { busy = false; err = tr("This key doesn’t match any saved wishlists. Check it and try again.") }
-                Restore.Outcome.OFFLINE -> { busy = false; err = tr("No internet. Connect and try again.") }
-            }
-        }
-    }
-    AlertDialog(
-        onDismissRequest = { if (!busy) onClose() },
-        title = { Text(tr("Restore your wishlists")) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(tr("Enter the recovery key you saved on your old phone."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
-                OutlinedTextField(
-                    text, { text = it.take(200); err = "" }, label = { Text(tr("Recovery key")) }, enabled = !busy,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrect = false),
-                    isError = err.isNotEmpty(), modifier = Modifier.fillMaxWidth()
-                )
-                if (err.isNotEmpty()) Text(err, style = MaterialTheme.typography.bodyMedium, color = cs.error)
-            }
-        },
-        confirmButton = {
-            TextButton(enabled = !busy && text.isNotBlank(), onClick = {
-                if (confirmFirst && Restore.hasSomething(ctx)) asking = true else go()
-            }) { Text(if (busy) tr("Restoring…") else tr("Restore")) }
-        },
-        dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(tr("Cancel")) } }
-    )
-    if (asking) {
-        val n = remember { Restore.listsHere(ctx) }
-        AlertDialog(
-            onDismissRequest = { asking = false },
-            title = { Text(if (n == 1) tr("Delete the wishlist on this phone?") else tr("Delete the %d wishlists on this phone?", n)) },
-            text = { Text(if (n == 1) tr("It is replaced by the wishlists saved with your recovery key.") else tr("They are replaced by the wishlists saved with your recovery key.")) },
-            confirmButton = { TextButton(danger = true, onClick = { asking = false; go() }) { Text(tr("Delete and restore")) } },
-            dismissButton = { TextButton(onClick = { asking = false }) { Text(tr("Cancel")) } }
-        )
-    }
-}
-
-/** After a restore (owner's words, 12 November 2026): "Your wishlists are back" and the new key to save. */
-@Composable
-fun NewKeyDialog(onClose: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    AlertDialog(
-        onDismissRequest = {},
-        title = { Text(tr("Your wishlists are back")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    tr("Your recovery key has changed. Save the new one now: the old key no longer works."),
-                    style = MaterialTheme.typography.bodyMedium, color = cs.onSurface
-                )
-                RecoveryKeyBody(null)
-            }
-        },
-        confirmButton = { TextButton(onClick = onClose) { Text(tr("Done")) } }
-    )
 }

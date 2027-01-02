@@ -40,7 +40,6 @@ internal class ShopTabModel(
     var adding by mutableStateOf(false)
     // "Add it by its link": the Add shop form starts with what you typed.
     var addStart by mutableStateOf("")
-    var downloading by mutableStateOf(false)
     /** A shop of yours that doesn't work now, or your own shop held down: its sheet (Open in Chrome, Remove). */
     var sheetFor by mutableStateOf<ShopTileData?>(null)
     // What "+ Add wish" in a shop does (AppScreen opens the add form).
@@ -48,14 +47,6 @@ internal class ShopTabModel(
 
     /** The newest list and which shops work (at most once a day), then the logos on Wi-Fi. */
     fun start() { scope.launch { ShopCatalog.refresh(ctx) } }
-
-    /** "Download now": the logos over mobile data too. */
-    fun downloadNow() {
-        if (downloading) return
-        if (!online()) { scope.launch { snack.showToast(tr("You’re offline. The logos download once you’re connected.")) }; return }
-        downloading = true
-        scope.launch { try { ShopCatalog.refresh(ctx, mobileData = true) } finally { downloading = false } }
-    }
 
     fun missingLogos(): Int = ShopCatalog.missingLogos(ctx)
 
@@ -94,8 +85,6 @@ internal class ShopTabModel(
     /** The letter each grid tile files under ("#" for digits), for the letter strip. */
     fun letterOf(t: ShopTileData): String = azLetter(t.shop.name)
 
-    fun shopCount(): Int = ShopCatalog.shown(ctx).size
-
     /** The shops for what is typed (names, then kinds), your own first. */
     fun results(): List<ShopTileData> {
         val q = query.trim()
@@ -121,8 +110,6 @@ internal class ShopTabModel(
             tileOf(ctx, s, own = isOwn).copy(saved = true, broken = broken)
         }
     }
-
-    fun kindName(id: String): String = kinds().firstOrNull { it.id == id }?.name.orEmpty()
 
     /** A tap on a tile: the shop opens inside the app; one that doesn't work now offers its sheet instead. */
     fun tap(t: ShopTileData) { if (t.broken) sheetFor = t else openShop(t.shop) }
@@ -191,16 +178,6 @@ internal class ShopTabModel(
         Shops.pickedSearchShop(ctx, i)
         searched = words
         open = Shop(shop.shop.name, shop.url(words))
-    }
-
-    /** "Search the web for 'x'": Google inside the app, with the search row. */
-    fun searchWeb(q: String) {
-        val words = q.trim()
-        if (words.isEmpty()) return
-        if (!online()) { offline = true; return }
-        offline = false
-        searched = words
-        open = Shop("Google", Shops.searchUrl(words))
     }
 
     fun close() { open = null; searched = null }

@@ -30,7 +30,7 @@ internal fun FormSteps(f: WishFormState, at: FormStep, edit: Wish?, pick: PhotoP
             RowItem(tr("New wishlist"), Modifier.padding(top = 6.dp), minHeight = 60.dp, lead = { RoundIcon(Icons.plus, 44.dp) }) { go(FormStep.NEWLIST) }
         }
         FormStep.NEWLIST -> OneField(tr("New wishlist"), tr("Name"), "", tr("Birthday, Our home…"), 60, tr("Create"), onBack = { go(FormStep.WISHLIST) }) { name ->
-            if (name.isBlank()) tr("What is this wishlist called?") else { f.pickTarget(MyLists.saveKey(createOwnWishlist(ctx, name, "", null, emptyList(), null), false)); back(); null }
+            if (name.isBlank()) tr("What is this wishlist called?") else { f.pickTarget(MyLists.saveKey(createOwnWishlist(ctx, name, "", emptyList(), null), false)); back(); null }
         }
         FormStep.LINK -> OneField(tr("Link"), tr("Link"), f.url, tr("Paste a link"), 2000, tr("Done"), paste = true, onBack = back) { t ->
             val u = cleanUrl(t)

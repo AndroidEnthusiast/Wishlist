@@ -15,16 +15,6 @@ val SORT_OPTIONS: List<Pair<String, String>> = listOf(
     // "Name A–Z" was removed in 2.127 (owner); a saved "az" opens as Newest first.
 )
 
-/** Short names for the sort button when a sort is active. */
-fun sortShortName(mode: String): String = when (mode) {
-    "star" -> "Loved first"
-    ListOrder.MINE -> "My order"
-    "low" -> "Price: low"
-    "high" -> "Price: high"
-    "drop" -> "Price drop"
-    else -> "Newest"
-}
-
 /**
  * Orders [list] by [mode]. Equal wishes keep their order. Wishes without a price go last in the price orders. Owned
  * wishes always go to the bottom (owner, 2.113), so the ones still wanted come first.

@@ -18,21 +18,15 @@ object AppIcons {
     private val set: OwnIcons @Composable get() = if (LocalLook.current.design == "chaos") ChaosIcons else QuietIcons
 
     val Add: ImageVector @Composable get() = set.add
-    val ArrowBack: ImageVector @Composable get() = set.back
-    val ArrowDropDown: ImageVector @Composable get() = set.dropDown
     val Check: ImageVector @Composable get() = set.check
     val Close: ImageVector @Composable get() = set.close
     val Delete: ImageVector @Composable get() = set.bin
     val Edit: ImageVector @Composable get() = set.edit
-    val Favorite: ImageVector @Composable get() = set.heartFilled
-    val FavoriteLine: ImageVector @Composable get() = set.heart
     val Home: ImageVector @Composable get() = set.home
     val HomeFilled: ImageVector @Composable get() = set.homeFilled
     val Lock: ImageVector @Composable get() = set.lock
     val LockOpen: ImageVector @Composable get() = set.lockOpen
-    val ListIcon: ImageVector @Composable get() = set.list
     val Notifications: ImageVector @Composable get() = set.bell
-    val MoreVert: ImageVector @Composable get() = set.more
     val Person: ImageVector @Composable get() = set.person
     val PersonFilled: ImageVector @Composable get() = set.personFilled
     val Friends: ImageVector @Composable get() = set.friends
@@ -41,9 +35,6 @@ object AppIcons {
     val Search: ImageVector @Composable get() = set.search
     val Settings: ImageVector @Composable get() = set.gear
     val Share: ImageVector @Composable get() = set.share
-    /** The buttons on a wish card (⋮, share, bin): the same icons, drawn small and grey by the card (2.207). */
-    val CardShare: ImageVector @Composable get() = set.share
-    val CardDelete: ImageVector @Composable get() = set.bin
     val Group: ImageVector @Composable get() = set.group
     val Gift: ImageVector @Composable get() = set.gift
     val Bag: ImageVector @Composable get() = set.bag

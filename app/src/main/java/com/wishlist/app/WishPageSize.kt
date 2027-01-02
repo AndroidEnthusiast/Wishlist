@@ -1,27 +1,9 @@
 package com.wishlist.app
 
 import android.content.Context
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 
 /*
  * "Which size?" on a wish's page (owner, 23 November and 7 December 2026; docs/decisions/prices.md, last section): when
@@ -51,32 +33,4 @@ internal fun pickSize(c: Context, w: Wish, size: String, price: Double, cur: Str
     Repo.replace(c, nw, base = w)
     // Your own lists: the price check now believes this price, read from the shop's own data (not a typed one).
     if (own) PriceWatch.noteRead(c, nw.id, nw.url, price, nw.currency)
-}
-
-/** The line and its button, under the wish's price. [own]: your own list (else a Co-op list). */
-@Composable
-internal fun WishSizeLine(w: Wish, own: Boolean, ink: Color, muted: Color, modifier: Modifier = Modifier) {
-    val ctx = LocalContext.current
-    val s = remember(w.url, ShopSizes.version) { ShopSizes.of(ctx, w.url) }
-    val line = sizeLine(w, s) ?: return
-    var open by remember { mutableStateOf(false) }
-    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(line.text, style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.weight(1f))
-        TextButton(onClick = { open = true }) { Text(line.button) }
-    }
-    if (open && s != null) PickSheet(tr("Which size?"), onClose = { open = false }) {
-        s.sizes.forEach { (size, price) ->
-            val chosen = size.equals(w.size, ignoreCase = true)
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                    .clickable(role = Role.Button) { open = false; pickSize(ctx, w, size, price, s.cur, own) }
-                    .padding(horizontal = 24.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(size, style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.weight(1f))
-                Text(money(price, s.cur.ifBlank { w.currency }), style = MaterialTheme.typography.bodyLarge, color = muted)
-                if (chosen) Icon(AppIcons.Check, tr("Chosen"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
-            }
-        }
-    }
 }

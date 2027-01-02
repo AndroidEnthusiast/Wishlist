@@ -255,13 +255,6 @@ object Import {
         }
     }
 
-    /** The original's date as the new list's occasion ("own", with the list's name), when it is still to come. */
-    fun occasionOf(date: String, name: String, today: LocalDate = LocalDate.now()): Occasion? {
-        val d = try { LocalDate.parse(date) } catch (e: Exception) { return null }
-        if (d.isBefore(today)) return null
-        return Occasion("own", name.take(Occasions.NAME_MAX).ifBlank { tr("Occasion") }, date)
-    }
-
     /**
      * Puts the chosen wishes into list [listId] (one of your own) and remembers them for the fill-in afterwards.
      * Returns how many were added.

@@ -5,13 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.PowerManager
 import android.provider.Settings
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 
 /**
  * Price checks while the phone sleeps. Android holds back background work of apps that are "optimised" for battery
@@ -50,34 +45,4 @@ object Background {
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("wishlist", Context.MODE_PRIVATE)
     fun asked(c: Context): Boolean = prefs(c).getBoolean(ASKED, false)
     fun markAsked(c: Context) = prefs(c).edit().putBoolean(ASKED, true).apply()
-}
-
-/** The one-time question, shown once when the app starts (after the notifications question), unless already allowed. */
-@Composable
-fun BackgroundQuestion() {
-    val ctx = LocalContext.current
-    var show by remember { mutableStateOf(!Background.asked(ctx) && !Background.allowed(ctx)) }
-    if (!show) return
-    AlertDialog(
-        onDismissRequest = {},
-        title = { Text(tr("Allow price checks in the background?")) },
-        text = {
-            Text(
-                tr("So price alerts arrive on time, even when your phone sleeps.")
-            )
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                Background.markAsked(ctx)
-                show = false
-                Background.request(ctx)
-            }) { Text(tr("Allow")) }
-        },
-        dismissButton = {
-            TextButton(onClick = {
-                Background.markAsked(ctx)
-                show = false
-            }) { Text(tr("Not now")) }
-        }
-    )
 }

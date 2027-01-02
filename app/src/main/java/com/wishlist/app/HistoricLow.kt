@@ -1,11 +1,5 @@
 package com.wishlist.app
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 
 /**
  * Historic low (owner, 30 November 2026, `docs/decisions/five-features.md` 1): a wish on your own list whose price is
@@ -27,14 +21,4 @@ object HistoricLow {
 
     /** For a wish of yours, from its price history on this phone. */
     fun of(w: Wish): Boolean = isLow(History.of(w.id), w.price)
-}
-
-/** The small green "Historic low" line on a card (nothing when it isn't). */
-@Composable
-fun HistoricLowLabel(w: Wish, modifier: Modifier = Modifier) {
-    if (!HistoricLow.of(w)) return
-    Text(
-        tr("Historic low"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
-        color = LocalLook.current.drop, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier
-    )
 }

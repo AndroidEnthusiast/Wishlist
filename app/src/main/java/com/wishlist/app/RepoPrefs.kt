@@ -183,24 +183,14 @@ fun Repo.touchRecent(c: Context, key: String): Unit = synchronized(this) {
     persist(c)
 }
 
-fun Repo.forgetRecent(c: Context, key: String): Unit = synchronized(this) {
-    if (key !in recent) return
-    AppPrefs.recent = recent - key
-    persist(c)
-}
-
-fun Repo.setTheme(c: Context, t: String): Unit = synchronized(this) { AppPrefs.theme = t; persist(c) }
 /** The look (2.97): a style of STYLES, "light" or "dark", and an accent of ACCENTS. */
 fun Repo.setLook(c: Context, style: String, mode: String, accent: String) {
     AppPrefs.design = styleFor(style).key; AppPrefs.theme = mode; AppPrefs.palette = accentFor(accent).key
     persist(c)
 }
-fun Repo.setFont(c: Context, f: String) { AppPrefs.font = f; persist(c) }
-
-fun Repo.setInstantDelete(c: Context, on: Boolean): Unit = synchronized(this) { AppPrefs.instantDelete = on; persist(c) }
 fun Repo.setNotifyDrops(c: Context, on: Boolean) { AppPrefs.notifyDrops = on; persist(c) }
 
-fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = if (chaosApp) v else viewOrGrid(v); persist(c) }
+fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.view = viewOrGrid(v); persist(c) }
 
 /**
  * The two views (design reset, owner 3 December 2026): "rows" stays, anything else (Large cards, the Moodboard of
@@ -209,9 +199,6 @@ fun Repo.setView(c: Context, v: String): Unit = synchronized(this) { AppPrefs.vi
 fun viewOrGrid(v: String): String = if (v == "rows") "rows" else "grid"
 
 fun Repo.setSort(c: Context, s: String): Unit = synchronized(this) { AppPrefs.sort = s; persist(c) }
-
-/** Gen Z chaos's choice of how often prices are checked (2.312; Chaos.kt). */
-fun Repo.setInterval(c: Context, hours: Int): Unit = synchronized(this) { AppPrefs.chosenInterval = hours; persist(c) }
 
 /** Every 6 hours, the same for everyone (design reset part 3, owner 4 December 2026; was a choice of 1–24). */
 const val PRICE_CHECK_HOURS = 6

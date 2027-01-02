@@ -98,12 +98,6 @@ object Asks {
         }
     }
 
-    /** True when the list's own occasion (with its own date) is over: then nobody asks (owner). */
-    fun passed(o: Occasion?, today: LocalDate = LocalDate.now()): Boolean {
-        if (o == null || o.kind != "own") return false
-        return try { LocalDate.parse(o.date).isBefore(today) } catch (e: Exception) { false }
-    }
-
     /** B asks. Returns what the server said: ok, asked, recent, free, mine, passed (see supabase-together.sql). */
     suspend fun ask(c: Context, code: String, item: Long): String {
         val body = JSONObject().put("p_code", code).put("p_item", item).put("p_device", Repo.deviceId)
@@ -257,70 +251,4 @@ object Asks {
         "ask_remind" -> tr("2 days left to answer (%s). Tap to answer.", where)
         else -> where
     }
-}
-
-/**
- * B taps a "Reserved" label of someone else's reservation: "Ask if it's still being bought". [occ]: the list's occasion
- * (an own occasion that has passed: nothing to ask).
- */
-@Composable
-fun AskDialog(code: String, w: Wish, occ: Occasion?, onClose: () -> Unit, onSaid: (String) -> Unit) {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
-    val passed = Asks.passed(occ)
-    AlertDialog(
-        onDismissRequest = { if (!busy) onClose() },
-        title = { Text(tr("Someone reserved this")) },
-        text = {
-            // The gift itself first (docs/STYLE.md "Show what it's about"; owner, 25 November 2026).
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                WishThumb(w, 64.dp)
-                Text(w.label, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp))
-            }
-            Text(
-                if (passed) tr("The occasion has passed, so you can’t ask about it any more.")
-                else tr("Want to buy it too? Ask if it’s still being bought. They have 2 days to answer; without an answer it becomes free.")
-            )
-            }
-        },
-        confirmButton = {
-            if (!passed) TextButton(enabled = !busy, onClick = {
-                busy = true
-                scope.launch {
-                    val r = try { Asks.ask(ctx, code, w.id) } catch (e: Exception) {
-                        if ((e.message ?: "").contains("wl_ask")) "missing" else "offline"
-                    }
-                    busy = false
-                    onClose()
-                    onSaid(if (r == "missing") notYet() else Asks.said(r))
-                    // The short push comes from the server; the news is fetched now so it doesn't wait.
-                    if (r == "ok") try { News.poll(ctx) } catch (e: Exception) {}
-                }
-            }) { Text(if (busy) tr("Asking…") else tr("Ask if it’s still being bought")) }
-        },
-        dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(if (passed) tr("Close") else tr("Cancel")) } }
-    )
-}
-
-/** "Reserve “X” now?" after a tapped "X is free" (the list opens on that wish). */
-@Composable
-fun ReserveNowDialog(w: Wish, onReserve: () -> Unit, onClose: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onClose,
-        title = { Text(tr("Reserve it now?")) },
-        text = {
-            // The gift itself, not its name in the question (owner, 25 November 2026).
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    WishThumb(w, 64.dp)
-                    Text(w.label, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp))
-                }
-                Text(tr("It’s free again. Reserve it before someone else does."))
-            }
-        },
-        confirmButton = { TextButton(onClick = { onClose(); onReserve() }) { Text(tr("Reserve")) } },
-        dismissButton = { TextButton(onClick = onClose) { Text(tr("Not now")) } }
-    )
 }

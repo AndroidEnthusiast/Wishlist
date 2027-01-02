@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -24,18 +23,6 @@ internal class GroupModel(private val ctx: Context) {
     suspend fun leave(gid: String, next: String?) = Groups.leave(ctx, gid, next)
     /** "My link" of a browser member opened in the app: their list, groups and reservations move here. */
     suspend fun takeover(webId: String, webToken: String, webDevice: String): String? = Groups.takeover(ctx, webId, webToken, webDevice)
-
-    // ---- the list you bring ----
-    /** A new list made in the list picker, with the wishes copied in from your other lists. Its id. */
-    fun newList(name: String, picked: List<Wish>): String {
-        val made = Repo.createMine(ctx, name, "")
-        Repo.copyInto(ctx, made, picked)
-        return made
-    }
-    /** A list made while joining starts on "My friends", like every new list (2.105). After the group has it. */
-    suspend fun newListShared(id: String, fresh: Boolean) {
-        if (fresh) try { ListVisibility.set(ctx, id, Who.FRIENDS) } catch (e: Exception) {}
-    }
 
     // ---- inviting and the members ----
     suspend fun invite(g: Group, ids: List<String>) = Groups.invite(ctx, g, ids)
@@ -59,17 +46,4 @@ internal class GroupModel(private val ctx: Context) {
 internal fun rememberGroup(): GroupModel {
     val ctx = LocalContext.current
     return remember { GroupModel(ctx) }
-}
-
-/** What is open on a group's page: a member's list, the ⋮ menu, which dialog. */
-@Stable
-internal class GroupScreenState {
-    var member by mutableStateOf<GroupMember?>(null)
-    var menu by mutableStateOf(false)
-    var sharing by mutableStateOf(false)
-    var inviting by mutableStateOf(false)
-    var changing by mutableStateOf(false)
-    var settings by mutableStateOf(false)
-    var leaving by mutableStateOf(false)
-    var removing by mutableStateOf<GroupMember?>(null)
 }

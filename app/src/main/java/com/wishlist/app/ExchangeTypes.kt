@@ -50,15 +50,6 @@ data class GxPreview(
 
 data class GxMsg(val id: Long, val mine: Boolean, val body: String, val at: String, val read: Boolean)
 
-/** The themes: their emoji and the words for the countdown. */
-object GxThemes {
-    val all = listOf("xmas", "sint", "bday", "office", "plain")
-    fun label(t: String) = when (t) {
-        "sint" -> tr("Sinterklaas"); "bday" -> tr("Birthday"); "office" -> tr("Office"); "plain" -> tr("Plain"); else -> tr("Christmas")
-    }
-    fun emoji(t: String) = when (t) { "sint" -> "🎁"; "bday" -> "🎈"; "office" -> "☕"; "plain" -> "✨"; else -> "🎄" }
-}
-
 /** Which anonymous chat is on screen ("<id>:santa" or "<id>:giftee"), so no notification comes for it. */
 object GxChatNav {
     @Volatile

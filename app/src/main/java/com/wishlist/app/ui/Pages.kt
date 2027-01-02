@@ -13,21 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.wishlist.app.AppState
-import com.wishlist.app.FriendScreen
 import com.wishlist.app.Friends
-import com.wishlist.app.FriendsScreen
-import com.wishlist.app.MessagesScreen
 import com.wishlist.app.Motion
 import com.wishlist.app.MovingLayer
-import com.wishlist.app.NotificationsScreen
-import com.wishlist.app.ProfileScreen
-import com.wishlist.app.RecoveryKeyDialog
 import com.wishlist.app.Repo
-import com.wishlist.app.ReservedScreen
 import com.wishlist.app.Route
-import com.wishlist.app.SettingsScreen
 import com.wishlist.app.Shared
-import com.wishlist.app.ShopTabScreen
 import com.wishlist.app.openOnTop
 
 /** The recovery key's page. */

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.wishlist.app.animationsOff
+import com.wishlist.app.label
 import com.wishlist.app.tr
 import kotlinx.coroutines.launch
 
@@ -150,13 +152,18 @@ internal fun Floating(at: Rect, width: Dp, dim: Boolean, onClose: () -> Unit, co
     }
 }
 
-/** A question: what happens, in words; [yes] does it (red), [no] leaves everything as it is. */
+/** A question: what happens, in words, about [wish] when given; [yes] does it (red), [no] leaves everything as it is. */
 @Composable
-fun Ask(title: String, text: String?, yes: String, no: String = tr("Cancel"), danger: Boolean = true, at: Rect = Rect.Zero, onNo: () -> Unit, onYes: () -> Unit) = Over {
+fun Ask(title: String, text: String?, yes: String, no: String = tr("Cancel"), danger: Boolean = true, at: Rect = Rect.Zero, wish: com.wishlist.app.Wish? = null, onNo: () -> Unit, onYes: () -> Unit) = Over {
     Floating(at, 296.dp, true, onNo) { close ->
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 6.dp)) {
             Title(title, size = 20f)
-            if (text != null) Small(text, Modifier.padding(top = 6.dp), size = 15f)
+            // The gift it is about, with its photo (owner, 25 November 2026).
+            if (wish != null) Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Photo(wish.image, Modifier.size(64.dp), corner = 16.dp, label = null)
+                Name(wish.label, Modifier.weight(1f).padding(start = 12.dp))
+            }
+            if (text != null) Small(text, Modifier.padding(top = if (wish != null) 12.dp else 6.dp), size = 15f)
             BigButton(yes, Modifier.padding(top = 16.dp), danger = danger) { close(onYes) }
             PlainButton(no, Modifier.padding(top = 2.dp)) { close(null) }
         }

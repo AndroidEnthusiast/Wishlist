@@ -193,11 +193,6 @@ suspend fun Exchanges.invite(c: Context, x: Exchange, ids: List<String>): Int {
     return failed
 }
 
-suspend fun Exchanges.uninvite(c: Context, gx: String, id: String) {
-    Cloud.rpc("wl_gx_uninvite", base(c).put("p_gx", gx).put("p_friend", id))
-    refresh(c)
-}
-
 suspend fun Exchanges.addLate(c: Context, gx: String, member: String) {
     Cloud.rpc("wl_gx_add_late", base(c).put("p_gx", gx).put("p_member", member))
     refresh(c)

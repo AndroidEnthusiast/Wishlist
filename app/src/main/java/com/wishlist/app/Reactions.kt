@@ -1,14 +1,12 @@
 package com.wishlist.app
 
 import android.content.Context
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.unit.dp
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -37,9 +35,6 @@ data class React(val item: Long, val emoji: String, val name: String, val mine: 
 class WishDeco(val code: String, val canReact: Boolean, val onBadge: ((Wish) -> Unit)? = null)
 
 val LocalWishDeco = compositionLocalOf<WishDeco?> { null }
-
-/** The height of the small chips on a card: the size label, reactions, "+ react" (docs/STYLE.md). */
-val CHIP_HEIGHT = 28.dp
 
 object Reactions {
     internal val map = mutableStateMapOf<String, List<React>>()
@@ -91,7 +86,7 @@ object Reactions {
         changes[code] = (changes[code] ?: 0) + 1
         val before = map[code].orEmpty()
         val mineGone = before.filterNot { it.item == item && it.mine }
-        map[code] = if (emoji.isEmpty()) mineGone else mineGone + React(item, emoji, Shared.lastName, true, System.currentTimeMillis(), Iconic.myGlow)
+        map[code] = if (emoji.isEmpty()) mineGone else mineGone + React(item, emoji, Shared.lastName, true, System.currentTimeMillis())
         if (emoji.isNotEmpty()) addRecent(c, emoji)
         return try {
             val ok = Cloud.rpc("wl_rx_set", body(c, code).put("p_item", item).put("p_name", "").put("p_emoji", emoji)).trim() == "true"
@@ -105,9 +100,6 @@ object Reactions {
     }
 
     // ---- recently used ----
-
-    /** The emoji you used last, or 😍 (the Iconic previews). */
-    fun recentFirst(c: Context): String = recent(c).firstOrNull() ?: "😍"
 
     fun recent(c: Context): List<String> = prefs(c).getString("rx_recent", "").orEmpty().split("\n").filter { it.isNotBlank() }
 

@@ -140,7 +140,6 @@ fun Repo.deleteMine(c: Context, id: String): Boolean = synchronized(this) {
     persist(c)
     Friends.forget(c, id)
     ListCovers.remove(c, "m:$id")
-    Occasions.forget(c, id)
     ListLink.forget(c, id)
     val p = prefs(c)
     val d = MyLists.read(p, id)
@@ -161,7 +160,6 @@ fun Repo.deleteMine(c: Context, id: String): Boolean = synchronized(this) {
         val nd = MyLists.read(p, next)
         Friends.moveId(c, next, MAIN_LIST)
         ListCovers.move(c, "m:$next", "m:$MAIN_LIST")
-        Occasions.move(c, next, MAIN_LIST)
         MyLists.write(e, nd.copy(id = MAIN_LIST))
         e.remove(MyLists.blobKey(next))
         OwnCopies.copies = (OwnCopies.copies - next).let { m -> OwnCopies.copies[next]?.let { m + (MAIN_LIST to it) } ?: m }

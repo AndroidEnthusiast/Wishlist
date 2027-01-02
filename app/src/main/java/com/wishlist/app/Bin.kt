@@ -234,12 +234,6 @@ object Bin {
                 null
             } ?: continue
             val inBin = purgeShared(c, l, r.list.wishes)
-            // 7 days before the gift list's occasion (2.128): a reminder of what you reserved on it.
-            if (r.list.occ != null && Reminders.due(r.list.occ) != null) {
-                val res = try { Cloud.fetchReservations(l.code, Repo.deviceId) } catch (e: Exception) { emptyMap() }
-                val titles = r.list.wishes.filter { it.bin == 0L && res[it.id] == true }.map { it.title }
-                Reminders.giver(c, l.code, gift = true, occ = r.list.occ, owner = "", listName = r.list.name.ifBlank { l.name }, titles = titles)
-            }
             val mine = readSet(c, "shbh_${l.code}")
             val told = readSet(c, "shbn_${l.code}")
             val marks = inBin.map { mark(it) }.toSet()
@@ -290,11 +284,6 @@ class BinWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, p
         // A gift list handed to you by its creator (2.128).
         try {
             Members.claimAll(c, if (plan.all) null else plan.claims)
-        } catch (e: Exception) {
-        }
-        // "Did your wishes come true?" the day after an occasion of your own lists (2.128). On the phone only.
-        try {
-            Reminders.checkMine(c)
         } catch (e: Exception) {
         }
         // Friend requests, and requests of yours that were approved (Friends.kt).

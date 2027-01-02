@@ -11,10 +11,6 @@ import kotlinx.coroutines.launch
  */
 fun Shared.forName(c: Context, code: String): String = prefs(c).getString("sh_for_$code", "") ?: ""
 
-fun Shared.setForName(c: Context, code: String, name: String) {
-    prefs(c).edit().putString("sh_for_$code", name.trim().take(FOR_MAX)).apply()
-}
-
 /** True when a friend called [name] looks like the person the list is for: the same name or first name. */
 fun Shared.isFor(forName: String, name: String): Boolean {
     val f = forName.trim().lowercase(); val n = name.trim().lowercase()
@@ -32,13 +28,6 @@ fun Shared.setAppName(c: Context, name: String) {
     val old = lastName
     rememberName(c, n)
     lists = lists.map { it.copy(me = n) }
-    saveLists(c)
-}
-
-/** Your name on one shared list only (its settings). Empty: use the name from the app's Settings. */
-fun Shared.setMe(c: Context, code: String, name: String) {
-    val n = name.trim().take(30).ifEmpty { lastName }
-    lists = lists.map { if (it.code == code) it.copy(me = n) else it }
     saveLists(c)
 }
 
@@ -85,7 +74,7 @@ suspend fun Shared.join(c: Context, key: String, me: String): SharedList? {
     }
     lists = if (old != null) lists.map { if (it.code == r.code) l else it } else lists + l
     saveLists(c)
-    writeCache(c, r.code, SharedContent(r.list.name, r.list.cats, r.list.about, r.list.wishes, r.list.occ))
+    writeCache(c, r.code, SharedContent(r.list.name, r.list.cats, r.list.about, r.list.wishes))
     return l
 }
 

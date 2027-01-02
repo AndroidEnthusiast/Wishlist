@@ -83,7 +83,7 @@ internal fun FriendChat(peer: String, snack: SnackbarHostState, onBack: () -> Un
         }
     }
     PersonAsks(m, snack, onGone = onBack)
-    photo?.let { PhotoViewer(it) { photo = null } }
+    photo?.let { FullPhoto(it, tr("Photo"), onClose = { photo = null }) }
 }
 
 /** A chat where one side has no name: [side] "santa" (who buys for you) or "giftee" (who you buy for). */
@@ -225,7 +225,7 @@ private fun ChatBar(chat: ChatModel, name: String, snack: SnackbarHostState) {
     if (chat.wishPick) SendWish({ chat.wishPick = false }) { w, code -> chat.about = ChatWish.of(w, code.orEmpty()) }
     if (chat.listPick) SendList({ chat.listPick = false }) { chat.sendList(it) }
     chat.askVisible?.let { d -> Ask(tr("Let your friends see “%s”?", tr(d.name)), tr("Only you can see it now. %s can only open it when your friends can see it.", name), tr("Share and send"), danger = false, onNo = { chat.askVisible = null }) { chat.makeVisibleAndSend(d) } }
-    chat.preview?.let { img -> PhotoPreview(img, onCancel = { chat.preview = null; ImageStore.delete(ctx, img) }, onSend = { chat.preview = null; chat.sendPhoto(img) }) }
+    chat.preview?.let { img -> FullPhoto(img, tr("Photo"), onClose = { chat.preview = null; ImageStore.delete(ctx, img) }, onSend = { chat.preview = null; chat.sendPhoto(img) }) }
 }
 
 @Composable

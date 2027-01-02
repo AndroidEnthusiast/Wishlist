@@ -23,7 +23,7 @@ import org.json.JSONObject
 
 data class GiftInviteInfo(
     val code: String, val name: String, val by: String, val givers: List<String>, val count: Int,
-    val images: List<String>, val occ: Occasion?
+    val images: List<String>
 )
 
 object GiftInvites {
@@ -38,7 +38,7 @@ object GiftInvites {
         fun names(a: JSONArray?) = if (a == null) emptyList() else (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() }
         return GiftInviteInfo(
             o.optString("code"), o.optString("name"), o.optString("by"), names(o.optJSONArray("givers")),
-            o.optInt("count"), names(o.optJSONArray("images")), Occasion.fromJson(o.optJSONObject("occ"))
+            o.optInt("count"), names(o.optJSONArray("images"))
         )
     }
 

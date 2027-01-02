@@ -23,7 +23,6 @@ internal object OwnBin {
 
 // ---- what you can do with it (callers keep writing Repo.…, as before the rebuild) ----
 
-
 /**
  * My wishlist as it goes online for friends. The bin goes along too (marked "bin", so friends don't see it), so a
  * reservation on it stays when it is restored. Private wishes never go online.
@@ -41,18 +40,6 @@ fun Repo.deletedListOf(wishId: Long): String? {
 
 /** The name to show for a wish in the bin: its list, or the deleted list it came from. */
 fun Repo.binListName(wishId: Long): String = deletedListOf(wishId)?.ifBlank { null } ?: mineName(ownerOf(wishId))
-
-/** Restores a wish from the bin to one of your lists (for a wish whose own list was deleted). */
-fun Repo.restoreMineTo(c: Context, wishId: Long, listId: String): Boolean = synchronized(this) {
-    val w = myBin.firstOrNull { it.id == wishId } ?: return false
-    if (listId !in mineIds) return false
-    OwnBin.myBin = myBin.filter { it.id != wishId }
-    OwnBin.binOwner = OwnBin.binOwner - wishId
-    updateMine(c, listId) { l -> if (l.any { it.id == wishId }) l else listOf(w.copy(bin = 0L, binBy = "")) + l }
-    persist(c)
-    OwnLists.mineVersion++
-    return true
-}
 
 /** Wishes of your list [id] that are in the bin. */
 fun Repo.binnedOf(id: String): List<Wish> = myBin.filter { ownerOf(it.id) == id }

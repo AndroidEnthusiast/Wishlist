@@ -3,23 +3,9 @@ package com.wishlist.app
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -220,70 +206,5 @@ object Backup {
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         c.startActivity(i)
         Runtime.getRuntime().exit(0)
-    }
-}
-
-/** Profile > Keep your lists safe > Backup file (since 2.230; was App settings > Backup): export everything, or import a backup (replaces everything, after a warning). */
-@Composable
-fun BackupSection(snack: SnackbarHostState) {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val cs = MaterialTheme.colorScheme
-    var busy by remember { mutableStateOf(false) }
-    var importing by remember { mutableStateOf<Uri?>(null) }
-    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
-        if (uri != null) {
-            busy = true
-            scope.launch {
-                val msg = try {
-                    Backup.export(ctx, uri)
-                    tr("Backup saved. Keep it somewhere safe.")
-                } catch (e: Exception) {
-                    tr("Couldn’t make the backup.")
-                }
-                busy = false
-                snack.showToast(msg)
-            }
-        }
-    }
-    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) importing = uri
-    }
-    Text(
-        tr("New phone? Export everything to one file, then import it there after installing the app."),
-        style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant
-    )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { save.launch(Backup.fileName()) }, enabled = !busy) { Text(tr("Export everything")) }
-        OutlinedButton(onClick = { open.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) }, enabled = !busy) {
-            Text(tr("Import"))
-        }
-    }
-    Text(
-        tr("Keep this file safe, for example in your Google Drive: whoever has it can act as you."),
-        style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant
-    )
-    importing?.let { uri ->
-        AlertDialog(
-            onDismissRequest = { importing = null },
-            title = { Text(tr("Replace everything on this phone?")) },
-            text = { Text(tr("Everything on this phone will be replaced by the backup. This can’t be undone.")) },
-            confirmButton = {
-                TextButton(danger = true, onClick = {
-                    importing = null
-                    busy = true
-                    scope.launch {
-                        try {
-                            Backup.import(ctx, uri)
-                            Backup.restart(ctx)
-                        } catch (e: Exception) {
-                            busy = false
-                            snack.showToast(tr("That file isn’t a Wishlist backup."))
-                        }
-                    }
-                }) { Text(tr("Import")) }
-            },
-            dismissButton = { TextButton(onClick = { importing = null }) { Text(tr("Cancel")) } }
-        )
     }
 }

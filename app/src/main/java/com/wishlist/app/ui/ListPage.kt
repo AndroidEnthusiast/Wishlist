@@ -34,7 +34,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.wishlist.app.AppState
 import com.wishlist.app.mine
-import com.wishlist.app.AskDialog
 import com.wishlist.app.DeleteFlow
 import com.wishlist.app.ListModel
 import com.wishlist.app.ListOrder
@@ -44,12 +43,10 @@ import com.wishlist.app.LocalPlaces
 import com.wishlist.app.LocalWishDeco
 import com.wishlist.app.MoveFlow
 import com.wishlist.app.MyLists
-import com.wishlist.app.Occasions
 import com.wishlist.app.PriceRefresh
 import com.wishlist.app.ReactionsLoader
 import com.wishlist.app.Repo
 import com.wishlist.app.ResCounts
-import com.wishlist.app.ReserveNowDialog
 import com.wishlist.app.SelectingFlag
 import com.wishlist.app.Shared
 import com.wishlist.app.Wish
@@ -123,7 +120,7 @@ internal fun ListPage(a: AppState, snack: SnackbarHostState) {
                 Wall(list, grid, bottom = if (m.selecting) 150.dp else 120.dp, top = {
                     ListTop(a, m, source, cats, cat, order, listKey, list.isEmpty()) { arranging = true }
                 }) { w, i ->
-                    val open = rememberWishOpener(w.id) { listPageSource(ctx, w.id, together, m, deco, null) }
+                    val open = rememberWishOpener(w.id) { listPageSource(ctx, w.id, together, m, deco) }
                     val on = w.id in m.picked
                     if (m.selecting) WishCell(w, i, press = Modifier.tap(label = if (on) tr("Untick") else tr("Tick")) { m.toggle(w) }, ticked = on)
                     else Together(w, i, together, m, Modifier.holdable(hold, w.id, tr("Open")) { open?.invoke() })
@@ -159,8 +156,8 @@ internal fun ListPage(a: AppState, snack: SnackbarHostState) {
             }
         }
     }
-    m.askBought?.let { w -> AskDialog(code, w, Occasions.ofOpen(ctx), onClose = { m.askBought = null }) { s -> scope.launch { snack.showToast(s) } } }
-    m.reserveNow?.let { w -> ReserveNowDialog(w, onReserve = { m.reserve(w, true) }, onClose = { m.reserveNow = null }) }
+    m.askBought?.let { w -> AskBuying(code, w, onClose = { m.askBought = null }) { s -> scope.launch { snack.showToast(s) } } }
+    m.reserveNow?.let { w -> ReserveNow(w, onReserve = { m.reserve(w, true) }, onClose = { m.reserveNow = null }) }
     m.editing?.let { w -> androidx.compose.runtime.key(w.id) { EditWish(w) { m.editing = null } } }
     m.historyId?.let { id -> Repo.wishes.firstOrNull { it.id == id } }?.let { w -> PricePage(w) { m.historyId = null } }
 }

@@ -98,7 +98,7 @@ private fun PickShots(s: ShotsState) {
     if (where) Sheet({ where = false }, tr("Which wishlist?")) { st ->
         Answers(to.map { it.name }, to.indexOfFirst { it.key == s.target }) { s.target = to[it].key; st.close() }
         RowItem(tr("New wishlist"), Modifier.padding(top = 6.dp), minHeight = 60.dp, lead = { RoundIcon(Icons.plus, 44.dp) }) {
-            s.target = MyLists.saveKey(createOwnWishlist(ctx, tr("New wishlist"), "", null, emptyList()), false); st.close()
+            s.target = MyLists.saveKey(createOwnWishlist(ctx, tr("New wishlist"), "", emptyList()), false); st.close()
         }
     }
 }

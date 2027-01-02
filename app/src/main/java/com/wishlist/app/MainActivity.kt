@@ -78,16 +78,7 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {
             WishTheme {
-                if (NewApp.on) Box(Modifier.fillMaxSize()) { com.wishlist.app.ui.App(deep) { deep = null }; CelebrationLayer() }
-                else Box(
-                    Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
-                        .windowInsetsPadding(WindowInsets.statusBars)
-                ) {
-                    // Gen Z chaos is the 2.312 app (owner, 4 December 2026; Chaos.kt): its own frame and screens.
-                    if (Repo.design == "chaos") com.wishlist.app.old.App(deep) { deep = null } else App(deep) { deep = null }
-                    // The small celebrations over everything (2.210, Celebrate.kt).
-                    CelebrationLayer()
-                }
+                Box(Modifier.fillMaxSize()) { com.wishlist.app.ui.App(deep) { deep = null }; CelebrationLayer() }
             }
         }
     }
@@ -146,7 +137,7 @@ class MainActivity : ComponentActivity() {
             if ((kind == "ask_free" || kind == "ask_ended" || kind == "ask_yes" || kind == "ask_sent" || kind == "giver_drop") && wish > 0L && list.length > 2)
                 ask = AskFocus(list.substring(2), wish, kind == "ask_free")
             // Then its own page (design reset part 2), except "Reserve it now?", which asks instead.
-            if (ask != null && !ask.reserve && !chaosApp) WishFocus.openPage(wish)
+            if (ask != null && !ask.reserve) WishFocus.openPage(wish)
             if (kind.isNotEmpty()) Notifications.markRead(this, kind, list, wish)
             // A push about one wish on your own list opens the list on that wish (2.161).
             if (i.hasExtra(OPEN_NOTE)) WishFocus.forNote(list, wish, kind)

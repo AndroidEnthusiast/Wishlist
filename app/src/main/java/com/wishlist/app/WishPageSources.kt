@@ -28,17 +28,17 @@ internal fun listReserving(w: Wish, model: ListModel): Reserving {
 }
 
 /** A wish on the open list: your own ("own") or a shared wishlist ("coop"). */
-internal fun listPageSource(ctx: Context, id: Long, inShared: Boolean, model: ListModel, deco: WishDeco?, lover: String?) = WishPageSource(
+internal fun listPageSource(ctx: Context, id: Long, inShared: Boolean, model: ListModel, deco: WishDeco?, owner: String? = null) = WishPageSource(
     kind = if (inShared) "coop" else "own",
     wish = { Repo.wishes.firstOrNull { it.id == id && it.bin == 0L } },
     reserve = { w -> if (inShared) listReserving(w, model) else null },
     actions = { w -> listWishActions(ctx, w, inShared, model) },
     onStar = if (inShared) null else ({ w -> model.toggleLove(w) }),
-    deco = deco, lover = lover, setCount = { w, n -> Shared.reserveCount(w, n) }
+    deco = deco, setCount = { w, n -> Shared.reserveCount(w, n) }
 )
 
 /** A wish on a friend's list: Reserve and the shop; no ⋮ on the page (the prototype). */
-internal fun friendPageSource(code: String, id: Long, st: FriendListState, deco: WishDeco?, lover: String?) = WishPageSource(
+internal fun friendPageSource(code: String, id: Long, st: FriendListState, deco: WishDeco?, owner: String? = null) = WishPageSource(
     kind = "friend",
     wish = { st.remote?.wishes?.firstOrNull { it.id == id && it.bin == 0L } },
     reserve = { w ->
@@ -47,5 +47,5 @@ internal fun friendPageSource(code: String, id: Long, st: FriendListState, deco:
             Reserving(st.res[w.id], reserveLine(w, c), c) { on -> st.toggle(w, on) }
         }
     },
-    deco = deco, lover = lover, owner = lover, setCount = { w, n -> st.reserveCount(w, n) }
+    deco = deco, owner = owner, setCount = { w, n -> st.reserveCount(w, n) }
 )

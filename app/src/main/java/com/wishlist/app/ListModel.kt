@@ -18,8 +18,6 @@ internal class ListModel(private val ctx: Context) {
     /** The chosen category ("All" for every wish). */
     var cat by mutableStateOf("All")
     var catMenu by mutableStateOf(false)
-    /** "+ New category" from the category menu. */
-    var catDlg by mutableStateOf(false)
     var searching by mutableStateOf(false)
     var query by mutableStateOf("")
     /** The wish whose form is open, and the wish whose price history is open. */

@@ -8,18 +8,14 @@ import androidx.compose.ui.platform.LocalContext
 
 /*
  * App settings' state holder (the rebuild, owner 19 November 2026; MAP "How a screen is built"): everything a switch
- * or a choice in App settings changes. The pages (Settings.kt, SettingsPages.kt) only draw; the settings themselves
- * are kept by Show (what is shown and which notifications come), Repo (price alerts, how often) and CurrencyChoice.
+ * or a choice in App settings changes. The pages (ui/SettingsPage.kt) only draw; the settings themselves
+ * are kept by Show (which notifications come), Repo (price alerts) and CurrencyChoice.
  */
 @Stable
 internal class SettingsModel(private val ctx: Context) {
-    /** A switch kept by Show: "show_summary", "home_summary", "home_swipe", "nt_req", "nt_bday", "nt_msg", "nt_react". */
+    /** A switch kept by Show: "nt_req", "nt_msg", "nt_react", "nt_stock", "nt_giver". */
     fun setShown(key: String, on: Boolean) = Show.set(ctx, key, on)
     fun setPriceDrops(on: Boolean) = Repo.setNotifyDrops(ctx, on)
-    /** One-tap delete (Gen Z chaos, 2.312): wishes are deleted without "Delete wish?" first (owner, 27 November 2026). */
-    fun setOneTap(on: Boolean) = DeleteFlow.setOneTap(ctx, on)
-    /** How often prices are checked (Gen Z chaos, 2.312): the background check is planned again at once. */
-    fun setInterval(hours: Int) { Repo.setInterval(ctx, hours); Alerts.schedule(ctx, hours, true) }
     /** The currency for new wishes ("" = automatic). */
     fun setCurrency(cur: String) = CurrencyChoice.set(ctx, cur)
 }

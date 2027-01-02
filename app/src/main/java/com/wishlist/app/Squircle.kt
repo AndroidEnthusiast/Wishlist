@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
@@ -122,11 +121,3 @@ internal fun squirclePath(size: Size, tl: Float, tr: Float, br: Float, bl: Float
 
 /** A squircle with the same radius on every corner. */
 fun Squircle(radius: Dp) = SquircleShape(radius)
-
-/** A squircle with only its top corners rounded (panels that slide up). */
-fun SquircleTop(radius: Dp) = SquircleShape(radius, radius, 0.dp, 0.dp)
-
-/** The style's rounded shape of [radius]: a squircle in Quiet, the style's own rounded corner in Gen Z chaos. */
-fun Look.soft(radius: Dp): androidx.compose.ui.graphics.Shape =
-    if (design == "quiet") Squircle(radius) else androidx.compose.foundation.shape.RoundedCornerShape(radius)
-

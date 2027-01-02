@@ -2,7 +2,6 @@ package com.wishlist.app
 
 import android.content.Context
 import android.webkit.WebView
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,64 +24,6 @@ import kotlin.coroutines.resume
  * the shops page (ShopsScreen.kt) and [ShopBrowserState] for a shop open inside the app (ShopBrowser.kt). The screens
  * only draw; your shops are kept by Shops (Shops.kt).
  */
-
-/** The shops page: which shop or search is open, removing, Add shop. */
-@Stable
-internal class ShopsModel(
-    private val ctx: Context, private val scope: CoroutineScope, private val snack: SnackbarHostState,
-    private val online: () -> Boolean = { pretendOnline ?: isOnline(ctx) }
-) {
-    var open by mutableStateOf<Shop?>(null)
-    // Search the shops (owner, 22 November 2026): what was searched, while its results are open.
-    var searched by mutableStateOf<String?>(null)
-    // Search tapped while offline: "You're offline…" with Try again; your words stay in the box (owner).
-    var offline by mutableStateOf(false)
-    var query by mutableStateOf("")
-    var adding by mutableStateOf(false)
-    var editing by mutableStateOf(false)
-    // The short pulse of every tile when the ✕ marks appear.
-    var pulses by mutableStateOf(0)
-
-    fun startEditing() { if (!editing) { editing = true; pulses++ } }
-
-    /** A shop opened: it moves to the front on Home. */
-    fun openShop(s: Shop) { open = s; Shops.opened(ctx, s) }
-
-    /**
-     * Search the shops (owner, 22 November 2026): the shop you last picked in the row (the first time Amazon) opens
-     * with its own results for [q]; the row in the browser switches to the others. Offline: a message with Try again.
-     */
-    fun search(q: String) {
-        val words = q.trim()
-        if (words.isEmpty()) return
-        if (!online()) { offline = true; return }
-        offline = false
-        searched = words
-        val first = Shops.searchShops[Shops.startSearchShop(ctx)]
-        open = Shop(first.shop.name, first.url(words))
-    }
-
-    fun close() { open = null; searched = null }
-
-    /** ✕ on a tile: the shop goes at once, with Undo. */
-    fun removeShop(s: Shop) {
-        val at = Shops.remove(ctx, s)
-        scope.launch {
-            snack.currentSnackbarData?.dismiss()
-            val r = snack.showToast(tr("%s removed", s.name), tr("Undo"))
-            if (r == androidx.compose.material3.SnackbarResult.ActionPerformed) Shops.putBack(ctx, s, at)
-        }
-    }
-
-    /**
-     * Add shop: null when it was added; else the name of the shop you already have at that address, or "" when it
-     * isn't a web address.
-     */
-    fun addShop(name: String, address: String): String? {
-        Shops.existing(ctx, address)?.let { return it.name }
-        return if (Shops.add(ctx, name, address) != null) null else ""
-    }
-}
 
 /** Finds the product picture on the page on screen (see [ShopBrowserState.add]). Returns JSON: ld, ogurl, img. */
 private const val PICTURE_JS = """(function(){
@@ -163,9 +104,6 @@ internal class ShopBrowserState(private val ctx: Context, shop: Shop, search: St
         Shops.pickedSearchShop(ctx, i)
         Shops.searchShops.getOrNull(i)?.let { web?.loadUrl(it.url(words)) }
     }
-
-    /** The search field's Search key: the shop on screen again (Google when it is another site). */
-    fun searchAgain() = searchIn(searchAt.takeIf { it >= 0 } ?: Shops.searchShops.lastIndex)
 
     /**
      * "Open in Chrome" (owner, 22 November 2026: bol.com may refuse the app's browser; Chrome works): the page on

@@ -2,7 +2,6 @@ package com.wishlist.app
 
 import android.content.Context
 import android.content.Intent
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -150,7 +149,7 @@ object Sync {
         // Only what changed goes online (ROADMAP S3.1, MineSync.kt); a failed save is tried again later.
         val items = Cloud.listItems(
             out, d.about, coverUrl, if (coverUrl.isEmpty() || cover == null) "" else cover.edit.toJson(),
-            Occasions.ofMine(c, d.id), ListOrder.order(c, "mine_${d.id}")
+            ListOrder.order(c, "mine_${d.id}")
         )
         MineSync.send(c, code, token, d.name, d.cats, items, Shared.lastName.trim())
 
@@ -330,32 +329,6 @@ fun shareText(c: Context, title: String, text: String) {
         putExtra(Intent.EXTRA_TEXT, text)
     }
     c.startActivity(Intent.createChooser(send, title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-}
-
-/** Plain-text export of the whole list (works without any online setup). */
-fun shareList(c: Context, l: List<Wish>) {
-    // Private wishes are for you only: they are never in what you share.
-    val body = l.filter { !it.priv }.joinToString("\n\n") { w ->
-        val p = if (w.price != null) " - " + money(w.price, w.currency) else ""
-        w.title + p + "\n" + w.url
-    }
-    shareText(c, tr("Share wishlist"), "${Repo.listName}\n\n$body")
-}
-
-/** Shares the online list code (publishing the list first if needed). Falls back to plain text if sharing isn't set up. */
-fun startShare(c: Context, scope: CoroutineScope, snack: SnackbarHostState) {
-    if (!Config.enabled) {
-        shareList(c, Repo.wishes)
-        return
-    }
-    scope.launch {
-        try {
-            val code = Sync.publish(c)
-            shareText(c, tr("Share wishlist"), inviteText(code))
-        } catch (e: Exception) {
-            snack.showToast(tr("Couldn’t share: %s", e.message ?: tr("no connection")))
-        }
-    }
 }
 
 /** Sends this installed app's APK through the Android share sheet. */

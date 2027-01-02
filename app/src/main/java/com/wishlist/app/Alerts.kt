@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Everything about notifications: the channels, the background schedule, the settings shortcuts. Since the data
  * rebuild (owner, 19 November 2026) the notifications themselves are in parts, while callers keep writing Alerts.…:
- * AlertsPrices.kt (price changes), AlertsLists.kt (your lists and gifts), AlertsPeople.kt (friends, birthdays, groups,
+ * AlertsPrices.kt (price changes), AlertsLists.kt (your lists and gifts), AlertsPeople.kt (friends, groups,
  * gift exchanges, messages). AlertsSameTest proves every notification is exactly as before.
  */
 object Alerts {
@@ -30,8 +30,6 @@ object Alerts {
     internal const val MESSAGES_CHANNEL = "messages"
     internal const val GROUPS_CHANNEL = "groups"
     internal const val EXCHANGE_CHANNEL = "exchange"
-    internal const val BIRTHDAY_CHANNEL = "birthdays"
-    internal const val OCC_CHANNEL = "occasions"
     internal const val GIFTLIST_CHANNEL = "gift_lists"
     internal const val REACT_CHANNEL = "reactions"
 
@@ -50,18 +48,17 @@ object Alerts {
      */
     fun ensureChannel(c: Context) {
         val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.deleteNotificationChannel("drops") // the older, quieter channel from earlier versions
+        // Channels of things that went: an older, quieter one for prices, and birthdays and other dates (2 January 2027).
+        listOf("drops", "birthdays", "occasions").forEach { nm.deleteNotificationChannel(it) }
         fun ch(id: String, name: String, about: String) =
             nm.createNotificationChannel(NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH).apply { description = about })
         ch(CHANNEL, tr("Price changes"), tr("Tells you when something on your wishlists gets cheaper"))
         ch(BIN_CHANNEL, tr("Reserved gifts"), tr("Tells you when a gift you reserved is no longer on a wishlist"))
-        ch(FRIENDS_CHANNEL, tr("Friend requests"), tr("Someone wants to be your friend"))
-        ch(BIRTHDAY_CHANNEL, tr("Friends’ birthdays"), tr("A few days before a friend’s birthday"))
+        ch(FRIENDS_CHANNEL, tr("Friend requests"), tr("Someone wants to be your friend, or accepted your request"))
         ch(GROUPS_CHANNEL, tr("Wishlist groups"), tr("Invitations, and being removed from a group"))
         ch(MESSAGES_CHANNEL, tr("Messages"), tr("New messages from your friends"))
-        ch(EXCHANGE_CHANNEL, tr("Gift exchange"), tr("Invitations, names drawn, anonymous messages and the exchange day"))
-        ch(OCC_CHANNEL, tr("Occasions"), tr("Reminders around birthdays and other occasions"))
-        ch(GIFTLIST_CHANNEL, tr("Wishlist invitations"), tr("A friend invites you to a co-op wishlist"))
+        ch(EXCHANGE_CHANNEL, tr("Gift exchange"), tr("Invitations, drawing a name, anonymous messages and the exchange day"))
+        ch(GIFTLIST_CHANNEL, tr("Wishlist invitations"), tr("A friend invites you to a wishlist you fill together"))
         ch(REACT_CHANNEL, tr("Reactions"), tr("Once a day: who reacted to your wishes"))
     }
 
@@ -103,10 +100,6 @@ object Alerts {
         )
     }
 
-    fun checkNow(c: Context) {
-        WorkManager.getInstance(c).enqueue(OneTimeWorkRequestBuilder<PriceWorker>().build())
-    }
-
     /** Checks the bins every half hour, for "your reserved gift has been moved to the bin" (see Bin.kt), and once now. */
     fun scheduleBin(c: Context) {
         val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
@@ -136,21 +129,4 @@ object Alerts {
         (c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(nid)
     }
 
-    /** Shows an example alert. Returns false if notifications are switched off for the app. */
-    fun sendTest(c: Context): Boolean {
-        if (!NotificationManagerCompat.from(c).areNotificationsEnabled()) return false
-        notifyDrop(c, 1, tr("Example item"), 100.0, 80.0, "USD", tr("Test: price drop on your wishlist"))
-        return true
-    }
-
-    /** Opens Android's page for this app, where Battery can be set to Unrestricted. */
-    fun openAppSettings(c: Context) {
-        val i = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + c.packageName))
-        c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
-
-    fun openNotificationSettings(c: Context) {
-        val i = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, c.packageName)
-        c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
 }

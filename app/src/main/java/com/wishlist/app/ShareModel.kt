@@ -39,16 +39,6 @@ internal fun whoList(names: List<String>): String = when (names.size) {
     else -> tr("%d friends", names.size)
 }
 
-/** The main button's words: Copy link, Send to Alex, Send to 2 friends, Link copied. */
-internal fun shareLabel(selected: List<String>, copied: Boolean, coop: Boolean): String = when {
-    copied -> tr("Link copied")
-    selected.isEmpty() -> tr("Copy link")
-    coop && selected.size == 1 -> tr("Invite %s", selected[0])
-    coop -> tr("Invite %d friends", selected.size)
-    selected.size == 1 -> tr("Send to %s", selected[0])
-    else -> tr("Send to %d friends", selected.size)
-}
-
 /** What can't happen yet for an own list seen by [who] with friends' code [code]: null when [then] can go ahead. */
 internal fun shareNeeds(who: Who, code: String?, then: ShareThen): ShareAsk? = when (then) {
     ShareThen.SEND -> if (who == Who.ME || code == null) ShareAsk.FRIENDS else null
@@ -72,7 +62,6 @@ internal class ShareState(
     private var then = ShareThen.COPY
     var asking by mutableStateOf(false)
     var askOffline by mutableStateOf(false)
-    var allFriends by mutableStateOf(false)
     var who by mutableStateOf(false)
     /** Co-op: who is on the list and invited (null while loading), and whether that failed. */
     var people by mutableStateOf<List<CoopPerson>?>(null)
@@ -139,7 +128,7 @@ internal class ShareState(
         }
     }
 
-    /** The phone's share menu, with the picture that goes with the link (the Co-op invite, the Iconic holo card). */
+    /** The phone's share menu, with the picture that goes with the link (an invite to a wishlist together). */
     private fun more() {
         val l = coop
         scope.launch {
@@ -147,9 +136,7 @@ internal class ShareState(
             else mineId?.let { id ->
                 val d = Repo.mine(ctx, id)
                 val code = d.code ?: return@let
-                val name = if (d.name == "My wishlist") tr(d.name) else d.name
-                if (Iconic.myCard) IconicCard.share(ctx, name, d.wishes.count { !it.priv && it.bin == 0L }, inviteText(code))
-                else shareText(ctx, tr("Share wishlist"), inviteText(code))
+                shareText(ctx, tr("Share wishlist"), inviteText(code))
             }
         }
     }

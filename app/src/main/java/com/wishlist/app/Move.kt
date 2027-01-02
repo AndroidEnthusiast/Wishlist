@@ -1,46 +1,10 @@
 package com.wishlist.app
 
-import androidx.compose.ui.graphics.Color
 
 import android.content.Context
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -202,87 +166,4 @@ object MoveFlow {
     }
 }
 
-/** The list picker and the "Moved to …" message with Undo. Placed once, in the main screen. */
-@Composable
-fun MoveHost(snack: SnackbarHostState) {
-    val ctx = LocalContext.current
-    val motion = LocalCardMotion.current
-    val scope = rememberCoroutineScope()
-    // Step 1: Move or Copy (MoveChoose.kt), step 2: which wishlist; the wish shows in both (owner, 21 November 2026).
-    // One sheet for both steps (owner, 22 November 2026): it stays up while step 1 turns into step 2.
-    (MoveFlow.choosing ?: MoveFlow.picking)?.let { ids ->
-        MoveSheet(
-            ids, picking = MoveFlow.choosing == null, copy = MoveFlow.copying,
-            onChoose = { MoveFlow.choose(it) }, onBack = { MoveFlow.back() },
-            // Moved: the cards fly to the Home icon; copied: a copy peels off and flies there (CardMotion.kt, owner
-            // 25 November 2026). The list underneath changes when the move is done.
-            onPick = { to ->
-                val copy = MoveFlow.copying
-                motion?.fly(ids, peel = copy) { MoveFlow.start(ctx, to, ids, scope) } ?: MoveFlow.start(ctx, to, ids, scope)
-            },
-            onClose = { MoveFlow.choosing = null; MoveFlow.picking = null }
-        )
-    }
-    val d = MoveFlow.done
-    LaunchedEffect(d) {
-        if (d == null) return@LaunchedEffect
-        snack.currentSnackbarData?.dismiss()
-        if (d.ids.isEmpty()) {
-            snack.showToast(d.failed ?: tr("Couldn’t move. Check your connection."))
-            MoveFlow.finish(d)
-            return@LaunchedEffect
-        }
-        val name = shortName(d.toName)
-        val msg = (when {
-            d.copied && d.ids.size == 1 -> tr("Copied to “%s”", name)
-            d.copied -> tr("%1\$d wishes copied to “%2\$s”", d.ids.size, name)
-            d.ids.size == 1 -> tr("Moved to “%s”", name)
-            else -> tr("%1\$d wishes moved to “%2\$s”", d.ids.size, name)
-        }) +
-            (d.failed?.let { " " + tr("Some couldn’t move.") + " " + it } ?: "")
-        val r = snack.showToast(message = msg, actionLabel = tr("Undo"), duration = SnackbarDuration.Short)
-        if (r == SnackbarResult.ActionPerformed) MoveFlow.undo(ctx, d, scope) else MoveFlow.finish(d)
-    }
-}
-
 internal fun shortName(s: String): String = if (s.length <= 30) s else s.take(29).trimEnd() + "…"
-
-/** "Moving…" in grey while a move runs (it can take a moment online; owner, 5 December 2026: words, no spinner). */
-@Composable
-fun MoveBusy(modifier: Modifier = Modifier) {
-    if (MoveFlow.busy) Text(tr("Moving…"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
-}
-
-/**
- * A wish while selecting (after a long press on your own list, owner 7 November 2026): a tap ticks it or unticks it;
- * a ticked wish gets the accent colour's edge and a filled tick in its top left corner.
- */
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-fun Selectable(selecting: Boolean, on: Boolean, onToggle: () -> Unit, content: @Composable () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    // Quiet (2.207): the card's own corners and a 2 dp line; chaos as before.
-    val quiet = LocalLook.current.design == "quiet"
-    Box {
-        androidx.compose.runtime.CompositionLocalProvider(LocalSelecting provides selecting) { content() }
-        if (selecting) {
-            val shape = if (quiet) Squircle(20.dp) else RoundedCornerShape(18.dp)
-            Box(
-                Modifier.matchParentSize().clip(shape)
-                    .then(if (on) Modifier.background(cs.primary.copy(alpha = if (quiet) 0.10f else 0.14f)).border(if (quiet) 2.dp else 3.dp, cs.primary, shape) else Modifier)
-                    .semantics { selected = on }
-                    .combinedClickable(onClickLabel = if (on) tr("Untick") else tr("Tick"), onClick = onToggle, onLongClick = onToggle)
-            ) {
-                Box(
-                    Modifier.align(Alignment.TopStart).padding(8.dp).size(26.dp).clip(CircleShape)
-                        // Quiet: the empty circle is white on the light photo surface, in light and dark alike.
-                        .background(if (on) cs.primary else if (quiet) Color.White.copy(alpha = 0.92f) else cs.surface.copy(alpha = 0.9f))
-                        .border(2.dp, if (on) cs.primary else cs.outline, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (on) Icon(AppIcons.Check, null, tint = cs.onPrimary, modifier = Modifier.size(18.dp))
-                }
-            }
-        }
-    }
-}

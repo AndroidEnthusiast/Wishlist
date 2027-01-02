@@ -78,8 +78,6 @@ internal class ShotsState(private val ctx: Context, val pictures: List<String>, 
     /** Tick or untick a screenshot on the pick screen (one that couldn't be read stays unticked). */
     fun toggle(s: Shot) { if (s.file != null) s.picked = !s.picked }
 
-    fun pickAll(all: Boolean) = usable.forEach { it.picked = all }
-
     /** "Add N wishes": the picked ones, one by one; the others are deleted from the phone. */
     fun begin() {
         queue = shots.filter { it.picked && it.file != null }

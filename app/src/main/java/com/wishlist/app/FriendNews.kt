@@ -1,31 +1,11 @@
 package com.wishlist.app
 
 import android.content.Context
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * New wishes of friends (owner, 2.139; per list since 23 November 2026). What you've seen is kept on this phone per
@@ -80,38 +60,6 @@ object FriendNews {
         if (fresh.isNotEmpty()) {
             counts = counts + (id to ((counts[id] ?: 0) - fresh.size).coerceAtLeast(0))
             seenTick++
-        }
-    }
-}
-
-/**
- * The colour of the "NEW" ribbon: the red of the count on the list it belongs to (owner, 23 November 2026: "the ticker
- * and ribbon should be the same colour as they are related"; it was royal purple first). The same in every theme.
- */
-val NewRibbonColour = NewDot
-
-/**
- * The "NEW" ribbon across the top right corner of a new wish on a friend's list (owner, 23 November 2026: "a diagonal
- * ribbon, not too flashy but something that stands out, suitable for every theme"; red like the count since then). Goes over the card,
- * clipped to the card's [shape].
- */
-@Composable
-fun BoxScope.NewRibbon(shape: Shape) {
-    val label = tr("New")
-    Box(Modifier.matchParentSize().clip(shape).semantics { contentDescription = label }) {
-        Box(Modifier.align(Alignment.TopEnd).size(64.dp)) {
-            // A band 16 to 36 dp from the corner along both edges.
-            Canvas(Modifier.fillMaxSize()) {
-                val w = size.width; val a = 16.dp.toPx(); val b = 36.dp.toPx()
-                drawPath(Path().apply {
-                    moveTo(w - b, 0f); lineTo(w - a, 0f); lineTo(w, a); lineTo(w, b); close()
-                }, NewRibbonColour)
-            }
-            Text(
-                label.uppercase(), color = Color.White,
-                style = TextStyle(fontSize = 9.sp, lineHeight = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp),
-                modifier = Modifier.align(Alignment.Center).offset(19.dp, (-19).dp).rotate(45f)
-            )
         }
     }
 }

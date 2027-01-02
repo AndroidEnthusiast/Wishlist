@@ -118,7 +118,7 @@ internal class ImportState(private val ctx: android.content.Context, private val
     fun bringIn() {
         val ws = picked()
         if (ws.isEmpty()) return
-        val id = to ?: createOwnWishlist(ctx, name.trim().ifEmpty { tr("Imported wishes") }, "", null, emptyList())
+        val id = to ?: createOwnWishlist(ctx, name.trim().ifEmpty { tr("Imported wishes") }, "", emptyList())
         added = Import.add(ctx, id, ws)
         to = id
         step = ImportStep.DONE

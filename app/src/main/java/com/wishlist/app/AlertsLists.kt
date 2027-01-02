@@ -51,25 +51,6 @@ fun Alerts.notifyCleanup(c: Context) {
         tr("Open Wishlist to keep your lists online. Without a visit they’re removed online in a month; they stay on your phone."))
 }
 
-/** "7 days to Sam’s birthday 🎈" (owner, 2.128, playful): [what] is "Sam’s birthday" or “Mum’s 60th”. */
-fun Alerts.reminderTitle(days: Int, what: String) = if (days == 1) tr("1 day to %s 🎈", what) else tr("%1\$d days to %2\$s 🎈", days, what)
-
-/** "Got the AirPods yet?" or "Got your 2 gifts yet?". */
-fun Alerts.reminderText(titles: List<String>) =
-    if (titles.size == 1) tr("Got the %s yet?", titles[0]) else tr("Got your %d gifts yet?", titles.size)
-
-/**
- * #1 (owner, 2.128): a giver reserved something on a list whose occasion is near. One push and a line on the
- * Notifications page; tapping opens the list. Always told (it is about gifts you reserved).
- */
-fun Alerts.notifyReminder(c: Context, code: String, gift: Boolean, days: Int, what: String, titles: List<String>) {
-    val listKey = (if (gift) "s:" else "c:") + code
-    val title = reminderTitle(days, what)
-    Notifications.add(c, "reminder", listKey, title, extra = reminderText(titles), amount = days.toDouble())
-    val open = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, listKey).note("reminder", listKey)
-    post(c, OCC_CHANNEL, code.hashCode() * 31 + 41, open, title, reminderText(titles))
-}
-
 /** "Nailed it 🎉 · Sam got the AirPods you picked." (owner, 2.128): the owner received a gift you reserved. */
 fun Alerts.notifyThanks(c: Context, code: String, id: Long, gift: String, who: String) {
     val text = tr("%1\$s got the %2\$s you picked.", who, gift)
@@ -77,14 +58,6 @@ fun Alerts.notifyThanks(c: Context, code: String, id: Long, gift: String, who: S
     val open = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, "c:$code").note("thanks", "c:$code", id)
     post(c, BIN_CHANNEL, code.hashCode() * 31 + 43, open, tr("Nailed it 🎉"), text,
         NotifyPace.Bundle("thanks:$code", text, { k -> tr("Nailed it 🎉 %d gifts you picked were received", k) }))
-}
-
-/** #6 (owner, 2.128): the day after your list's occasion, "Did your wishes come true? ✨". Opens "What did you get?". */
-fun Alerts.notifyReceivedAsk(c: Context, listId: String, listName: String) {
-    val key = "q:$listId"
-    Notifications.add(c, "recv_ask", key, listName, extra = tr("Tick what you received."))
-    val open = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_NOTE, key).note("recv_ask", key)
-    post(c, OCC_CHANNEL, listId.hashCode() * 31 + 47, open, tr("Did your wishes come true? ✨"), tr("Tick what you received."))
 }
 
 /** "A gift you reserved is no longer on Sam’s wishlist" (push and Notifications page). */

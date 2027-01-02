@@ -27,10 +27,8 @@ import com.wishlist.app.Alerts
 import com.wishlist.app.AppInfo
 import com.wishlist.app.Background
 import com.wishlist.app.CurrencyChoice
-import com.wishlist.app.LicencesDialog
 import com.wishlist.app.ListVisibility
 import com.wishlist.app.Safety
-import com.wishlist.app.ServerCallsRow
 import com.wishlist.app.SettingsModel
 import com.wishlist.app.Show
 import com.wishlist.app.appVersion
@@ -123,9 +121,9 @@ private fun SettingsMain(a: AppState, snack: SnackbarHostState, onBack: () -> Un
             CurrencyChoice.all.forEachIndexed { n, c -> RowItem(currencyWords(c), i = n + 1, end = { Ticked(c == now) }, modifier = Modifier.semanticsSelected(c == now)) { m.setCurrency(c); st.close() } }
         }
         "blk" -> Blocked(a, snack, close)
-        "lic" -> LicencesDialog(close)
+        "lic" -> LicencesSheet(close)
         "del" -> DeleteProfile(close)
-        "calls" -> Sheet(close, tr("Server calls")) { ServerCallsRow() }
+        "calls" -> ServerCallsSheet(close)
     }
 }
 

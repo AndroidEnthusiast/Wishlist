@@ -49,8 +49,6 @@ internal class WishFormState(
     var err by mutableStateOf("")
     // True after Save was tapped without a name: the name field turns red with a short message.
     var nameErr by mutableStateOf(false)
-    var newCatDlg by mutableStateOf(false)
-    var editCats by mutableStateOf(false)
     // The one field "Link or name" (design reset part 7, owner 4 December 2026): a link reads the page, anything else
     // is the wish's name. Editing: the link, or the name when there is no link.
     var field by mutableStateOf(edit?.url?.takeIf { it.isNotBlank() } ?: edit?.title ?: initialUrl)
@@ -58,10 +56,6 @@ internal class WishFormState(
     var cantRead by mutableStateOf(false)
     // A picture picked in this dialog but not saved yet. It is deleted again if you cancel or replace it.
     var picked by mutableStateOf("")
-    // "+ New wishlist" from the Save to menu: the usual form, then this wish goes there (owner, 7 November 2026).
-    var newListDlg by mutableStateOf(false)
-    // Take photo / Choose photo, then a free crop (owner, 7 November 2026: "so the picture is perfect").
-    var photoMenu by mutableStateOf(false)
     var cropping by mutableStateOf<String?>(null)
     // The price as the page gave it (2.178): another price at Save was typed by the person, and the first price check
     // leaves a typed price alone (PriceWatch).
@@ -84,12 +78,6 @@ internal class WishFormState(
     var sizes by mutableStateOf(edit?.url?.takeIf { it.isNotBlank() }?.let { u -> ShopSizes.of(ctx, u)?.sizes?.map { it.first } }.orEmpty())
     /** The size chips: the shop's sizes, plus the wish's own size when the shop doesn't list it. Empty: no chips. */
     val sizeChips: List<String> get() = if (sizeSel.isNotBlank() && sizes.none { it.equals(sizeSel, true) }) sizes + sizeSel else sizes
-
-    /**
-     * The link came with the form (a shop in the app, a shared link): no link box, only "from yest.com" under the name
-     * (owner, 16 December 2026). Starting empty, and editing, the box stays.
-     */
-    val linkKnown: Boolean = edit == null && initialUrl.isNotEmpty()
 
     /** "Check this price on the shop's page.": the price filled in is the doubted one, unchanged. */
     val priceToCheck: Boolean get() = checkPrice && price.isNotBlank() && price == readPrice

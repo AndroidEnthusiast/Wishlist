@@ -147,9 +147,6 @@ object Shops {
     /** True when a site with host [h] ("www." or not) is one of yours or in the shopping tab's list. */
     fun has(c: Context, h: String): Boolean = h.removePrefix("www.").let { x -> added(c).any { it.host == x } || ShopCatalog.byHost(c, x) != null }
 
-    /** A Google search (owner, 7 November 2026), the last shop in the search row. */
-    fun searchUrl(q: String): String = "https://www.google.com/search?q=" + java.net.URLEncoder.encode(q.trim(), "UTF-8")
-
     /**
      * Search once, see every shop (owner, 22 November 2026; `docs/decisions/shop-search.md`): the six
      * big all-round shops, then Google for everything else. Always the same set, also when one was removed from My
@@ -189,11 +186,6 @@ object Shops {
     fun offered(c: Context, h: String): Boolean = prefs(c).getBoolean("shop_offer_" + h.removePrefix("www."), false)
     fun markOffered(c: Context, h: String) = prefs(c).edit().putBoolean("shop_offer_" + h.removePrefix("www."), true).apply()
 
-    /** Puts back the starter shops you removed (your own stay). */
-    fun restoreStarters(c: Context) {
-        val now = stored(c)
-        save(c, now + starters.filter { st -> now.none { it.host == st.host } })
-    }
 }
 
 /**
@@ -204,11 +196,6 @@ object ShopIcons {
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("wishlist", Context.MODE_PRIVATE)
 
     fun google(host: String) = "https://www.google.com/s2/favicons?domain=$host&sz=256"
-
-    // 2.117 (owner's recording: Zalando's icon showed, then vanished after scrolling): the icon that was accepted is
-    // remembered (here and on the phone), and icons that looked empty are never tried again, so a tile that scrolls
-    // away and back shows the same icon at once.
-    private val rejected = HashSet<String>()
 
     /** The icon that was accepted earlier, when it came from Google's service (one from a shop's own site isn't used). */
     fun accepted(c: Context, host: String): String? =
@@ -221,34 +208,5 @@ object ShopIcons {
     /** Goes up when the tiles should look again. */
     var version by mutableIntStateOf(0)
         private set
-
-    fun reject(c: Context, host: String, url: String) {
-        rejected.add(url)
-        if (accepted(c, host) == url) prefs(c).edit().remove("shopiconok3_$host").apply()
-    }
-
-    fun isRejected(url: String) = url in rejected
-
-    /**
-     * Icons smaller than this (pixels) look blurry on a 52 dp tile (2.119: 64, not 96; 96 also passed over icons that
-     * looked fine, like Amazon's and HEMA's).
-     */
-    const val SHARP = 64
-
-    /**
-     * True when a loaded icon would look empty on the tile: almost all of it see-through or white (2.116: Zalando's
-     * icon is white on see-through). Then the next address is tried.
-     */
-    fun looksEmpty(b: Bitmap): Boolean {
-        val n = 16
-        var shown = 0
-        for (y in 0 until n) for (x in 0 until n) {
-            val px = b.getPixel(x * b.width / n, y * b.height / n)
-            val a = android.graphics.Color.alpha(px)
-            val r = android.graphics.Color.red(px); val g = android.graphics.Color.green(px); val bl = android.graphics.Color.blue(px)
-            if (a > 60 && !(r > 225 && g > 225 && bl > 225)) shown++
-        }
-        return shown < n * n * 4 / 100
-    }
 
 }

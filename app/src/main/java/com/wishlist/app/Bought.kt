@@ -1,20 +1,7 @@
 package com.wishlist.app
 
-import android.content.Context
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import java.util.Locale
 
 /*
@@ -48,16 +35,6 @@ fun savedSums(ws: List<Wish>): List<Pair<String, Double>> = ws.filter { it.bough
     .filter { it.second > 0.0 }.sortedByDescending { it.second }
 
 /**
- * Home's "Saved" line (owner: Home only, once above 0): the currency with the biggest saving and a "+" when there are
- * others, like Total value; null when nothing was saved yet.
- */
-fun savedTotal(ws: List<Wish>): String? {
-    val s = savedSums(ws)
-    if (s.isEmpty()) return null
-    return money(s[0].second, s[0].first) + if (s.size > 1) "+" else ""
-}
-
-/**
  * What was saved just now on [ws], bought for [paid] (by id), for the message: the currency with the most saved and a
  * "+" when there are others, like [savedTotal]; null when nothing was saved.
  */
@@ -80,35 +57,7 @@ fun paidStart(w: Wish): String = w.price?.let { "%.2f".format(Locale.US, it) } ?
  */
 fun paidOnSave(w: Wish, typed: String): Double = parsePaid(typed) ?: startPrice(w) ?: 0.0
 
-/** "What did you pay?", placed once next to [OwnedHost]. */
-@Composable
-fun BoughtHost() {
-    val ctx = LocalContext.current
-    ReceivedFlow.asking?.let { (w, _) -> PaidDialog(w, onSave = { ReceivedFlow.save(ctx, it) }, onCancel = { ReceivedFlow.cancel() }) }
-}
-
-/** "What did you pay?": a form with typing, so a centred pop-up with the wish on top (docs/STYLE.md "Dialogs"). */
-@Composable
-fun PaidDialog(w: Wish, onSave: (String) -> Unit, onCancel: () -> Unit) {
-    var typed by remember(w.id) { mutableStateOf(paidStart(w)) }
-    val bad = typed.isNotBlank() && parsePaid(typed) == null
-    AlertDialog(
-        onDismissRequest = onCancel,
-        icon = { WishThumb(w, 72.dp) },
-        title = { Text(tr("What did you pay?")) },
-        text = {
-            OutlinedTextField(
-                typed, { typed = it },
-                singleLine = true,
-                prefix = { Text(currencySymbol(w.currency)) },
-                isError = bad,
-                supportingText = if (bad) ({ Text(tr("Type an amount, like 39.95")) }) else null,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { if (!bad) onSave(typed) }),
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        confirmButton = { Button(enabled = !bad, onClick = { onSave(typed) }) { Text(tr("Save")) } },
-        dismissButton = { TextButton(onClick = onCancel) { Text(tr("Cancel")) } }
-    )
-}
+/** The wishes of "Bought & received" for [show] (newest first): bought ones have a paid price (Bought.kt). */
+internal fun receivedItems(bin: List<Wish>, show: String): List<Wish> = bin.filter { it.recv > 0L }
+    .filter { when (show) { "bought" -> it.bought; "received" -> !it.bought; else -> true } }
+    .sortedByDescending { it.recv }

@@ -2,14 +2,8 @@ package com.wishlist.app
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.graphics.Shadow
 import kotlin.math.roundToInt
 import org.json.JSONObject
 
@@ -58,21 +52,6 @@ data class HeroEdit(
         }
     }
 }
-
-internal val heroTextShadow = Shadow(Color.Black.copy(alpha = 0.6f), Offset(0f, 2f), 8f)
-
-/** Text colours to choose from. */
-internal val TEXT_COLOURS = listOf(0xFFFFFFFF, 0xFF111111, 0xFFFFE14D, 0xFFFF7EB6, 0xFF7EEDC0, 0xFF8FB8FF)
-
-/** Lighter or darker: [b] from -1 to 1 adds or takes away up to 40% of white. */
-internal fun brightness(b: Float): ColorFilter? {
-    if (b == 0f) return null
-    val o = b * 0.4f * 255f
-    return ColorFilter.colorMatrix(
-        ColorMatrix(floatArrayOf(1f, 0f, 0f, 0f, o, 0f, 1f, 0f, 0f, o, 0f, 0f, 1f, 0f, o, 0f, 0f, 0f, 1f, 0f))
-    )
-}
-
 
 /**
  * Makes the cover picture: exactly the part of [image] that was in the frame ([edit], frame shape [fa]), turned and
@@ -130,8 +109,6 @@ suspend fun renderCover(c: android.content.Context, image: String, edit: HeroEdi
             null
         }
     }
-
-
 
 /**
  * A wish's photo from the editor (owner, 7 November 2026): exactly the square that was in the frame, turned and lighter or

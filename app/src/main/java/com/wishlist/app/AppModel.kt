@@ -288,12 +288,6 @@ internal class AppState(
             Deep.Account -> account = true
             is Deep.ShareCard -> shareCard = d.listId
             Deep.Notes -> nav.openOnTop(Route.NOTES)
-            Deep.Prices -> nav.openOnTop(Route.PRICES)
-            Deep.Levels -> nav.openOnTop(Route.LEVELS)
-            Deep.Theme -> nav.openOnTop(Route.THEME)
-            Deep.Bought -> { places.receivedShow = "bought"; nav.openOnTop(Route.RECEIVED) }
-            is Deep.Shopping -> { places.shoppingList = d.listId; nav.openOnTop(Route.SHOPPING) }
-            Deep.IconicSettings -> { places.settingsPage = "iconic"; nav.openOnTop(Route.SETTINGS) }
             // The price page is a pop-up over whatever is on screen.
             is Deep.History -> if (stillThere("", d.wishId, kind = "target")) history = d.wishId
             is Deep.WishIn -> openWishIn(d.code, d.id)

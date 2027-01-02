@@ -92,8 +92,6 @@ val bungeeFont = FontFamily(Font(R.font.bungee_400, FontWeight.Normal))
 val bricolageFont = FontFamily(
     Font(R.font.bricolage_400, FontWeight.Normal), Font(R.font.bricolage_600, FontWeight.SemiBold), Font(R.font.bricolage_700, FontWeight.Bold)
 )
-val caveatFont = FontFamily(Font(R.font.caveat_700, FontWeight.Bold))
-
 /** The app's Look (Design.kt) in the overhaul's colours, so shared parts outside this package match. */
 fun newLook(style: String, key: String, mode: String): Look {
     val k = inkFor(style, key, mode)

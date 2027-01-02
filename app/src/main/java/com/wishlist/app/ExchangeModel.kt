@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import java.time.LocalDate
@@ -23,8 +22,6 @@ internal class ExchangeModel(private val ctx: Context) {
     suspend fun join(link: String?, gx: String?, listId: String): String? = Exchanges.join(ctx, link, gx, listId)
     suspend fun decline(gx: String) = Exchanges.decline(ctx, gx)
     suspend fun setList(gx: String, listId: String) = Exchanges.setList(ctx, gx, listId)
-    /** A wishlist that was "Only me" goes online for the exchange with its friends' link off (as for groups). */
-    suspend fun listToFriends(listId: String): String = ListVisibility.set(ctx, listId, Who.FRIENDS)
     suspend fun leave(gx: String, next: String?) = Exchanges.leave(ctx, gx, next)
     suspend fun cancel(gx: String) = Exchanges.cancel(ctx, gx)
 
@@ -55,25 +52,4 @@ internal class ExchangeModel(private val ctx: Context) {
 internal fun rememberExchange(): ExchangeModel {
     val ctx = LocalContext.current
     return remember { ExchangeModel(ctx) }
-}
-
-/** What is open on an exchange's screen (its menu, which dialog, the draw's questions, the confetti). */
-@Stable
-internal class ExchangeScreenState {
-    var menu by mutableStateOf(false)
-    var sharing by mutableStateOf(false)
-    var inviting by mutableStateOf(false)
-    var changing by mutableStateOf(false)
-    var settings by mutableStateOf(false)
-    var leaving by mutableStateOf(false)
-    var removing by mutableStateOf<GxMember?>(null)
-    var adding by mutableStateOf<GxMember?>(null)
-    var addingRule by mutableStateOf(false)
-    var drawAsk by mutableStateOf(false)
-    var pendingAsk by mutableStateOf<List<String>?>(null)
-    var revealAsk by mutableStateOf(false)
-    var busy by mutableStateOf(false)
-    var confetti by mutableStateOf(0)
-    var showList by mutableStateOf(false)
-    var chatSide by mutableStateOf<String?>(null)
 }

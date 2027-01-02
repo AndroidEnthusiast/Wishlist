@@ -144,9 +144,6 @@ object FriendWatch {
         write(c, f.code, m)
         // Price drop for givers (2.334): the list's prices of what is still reserved by this phone.
         GiverDrops.check(c, f.code, label.ifBlank { f.name }, m.keys, list.wishes)
-        // 7 days before the list's occasion (2.128): a reminder of what you reserved there.
-        val titles = m.keys.mapNotNull { visible[it]?.takeIf { w -> !w.got }?.label }
-        Reminders.giver(c, f.code, gift = false, occ = list.occ, owner = list.owner, listName = list.name.ifBlank { f.name }, titles = titles)
     }
 
     /**

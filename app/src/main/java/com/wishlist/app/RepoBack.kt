@@ -21,7 +21,7 @@ internal fun Repo.keepAbout(c: Context, goneId: String, about: String) { if (abo
 /** The deleted wishlist is back with its name, its description and its wishes in their own order. Returns its id. */
 fun Repo.restoreList(c: Context, g: GoneList): String = synchronized(this) {
     val p = prefs(c)
-    val id = createOwnWishlist(c, g.name, p.getString("about_${g.id}", "").orEmpty(), null, emptyList())
+    val id = createOwnWishlist(c, g.name, p.getString("about_${g.id}", "").orEmpty(), emptyList())
     updateMine(c, id) { g.wishes.map { it.copy(bin = 0L, binBy = "") } }
     OwnBin.myBin = myBin.filter { b -> g.wishes.none { it.id == b.id } }
     // What was bought or received from it points to the wishlist again.

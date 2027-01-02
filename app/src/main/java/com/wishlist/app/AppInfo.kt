@@ -3,27 +3,9 @@ package com.wishlist.app
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -122,42 +104,5 @@ object AppInfo {
         c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Config.APK_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
     } catch (e: Exception) {
         false
-    }
-}
-
-/** The slim bar at the top of Home (owner, 10 November 2026). Nothing when there is nothing to tell. */
-@Composable
-fun UpdateBar() {
-    val ctx = LocalContext.current
-    val cs = MaterialTheme.colorScheme
-    if (!AppInfo.showBar(AppInfo.installed(ctx), AppInfo.info, System.currentTimeMillis(), AppInfo.laterUntil)) return
-    Column(
-        Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).fillMaxWidth()
-            .lookSurface(LocalLook.current, MaterialTheme.shapes.medium, cs.secondaryContainer, depth = 4.dp).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)
-    ) {
-        Text(tr("A new version of Wishlist is ready."), style = MaterialTheme.typography.bodyMedium, color = cs.onSecondaryContainer)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { AppInfo.later(ctx) }) { Text(tr("Later")) }
-            TextButton(onClick = { AppInfo.download(ctx) }) { Text(tr("Update")) }
-        }
-    }
-}
-
-/** The whole screen when this version is too old to work (below `min`). The only way on is the update. */
-@Composable
-fun TooOldScreen() {
-    val ctx = LocalContext.current
-    val cs = MaterialTheme.colorScheme
-    val notice = AppInfo.info?.notice.orEmpty()
-    Box(Modifier.fillMaxSize().background(cs.background).padding(24.dp), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(tr("Please update Wishlist"), style = MaterialTheme.typography.headlineSmall, color = cs.onBackground, textAlign = TextAlign.Center)
-            Text(
-                tr("This version is too old to work. Install the newest one over it: your wishes stay."),
-                style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, textAlign = TextAlign.Center
-            )
-            if (notice.isNotBlank()) Text(notice, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
-            Button(onClick = { AppInfo.download(ctx) }) { Text(tr("Update")) }
-        }
     }
 }
