@@ -159,8 +159,13 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   below **only where the price dropped**. No graph when it never changed. "Tell me when it gets cheaper" has two choices:
   **Any drop** and **Target price**. "Checked today"; "Wrong price?". View in shop, All price changes and Close go from it.
 - **Cheaper is green everywhere** in the app, never red (owner, same day). Red stays for Delete and errors.
-- **Price changes of a whole wishlist, proposed** (the book): 1 a sheet behind the ⋮ with only the changed wishes of this wishlist, or
-  2 (Claude's pick) "Biggest price drop" as an order, and the screen goes.
+- **Price changes of a whole wishlist is done** (owner, 2 January 2027: "Biggest price drop as an order, remove the separate
+  screen"; `docs/designs/book/price-changes-1.html`): "Biggest price drop" under the order button; the Price changes screen and its ⋮ row go.
+- **Friends, proposed** (the book; "Friends and a friend's wishlist" is now three rounds: Friends and adding a friend, a friend's page,
+  a friend's wishlist): 1 rows with face, name, "2 new wishes" and their two newest wishes (Claude's pick) or 2 a grid of
+  faces. "Add a friend" beside the title: Send an invite (the link) first, then their code, your own code below (Copy, Make a
+  new code). A request on top with Accept / Decline; sent requests with Cancel; "Opened from a link" below. No ⋮: holding a
+  friend gives Chat, Report, Block, Unfriend (also on the friend's page). The birthday line goes.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -187,8 +192,10 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Editing a wish
   - ✅ The photo editor
   - ✅ Price history
-  - 👉 Price changes of a whole wishlist
-  - ⬜ Friends and a friend’s wishlist
+  - ✅ Price changes of a whole wishlist
+  - 👉 Friends and adding a friend
+  - ⬜ A friend’s page
+  - ⬜ A friend’s wishlist
   - ⬜ Reserving and your reserved gifts
   - ⬜ Messages and chat
   - ⬜ Notifications
