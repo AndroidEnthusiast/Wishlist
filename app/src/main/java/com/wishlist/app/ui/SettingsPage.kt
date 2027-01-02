@@ -107,7 +107,7 @@ private fun SettingsMain(a: AppState, snack: SnackbarHostState, onBack: () -> Un
         ValueLine(tr("Licences")) { open = "lic" }
         ValueLine(tr("Delete my profile"), danger = true) { open = "del" }
         // Held: the calls to the server, for finding a problem.
-        Small(tr("Version %s", appVersion(ctx)), Modifier.padding(top = 18.dp).tap(label = null, onHold = { open = "calls" }) { }.padding(vertical = 8.dp), size = 14f)
+        Stamp(tr("Version %s", appVersion(ctx)), Modifier.padding(top = 18.dp).tap(label = null, onHold = { open = "calls" }) { }.padding(vertical = 8.dp), size = 14f)
     }
     val close = { open = "" }
     when (open) {

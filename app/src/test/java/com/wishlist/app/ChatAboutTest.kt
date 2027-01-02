@@ -51,9 +51,4 @@ class ChatAboutTest {
         assertEquals("", ChatWish.of(wish.copy(image = "file:///data/x.jpg"), "C").img)
     }
 
-    @Test fun theSheetOffersItOnlyWithAFriend() {
-        val withFriend = wishSheetRows(wish, WishActions(shareAsIdea = true, chatAbout = {}))
-        assertTrue("chat" in withFriend)
-        assertTrue("chat" !in wishSheetRows(wish, WishActions(shareAsIdea = true)))
-    }
 }

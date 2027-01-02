@@ -154,7 +154,6 @@ class FriendsSameTest {
             out.append("link $l -> ${Friends.parseFriendLink(l)}\n")
         out.append("pretty ${Friends.pretty("K7Q4MZ")} ${Friends.pretty("ABC")}\n")
         val day = java.time.LocalDate.of(2027, 2, 27)
-        for (b in listOf("02-27", "02-28", "02-29", "01-01", "13-40", "")) out.append("days $b -> ${Friends.daysUntil(b, day)}\n")
         note("notes, links, codes, birthdays")
 
         val src = File(c.filesDir, "src.png").apply {

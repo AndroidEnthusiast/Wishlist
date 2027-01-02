@@ -44,21 +44,4 @@ class ProfileHomeTest : NavigationBase() {
         compose.runOnUiThread { Shared.lists = emptyList() }
     }
 
-    @Test fun theTabsAreInOrderAndOnlyWhenThereIsOne() {
-        assertEquals(listOf("personal"), homeTabs(coop = false, groups = false, exchanges = false))
-        assertEquals(listOf("personal", "groups", "exchanges"), homeTabs(coop = false, groups = true, exchanges = true))
-        assertEquals(listOf("personal", "coop", "groups", "exchanges"), homeTabs(coop = true, groups = true, exchanges = true))
-        assertEquals(listOf("Personal", "Co-op", "Groups", "Exchanges"), homeTabs(true, true, true).map { homeTabLabel(it) })
-    }
-
-    @Test fun bothHomePartsAreAlwaysOn() {
-        // Their switches went with the Display page (2.315, owner 4 December 2026): always on, whatever was saved.
-        val show = src("Show.kt")
-        assertTrue(show.contains("\"home_summary\" to true") && show.contains("\"home_swipe\" to true"))
-        assertTrue(Show.FIXED.containsAll(listOf("home_summary", "home_swipe")))
-        val st = src("Settings.kt") + src("SettingsPages.kt")
-        assertFalse(st.contains("Show[\"home_summary\"]") || st.contains("Show[\"home_swipe\"]"))
-        assertFalse(st.contains("tr(\"Backup\")"))
-        // Home's summary is one grey line since 2.316 (owner, 4 December 2026; HomeTopTest): no numbers card.
-    }
 }

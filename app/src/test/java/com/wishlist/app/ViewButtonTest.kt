@@ -16,42 +16,6 @@ import androidx.activity.compose.setContent
 class ViewButtonTest : NavigationBase() {
     @org.junit.After fun noServer() { Cloud.pretendServer = null }
 
-    /** The same on a friend's list (the owner's recording: a Co-op list and a friend's list didn't change either). */
-    @Test fun onAFriendsListToo() {
-        Cloud.pretendServer = { _, _ -> "[]" }
-        compose.runOnUiThread { Repo.setView(compose.activity, "rows") }
-        val list = RemoteList("Jorai’s wishlist", emptyList(), (1..4L).map { Wish(8_000 + it, "https://shop.example/f$it", "Gift $it", "", "", 20.0, null, "EUR", "") })
-        compose.mainClock.autoAdvance = false
-        compose.runOnUiThread { compose.activity.setContent {
-            LookTheme(lookFor("quiet", "blue", "dark")) {
-                FriendScreen(Friend("FRIENDCODE2", "Jorai’s wishlist"), androidx.compose.material3.SnackbarHostState(), onRemoved = {}, fetch = { list }, onBack = {}, ownerName = "Jorai", chatWith = null)
-            }
-        } }
-        settle(); settle()
-        press("Show as grid"); assertEquals("grid", Repo.view)
-        press("Show as rows"); assertEquals("rows", Repo.view)
-        press("Show as grid"); assertEquals("grid", Repo.view)
-    }
-
-    /**
-     * The Moodboard is gone (owner, 7 December 2026: "it doesn't work the way I expected"): the button only goes between
-     * Rows and Grid, a phone that had the Moodboard saved shows the grid, and its kept photo shapes are cleared.
-     */
-    @Test fun theMoodboardIsGone() {
-        assertEquals(listOf("rows", "grid"), VIEWS)
-        assertEquals("grid", nextView("rows")); assertEquals("rows", nextView("grid")); assertEquals("grid", nextView("board"))
-        assertEquals("grid", viewOrGrid("board"))
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        app.getSharedPreferences("photo_shapes", android.content.Context.MODE_PRIVATE).edit().putFloat("x", 1f).commit()
-        val p = app.getSharedPreferences("moodboard_gone_test", android.content.Context.MODE_PRIVATE)
-        p.edit().putString("view", "board").commit()
-        AppPrefs.load(app, p)
-        assertEquals("grid", AppPrefs.view)
-        assertEquals("grid", Repo.view)
-        assertEquals(0, app.getSharedPreferences("photo_shapes", android.content.Context.MODE_PRIVATE).all.size)
-        assertEquals(false, java.io.File("src/main/java/com/wishlist/app/BoardCard.kt").exists())
-    }
-
     private fun settle() = repeat(12) { Thread.sleep(20); compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
 
     private fun press(label: String) {

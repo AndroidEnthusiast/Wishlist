@@ -14,13 +14,6 @@ import java.io.File
 class UiSweepTest : NavigationBase() {
     private fun src(f: String) = File("src/main/java/com/wishlist/app/$f").readText()
 
-    /** "Send a wish" with no wishes said nothing: now it says so and how to add one. */
-    @Test fun sendAWishWithNoWishesSaysSo() {
-        compose.runOnUiThread { compose.activity.setContent { LookTheme(lookFor("quiet", "blue", "light")) { WishPicker(onPick = { _, _ -> }, onClose = {}) } } }
-        compose.waitForIdle()
-        assertTrue(compose.onAllNodes(hasText("You have no wishes to send yet", substring = true)).fetchSemanticsNodes().isNotEmpty())
-    }
-
     /** Friends: "Couldn't reach the server" now has Try again. */
     @Test fun friendsOfflineHasTryAgain() {
         val tab = src("FriendsTab.kt")

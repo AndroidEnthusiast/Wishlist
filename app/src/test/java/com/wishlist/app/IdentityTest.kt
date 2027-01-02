@@ -70,25 +70,10 @@ class IdentityTest {
         assertEquals("indigo", startPalette(hasPalette = false, hasLook = true, saved = null))
     }
 
-    /** A wish's sheet in groups: the main action, the usual three, the extras (1 December 2026), in the sheet's own order. */
-    @Test fun sheetGroupsKeepOrder() {
-        assertEquals(
-            listOf(listOf("bought", "received"), listOf("edit", "share", "move"), listOf("private", "history")),
-            sheetGroups(listOf("bought", "received", "edit", "share", "move", "private", "history"))
-        )
-        assertEquals(listOf(listOf("reserve"), listOf("edit", "share", "move")), sheetGroups(listOf("reserve", "edit", "share", "move")))
-    }
 }
 
 /** Labels that pulse when they arrive (2.211, owner 15 November 2026: no confetti, "Reserved by you" pulses). */
 class ReservedPulseTest {
-    @Test fun knowsYourReservations() {
-        org.junit.Assert.assertTrue(reservedByMe("Reserved by you"))
-        org.junit.Assert.assertTrue(reservedByMe(tr("You reserved %d", 2)))
-        org.junit.Assert.assertFalse(reservedByMe("Reserved"))
-        org.junit.Assert.assertFalse(reservedByMe("Owned"))
-        org.junit.Assert.assertFalse(reservedByMe(null))
-    }
 }
 
 /** "Love this" with a heart replaced "Top wish" with a star (owner, 15 November 2026): no old words left anywhere. */

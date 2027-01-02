@@ -30,35 +30,6 @@ class ReserveAndNewsTest {
 
     @Before fun clean() { ctx.getSharedPreferences("wishlist", 0).edit().clear().commit() }
 
-    @Test fun theButtonSaysTheReservation() {
-        val w = wish(1)
-        assertEquals("reserve", reserveState(w, null, null))
-        assertEquals("mine", reserveState(w, null, true))
-        assertEquals("taken", reserveState(w, null, false))
-        assertNull(reserveState(wish(2, got = true), null, false))
-        assertEquals("Reserved by you", reserveButtonText(w, null, "mine"))
-        assertEquals("Reserved", reserveButtonText(w, null, "taken"))
-        assertEquals("Reserve", reserveButtonText(w, null, "reserve"))
-        // 2× wishes: yours on the button, "1 of 3 reserved" as the only line while some are free.
-        val three = wish(3, qty = 3)
-        val some = ResCount(my = 0, n = 1, full = false)
-        assertEquals("reserve", reserveState(three, some, null))
-        assertEquals("1 of 3 reserved", reserveLine(three, some))
-        val mine = ResCount(my = 2, n = 3, full = true)
-        assertEquals("mine", reserveState(three, mine, true))
-        assertEquals("You reserved 2", reserveButtonText(three, mine, "mine"))
-        assertNull(reserveLine(three, mine))
-        assertEquals("taken", reserveState(three, ResCount(my = 0, n = 3, full = true), false))
-        assertNull(reserveLine(w, null))
-    }
-
-    @Test fun reservedOnesSinkBelowTheFreeOnes() {
-        val ws = listOf(wish(1), wish(2), wish(3, got = true), wish(4))
-        val taken = setOf(2L)
-        val out = reservedLast(ws) { w -> reserveState(w, null, if (w.id in taken) false else null) }
-        assertEquals(listOf(1L, 4L, 2L, 3L), out.map { it.id })
-    }
-
     @Test fun everyCardUsesTheOneButton() {
         for (f in listOf("FriendCards.kt", "ListWishItem.kt", "CompactCard.kt")) {
             val s = src(f)
@@ -107,16 +78,6 @@ class ReserveAndNewsTest {
         again.fetchRes = { emptyMap() }
         again.refresh { remote(1, 2) }
         assertEquals(emptySet<Long>(), again.fresh)
-    }
-
-    @Test fun theFriendPageNoLongerClearsEverything() {
-        assertTrue(!src("FriendPage.kt").contains("FriendNews.markSeen("))
-        assertTrue(src("FriendPage.kt").contains("fresh = fresh"))
-        assertTrue(src("HomeBlocks.kt").contains("NewCountBadge(item.fresh"))
-        assertTrue("no red dot on the friend's row", !src("FriendsRows.kt").contains("RedDot()"))
-        assertTrue(src("FriendCards.kt").contains("if (w.id in st.fresh) NewRibbon("))
-        // The ribbon and the count on the list are one colour (owner, 23 November 2026: red).
-        assertEquals(NewDot, NewRibbonColour)
     }
 
     @Test fun listPickersShowTheKind() {

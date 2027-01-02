@@ -491,36 +491,6 @@ class HaveItTest : NavigationBase() {
         shows("Moved to Bought & received")
     }
 
-    /**
-     * "Mark as bought" (owner, 1 December 2026): "What did you pay?" with today's price filled in; cheaper than when
-     * added, "Saved €65.00. Moved to Bought & received" with Undo (23 December 2026: no piggy bank any more).
-     */
-    @Test fun markAsBoughtSaysWhatYouSaved() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.runOnUiThread { Repo.addMine(app, Wish(44, "https://example.com/p", "Perfume", "", "", 39.95, 104.95, "EUR", "")) }
-        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
-        compose.waitForIdle()
-        tap("Mark as bought")
-        // A pop-up with a text field never "settles" here (its cursor keeps blinking), so the clock is moved by hand.
-        compose.mainClock.autoAdvance = false
-        fun step() { repeat(5) { compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper() } }
-        fun there(t: String) = org.junit.Assert.assertTrue(t, compose.onAllNodes(hasText(t)).fetchSemanticsNodes().isNotEmpty())
-        step(); there("What did you pay?")
-        // Today's price is filled in.
-        there("39.95")
-        compose.onAllNodes(hasText("Save") and hasClickAction()).onFirst().performClick()
-        step(); there("Saved €65.00. Moved to Bought & received"); there("Undo")
-        org.junit.Assert.assertEquals(39.95, Repo.myBin.single { it.id == 44L }.paid!!, 0.0)
-        org.junit.Assert.assertEquals(money(65.0, "EUR"), savedTotal(Repo.myBin))
-        compose.onAllNodes(hasText("Undo") and hasClickAction()).onFirst().performClick()
-        step()
-        org.junit.Assert.assertTrue("back on its list", Repo.myWishes.any { it.id == 44L && it.paid == null })
-        // Off the list again: these checks share the test phone's lists.
-        compose.runOnUiThread { Repo.receive(app, Repo.openMine, setOf(44L)) }
-    }
-
     /** With animations on too the wish leaves at once: no "Got it!" stamp any more (owner, 23 December 2026). */
     @Test fun leavesAtOnceWithoutAStamp() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()

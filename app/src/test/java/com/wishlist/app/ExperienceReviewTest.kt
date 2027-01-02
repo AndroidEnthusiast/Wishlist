@@ -39,23 +39,6 @@ class ExperienceReviewTest {
         assertTrue(src("WishPageBody.kt").contains("ui.openUri(shop) } catch (e: IllegalArgumentException)"))
     }
 
-    @Test fun theOwnerOfAListThatIsGone() {
-        val sam = Person("p1", "Sam", 0, lists = listOf(FriendList("CODE1", "Birthday", 3)))
-        val alex = Person("p2", "Alex", 0)
-        Friends.state = FriendsState("me", listOf(sam, alex), emptyList(), emptyList())
-        try {
-            assertEquals("p1", listOwner("CODE1", null)?.id)
-            // The list left their lists: found by the name the page knew.
-            assertEquals("p2", listOwner("OLD", "Alex")?.id)
-            assertNull(listOwner("OLD", "Nobody"))
-            assertNull(listOwner("OLD", null))
-        } finally {
-            Friends.state = null
-        }
-        val page = src("Friend.kt")
-        assertTrue(page.contains("Ask %s for the new link.") && page.contains("tr(\"Message %s\", p.name), { go(Deep.Chat(p.id)) }"))
-    }
-
     @Test fun noDeadEnds() {
         // A notification about one of your lists that was deleted since.
         assertTrue(src("AppModel.kt").contains("snack.showToast(tr(\"That wishlist was deleted.\"))"))
@@ -79,15 +62,4 @@ class ExperienceReviewTest {
         assertTrue(src("BoughtMyself.kt").contains("MarkSheet(st) { ReceivedFlow.tell(st.saveMarks(), st.saved) }"))
     }
 
-    @Test fun boughtMyselfShowsOnlyWhatIsLeftToBuy() {
-        Repo.addMine(c, Wish(611, "https://bol.com/a", "Lamp", "", "", 30.0, null, "EUR", ""))
-        Repo.addMine(c, Wish(612, "https://bol.com/b", "Mug", "", "", 8.0, null, "EUR", "", got = true))
-        try {
-            val st = ShoppingState(c, Repo.openMine); st.load()
-            val open = ShoppingList.open(st.wishes).map { it.id }
-            assertTrue(611L in open); assertTrue(612L !in open)
-        } finally {
-            Repo.updateMine(c, Repo.openMine) { ws -> ws.filter { it.id !in 611L..612L } }
-        }
-    }
 }

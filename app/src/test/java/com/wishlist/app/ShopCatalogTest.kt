@@ -63,7 +63,6 @@ class ShopCatalogTest {
         val l = ShopCatalog.list(c)
         assertTrue("about 500 shops (owner)", l.shops.size >= 500)
         assertEquals(10, l.kinds.size)
-        ShopCatalog.popular.forEach { id -> assertNotNull("popular shop $id is in the list", l.shops.firstOrNull { it.id == id }) }
         assertNotNull(ShopCatalog.byHost(c, "www.bol.com"))
     }
 

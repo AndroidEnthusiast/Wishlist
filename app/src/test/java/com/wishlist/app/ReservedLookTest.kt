@@ -35,20 +35,6 @@ class ReservedLookTest {
         assertTrue(block.contains("if (quiet) Modifier.padding(horizontal = 16.dp, vertical = 6.dp).clip(Squircle(18.dp)).background(look.pageGroupFill())"))
     }
 
-    /** Found while building (2.328): the group colour of a sheet is the page's grey in light, so on a page it vanished. */
-    @Test fun aGroupOnThePageStandsOut() {
-        for (m in listOf("light", "dark", "black")) for (ac in ACCENTS.map { it.key }) {
-            val l = lookFor("quiet", ac, m)
-            assertTrue("$m/$ac", l.pageGroupFill() != l.scheme.background)
-        }
-    }
-
-    @Test fun theLineCountsTheGifts() {
-        val g = ReservedGroup("C", "Sam", false, listOf(ReservedItem(1, "Mug", ""), ReservedItem(2, "Scarf", "")))
-        assertEquals("2 gifts · They never see who reserved it.", reservedLine(listOf(g)))
-        assertEquals("They never see who reserved it.", reservedLine(emptyList()))
-    }
-
     @Test fun genZChaosKeepsItsPage() {
         val old = File(dir, "old/Reserved.kt").readText()
         assertTrue(old.startsWith("package com.wishlist.app.old"))

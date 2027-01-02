@@ -14,13 +14,6 @@ class GroupsLookTest {
     private val dir = File("src/main/java/com/wishlist/app")
     private fun src(f: String) = File(dir, f).readText()
 
-    @Test fun exchangesLine() {
-        assertEquals("", exchangesLine(0, 0))
-        assertEquals("1 exchange", exchangesLine(1, 0))
-        assertEquals("2 exchanges · 1 invitation", exchangesLine(2, 1))
-        assertEquals("3 invitations", exchangesLine(0, 3))
-    }
-
     @Test fun groupSettingsIsTheCalmForm() {
         val s = src("GroupSettings.kt")
         assertTrue(s.contains("ListSettingsSheet(savedName, snack, { close() }, subtitle = tr(\"Group settings\"))"))

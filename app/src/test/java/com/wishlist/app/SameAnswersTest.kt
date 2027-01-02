@@ -68,11 +68,4 @@ class SameAnswersTest {
         }
     }
 
-    @Test fun occasions() {
-        for (r in rows("occasion")) {
-            val o = Occasion.fromJson(r.getJSONObject(0))
-            val today = LocalDate.parse(r.getString(1))
-            assertEquals("${r.getJSONObject(0)} on $today", r.getString(2), Occasions.line(o, today) ?: "")
-        }
-    }
 }

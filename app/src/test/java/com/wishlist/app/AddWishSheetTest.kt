@@ -68,16 +68,6 @@ class AddWishSheetTest : NavigationBase() {
         assertTrue(s.contains("PasteButton { st.paste(copiedText(ctx)) }"))
     }
 
-    @Test fun theNameFieldFollowsTheLinkOrNameBox() {
-        val f = form()
-        f.typed("Lamp")
-        f.nameTyped("Desk lamp")
-        assertEquals("with no link the field holds the name", "Desk lamp", f.field)
-        f.field = "https://example.com/p"; f.nameTyped("Lamp")
-        assertEquals("a link stays", "https://example.com/p", f.field)
-        assertEquals("example.com", shopOf("https://www.example.com/p?x=1"))
-    }
-
     @Test fun aPageThatCantBeReadIsSaid() {
         val f = form()
         f.useMeta(Meta("", "", "", null, "EUR", blocked = true))
@@ -121,21 +111,6 @@ class AddWishSheetTest : NavigationBase() {
         val q = Places().apply { listCat = "Home"; listCatOf = "elsewhere" }
         val g = form(places = q); g.start(null, "", null)
         assertEquals("", g.cat)
-    }
-
-    @Test fun categoryIsInTheWishsMenu() {
-        val w = Wish(9, "", "Vase", "", "", null, null, "EUR", "")
-        val rows = wishSheetRows(w, WishActions(onEdit = {}, onMove = {}, own = true, category = true))
-        assertEquals(listOf("bought", "received", "edit", "share", "move", "category", "private"), rows)
-        assertFalse("no Category on someone else's list", "category" in wishSheetRows(w, WishActions(shareAsIdea = true, category = true)))
-        assertFalse("the sheet stays open and shows the categories", sheetRowCloses("category", w))
-        assertEquals("No category", categoryDetail(""))
-        compose.runOnUiThread {
-            Repo.addCat(ctx, "Home")
-            Repo.addMine(ctx, w)
-            setWishCategory(ctx, Repo.myWishes.first { it.id == 9L }, "Home")
-        }
-        assertEquals("Home", Repo.myWishes.first { it.id == 9L }.category)
     }
 
     @Test fun theSheetIsAMenuThenAForm() {

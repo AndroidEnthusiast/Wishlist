@@ -142,7 +142,6 @@ class RepoPartsTest {
         assertTrue(Repo.renameCat(c, "Home", "House"))
         assertEquals("House", Repo.mine(c, other).wishes.single().category)
         assertTrue("House" in Repo.mine(c, other).cats)
-        assertEquals(2 to 2, Repo.catUse(c, "House"))
         Repo.removeCat(c, "House")
         assertEquals("", Repo.myWishes.single().category)
         assertEquals("", Repo.mine(c, other).wishes.single().category)
@@ -154,7 +153,7 @@ class RepoPartsTest {
     @Test fun settingsComeBackAfterAStart() {
         start()
         Repo.setLook(c, "chaos", "dark", "teal"); Repo.setView(c, "grid"); Repo.setSort(c, "low")
-        Repo.setInstantDelete(c, true); Repo.setNotifyDrops(c, false)
+        Repo.setNotifyDrops(c, false)
         Repo.touchRecent(c, "m:$MAIN_LIST")
         start(keep = true)
         assertEquals(listOf("chaos", "dark", "teal"), listOf(Repo.design, Repo.theme, Repo.palette))

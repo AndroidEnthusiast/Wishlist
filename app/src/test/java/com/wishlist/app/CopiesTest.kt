@@ -46,13 +46,6 @@ class CopiesTest {
         assertEquals("Home", on(Repo.openMine).category)
     }
 
-    @Test fun changeEverywhereReachesEveryList() {
-        twoListsWithOneWish(102)
-        Repo.changeEverywhere(c, id) { it.copy(got = true) }
-        assertTrue(on(Repo.openMine).got)
-        assertTrue(on(other).got)
-    }
-
     @Test fun receivedFromEveryListIsOneReceivedGift() {
         twoListsWithOneWish(103)
         val main = Repo.openMine

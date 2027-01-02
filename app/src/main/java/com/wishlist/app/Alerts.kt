@@ -58,7 +58,7 @@ object Alerts {
         ch(GROUPS_CHANNEL, tr("Wishlist groups"), tr("Invitations, and being removed from a group"))
         ch(MESSAGES_CHANNEL, tr("Messages"), tr("New messages from your friends"))
         ch(EXCHANGE_CHANNEL, tr("Gift exchange"), tr("Invitations, drawing a name, anonymous messages and the exchange day"))
-        ch(GIFTLIST_CHANNEL, tr("Wishlist invitations"), tr("A friend invites you to a wishlist you fill together"))
+        ch(GIFTLIST_CHANNEL, tr("Wishlist invitations"), tr("A friend invites you to a shared wishlist"))
         ch(REACT_CHANNEL, tr("Reactions"), tr("Once a day: who reacted to your wishes"))
     }
 

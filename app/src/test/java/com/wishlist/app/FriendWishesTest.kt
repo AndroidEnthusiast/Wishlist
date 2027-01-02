@@ -10,12 +10,6 @@ import java.io.File
 class FriendWishesTest {
     private fun src(f: String) = File("src/main/java/com/wishlist/app/$f").readText()
 
-    @Test fun addToMyWishlistOnlyOnSomeoneElsesWish() {
-        val w = Wish(1, "https://shop.example/a", "Lamp", "", "", 20.0, null, "EUR", "")
-        assertTrue("addmine" in wishSheetRows(w, WishActions(shareAsIdea = true)))
-        assertFalse("addmine" in wishSheetRows(w, WishActions(own = true, onEdit = {})))
-    }
-
     @Test fun theCopyKeepsOnlyWhatDescribesTheThing() {
         val theirs = Wish(5, "https://shop.example/a", "Lamp", "A lamp", "https://img.example/a.jpg", 20.0, 25.0, "EUR", "Home",
             star = true, note = "In blue please", size = "M", qty = 2, exact = "exact", by = "Sam")

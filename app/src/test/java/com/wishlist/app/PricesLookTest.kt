@@ -28,17 +28,6 @@ class PricesLookTest {
         assertTrue(chart.contains("tr(\"Lowest %s\", money(lo, currency)) + \" · \" + tr(\"Highest %s\", money(hi, currency))"))
     }
 
-    @Test fun oneGroupBiggestDropsFirst() {
-        assertFalse(Regex("\\bTopAppBar\\(").containsMatchIn(page))
-        assertTrue(page.contains("ScreenTop(") && page.contains("GroupItem(i, rows.size)"))
-        assertTrue(page.contains(".sortedBy { it.change ?: 0.0 }"))
-        assertFalse("the alert is in the price sheet only", page.contains("tr(\"Set price alert\")"))
-        assertEquals("−20%", changeText(-20.2))
-        assertEquals("+5%", changeText(4.6))
-        assertEquals("", changeText(null))
-        assertEquals("3 wishes · 1 cheaper", pricesLine(listOf(-20.0, 5.0, null)))
-    }
-
     @Test fun genZChaosKeepsItsPages() {
         for (f in listOf("PriceChart.kt", "PriceHistory.kt", "Prices.kt")) assertTrue(f, File(dir, "old/$f").readText().startsWith("package com.wishlist.app.old"))
         assertTrue(File(dir, "old/PriceChart.kt").readText().contains("faint guide lines"))

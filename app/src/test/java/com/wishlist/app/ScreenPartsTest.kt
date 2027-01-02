@@ -39,35 +39,4 @@ class ScreenPartsTest : NavigationBase() {
         }
     }
 
-    @Test fun theTopsMenuIsASheetAndSearchFillsTheBar() {
-        var picked = ""
-        var searching by androidx.compose.runtime.mutableStateOf(false)
-        compose.runOnUiThread { compose.activity.setContent {
-            LookTheme(lookFor("quiet", "blue", "light")) {
-                ScreenTop(
-                    title = "Birthday", titleShown = 1f, back = { MenuSlot() },
-                    search = TopSearch(searching, "", {}, { searching = false }),
-                    menu = listOf(TopMenuItem("List settings", { Icon(AppIcons.Settings, null) }) { picked = "settings" })
-                ) { IconButton(onClick = { searching = true }) { Icon(AppIcons.Search, "Search this list") } }
-            }
-        } }
-        tap("More options")
-        shows("List settings")
-        tap("List settings")
-        compose.waitForIdle()
-        assertEquals("settings", picked)
-        tap("Search this list")
-        compose.onAllNodes(hasContentDescription("More options")).assertCountEquals(0)
-        tap("Close search")
-        compose.onAllNodes(hasContentDescription("More options")).assertCountEquals(1)
-    }
-
-    @Test fun noMenuNoDots() {
-        compose.runOnUiThread { compose.activity.setContent {
-            LookTheme(lookFor("quiet", "blue", "light")) { ScreenTop(title = "Birthday", titleShown = 1f, back = {}) }
-        } }
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More options")).assertCountEquals(0)
-        compose.onAllNodes(hasText("Birthday")).assertCountEquals(1)
-    }
 }

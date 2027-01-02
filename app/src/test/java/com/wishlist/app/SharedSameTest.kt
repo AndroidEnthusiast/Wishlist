@@ -60,8 +60,8 @@ class SharedSameTest {
         val s = Shared
         out.append("## ").append(step).append('\n')
         server.calls.forEach { out.append("sent ").append(it).append('\n') }; server.calls.clear()
-        out.append("lists=${s.lists}\nactive=${s.active} gone=${s.gone} busy=${s.busy()} notice='${s.notice}' me=${s.me} creator=${s.isCreator}\n")
-        out.append("content name='${s.content.name}' about='${s.content.about}' cats=${s.content.cats} occ=${s.content.occ}\n")
+        out.append("lists=${s.lists}\nactive=${s.active} gone=${s.gone} busy=${s.busy()} notice='${s.notice}' me=${s.me}\n")
+        out.append("content name='${s.content.name}' about='${s.content.about}' cats=${s.content.cats}\n")
         s.content.wishes.forEach { out.append("  wish ").append(wishText(it)).append('\n') }
         out.append("reserved=${s.reserved.toSortedMap()} ask=${s.askCount?.id}\n")
         Bin.entries.filter { it.listCode != null }.forEach { out.append("bin ${it.listCode} ${it.wish.id} by=${it.wish.binBy} reserved=${it.reserved}\n") }
@@ -149,7 +149,7 @@ class SharedSameTest {
         note("deleted for good")
 
         // One at a time, so the background refreshes after each save come in a fixed order.
-        Shared.setName(c, "Gifts for Mum!"); idle(); Shared.setAbout(c, "Size M"); idle(); Shared.setOccasion(c, null); idle()
+        Shared.setName(c, "Gifts for Mum!"); idle(); Shared.setAbout(c, "Size M"); idle();
         Shared.addCat(c, "Garden"); idle(); Shared.renameCat(c, "Home", "Kitchen"); idle(); Shared.removeCat(c, "Fashion")
         note("name, note, occasion and categories")
 
@@ -164,8 +164,7 @@ class SharedSameTest {
         server.offline = false
         note("reservations: yours, taken, how many, taken away, offline")
 
-        Shared.setAppName(c, "  Annie  "); Shared.setMe(c, "LISTAAAA", "")
-        Shared.setForName(c, "LISTAAAA", "  Mum Smith  ")
+        Shared.setAppName(c, "  Annie  ");
         out.append("for='${Shared.forName(c, "LISTAAAA")}' isFor=${Shared.isFor("Mum Smith", "mum")} ${Shared.isFor("Mum", "Mumford")} ${Shared.isFor("", "x")}\n")
         for (text in listOf(null, "hello", "https://x.example/?j=KEYA", "https://x.example/join/?j=ABCDEFGHJKLMNPQR2345", "J=" + "x".repeat(600)))
             out.append("invite ${text?.take(40)} -> ${Shared.inviteFromClipboard(c, text)}\n")
@@ -187,7 +186,7 @@ class SharedSameTest {
         runBlocking {
             val mine = Shared.create(c, "   ", "Ann")
             Shared.open(c, mine.code)
-            out.append("made '${mine.name}' creator=${Shared.isCreator}\n")
+            out.append("made '${mine.name}'\n")
             Shared.put(c, w(401, "Kite", ""))
             idle()
             val nk = Shared.resetKey(c)

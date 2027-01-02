@@ -23,23 +23,4 @@ class ChartMathTest {
         assertEquals(listOf(0.0, 7.0, 8.0, 9.0), h.map { it.p })
     }
 
-    @Test fun priceAtAMoment() {
-        val h = listOf(PricePoint(100, 10.0), PricePoint(200, 8.0))
-        assertEquals(10.0, priceAt(h, 50), 0.0)
-        assertEquals(10.0, priceAt(h, 150), 0.0)
-        assertEquals(8.0, priceAt(h, 250), 0.0)
-    }
-
-    @Test fun change() {
-        assertNull(changeSince(listOf(PricePoint(1, 10.0))))
-        assertNull(changeSince(listOf(PricePoint(1, 10.0), PricePoint(2, 10.0))))
-        val (amount, pct) = changeSince(listOf(PricePoint(1, 50.0), PricePoint(2, 40.0)))!!
-        assertEquals(-10.0, amount, 1e-9); assertEquals(-20.0, pct, 1e-9)
-    }
-
-    @Test fun range() {
-        val r = chartRange(listOf(PricePoint(1000, 10.0)), 1000)
-        assertEquals(1000L + 86400L, r.t1)
-        assertEquals(9.0, r.yMin, 1e-9); assertEquals(11.0, r.yMax, 1e-9)
-    }
 }

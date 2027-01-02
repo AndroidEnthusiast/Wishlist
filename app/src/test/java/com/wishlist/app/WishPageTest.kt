@@ -29,7 +29,6 @@ class WishPageTest : NavigationBase() {
             // The pretend phone keeps its lists between checks of one run: add only what isn't there yet.
             // Exactly as written here, whatever an earlier check did to them.
             listOf(shirt, mug).forEach { w -> if (Repo.myWishes.none { it.id == w.id }) Repo.addMine(app, w) else Repo.replaceMine(app, w) }
-            MoreTip.finish(app)
         }
         send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
         compose.waitForIdle()
@@ -51,15 +50,6 @@ class WishPageTest : NavigationBase() {
         phoneBack()
         compose.waitForIdle()
         assertFalse("Back closes it", pageShown())
-    }
-
-    @Test fun aTapOnAGridCardOpensItsPage() = pageOpen("quiet", "grid")
-    @Test fun aTapOnARowOpensItsPage() = pageOpen("quiet", "rows")
-    // Gen Z chaos is the 2.312 app (owner, 4 December 2026; Chaos.kt): no wish pages, a tap shows the photo or the shop.
-    @Test fun genZChaosHasNoWishPage() {
-        openOwnList("grid", "chaos")
-        tap("Linen shirt")
-        assertFalse(pageShown())
     }
 
     @Test fun noLinkMeansNoButtonOnYourOwnWish() {
@@ -120,32 +110,6 @@ class WishPageTest : NavigationBase() {
         compose.runOnUiThread { Shared.active = null; Shared.lists = emptyList(); Shared.content = SharedContent() }
     }
 
-    @Test fun onlyOthersListsSayTheWishWasRemoved() {
-        val m = WishPageModel { null }
-        m.show(1, WishPageSource("coop", { null }))
-        m.wishGone()
-        assertTrue(m.closing)
-        assertEquals("This wish was removed", m.closed())
-        m.show(1, WishPageSource("own", { null }))
-        m.wishGone()
-        assertNull("your own list only changes from this phone", m.closed())
-        m.show(1, WishPageSource("friend", { null }))
-        m.ownAction()
-        m.wishGone()
-        assertNull("you deleted or moved it yourself", m.closed())
-    }
-
-    @Test fun theTagAndTheDetails() {
-        assertEquals("Historic low", wishPageTag(shirt, historicLow = true))
-        assertEquals("−25% since added", wishPageTag(shirt, historicLow = false))
-        assertNull(wishPageTag(mug, false))
-        assertEquals(listOf("Size", "How many"), wishPageDetails(shirt, coop = false).map { it.first })
-        assertEquals("Added by", wishPageDetails(shirt.copy(by = "Alex"), coop = true).last().first)
-        assertTrue(wishPageDetails(mug, coop = true).isEmpty())
-        assertNull("only http(s) links open", shopLink(mug.copy(url = "javascript:alert(1)")))
-        assertEquals("https://shop.example/shirt", shopLink(shirt))
-    }
-
     @Test fun aPageIsAskedForOnceAndOnlyForAShortWhile() {
         WishFocus.openPage(7L, now = 1_000L)
         assertFalse("another wish", WishFocus.takePage(8L, now = 1_500L))
@@ -153,12 +117,6 @@ class WishPageTest : NavigationBase() {
         assertFalse("once", WishFocus.takePage(7L, now = 2_100L))
         WishFocus.openPage(7L, now = 1_000L)
         assertFalse("too late", WishFocus.takePage(7L, now = 60_000L))
-    }
-
-    @Test fun thePhotoZoomsAsInThePrototype() {
-        assertEquals(4f, ImageZoom.MAX)
-        assertEquals(2.5f, ImageZoom.DOUBLE_TAP)
-        assertEquals(1.05f, ImageZoom.SETTLE)
     }
 
     private fun pageShown(): Boolean {

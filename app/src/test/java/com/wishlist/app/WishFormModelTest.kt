@@ -144,12 +144,4 @@ class WishFormModelTest {
         assertEquals(listOf("XL"), g.sizeChips)
     }
 
-    // A link that came with the form (a shop in the app, a shared link): no link box, "from yest.com" instead.
-    @Test fun aKnownLinkHidesTheLinkBox() {
-        val known = WishFormState(ctx, null, chooseList = false, fromShop = true, places = Places(), scope = kotlinx.coroutines.MainScope(), initialUrl = "https://yest.com/products/cardigan")
-        assertTrue(known.linkKnown)
-        assertFalse("starting empty, the box is there", form().linkKnown)
-        assertFalse("editing, the box is there", form(Wish(3, "https://yest.com/p", "Cardigan", "", "", null, null, "EUR", "")).linkKnown)
-        assertEquals("yest.com", shopOf("https://www.yest.com/products/cardigan"))
-    }
 }

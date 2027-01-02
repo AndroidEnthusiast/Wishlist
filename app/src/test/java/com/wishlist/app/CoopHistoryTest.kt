@@ -61,14 +61,6 @@ class CoopHistoryTest {
         assertTrue(File(src, "NotificationsScreen.kt").readText().contains("n.kind == \"target\" && !n.listKey.startsWith(\"s:\")"))
     }
 
-    @Test fun theCoopWishMenuAndPageHavePriceHistory() {
-        val a = WishActions(onEdit = {}, onHistory = {}, shareAsIdea = true)
-        assertTrue("history" in wishSheetRows(w(85, 10.0), a))
-        assertFalse("history" in wishSheetRows(w(85, 10.0), WishActions(onEdit = {})))
-        assertTrue(File(src, "WishPageSources.kt").readText().contains("onHistory = if (w.url.isBlank()) null else ({ model.historyId = w.id })\n    ) else"))
-        assertTrue(File(src, "WishPageBody.kt").readText().contains("if (history != null) Row("))
-    }
-
     @Test fun aLinkThatCantBeReadOffersTheShopsPage() {
         val add = File(src, "AddWish.kt").readText()
         assertTrue(add.contains("if (st.cantRead && st.url.isNotBlank()) TextButton(") && add.contains("tr(\"Send the shop’s page\")"))

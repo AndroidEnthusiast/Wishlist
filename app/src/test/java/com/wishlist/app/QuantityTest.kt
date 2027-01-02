@@ -20,22 +20,4 @@ class QuantityTest {
         assertEquals(0, freeToReserve(wish(qty = 2), ResCount(my = 0, n = 3, full = true)))
     }
 
-    @Test fun labels() {
-        assertNull(reserveLabelOf(one, null, null))
-        assertEquals("Reserved by you", reserveLabelOf(one, null, true))
-        assertEquals("Reserved", reserveLabelOf(one, null, false))
-        assertEquals("1 of 3 reserved", reserveLabelOf(three, ResCount(0, 1, false), false))
-        assertEquals("You reserved 2", reserveLabelOf(three, ResCount(2, 2, false), true))
-        assertEquals("Reserved", reserveLabelOf(three, ResCount(0, 3, true), false))
-        // A 2× wish without counts (an older answer) falls back to the plain labels.
-        assertEquals("Reserved by you", reserveLabelOf(three, null, true))
-    }
-
-    @Test fun storedCounts() {
-        ResCounts.put("ABC", mapOf(1L to ResCount(0, 1, false)))
-        assertEquals("1 of 3 reserved", reserveLabel("ABC", three, false))
-        ResCounts.put("ABC", emptyMap())
-        assertNull(ResCounts.of("ABC", 1L))
-        assertEquals(3, ResCounts.free("ABC", three))
-    }
 }

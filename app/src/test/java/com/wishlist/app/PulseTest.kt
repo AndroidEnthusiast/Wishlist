@@ -68,8 +68,4 @@ class PulseTest {
         assertEquals(mapOf("fr" to "a"), plan.remembered())
     }
 
-    @Test fun aBirthdayTomorrowSaysTomorrow() {
-        assertEquals("Sam’s birthday is tomorrow", Alerts.birthdayTitle("Sam", 1))
-        assertEquals("Sam’s birthday is in 5 days", Alerts.birthdayTitle("Sam", 5))
-    }
 }

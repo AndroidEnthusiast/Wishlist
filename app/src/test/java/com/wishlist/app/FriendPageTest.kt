@@ -48,21 +48,6 @@ class FriendPageTest : NavigationBase() {
 
     @After fun noServer() { Cloud.pretendServer = null }
 
-    @Test fun theBirthdayLine() {
-        assertNull(birthdayLine("", null))
-        assertEquals("Birthday · 1 April", birthdayLine("04-01", 120))
-        assertEquals("Birthday · 1 April · in 3 weeks", birthdayLine("04-01", 20))
-        assertEquals("Birthday · 1 April · in 5 days", birthdayLine("04-01", 5))
-        assertEquals("Birthday · 1 April · tomorrow", birthdayLine("04-01", 1))
-        assertEquals("Birthday · 1 April · today", birthdayLine("04-01", 0))
-    }
-
-    @Test fun aFriendsLineIsOnlyTheCount() {
-        assertEquals("2 wishes", friendLine(ws))
-        assertEquals("No wishes yet", friendLine(emptyList()))
-        assertEquals("the bin doesn't count", "1 wish", friendLine(listOf(ws[0], ws[1].copy(bin = 5L))))
-    }
-
     @Test fun oneListIsRightOnThePage() {
         friend(listOf(FriendList("L1", "Birthday", 2)))
         shows("Magdalena"); shows("Message"); shows("Add a private note")

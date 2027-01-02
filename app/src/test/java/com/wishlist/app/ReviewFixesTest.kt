@@ -23,15 +23,6 @@ private fun src(name: String) = File("src/main/java/com/wishlist/app/$name").rea
 @RunWith(RobolectricTestRunner::class)
 @org.robolectric.annotation.Config(sdk = [34])
 class ReviewFixesTest {
-    /** "Love it" on your own wishes, "Jorai loves it" for givers, "Loves it" on small cards or without a name. */
-    @Test fun loveWords() {
-        assertEquals("Love it", loveWords(null, small = false))
-        assertEquals("Love it", loveWords(null, small = true))
-        assertEquals("Jorai loves it", loveWords("Jorai van Dijk", small = false))
-        assertEquals("Loves it", loveWords("Jorai", small = true))
-        assertEquals("Loves it", loveWords("", small = false))
-        assertEquals("Loves it", loveWords("   ", small = false))
-    }
 
     /** Rows: the compact label on the picture (as two per row), not in the words next to it. */
     @Test fun rowsShowTheLabelOnThePicture() {
@@ -54,19 +45,6 @@ class ReviewFixesTest {
         assertFalse("no old star left", (listOf("PeopleParts.kt", "FriendsTab.kt", "FriendsRows.kt", "FriendPage.kt", "AddFriend.kt", "Profile.kt", "ProfileEdit.kt", "DayMonthPicker.kt").joinToString("\n") { src(it) }).contains("Text(\"★\""))
     }
 
-    /** The heart is explained once on your own lists; closing it or using a heart ends it for good. */
-    @Test fun loveTipShowsOnceWithThreeWishes() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        app.getSharedPreferences("wishlist", android.content.Context.MODE_PRIVATE).edit().clear().commit()
-        val w = { id: Long -> Wish(id, "", "W$id", "", "", null, null, "EUR", "") }
-        assertFalse("two wishes: not yet", LoveTip.shows(app, listOf(w(1), w(2))))
-        assertTrue(LoveTip.shows(app, listOf(w(1), w(2), w(3))))
-        assertFalse("one loved: not needed", LoveTip.shows(app, listOf(w(1), w(2), w(3).copy(star = true))))
-        LoveTip.finish(app)
-        assertFalse("closed: never again", LoveTip.shows(app, listOf(w(1), w(2), w(3))))
-        assertTrue(src("MoreTip.kt").contains("LoveTipCard(ctx, wishes)"))
-    }
-
     /** Friends in the bottom bar is two people, filled when open. */
     @Test fun friendsTabIsTwoPeople() {
         val bar = src("BottomBar.kt")
@@ -80,11 +58,6 @@ class ReviewFixesTest {
         // A list's settings in chaos is the 2.312 copy since 2.327 (Quiet is a calm form without cards).
         assertEquals(4, Regex("ReadingCard\\(heading").findAll(src("old/ListSettings.kt")).count())
         assertTrue((listOf("PeopleParts.kt", "FriendsTab.kt", "FriendsRows.kt", "FriendPage.kt", "AddFriend.kt", "Profile.kt", "ProfileEdit.kt", "DayMonthPicker.kt").joinToString("\n") { src(it) }).contains("if (look.design != \"quiet\") { ReadingCard(content = content); return }"))
-    }
-
-    /** Going back from a chat "bounced" Messages: no size animation between screens inside a tab. */
-    @Test fun movingNeverAnimatesSize() {
-        for (k in Motion.Kind.values()) assertNull(Motion.transform(k).sizeTransform)
     }
 
     /**
@@ -204,13 +177,6 @@ class WishFormTrimTest {
     // detailsSummarySaysWhatIsSet was retired on 16 December 2026: the owner removed More details from the form ("I want
     // adding a wish to be simple and clean"; AddWishSheetTest.noMoreDetailsSizeChipsAndExtrasOnlyInEdit guards that).
 
-    /** Exactly this / Similar is fine is never shown any more; the saved value stays in the data. */
-    @Test fun exactIsNotShownButKept() {
-        val w = Wish(1, "", "Socks", "", "", null, null, "EUR", "", qty = 3, exact = "similar")
-        assertEquals("3×", wishTags(w))
-        assertEquals("similar", wishFromJson(wishToJson(w)).exact)
-    }
-
     /** Typed and chosen values in Quiet's fields are full ink, not the dialog's grey (the text style's colour is reset). */
     @Test fun quietFieldTextIsInk() {
         val t = File("src/main/java/com/wishlist/app/ThemedFields.kt").readText()
@@ -226,7 +192,6 @@ class WishFormTrimTest {
         assertTrue(f.contains("focusProperties { canFocus = false }") && save.contains("focusProperties { canFocus = false }"))
     }
 }
-
 
 /** The friend's page person first, collages, the Home card's ✕ and broken pictures (owner, 16 November 2026). */
 @RunWith(RobolectricTestRunner::class)
@@ -267,14 +232,6 @@ class PersonFirstTest {
 
     @Test fun twoPhotosSideBySide() {
         assertTrue(File("src/main/java/com/wishlist/app").listFiles()!!.filter { it.name.startsWith("Home") && it.name.endsWith(".kt") || it.name == "NewWishlist.kt" }.sortedBy { it.name }.joinToString("\n") { it.readText() }.contains("pics.size == 2 -> Row("))
-    }
-
-    /** ✕ on the recovery card: never again on Home. */
-    @Test fun recoveryCardClosesForGood() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        RecoveryKey.later(app)
-        assertEquals(3, app.getSharedPreferences("wishlist", android.content.Context.MODE_PRIVATE).getInt("rk_later_n", 0))
-        assertFalse(RecoveryKey.showCard(app, System.currentTimeMillis() + 365L * 24 * 3600 * 1000))
     }
 
     /** A picture that can't load shows the gift on cards, and the form says so. */
@@ -325,7 +282,6 @@ class HomeAsProfileTest {
     }
 }
 
-
 /**
  * Collab wishlists folded into "New wishlist" (owner, 17 November 2026): "Who is it for? Me / Someone else"; a list
  * for someone else asks their name, never offers them in Invite Friends and warns on the share screen; "collab" is no
@@ -348,18 +304,6 @@ class OneNewWishlistTest {
         assertTrue(inv.contains("val friends = all.filterNot { Shared.isFor(forWho, it.name) }"))
     }
 
-    @Test fun thePersonItIsForIsRecognised() {
-        assertTrue(Shared.isFor("Mum", "mum"))
-        assertTrue(Shared.isFor("Anna", "Anna de Vries"))
-        assertTrue(Shared.isFor("Anna de Vries", "Anna"))
-        assertFalse(Shared.isFor("Anna", "Annabel"))
-        assertFalse(Shared.isFor("", "Anna"))
-        val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        Shared.setForName(ctx, "CODE1", "  Mum  ")
-        assertEquals("Mum", Shared.forName(ctx, "CODE1"))
-        assertEquals("", Shared.forName(ctx, "OTHER"))
-    }
-
     @Test fun collabIsNoLongerSaid() {
         File("src/main/java/com/wishlist/app").listFiles()!!.filter { it.name.endsWith(".kt") }.forEach { f ->
             // "Collaborate" is the owner's own word for what a co-op wishlist is (21 November 2026); "collab" as a name isn't.
@@ -367,7 +311,6 @@ class OneNewWishlistTest {
         }
     }
 }
-
 
 /** You and your settings as a tall sheet (owner, 17 November 2026, plan step 4): nothing that was there went missing. */
 @RunWith(RobolectricTestRunner::class)

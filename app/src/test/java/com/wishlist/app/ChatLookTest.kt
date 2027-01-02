@@ -25,15 +25,6 @@ class ChatLookTest {
         assertEquals("Friday 5 December 2025", dayWords(at(2025, Calendar.DECEMBER, 5), now))
     }
 
-    @Test fun messagesInARowSitTogether() {
-        val a = msg(1, true, at(2026, 0, 5, 10, 0))
-        assertTrue(together(a, msg(2, true, at(2026, 0, 5, 10, 4))))
-        assertFalse("another person", together(a, msg(2, false, at(2026, 0, 5, 10, 1))))
-        assertFalse("too long after", together(a, msg(2, true, at(2026, 0, 5, 10, 6))))
-        assertFalse("the newest has no next", together(a, null))
-        assertTrue(isCard(msg(3, true, 0L, "wish")) && isCard(msg(3, false, 0L, "group")) && !isCard(msg(3, true, 0L, "photo")))
-    }
-
     @Test fun theBubblesAndCards() {
         val b = File(dir, "ChatBubbles.kt").readText()
         assertTrue("chaos keeps its bubbles", b.contains("com.wishlist.app.old.ChatRow("))

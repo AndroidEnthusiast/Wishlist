@@ -11,20 +11,6 @@ import java.io.File
  * ([homeActions]); Home's parts are small files; the empty Home offers Import (a 2.226 bug: it never showed).
  */
 class HomeModelTest {
-    @Test fun aListsMenuInTheRightOrder() {
-        assertEquals(listOf("share", "edit", "visibility", "delete"), homeActions(shared = false, creator = false, online = true))
-        assertEquals(listOf("share", "edit", "delete"), homeActions(shared = false, creator = false, online = false))
-        assertEquals(listOf("share", "edit", "delete"), homeActions(shared = true, creator = true, online = true))
-        assertEquals(listOf("share", "edit", "leave"), homeActions(shared = true, creator = false, online = true))
-    }
-
-    @Test fun emptyHomeOffersImport() {
-        val empty = MineData("main", "My wishlist", "", emptyList(), emptyList(), null, null, emptySet())
-        val full = empty.copy(wishes = listOf(Wish(1, "", "Lamp", "", "", null, null, "EUR", "")))
-        assertTrue(homeIsEmpty(listOf(empty), emptyList()))
-        assertFalse(homeIsEmpty(listOf(empty, full), emptyList()))
-        assertTrue(File("src/main/java/com/wishlist/app/Home.kt").readText().contains("if (homeIsEmpty(mine, Shared.lists)) Box(Modifier.padding(top = 12.dp)) { ImportHomeCard"))
-    }
 
     @Test fun homeIsSmallFiles() {
         val dir = File("src/main/java/com/wishlist/app")

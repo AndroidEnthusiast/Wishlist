@@ -177,7 +177,7 @@ internal class ShopBrowserState(private val ctx: Context, shop: Shop, search: St
         Shops.added(ctx).firstOrNull { it.host == h }?.let { Shops.remove(ctx, it) }
         shopsVersion++
         justAdded = ""
-        scope.launch { addedNote = tr("Taken out of My shops"); kotlinx.coroutines.delay(2500); addedNote = null }
+        scope.launch { addedNote = tr("Removed from My shops"); kotlinx.coroutines.delay(2500); addedNote = null }
     }
 
     fun back(onClose: () -> Unit) {

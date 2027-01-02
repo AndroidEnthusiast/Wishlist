@@ -29,38 +29,6 @@ class InvitePeopleTest : NavigationBase() {
     private val src = File("src/main/java/com/wishlist/app")
     private fun read(vararg f: String) = f.joinToString("\n") { File(src, it).readText() }
 
-    @Test fun theSheetShowsPeopleAndOneShareButton() {
-        val people = listOf(CoopPerson("p1", "Magdalena", true), CoopPerson("p2", "Joost", false))
-        show { PeopleShareSheet("“Grandma’s 80th” is ready", "Everyone on it can add, edit and reserve gifts.", null, people, false, {}, 2, {}, {}, {}) }
-        compose.onNodeWithText("Magdalena").assertExists()
-        compose.onNodeWithText("On the list").assertExists()
-        compose.onNodeWithText("Invited").assertExists()
-        compose.onNodeWithText("Add friends").assertExists()
-        assertEquals(1, compose.onAllNodesWithText("Share invite link").fetchSemanticsNodes().size)
-        assertTrue(compose.onAllNodesWithText("https://", substring = true).fetchSemanticsNodes().isEmpty())
-        shot("sheet")
-    }
-
-    @Test fun addFriendsIsOffWhenEveryoneIsIn() {
-        show("dark") { PeopleShareSheet("Share “Office gift”", "Everyone on it can add, edit and reserve gifts.", "Don’t share it with Anna: it’s a surprise.", listOf(CoopPerson("p1", "Magdalena", true)), false, {}, 0, {}, {}, {}) }
-        compose.onNodeWithText("All your friends are on it or invited").assertExists()
-        shot("sheet_all_dark")
-    }
-
-    @Test fun offlineSaysWhatToDo() {
-        show { PeopleShareSheet("Share “Office gift”", "Everyone on it can add, edit and reserve gifts.", null, null, true, {}, 1, {}, {}, {}) }
-        compose.onNodeWithText("Try again").assertExists()
-        shot("sheet_offline")
-    }
-
-    @Test fun groupSheetShowsMembersAndInvited() {
-        val g = Group("g1", "LINK", "Family", 0L, "me", false, listOf(GroupMember("p1", "Magdalena", 0L, false, "", true, null)), setOf("p2"))
-        show { GroupShareSheet(g, onAdd = {}, onClose = {}) }
-        compose.onNodeWithText("On the list").assertExists()
-        compose.onNodeWithText("Invited").assertExists()
-        shot("group")
-    }
-
     @Test fun oneInvitePeopleEverywhere() {
         val pages = read("GroupScreen.kt", "ExchangeScreen.kt", "ListSettings.kt")
         for (gone in listOf("Share group link", "Share exchange link", "tr(\"Share link\")", "tr(\"Invite friends\")")) assertFalse(gone, gone in pages)

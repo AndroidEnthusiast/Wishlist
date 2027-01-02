@@ -64,6 +64,14 @@ fun Name(text: String, modifier: Modifier = Modifier, size: Float = 16f, color: 
 fun Small(text: String, modifier: Modifier = Modifier, size: Float = 14f, color: Color = Color.Unspecified, max: Int = Int.MAX_VALUE, align: TextAlign? = null, weight: FontWeight = W4) =
     Words(text, modifier, size, weight, if (color == Color.Unspecified) ink.muted else color, max, align, line = 1.38f)
 
+/** A small stamp: the day in a chat, the app's version. Gen Z chaos writes it by hand. */
+@Composable
+fun Stamp(text: String, modifier: Modifier = Modifier, size: Float = 13f, align: TextAlign? = null) {
+    val k = ink
+    if (!k.chaos) Small(text, modifier, size, align = align)
+    else androidx.compose.material3.Text(text, modifier, style = TextStyle(color = k.ink, fontSize = 17.sp, lineHeight = 21.sp, fontWeight = W7, fontFamily = caveatFont), textAlign = align)
+}
+
 /** A screen's title (30) or a section's (20): a heading for TalkBack. */
 @Composable
 fun Title(text: String, modifier: Modifier = Modifier, size: Float = 20f, color: Color = Color.Unspecified, max: Int = 3, align: TextAlign? = null) {

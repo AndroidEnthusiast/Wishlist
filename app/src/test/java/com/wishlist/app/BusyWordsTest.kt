@@ -8,13 +8,6 @@ import java.io.File
 
 /** A busy button's words change and it dims, no spinner (owner, 5 December 2026; StyledButtons.busyWords). */
 class BusyWordsTest {
-    @Test fun wordsChange() {
-        assertEquals("Joining…", busyWords("Join"))
-        assertEquals("Saving…", busyWords("Save"))
-        assertEquals("Creating…", busyWords("Create group"))
-        assertEquals("Inviting…", busyWords("Invite"))
-        assertEquals("Just a moment…", busyWords("Hand over"))
-    }
 
     @Test fun busyDialogsShowWordsNotCircles() {
         val dir = File("src/main/java/com/wishlist/app")

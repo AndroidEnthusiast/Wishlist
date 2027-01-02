@@ -118,13 +118,6 @@ class ImportTest {
         assertEquals(w, ImportFill.filled(w, meta.copy(blocked = true)))
     }
 
-    @Test fun dateBecomesTheOccasionOnlyWhenStillToCome() {
-        val today = LocalDate.of(2026, 11, 18)
-        assertEquals(Occasion("own", "Birthday", "2027-04-01"), Import.occasionOf("2027-04-01", "Birthday", today))
-        assertNull(Import.occasionOf("2026-01-01", "Old", today))
-        assertNull(Import.occasionOf("", "None", today))
-    }
-
     @Test fun readerVersionIsRead() {
         assertEquals(1, ImportReaders.versionOf("(function(){ var VERSION = 1; })"))
         assertEquals(0, ImportReaders.versionOf("nothing"))

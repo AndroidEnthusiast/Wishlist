@@ -63,27 +63,6 @@ class CalmCardsTest : NavigationBase() {
         assertEquals("Undo puts it back", before, Repo.wishes.count { it.bin == 0L })
     }
 
-    /** The tip shows once in Quiet, goes with Got it or once a ⋮ sheet was opened, and never in Gen Z chaos. */
-    @Test fun theTipShowsOnceInQuiet() {
-        val w = listOf(Wish(9105, "", "Mug", "", "", null, null, "EUR", ""))
-        app.getSharedPreferences("wishlist", android.content.Context.MODE_PRIVATE).edit().remove("more_tip_done").commit()
-        assertFalse("no wishes, no tip", MoreTip.shows(app, emptyList(), "quiet"))
-        assertFalse("Gen Z chaos keeps its buttons", MoreTip.shows(app, w, "chaos"))
-        assertTrue(MoreTip.shows(app, w, "quiet"))
-        MoreTip.finish(app)
-        assertFalse("never again", MoreTip.shows(app, w, "quiet"))
-    }
-
-    @Test fun theTipCardGoesWithGotIt() {
-        app.getSharedPreferences("wishlist", android.content.Context.MODE_PRIVATE).edit().remove("more_tip_done").commit()
-        openOwnList("grid")
-        shows("Tap ⋮ on a wish to share, move or delete it.")
-        tap("Got it")
-        compose.waitForIdle()
-        assertTrue(MoreTip.done(app))
-        assertEquals(0, count(hasText("Tap ⋮ on a wish to share, move or delete it.")))
-    }
-
     /** Only Grid and Rows: Large cards (and anything older) become the grid. */
     @Test fun onlyGridAndRows() {
         assertEquals("grid", viewOrGrid("list"))

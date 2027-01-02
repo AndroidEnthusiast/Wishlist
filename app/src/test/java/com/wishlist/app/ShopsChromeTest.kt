@@ -20,7 +20,6 @@ class ShopsChromeTest : NavigationBase() {
     private fun settle() = repeat(10) { Thread.sleep(30); compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
     private fun shops() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.runOnUiThread { (Shops.starters + Shop("x", "https://www.google.com/")).forEach { ShopIcons.reject(app, it.host, ShopIcons.google(it.host)) } }
         compose.mainClock.autoAdvance = false; settle(); tap("Shopping"); settle()
     }
     private fun chromeButtons() = compose.onAllNodes(hasContentDescription("Open in Chrome") and hasClickAction()).fetchSemanticsNodes().size

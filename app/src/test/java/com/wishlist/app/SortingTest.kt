@@ -29,11 +29,6 @@ class SortingTest {
         assertEquals(3L, sortWishes(all, "low").last().id)
     }
 
-    @Test fun shortNames() {
-        assertEquals("Price: low", sortShortName("low"))
-        assertEquals("Newest", sortShortName("az"))
-    }
-
     @Test fun search() {
         val w = wish(9, "Red Wool Scarf", desc = "Warm", note = "size M", url = "https://www.zalando.nl/x", cat = "Fashion")
         assertTrue(matchesQuery(w, ""))

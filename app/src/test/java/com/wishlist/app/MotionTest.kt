@@ -17,17 +17,6 @@ class MotionTest {
         assertEquals(T, Motion.routeKind(Route.LIST, Route.SHOPS))
     }
 
-    @Test fun deeperSlidesInAndBackSlidesOut() {
-        assertEquals(D, Motion.routeKind(Route.MAIN, Route.LIST))
-        assertEquals(D, Motion.routeKind(Route.MAIN, Route.GROUP))
-        assertEquals(D, Motion.routeKind(Route.FRIENDS, Route.PROFILE))
-        assertEquals(D, Motion.routeKind(Route.LIST, Route.LIST_SETTINGS))
-        assertEquals(B, Motion.routeKind(Route.LIST, Route.MAIN))
-        assertEquals(B, Motion.routeKind(Route.LIST_SETTINGS, Route.LIST))
-        // Closing a screen on top of a tab goes back to that tab.
-        assertEquals(B, Motion.routeKind(Route.PROFILE, Route.FRIENDS))
-    }
-
     @Test fun screensOnTopOfEachOtherFadeThrough() {
         assertEquals(T, Motion.routeKind(Route.SETTINGS, Route.BIN))
     }

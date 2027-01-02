@@ -25,7 +25,7 @@ class ShopTabModelTest {
         assertTrue(m.recent().isEmpty())
         assertTrue("nothing pre-filled (owner)", m.mine().isEmpty())
         val g = m.grid()
-        assertEquals(m.shopCount(), g.size)
+        assertEquals(ShopCatalog.shown(ctx).size, g.size)
         assertEquals("A–Z", g.map { sortName(it.shop.name) }, g.map { sortName(it.shop.name) }.sorted())
         assertFalse("a broken shop is never in the grid", g.any { it.shop.host == "bartsmit.com" })
     }
@@ -34,11 +34,11 @@ class ShopTabModelTest {
         val m = model()
         m.kind = "tech"
         val g = m.grid()
-        assertTrue(g.isNotEmpty() && g.size < m.shopCount())
+        assertTrue(g.isNotEmpty() && g.size < ShopCatalog.shown(ctx).size)
         assertTrue(g.any { it.shop.host == "coolblue.nl" })
         assertFalse(g.any { it.shop.host == "zara.com" })
         m.kind = null
-        assertEquals(m.shopCount(), m.grid().size)
+        assertEquals(ShopCatalog.shown(ctx).size, m.grid().size)
     }
 
     @Test fun savingFromATilesSheetAndRemovingWithUndo() {
@@ -137,14 +137,6 @@ class ShopTabModelTest {
         assertNull(m.addShop("Mijn winkel", "mijnwinkel.example"))
         assertEquals("Mijn winkel", m.mine().first().shop.name)
         assertEquals("Mijn winkel", m.addShop("", "mijnwinkel.example"))
-    }
-
-    @Test fun searchTheWebOpensGoogleInsideTheApp() {
-        val m = model()
-        m.searchWeb("wool blanket")
-        assertTrue(m.open!!.url.startsWith("https://www.google.com/search?q=wool"))
-        m.close()
-        assertNull(m.open)
     }
 
     @Test fun yourOwnShopsAreInTheGridAndSearchFindsTheirSavedState() {

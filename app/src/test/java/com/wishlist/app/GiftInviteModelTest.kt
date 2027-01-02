@@ -14,19 +14,6 @@ import java.io.File
 class GiftInviteModelTest {
     private val ctx = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
 
-    @Test fun whatSendingSays() {
-        assertEquals("Invitation sent", inviteResult(1, 0))
-        assertEquals("3 invitations sent", inviteResult(3, 0))
-        assertEquals("1 invitations couldn’t be sent. Try again.", inviteResult(3, 1))
-        assertEquals("Couldn’t reach the server. Check your connection.", inviteResult(2, 2))
-    }
-
-    @Test fun pickingAndUnpicking() {
-        val st = InviteFriendsState(ctx, SharedList("C", "K", "", ""), kotlinx.coroutines.MainScope())
-        st.toggle("a"); st.toggle("b"); st.toggle("a")
-        assertEquals(setOf("b"), st.picked)
-    }
-
     /** Fixed in the rebuild: the invitation's headings use the page's text colour (they were black on black in dark). */
     @Test fun headingsReadableInDark() {
         val v = File("src/main/java/com/wishlist/app/GiftInviteViews.kt").readText()

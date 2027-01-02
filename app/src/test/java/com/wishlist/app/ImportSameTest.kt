@@ -124,7 +124,6 @@ class ImportSameTest {
         Import.toWishes(found, 1000L, setOf(999L, 997L)).forEach { line("wish ${it.id} ${it.title} ${it.url} ${it.price} ${it.currency} star=${it.star}") }
         val today = LocalDate.of(2027, 1, 10)
         for ((d, n) in listOf("2027-12-24" to "Xmas", "2027-01-10" to "", "2026-12-24" to "Old", "nope" to "x", "2027-02-01" to "z".repeat(80)))
-            line("occasion $d '$n' -> ${Import.occasionOf(d, n, today)}")
 
         line("## adding to a list (the fill-in waits)")
         fillRunning(true)

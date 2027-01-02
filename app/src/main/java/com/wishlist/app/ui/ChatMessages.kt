@@ -47,7 +47,7 @@ internal fun MessageRow(m: ChatMessage, prev: ChatMessage?, next: ChatMessage?, 
     val first = !together(prev, m)
     val last = !together(m, next)
     val newDay = prev == null || dayWords(prev.at) != dayWords(m.at)
-    if (newDay) Small(dayWords(m.at), Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 10.dp), size = 13f, align = TextAlign.Center)
+    if (newDay) Stamp(dayWords(m.at), Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 10.dp), size = 13f, align = TextAlign.Center)
     val limit = with(LocalDensity.current) { 72.dp.toPx() }
     val drag = remember(m.id) { Animatable(0f) }
     val scope = rememberCoroutineScope()

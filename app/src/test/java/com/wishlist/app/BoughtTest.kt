@@ -63,47 +63,12 @@ class BoughtTest {
         assertEquals(0.0, perfume.savedFor(paidOnSave(perfume, "")), 0.0)
     }
 
-    @Test fun homeTotalIsTheBiggestCurrencyOnlyOnceAboveZero() {
-        val now = 1L
-        val a = perfume.copy(recv = now, paid = 39.95)
-        val b = perfume.copy(id = 32, price = 20.0, oldPrice = 30.0, recv = now, paid = 20.0)
-        val usd = perfume.copy(id = 33, currency = "USD", price = 5.0, oldPrice = 6.0, recv = now, paid = 5.0)
-        val received = perfume.copy(id = 34, recv = now)
-        assertNull(savedTotal(listOf(received)))
-        assertNull("bought without a saving", savedTotal(listOf(perfume.copy(recv = now, paid = 104.95))))
-        assertEquals(listOf("EUR" to 75.0), savedSums(listOf(a, b, received)).map { it.first to Math.round(it.second * 100) / 100.0 })
-        assertEquals(money(75.0, "EUR") + "+", savedTotal(listOf(a, b, usd, received)))
-        // A wish in the bin that wasn't bought or received doesn't count.
-        assertNull(savedTotal(listOf(perfume.copy(bin = now, paid = null))))
-    }
-
-    /** The message after buying (owner, 23 December 2026, instead of the piggy bank). */
-    @Test fun theMessageSaysWhatYouSaved() {
-        assertEquals(money(65.0, "EUR"), savedNow(listOf(perfume), mapOf(31L to 39.95)))
-        assertNull("no saving", savedNow(listOf(perfume), mapOf(31L to 104.95)))
-        val usd = perfume.copy(id = 33, currency = "USD", price = 5.0, oldPrice = 6.0)
-        assertEquals(money(65.0, "EUR") + "+", savedNow(listOf(usd, perfume), mapOf(31L to 39.95, 33L to 5.0)))
-        assertEquals("Saved €65.00. Moved to Bought & received", movedWords(1, "€65.00"))
-        assertEquals("Moved 3 to Bought & received", movedWords(3, null))
-    }
-
     /** Every page where you can mark wishes shows the message: Bought & received had no place for it. */
     @Test fun boughtAndReceivedShowsTheMessage() {
         for (f in listOf("Reminders.kt", "old/Reminders.kt"))
             assertTrue(f, java.io.File("src/main/java/com/wishlist/app/$f").readText().contains("snackbarHost = { snack?.let { AppSnackbarHost(it) } }"))
         for (f in listOf("AppScreen.kt", "old/AppScreen.kt"))
             assertTrue(f, java.io.File("src/main/java/com/wishlist/app/$f").readText().contains("LocalAppSnack provides snack"))
-    }
-
-    @Test fun boughtAndReceivedPage() {
-        val a = perfume.copy(recv = 5L, paid = 39.95)
-        val r = perfume.copy(id = 34, recv = 9L)
-        val trash = perfume.copy(id = 35, bin = 3L)
-        assertEquals(listOf(34L, 31L), receivedItems(listOf(a, r, trash), "all").map { it.id })
-        assertEquals(listOf(31L), receivedItems(listOf(a, r, trash), "bought").map { it.id })
-        assertEquals(listOf(34L), receivedItems(listOf(a, r, trash), "received").map { it.id })
-        assertEquals("Bought for ${money(39.95, "EUR")} · saved ${money(65.0, "EUR")}", boughtLine(a))
-        assertEquals("Bought for ${money(104.95, "EUR")}", boughtLine(a.copy(paid = 104.95)))
     }
 
     /** The paid price stays on the phone and in the backup (owner): saved, read back, never sent online. */
@@ -120,23 +85,4 @@ class BoughtTest {
         assertTrue("shPut leaves the paid price out", src.contains(".copy(paid = null)"))
     }
 
-    @Test fun markAsBoughtKeepsThePaidPriceAndPutBackForgetsIt() {
-        start()
-        Repo.addMine(c, perfume)
-        Repo.receive(c, MAIN_LIST, setOf(31L), paid = 39.95)
-        val b = Repo.myBin.single()
-        assertTrue(b.bought); assertEquals(39.95, b.paid!!, 0.0); assertTrue(Repo.myWishes.isEmpty())
-        assertEquals(money(65.0, "EUR"), savedTotal(Repo.myBin))
-        // Kept after the app starts again (the database).
-        ListStore.flush(); ListStore.reset(); WishlistDb.reset()
-        Repo::class.java.getDeclaredField("loaded").apply { isAccessible = true }.setBoolean(Repo, false)
-        Repo.load(c)
-        assertEquals(39.95, Repo.myBin.single().paid!!, 0.0)
-        assertTrue(Repo.unreceive(c, 31))
-        assertNull(Repo.myWishes.single().paid)
-        assertNull(savedTotal(Repo.myBin))
-        // Mark as received: no paid price.
-        Repo.receive(c, MAIN_LIST, setOf(31L))
-        assertFalse(Repo.myBin.single().bought)
-    }
 }

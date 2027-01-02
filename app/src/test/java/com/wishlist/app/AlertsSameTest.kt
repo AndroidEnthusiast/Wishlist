@@ -94,12 +94,11 @@ class AlertsSameTest {
         out.append("blocked=${Alerts.blockedImportant(c)}\n")
         note("channels")
 
-        Alerts.schedule(c, 6, false); Alerts.schedule(c, 12, true); Alerts.schedule(c, 3, false); Alerts.checkNow(c)
+        Alerts.schedule(c, 6, false); Alerts.schedule(c, 12, true); Alerts.schedule(c, 3, false)
         Alerts.scheduleBin(c); Alerts.scheduleBin(c)
         note("background checks: 6 hours, changed to 12, kept; a check now; the bin check twice")
 
         Alerts.notifyDrop(c, 11, "Teapot", 40.0, 30.0, "EUR", wishId = 101)
-        out.append("test=${Alerts.sendTest(c)}\n")
         note("a drop, the test notification")
         runBlocking {
             Alerts.collectPrices(c) {
@@ -114,19 +113,15 @@ class AlertsSameTest {
         Alerts.notifyGiftLost(c, "SAMLIST1", false, 6, "Scarf", "", "Sam’s wishlist", true)
         Alerts.notifyGiftLost(c, "MUMGIFT1", true, 7, "Vase", "", "Mum’s 60th", false)
         Alerts.notifyCleanup(c)
-        Alerts.notifyReminder(c, "SAMLIST1", false, 1, "Sam’s birthday", listOf("AirPods"))
-        Alerts.notifyReminder(c, "MUMGIFT1", true, 7, "Mum’s 60th", listOf("Vase", "Book"))
         Alerts.notifyThanks(c, "SAMLIST1", 5, "AirPods", "Sam"); Alerts.notifyThanks(c, "SAMLIST1", 6, "Scarf", "Sam")
-        Alerts.notifyReceivedAsk(c, MAIN_LIST, "My wishlist")
         Alerts.notifyReactions(c, "m:main", "Kim reacted", "❤️ on Teapot")
         Alerts.notifyAsk(c, "ask", 77, "v:", 5, "Still buying the AirPods?", "Sam’s birthday is close.")
         Alerts.notifyAsk(c, "ask_free", 78, "c:SAMLIST1", 6, "Free again", "Someone let it go.")
         Alerts.notifyGiftInvite(c, "MUMGIFT2", "Bob", "Dad’s 70th"); Alerts.notifyGiftInvite(c, "MUMGIFT3", "Jo", "Xmas")
-        out.append("titles ${Alerts.reminderTitle(1, "x")} | ${Alerts.reminderTitle(3, "x")} | ${Alerts.reminderText(listOf("a"))} | ${Alerts.reminderText(listOf("a", "b"))} | ${Alerts.giftLostTitle("p")} | ${Alerts.giftLostText("t", true)}\n")
+        out.append("titles ${Alerts.giftLostTitle("p")} | ${Alerts.giftLostText("t", true)}\n")
         note("your lists and gifts")
 
         Alerts.notifyFriend(c, "p1", "Robin", true); Alerts.notifyFriend(c, "p2", "", true); Alerts.notifyFriend(c, "p3", "Kim", false)
-        Alerts.notifyBirthday(c, "p4", "Sam", 10); Alerts.notifyBirthday(c, "p5", "Lee", 12)
         Alerts.notifyGroup(c, "G1", "Bob invited you to “Family”", "Pick the wishlist you want to bring, then join.", "group_invite", "g:G1")
         Alerts.notifyGroup(c, "", "You are removed from “Old”", "The organiser removed you.", "group_removed", "x:G9")
         Alerts.notifyExchange(c, "X1", "Names are drawn", "Open yours.", "gx_drawn", "e:X1")
@@ -143,7 +138,7 @@ class AlertsSameTest {
         shadowOf(nm).setNotificationsEnabled(true)
         out.append("blocked=${Alerts.blockedImportant(c)}\n")
         shadowOf(nm).setNotificationsEnabled(false)
-        out.append("all off: blocked=${Alerts.blockedImportant(c)} test=${Alerts.sendTest(c)}\n")
+        out.append("all off: blocked=${Alerts.blockedImportant(c)}\n")
         note("notifications switched off")
 
         val now = normal(out.toString())

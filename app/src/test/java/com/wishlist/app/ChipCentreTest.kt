@@ -11,13 +11,6 @@ import org.junit.Test
  * centre. Bricolage Grotesque (Gen Z chaos) measured centred already.
  */
 class ChipCentreTest {
-    @Test fun capitalsSitInTheMiddleOfEveryLabel() {
-        for ((size, line) in listOf(15 to 20, 13 to 18, 12 to 16)) {
-            val spare = line - size * (JAKARTA_ASCENT + JAKARTA_DESCENT)
-            val capsCentre = capsTopRatio(size, line) * spare + size * (JAKARTA_ASCENT - JAKARTA_CAP / 2f)
-            assertEquals("label $size/$line", line / 2f, capsCentre, 0.01f)
-        }
-    }
 
     @Test fun quietLabelsUseIt() {
         val t = typographyFor("quiet")

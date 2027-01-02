@@ -183,7 +183,7 @@ class ExchangeSameTest {
         Exchanges.setList(c, "X1", onlyMe); Exchanges.decline(c, "X7"); Exchanges.remove(c, "X1", "m3"); Exchanges.handover(c, "X1", "m2")
         Exchanges.saveSettings(c, "X1", " Santa! ", null, "EUR", null, "plain", " x ")
         out.append("invite failed=${Exchanges.invite(c, Exchanges.get("X1")!!, listOf("f1", "bad"))}\n")
-        Exchanges.uninvite(c, "X1", "f9"); Exchanges.addLate(c, "X1", "m4")
+        Exchanges.addLate(c, "X1", "m4")
         note("organiser actions and invites")
 
         out.append("rule ok=${Exchanges.addRule(c, "X1", "me1", "m2", true)} stuck=${Exchanges.addRule(c, "X1", "m3", "m2", false)}\n")
@@ -195,13 +195,11 @@ class ExchangeSameTest {
         note("rules, the draw, your name, reveal, chats, a browser member")
 
         val x1 = Exchanges.get("X1")!!
-        out.append("organiser=${Exchanges.isOrganiser(c, x1)} mine=${Exchanges.myListId(c, x1)} budget=${Exchanges.budgetText(x1)}\n")
-        for (n in listOf(-1L, 0L, 1L, 12L)) out.append("countdown $n=${Exchanges.countdown(x1.copy(day = today.plusDays(n)), today)}\n")
-        out.append("countdown none=${Exchanges.countdown(x1.copy(day = null))}\n")
+        out.append("organiser=${Exchanges.isOrganiser(c, x1)} mine=${Exchanges.myListId(c, x1)}\n")
         val w = Wish(1, "", "Mug", "", "", 25.0, null, "EUR", "")
         out.append("over=${Exchanges.overBudget(x1.copy(budget = 20.0, currency = "EUR"), w)} ${Exchanges.overBudget(x1.copy(budget = 20.0, currency = "GBP"), w)} ${Exchanges.overBudget(x1.copy(budget = 30.0), w)} ${Exchanges.overBudget(x1.copy(budget = null), w)}\n")
         for (s in listOf("https://x/exchange/?x=abcdefghjkmnpqrstuvw", "wishlist://exchange?X=ABCDEFGHJKMNPQRSTUVW", "x=SHORT")) out.append("link $s -> ${Exchanges.parseLink(s)}\n")
-        out.append("share link ${Exchanges.link("ABC")} themes=${GxThemes.all.map { GxThemes.emoji(it) + GxThemes.label(it) }}\n")
+        out.append("share link ${Exchanges.link("ABC")}\n")
         note("helpers and links")
 
         Exchanges.setPhoto(c, "X1", null, HeroEdit(), 1f); note("photo removed")

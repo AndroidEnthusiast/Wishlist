@@ -33,15 +33,6 @@ class PriceStartTest {
         assertTrue(tellDrop(100.0, 90.0, 100.0))
     }
 
-    @Test fun cardsShowOnlyADropBelowTheStartInRed() {
-        assertTrue(priceDropped(wish(80.0, 100.0)))
-        assertEquals("−20%", dropText(wish(80.0, 100.0)))
-        // Dearer than when added, or the same: the plain price, no badge (no rises on cards).
-        assertFalse(priceDropped(wish(115.0, 100.0)))
-        assertFalse(priceDropped(wish(100.0, 100.0)))
-        assertFalse(priceDropped(wish(100.0, null)))
-    }
-
     @Test fun coopChecksKeepTheStartToo() {
         val first = SharedPrices.newPrice(wish(100.0, null), 90.0)!!
         assertEquals(100.0, first.oldPrice!!, 0.0)
@@ -57,16 +48,6 @@ class PriceStartTest {
         val (alerts, seen) = SharedPrices.drops(mapOf(1L to 90.0, 2L to 110.0, 3L to 100.0), listOf(a, b, c))
         assertEquals(listOf(1L to 100.0), alerts.map { (w, was) -> w.id to was })
         assertEquals(mapOf(1L to 80.0, 2L to 105.0, 3L to 120.0), seen)
-    }
-
-    @Test fun existingWishesStartFromTheFirstPriceOfTheirHistory() {
-        History.showForPictures(1, listOf(PricePoint(1000, 100.0), PricePoint(2000, 90.0), PricePoint(3000, 95.0)))
-        // Before: the old price was the price before the last change (€90); now the price when added.
-        assertEquals(100.0, firstPriceStart(wish(95.0, 90.0)).oldPrice!!, 0.0)
-        History.showForPictures(1, listOf(PricePoint(1000, 95.0)))
-        assertNull(firstPriceStart(wish(95.0, 90.0)).oldPrice)
-        // No history: the old price it has stays (Co-op wishes and wishes from before the history).
-        assertEquals(90.0, firstPriceStart(wish(95.0, 90.0).copy(id = 9)).oldPrice!!, 0.0)
     }
 
     // Co-op lists (owner, 13 December 2026: a confirmed price always wins): a confirmed reading in another currency

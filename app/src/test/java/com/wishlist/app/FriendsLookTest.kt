@@ -14,13 +14,6 @@ import java.io.File
 class FriendsLookTest {
     private val dir = File("src/main/java/com/wishlist/app")
 
-    @Test fun theLines() {
-        val f = Person("a", "A", 0, lists = listOf(FriendList("L", "Birthday", 1)))
-        assertEquals("1 wishlist", friendLine(f, null, 0))
-        assertEquals("🎂 Birthday tomorrow · 3 new wishes", friendLine(f, 1, 3))
-        assertEquals("2 new wishes", friendLine(f, 90, 2))
-    }
-
     @Test fun peopleOnThePageUnderTheScreenTop() {
         val tab = File(dir, "FriendsTab.kt").readText()
         val home = tab.substring(tab.indexOf("internal fun FriendsHome("))

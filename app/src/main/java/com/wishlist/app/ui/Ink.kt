@@ -88,6 +88,8 @@ val nunito = FontFamily(
     Font(R.font.nunito_400, FontWeight.Normal), Font(R.font.nunito_600, FontWeight.SemiBold),
     Font(R.font.nunito_700, FontWeight.Bold), Font(R.font.nunito_800, FontWeight.ExtraBold)
 )
+/** Handwriting, for the small stamps of Gen Z chaos (the day in a chat, the version). */
+val caveatFont = FontFamily(Font(R.font.caveat_700, FontWeight.Bold))
 val bungeeFont = FontFamily(Font(R.font.bungee_400, FontWeight.Normal))
 val bricolageFont = FontFamily(
     Font(R.font.bricolage_400, FontWeight.Normal), Font(R.font.bricolage_600, FontWeight.SemiBold), Font(R.font.bricolage_700, FontWeight.Bold)

@@ -24,7 +24,7 @@ import java.time.LocalDate
  * App settings > Licences. Every icon, font and library in the app is our own or free to use under an open licence;
  * those licences ask that their text comes with the app, so here it is.
  *  - Icons: drawn in this app's own code (ui/Icons.kt); a few shapes of Google's Material Icons (Apache License 2.0).
- *  - Fonts: Nunito, and for Gen Z chaos Bungee and Bricolage Grotesque; Google Sans on a
+ *  - Fonts: Nunito, and for Gen Z chaos Bungee, Bricolage Grotesque and Caveat; Google Sans on a
  *    wishlist's cover text. From Google Fonts, SIL Open Font License 1.1.
  *  - Libraries: AndroidX / Jetpack Compose, Kotlin, Coil, OkHttp, Credential Manager, Firebase Cloud Messaging and
  *    Crashlytics (Apache License 2.0); jsoup (reads product pages): MIT License.
@@ -40,7 +40,7 @@ import java.time.LocalDate
 internal fun LicencesSheet(onClose: () -> Unit) = Sheet(onClose, tr("Licences")) {
     Small(tr("Wishlist uses its own drawings and these free parts."), size = 15f)
     Credit(tr("Icons"), "Material Icons, Google. Apache License 2.0")
-    Credit(tr("Fonts"), "Nunito, Bungee, Bricolage Grotesque, Google Sans. SIL Open Font License 1.1")
+    Credit(tr("Fonts"), "Nunito, Bungee, Bricolage Grotesque, Caveat, Google Sans. SIL Open Font License 1.1")
     Credit(tr("Building blocks"), "AndroidX, Jetpack Compose, Kotlin, Coil, OkHttp, Credential Manager, Firebase Cloud Messaging, Firebase Crashlytics. Apache License 2.0")
     Credit(tr("Reading shop pages"), "jsoup, Jonathan Hedley. MIT License")
     Credit(tr("Shop logos"), tr("Some are drawn from Simple Icons, CC0 1.0. Every logo belongs to its shop."))

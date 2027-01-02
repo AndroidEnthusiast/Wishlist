@@ -129,7 +129,7 @@ internal class ShopTabModel(
         val ownAt = if (t.own) Shops.added(ctx).firstOrNull { it.host == h }?.let { Shops.remove(ctx, it) } else null
         scope.launch {
             snack.currentSnackbarData?.dismiss()
-            if (snack.showToast(tr("%s taken out of My shops", t.shop.name), tr("Undo")) == SnackbarResult.ActionPerformed) {
+            if (snack.showToast(tr("%s removed from My shops", t.shop.name), tr("Undo")) == SnackbarResult.ActionPerformed) {
                 if (ownAt != null) Shops.putBack(ctx, t.shop, ownAt)
                 MyShops.putBack(ctx, t.shop, at)
             }
