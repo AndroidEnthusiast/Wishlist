@@ -40,7 +40,7 @@ internal fun rememberAppSaved() = AppSaved(
 @Stable
 internal class AppState(
     private val ctx: Context, val nav: NavHostController, val places: Places, private val snack: SnackbarHostState,
-    private val scope: CoroutineScope, saved: AppSaved
+    val scope: CoroutineScope, saved: AppSaved
 ) {
     var adding by mutableStateOf(false)
     var prefill by mutableStateOf("")
@@ -57,6 +57,8 @@ internal class AppState(
     var importing by mutableStateOf<String?>(null)
     // Screenshot to wish (owner, 20 November 2026): pictures shared into the app, being turned into wishes (ShotsFlow.kt).
     var shots by mutableStateOf<Deep.Shots?>(null)
+    /** The open wishlist's settings (⋮). */
+    var listSettings by mutableStateOf(false)
     var plusNew by mutableStateOf<String?>(null)
     // "Add wish" from the bottom bar: the form with "Save to", starting at the list on screen (or the last one used).
     var addTarget by mutableStateOf<String?>(null)

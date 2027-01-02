@@ -127,7 +127,9 @@ class Look(
     /** Quiet's page, cards and what floats (bars, panels), tinted by the theme (17 November 2026). */
     val page: Color = scheme.background,
     val card: Color = scheme.surface,
-    val raised: Color = scheme.surface
+    val raised: Color = scheme.surface,
+    /** The overhaul's colours (ui/Ink.kt, owner 1 January 2027). */
+    val ink: com.wishlist.app.ui.Ink = com.wishlist.app.ui.inkFor(design, "blue", if (dark) "dark" else "light")
 ) {
     /** The signature look. (Kept under the old name: "classic" meant the plain standard look.) */
     val classic: Boolean get() = design == "quiet"
@@ -233,6 +235,7 @@ internal fun scheme(
  * ("light" or "dark"; anything else counts as dark).
  */
 fun lookFor(style: String, accentKey: String, mode: String): Look {
+    if (NewApp.on) return com.wishlist.app.ui.newLook(styleFor(style).key, accentKey, mode)
     val dark = mode != "light"
     // Black (owner, 18 November 2026): the pure black page for OLED screens, a 4th choice next to Dark.
     val black = mode == "black" || mode == "amoled"

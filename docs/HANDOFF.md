@@ -5,9 +5,9 @@ The current plan and the last 3 sessions. Everything older (the history since Oc
 and "Last sessions"; at most 3 sessions, each at most 5 lines; move the oldest to the archive when adding one.
 
 ## Next session
-- **START HERE: the overhaul (1 January 2027; `overhaul.md`, "The design book").** Screen by screen: the wish page is
-  picked ("Beside the price"); Home too (One leads, Nunito, slim pill); the wishlist is Loose photos; New wishlist is One sheet; holding a wish is picked; wishlist settings are done; menus unfold where you tap; a wish's menu is done; the top of a wishlist is done; sharing, adding a wish the + on Home, editing a wish, the photo editor, price history, price changes, Friends and a friend's page and wishlist, reserving, reserved gifts, Messages, a chat and Notifications are done; wishlist groups is done; gift exchange is done; shops is done; bought, received and the bin is done; importing wishes too; your profile too; App settings too (Gen Z chaos, Green and Black stay); Gen Z chaos in the new design too (everything on tilted cards); the first time too; empty, offline and errors is done; the whole app together is with the owner (one clickable app), then the build; one topic per round. End each round with the ticked list (`overhaul.md`, end). Each step includes its sheets; one build, no test app. Push back when you know better (owner). Then the next screen on the
-  route, in the same book page; no rules fixed yet, skip no screen. Build nothing before the whole app is clickable and approved.
+- **START HERE: building the overhaul (`docs/decisions/build.md`: how, and how far).** The owner approved the whole design
+  book on 1 January 2027: build it all in one go, no more rounds, no test app; they give feedback on the finished app.
+  Everything stays behind `NewApp.on` (false) and `[skip ci]` until it is complete.
 - **After 2.366 (23 December 2026, the softer app; `design-reset.md`, last section):** ask how the warm grey feels (not
   brown?), and Home without numbers, people without boxes and the soft + (TODO "Try 2.366"). Gen Z chaos is untouched.
 - **After 2.365 (23 December 2026; `design-reset.md`, last section):** ask how the + sheet, the Paste button and the

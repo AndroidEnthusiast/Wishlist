@@ -184,7 +184,7 @@ object PriceCheck {
                 // Every drop that ends below the starting price is told, with "was" = the starting price and
                 // its percentage, as on the card (owner, 30 November 2026). No rise notifications. Not while it is
                 // sold out (owner, 6 December 2026): "Back in stock" says the price instead.
-                if (tellDrop(cur, np, start) && !soldOut) {
+                if (tellDrop(cur, np, start) && !soldOut && DropAlerts.any(c, id)) {
                     Notifications.priceChanged(c, "m:$listId", w, start, np)
                     if (Repo.notifyDrops) Alerts.notifyDrop(c, id.toInt(), w.label, start, np, w.currency, wishId = id, listKey = "m:$listId", low = HistoricLow.isLow(History.of(id), np))
                     return 1

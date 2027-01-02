@@ -35,7 +35,7 @@ private fun styleType(
  * The fonts of each style. Quiet: Fraunces headings (a soft serif, since 7 November 2026) with Figtree text. Chaos:
  * Bungee headings, Bricolage Grotesque text, handwritten Caveat for small labels. (Bungee comes in one weight.)
  */
-fun typographyFor(design: String, @Suppress("UNUSED_PARAMETER") classic: Typography? = null): Typography = when (design) {
+fun typographyFor(design: String, @Suppress("UNUSED_PARAMETER") classic: Typography? = null): Typography = if (NewApp.on) com.wishlist.app.ui.materialType(design) else when (design) {
     "chaos" -> styleType(bungee, FontWeight.Normal, 0f, bricolage, FontWeight.Bold, FontWeight.Normal, bricolage, FontWeight.Bold, caveat, FontWeight.Bold)
     else -> quietType()
 }

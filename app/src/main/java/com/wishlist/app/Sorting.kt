@@ -10,7 +10,8 @@ val SORT_OPTIONS: List<Pair<String, String>> = listOf(
     "new" to "Newest first",
     "star" to "Wishes you love first",
     "low" to "Price: low to high",
-    "high" to "Price: high to low"
+    "high" to "Price: high to low",
+    "drop" to "Biggest price drop"
     // "Name A–Z" was removed in 2.127 (owner); a saved "az" opens as Newest first.
 )
 
@@ -20,6 +21,7 @@ fun sortShortName(mode: String): String = when (mode) {
     ListOrder.MINE -> "My order"
     "low" -> "Price: low"
     "high" -> "Price: high"
+    "drop" -> "Price drop"
     else -> "Newest"
 }
 
@@ -33,8 +35,16 @@ private fun sortByMode(list: List<Wish>, mode: String): List<Wish> = when (mode)
     "star" -> list.sortedByDescending { it.star && !it.got }
     "low" -> list.sortedWith(compareBy<Wish>({ it.price == null }, { it.price }))
     "high" -> list.sortedWith(compareBy<Wish>({ it.price == null }, { -(it.price ?: 0.0) }))
+    // The biggest percentage first; wishes that didn't get cheaper after them, newest first.
+    "drop" -> list.sortedWith(compareBy<Wish>({ -dropShare(it) }, { -it.id }))
     "az" -> list.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })
     else -> list.sortedByDescending { it.id }
+}
+
+/** How much cheaper than the starting price, 0..1 (0: not cheaper). */
+internal fun dropShare(w: Wish): Double {
+    val p = w.price; val o = w.oldPrice
+    return if (p != null && o != null && o > p + 0.005) 1 - p / o else 0.0
 }
 
 private fun hostOfUrl(url: String): String = try {

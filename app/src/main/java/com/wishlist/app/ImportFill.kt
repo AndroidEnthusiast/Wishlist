@@ -28,6 +28,9 @@ object ImportFill {
 
     private fun waiting(c: Context): JSONObject = try { JSONObject(prefs(c).getString(KEY, null) ?: "{}") } catch (e: Exception) { JSONObject() }
 
+    /** The name of a wish whose link couldn't be read yet (offline), until [filled] gives it its own. */
+    fun nameFor(shop: String): String = tr("Wish from %s", shop)
+
     @Synchronized
     fun queue(c: Context, listId: String, ids: List<Long>) {
         if (ids.isEmpty()) return
@@ -133,7 +136,9 @@ object ImportFill {
      */
     fun filled(w: Wish, meta: Meta): Wish {
         if (meta.blocked) return w
-        val title = w.title.ifBlank { meta.title.take(200) }
+        // A wish added offline is called "Wish from Lululemon" until its page is read.
+        val waiting = w.title.isBlank() || w.title.startsWith(nameFor("")) && meta.title.isNotBlank()
+        val title = if (waiting) meta.title.take(200).ifBlank { w.title } else w.title
         val price = w.price ?: meta.price
         val currency = if (w.price == null && meta.price != null) meta.currency else w.currency
         val image = if (meta.image.startsWith("http") && (w.image.isBlank() || meta.product)) secureImage(meta.image) else w.image

@@ -148,7 +148,8 @@ fun WishPageHost(model: WishPageModel, snack: SnackbarHostState) {
             LocalWishDeco provides o.src.deco,
             LocalLover provides o.src.lover
         ) {
-            WishPageBody(w, o.src, model, snack, rise = { (1f - t.value) * 24f * density })
+            if (NewApp.on) com.wishlist.app.ui.WishBody(w, o.src, model, snack, rise = { (1f - t.value) * 24f * density })
+            else WishPageBody(w, o.src, model, snack, rise = { (1f - t.value) * 24f * density })
         }
     }
 }

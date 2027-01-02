@@ -345,5 +345,5 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Gen Z chaos in the new design
   - ✅ The first time
   - ✅ Empty, offline and errors
-  - 👉 The whole app together (the book: one clickable app, with the owner)
-  - ⬜ Building it
+  - ✅ The whole app together (the book: one clickable app)
+  - 👉 Building it (`build.md`)

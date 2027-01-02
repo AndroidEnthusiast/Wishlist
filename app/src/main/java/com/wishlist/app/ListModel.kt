@@ -41,6 +41,8 @@ internal class ListModel(private val ctx: Context) {
 
     /** Ticks or unticks a wish; after ⋮ › Select wishes unticking the last one keeps selecting on. */
     fun toggle(w: Wish) { ticked = if (w.id in ticked) ticked - w.id else ticked + w.id }
+    /** Nothing ticked, still selecting. */
+    fun none() { ticked = emptySet(); selectMode = true }
     fun startSelecting() { stopSearch(); selectMode = true }
     fun stopSearch() { searching = false; query = "" }
 

@@ -78,7 +78,8 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {
             WishTheme {
-                Box(
+                if (NewApp.on) Box(Modifier.fillMaxSize()) { com.wishlist.app.ui.App(deep) { deep = null }; CelebrationLayer() }
+                else Box(
                     Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
                         .windowInsetsPadding(WindowInsets.statusBars)
                 ) {

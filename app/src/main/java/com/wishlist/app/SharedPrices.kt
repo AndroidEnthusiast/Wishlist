@@ -136,6 +136,7 @@ object SharedPrices {
             // "was" is the starting price, as on the card (owner, 30 November 2026); no rise notifications.
             for ((w, start) in alerts) {
                 val now = w.price ?: continue
+                if (!DropAlerts.any(c, w.id)) continue
                 val id = l.code.hashCode() * 31 + w.id.hashCode()
                 Notifications.priceChanged(c, "s:" + l.code, w, start, now)
                 if (Repo.notifyDrops) Alerts.notifyDrop(c, id, w.label, start, now, w.currency, tr("Price drop on %s", r.list.name), w.id, "s:" + l.code)

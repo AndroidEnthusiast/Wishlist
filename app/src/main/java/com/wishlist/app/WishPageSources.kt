@@ -34,7 +34,7 @@ internal fun listPageSource(ctx: Context, id: Long, inShared: Boolean, model: Li
     reserve = { w -> if (inShared) listReserving(w, model) else null },
     actions = { w -> listWishActions(ctx, w, inShared, model) },
     onStar = if (inShared) null else ({ w -> model.toggleLove(w) }),
-    deco = deco, lover = lover
+    deco = deco, lover = lover, setCount = { w, n -> Shared.reserveCount(w, n) }
 )
 
 /** A wish on a friend's list: Reserve and the shop; no ⋮ on the page (the prototype). */

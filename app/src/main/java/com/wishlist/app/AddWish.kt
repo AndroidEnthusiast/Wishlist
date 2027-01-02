@@ -72,6 +72,7 @@ fun WishDialog(
     onSaved: ((String) -> Unit)? = null,
     onClose: () -> Unit
 ) {
+    if (NewApp.on) { com.wishlist.app.ui.WishForm(edit, initialUrl, startTarget, initialMeta, fromShop, initialImage, step, onSkip, onCancelAsk, onSaved, null, onClose = onClose); return }
     FormSheetHost(onClose) {
         WishFormPage(edit, initialUrl, chooseList, startTarget, initialMeta, fromShop, initialImage, step, onSkip, onCancelAsk, onSaved)
     }

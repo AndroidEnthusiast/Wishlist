@@ -30,7 +30,10 @@ class WishPageSource(
     val onStar: ((Wish) -> Unit)? = null,
     // The reactions row and "Jorai loves it", as on the card (Reactions.kt, MostWanted.kt).
     val deco: WishDeco? = null,
-    val lover: String? = null
+    val lover: String? = null,
+    /** Whose surprise a reservation is ("Noor"), and reserving a number of them (a wish wanted more than once). */
+    val owner: String? = null,
+    val setCount: ((Wish, Int) -> Unit)? = null
 )
 
 /** The open page, if any. One per app (AppScreen.kt), reached through [LocalWishPage]. */

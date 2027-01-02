@@ -209,6 +209,16 @@ internal class WishFormState(
         }
     }
 
+    /** Edit wish, another link: its photos and sizes come from the new page; the name and price stay yours. */
+    fun photosFrom(u: String) {
+        photos = emptyList(); sizes = emptyList(); photosLoading = true; about = ""
+        scope.launch {
+            val m = fetchMeta(u, ctx, quick = true, size = sizeSel)
+            if (url == u && m != null && !m.blocked) usePhotos(m).also { sizes = m.sizes.map { s -> s.first } }
+            photosLoading = false
+        }
+    }
+
     /** Why there is no price: the price depends on the size (chosen on the wish's page, owner), or none was found. */
     private fun noPriceSaid(m: Meta): String =
         if (m.check == "differs") tr("We couldn’t be sure of the price on that page, so it wasn’t filled in. Check the shop’s page and type it in.")
@@ -319,8 +329,16 @@ internal class WishFormState(
         }
     }
 
+    /** What is in the frame of the photo page (ui/PhotoEditor.kt) becomes the wish's photo; [src] goes unless it was the wish's own. */
+    fun photoCut(src: String, out: String) {
+        cropping = null
+        if (src != edit?.image) ImageStore.delete(ctx, src)
+        if (picked.isNotEmpty() && picked != out && picked != src) ImageStore.delete(ctx, picked)
+        picked = out; image = out
+    }
+
     /** The photo editor's back arrow: the new photo goes (the wish keeps the picture it had). */
-    fun dropCrop(src: String) { cropping = null; ImageStore.delete(ctx, src) }
+    fun dropCrop(src: String) { cropping = null; if (src != image) ImageStore.delete(ctx, src) }
 
     /** Saving the wish (the Save button). False without a name: every wish needs one (owner, 20 November 2026). */
     fun save(): Boolean {
