@@ -191,11 +191,21 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   sent wish behind it; "New chat" beside the title (a sheet with your friends and "Add a friend") instead of the pencil.
   A calm list. **Group chats and Secret Santa are in this list too** (replaces the owner's choice of 3 November 2026: only on
   their own pages; they stay there as well). The encryption line moves into the chat.
-- **A chat, proposed** (the book): a sent wish, photo or wishlist is a loose photo without a box; your messages light blue, theirs grey;
+- **A chat is done** (owner, 2 January 2027: "That's fine"; `docs/designs/book/chat-1.html`): a sent wish, photo or wishlist is a loose photo without a box; your messages light blue, theirs grey;
   time once per group of messages and "Read" in words instead of ticks; the camera moves into the + (A wish / A whole wishlist /
   Take a photo / Choose a photo), Send only shows when there is something to send. Holding a message: it stays visible, with
   5 emojis, Reply, Copy text and (your own) "Delete for both" ("for everyone" in a group) with Undo instead of a question.
-  An invitation has a Join button. ⋮ = their page, Report, Block. 1 just the chat (Claude's pick) or 2 the last wish stays on top.
+  An invitation has a Join button. ⋮ = their page, Report, Block. Just the chat, no wish pinned on top.
+- **One icon, one meaning** (owner, same day: "It shouldn't be a weird mix and match of icons for things that do the same"):
+  the full table is in the book ("One icon, one meaning"); `python3 docs/designs/icons.py <page>` checks a mock-up, and the
+  big build gets the same check. Changed: choosing or changing a photo = the photo icon, camera only for taking one; wishlist
+  group = three people; gift exchange = crossing arrows; bag = a wishlist only, "I bought it" = a cart; settings = sliders;
+  Select = tick in a circle (a bare tick = chosen); Move, Import and Change the order each their own; Unfriend, Unreserve and
+  Leave no longer a cross or the back arrow. A "New ..." button has a +, a row in the + menu has the thing's own icon.
+- **Notifications, proposed** (the book): questions (friend request, invitation, "Still buying?") are answered in the notification
+  itself; New / Earlier with the time; price drops together in one line that unfolds; tap opens it, swipe or hold deletes
+  with Undo; ⋮ = Notification settings, Delete all (keeps unanswered questions, Undo instead of a question). A blue dot on
+  the bell. On the phone itself also buttons (Accept / No thanks, Reply). 1 questions first (Claude's pick) or 2 newest first.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -229,8 +239,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Reserving and reactions
   - ✅ Your reserved gifts
   - ✅ Messages
-  - 👉 A chat
-  - ⬜ Notifications
+  - ✅ A chat
+  - 👉 Notifications
   - ⬜ Groups
   - ⬜ Gift exchange
   - ⬜ Shops and searching them
