@@ -154,10 +154,13 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   wish, a cover and the profile photo. The photo moves behind a frame; Zoom (two fingers or a slider), Tall / Square / Wide
   (wishes only), Turn, Whole photo, Reset, Done; in the app's own colours. "Lighter or darker", "Text on the photo" and
   "New photo" go.
-- **Price history, proposed** (the book; a tap on the price on a wish's page): the price big, one sentence ("€50 cheaper than when you
-  added it"), then 1 a line to slide over (Claude's pick) or 2 a list of dates. No graph when it never changed. "Tell me
-  when it gets cheaper" with Any drop / Below €205 / Below €185 / Other amount; "Checked today"; "Wrong price?". View
-  in shop, All price changes and Close go from it. **Price changes of a whole wishlist gets its own round.**
+- **Price history is done** (owner, 2 January 2027; `docs/designs/book/price-history-1.html`): a tap on the price on a wish's page. The price big,
+  one sentence ("€50 cheaper than when you added it"), then **the line** to slide over, with prices on the side and dates
+  below **only where the price dropped**. No graph when it never changed. "Tell me when it gets cheaper" has two choices:
+  **Any drop** and **Target price**. "Checked today"; "Wrong price?". View in shop, All price changes and Close go from it.
+- **Cheaper is green everywhere** in the app, never red (owner, same day). Red stays for Delete and errors.
+- **Price changes of a whole wishlist, proposed** (the book): 1 a sheet behind the ⋮ with only the changed wishes of this wishlist, or
+  2 (Claude's pick) "Biggest price drop" as an order, and the screen goes.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -183,8 +186,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ The + menu
   - ✅ Editing a wish
   - ✅ The photo editor
-  - 👉 Price history
-  - ⬜ Price changes of a whole wishlist
+  - ✅ Price history
+  - 👉 Price changes of a whole wishlist
   - ⬜ Friends and a friend’s wishlist
   - ⬜ Reserving and your reserved gifts
   - ⬜ Messages and chat
