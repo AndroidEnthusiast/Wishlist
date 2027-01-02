@@ -143,9 +143,14 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   when the shop has them, "Wishlist: Birthday ›" and **"Make this wish private" directly in view** (not on a wishlist together;
   also in Edit). Can't be read / already on a wishlist: one line at the top; adding still works. The question before
   closing with something typed stays. Friends never see a private wish's photo in a cover.
-- **The + menu on Home, proposed** (the book): 1 it unfolds from the +, which turns into ✕ (Claude's pick): Add a wish, a line, New
-  wishlist, New group, New gift exchange, names only; 2 the + opens Add a wish at once, the other three below it. "Import
-  wishes" moves to the first minutes with the app and App settings (asked). Inside a wishlist "Add a wish" stays one tap.
+- **The + on Home is done** (owner, 2 January 2027: "I like 2. The best"; `docs/designs/book/plus-1.html` and the book): the + opens **Add a
+  wish at once**; below it a line and New wishlist, **New wishlist group** (the owner's words, not "New group"), New gift
+  exchange. **Importing lives in New wishlist** (owner's idea; better than App settings): a line "Wishes from another app ·
+  Import". The Import screen gets its own round.
+- **Editing a wish, proposed** (the book): 1 a sheet exactly like adding (Claude's pick) with Link, Category, How many and Make
+  this wish private as short lines, Save; 2 the same on a whole screen with a big photo. Closing with changes asks "Save your
+  changes?" Save / Don't save. Category: choose, New category, Edit (rename, delete). Asked: does "How many" stay?
+- **The photo editor is its own round** (wishes, covers and the profile photo use the same one).
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -168,8 +173,9 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ A wishlist’s ⋮ menu, sorting and your own order
   - ✅ Sharing a wishlist
   - ✅ Adding a wish
-  - 👉 The + menu
-  - ⬜ Editing a wish and its photo
+  - ✅ The + menu
+  - 👉 Editing a wish
+  - ⬜ The photo editor
   - ⬜ Price history
   - ⬜ Friends and a friend’s wishlist
   - ⬜ Reserving and your reserved gifts
@@ -179,6 +185,7 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ⬜ Gift exchange
   - ⬜ Shops and searching them
   - ⬜ Bought, received and the bin
+  - ⬜ Importing wishes
   - ⬜ Your profile
   - ⬜ App settings
   - ⬜ First time, empty, offline and errors
