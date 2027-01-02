@@ -247,13 +247,20 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   Wehkamp, Zalando, de Bijenkorf, Google: one tap opens the results there, the row of shops stays on top. In a shop: the product you
   are looking at (photo, name, price) next to "Add wish"; no product recognised: "Add wish" says to open a product first, or "Fill it in myself".
   A shop that doesn't work: faded, "Not working", opens in Chrome.
-- **Bought, received and the bin, proposed** (the book): "Bought and received" as loose photos by year, All / Bought / Received (Claude's
+- **Bought, received and the bin, done** (owner, 2 January 2027): photos by year; the bin as proposed, also putting back a whole
+  wishlist; the message to the friend who reserved it stays. **No "Mark as bought or received" button on that page** (owner):
+  marking happens where the wish is: holding a wish, and "Bought or received" in the bar when several are selected. Proposal was: "Bought and received" as loose photos by year, All / Bought / Received (Claude's
   pick) or 2 rows by year. "You saved €12.21 by waiting for a lower price." One button "Mark as bought or received" (replaces
   Bought myself + Received as a gift): choose wishes, "It was a gift" / "I bought it myself", then what you paid (today's
   price filled in). Tap a wish: Put back on Birthday, Change what you paid, Delete (to the bin). The bin: photos with "3 days
   left" and a "Put back" button ("Restore" goes: one word everywhere), a deleted wishlist is put back whole in one tap (new: the
   bin must remember which wishlist was deleted), ⋮ = Put everything back / Empty the bin; deleting for good always asks.
   If the wishlist is gone: put back asks which wishlist. "Put back" has its own icon (a turning arrow), not Reply's.
+- **Importing wishes, proposed** (the book): 1 "Where are your wishes now?" (GoWish, Giftful, Amazon, Bol.com, Etsy, Pinterest,
+  Another website, In my notes), then the steps for that app, Paste, "Find my wishes" (Claude's pick), or 2 paste straight away
+  with "How do I find the link?" under it. Then "8 wishes found" as photos, all selected, "Import to" New wishlist or your own;
+  "Already on Birthday" is not selected. No wishes found: says why + Try another link / Open the page and import from there /
+  Paste my wishes as text. Done: the wishlist itself with a card to share it (reservations elsewhere aren't imported).
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -299,8 +306,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Groups
   - ✅ Gift exchange
   - ✅ Shops and searching them
-  - 👉 Bought, received and the bin
-  - ⬜ Importing wishes
+  - ✅ Bought, received and the bin
+  - 👉 Importing wishes
   - ⬜ Your profile
   - ⬜ App settings
   - ⬜ First time, empty, offline and errors
