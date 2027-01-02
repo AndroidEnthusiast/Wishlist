@@ -181,11 +181,16 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   small menu (I bought it, a line, Unreserve). Unreserve happens at once with Undo, no "Are you sure?". Someone else's "Reserved ⌄": ask if they're still
   buying it (2 days, as today). More than one wanted: "3 wanted" by the price, "How many will you buy?" 1 / 2 / 3, later
   "Change how many". Reactions drawn: 5 emojis and + above the menu of a held wish. "Your reserved gifts" gets its own round.
-- **Your reserved gifts, proposed** (the book): "Gifts I reserved" becomes **"Gifts to give"**: "4 still to buy · €506.63" (the total only
+- **Your reserved gifts is done** (owner, 2 January 2027; `docs/designs/book/reserved-1.html`): it's called **"Reserved gifts"**
+  ("Gifts to give" was refused): "4 still to buy · €506.63" (the total only
   when all prices are in one currency), a round tick per gift = I bought it, holding one gives the small menu, a tap opens
-  that gift (today the whole wishlist). 1 per person with their face (Claude's pick) or 2 Still to buy / Bought. "Now €6.70,
+  that gift (today the whole wishlist). Per person, with their face. "Now €6.70,
   was €8.91" in green, "Sold out at IKEA". A question on top: "Still buying ...?" Yes / Let someone else. Opened from a row at
   the top of Friends (only with something reserved) instead of behind the profile photo.
+- **Messages, proposed** (the book; the chat itself gets its own round): face, name, last message, time, number of unread; the photo of a
+  sent wish behind it; "New chat" beside the title (a sheet with your friends and "Add a friend") instead of the pencil.
+  1 a calm list (Claude's pick) or 2 friends' faces on top. Asked: **group chats and Secret Santa in this list too** (today
+  only on their own pages, the owner's choice of 3 November 2026). The encryption line moves into the chat.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -217,8 +222,9 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ A friend’s page
   - ✅ A friend’s wishlist
   - ✅ Reserving and reactions
-  - 👉 Your reserved gifts
-  - ⬜ Messages and chat
+  - ✅ Your reserved gifts
+  - 👉 Messages
+  - ⬜ A chat
   - ⬜ Notifications
   - ⬜ Groups
   - ⬜ Gift exchange
