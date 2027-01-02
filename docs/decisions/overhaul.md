@@ -261,11 +261,19 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   with "How do I find the link?" under it. Then "8 wishes found" as photos, all selected, "Import to" New wishlist or your own;
   "Already on Birthday" is not selected. No wishes found: says why + Try another link / Open the page and import from there /
   Paste my wishes as text. Done: the wishlist itself with a card to share it (reservations elsewhere aren't imported).
-- **Your profile, proposed** (the book): 1 your photo on Home opens your profile straight away: photo, name, About me, "Edit
+- **Your profile, done** (owner, 2 January 2027): version 1, Edit profile in one sheet. **The levels and the Iconic prize go
+  entirely** (owner: "Remove the prize feature entirely"): `ValueLevel*`, `Levels*`, `Iconic*`, `YourNumbers.kt`, the ring, pop-up,
+  badges and switches, also in `web/` and the server field; what you saved stays on Bought and received. Proposal was: 1 your photo on Home opens your profile straight away: photo, name, About me, "Edit
   profile" (one sheet for all three), Bought and received, Bin, App settings (Claude's pick), or 2 a small menu first. A blue card
   "Save your recovery key" until it's saved, then a row "Recovery key · Saved". The key's page shows the key at once (no Share:
   it says to give it to nobody), "Use the key from my old phone" (asks before replacing), Backup file. Moves to App settings:
   Theme, Blocked people, Delete my profile, the version. Your numbers and the **levels** (Gold … Iconic): asked whether they go.
+- **App settings, proposed** (the book): 1 most on one page (Claude's pick): Light, dark and colour; Notifications (own page);
+  Who can see new wishlists; Currency for new wishes; Blocked people (only when there are any); Share this app, Privacy,
+  Licences, Delete my profile, the version; or 2 a short list with a page per row. Asked: Gen Z chaos goes (a second design:
+  every screen is built twice, `old/`); Forest (green means cheaper), Black goes too; Blue, Purple, Teal, Pink stay.
+  Notifications off on the phone: a card with "Open phone settings"; price checks held back by Android: the same card, "Allow".
+  Delete my profile: who takes over shared things, then what is deleted, with "Save a backup file first".
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -313,7 +321,7 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Shops and searching them
   - ✅ Bought, received and the bin
   - ✅ Importing wishes
-  - 👉 Your profile
-  - ⬜ App settings
+  - ✅ Your profile
+  - 👉 App settings
   - ⬜ First time, empty, offline and errors
   - ⬜ The whole app together, then building it

@@ -1,5 +1,8 @@
 package com.wishlist.app
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.activity.compose.setContent
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Assert.assertTrue
@@ -101,6 +104,17 @@ class ProfilePagesScreenshotTest : NavigationBase() {
         each("profile", listOf("quiet")) { ProfileMain(androidx.compose.material3.SnackbarHostState()) {} }
         each("safe", listOf("quiet")) { KeepSafePage(androidx.compose.material3.SnackbarHostState()) {} }
         each("account", listOf("quiet")) { AccountSheet({}, {}, {}, {}, {}, {}) }
+    }
+
+    // App settings, its notification switches and the theme: pictures of today for the design book.
+    @Test fun settings() {
+        each("settings", listOf("quiet")) { SettingsScreen(androidx.compose.material3.SnackbarHostState()) }
+        each("setnotes", listOf("quiet")) {
+            androidx.compose.material3.Surface(androidx.compose.ui.Modifier.fillMaxSize(), color = androidx.compose.material3.MaterialTheme.colorScheme.background) {
+                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp)) { NotificationsPage() }
+            }
+        }
+        each("theme", listOf("quiet")) { ThemerScreen {} }
     }
 
     // The Bin (D3 big round, owner 5 December 2026: "Restore on the row, tap for more"); Gen Z chaos keeps its page.
