@@ -14,4 +14,10 @@ g=themes/gen-z-chaos/snapshot
 for want in 'StyleInfo("chaos", "Gen Z chaos"' '0xFFFF2BD6' 'google("Bungee")' 'fun Look.tilt' '"chaos" -> Text('; do
   grep -rqF "$want" "$g" || { echo "FAIL: $g is missing: $want"; fail=1; }
 done
+# The copy from before the overhaul (2 January 2027): the whole app's code, with chaos's own screens and its look.
+z=themes/gen-z-chaos-2.366/app-2.366.zip
+for want in old/Home.kt old/AppScreen.kt old/WishSheet.kt Design.kt DesignShapes.kt MainActivity.kt; do
+  python3 -c "import sys,zipfile; sys.exit(0 if b'chaos' in zipfile.ZipFile(sys.argv[1]).read('app/src/main/java/com/wishlist/app/'+sys.argv[2]).lower() or '/' in sys.argv[2] else 1)" "$z" "$want" 2>/dev/null ||
+    { echo "FAIL: $z is missing: $want"; fail=1; }
+done
 [ "$fail" -eq 0 ] && echo "Saved themes OK" || exit 1

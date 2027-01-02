@@ -165,7 +165,7 @@ All in `app/src/main/java/com/wishlist/app/` (each item as it was listed in `CLA
   `docs/styles/quiet.md` (polished in 2.207: `quietType`, `photoSurface`, `QuietPhoto`, `SegmentedTabs`); speed rules:
   `PerformanceRulesTest`; every top bar's title is `ScreenTitle` (`StyledBars.kt`)
 - `Themed.kt` (2.199; split by kind in 2.243 into `Themed.kt` (`lookPage`, `Scaffold`), `ThemedFields.kt`, `ThemedControls.kt` (menus, ticks, chips, `SegmentedTabs`, spinners, sliders), `ThemedSheets.kt` (bottom panels, message bar, `FormSheet`); older notes saying `Themed.kt` mean these): the themed text fields, menus, tick boxes, choice circles, chips, spinners, progress bars, dividers, sliders, bottom panels, message bar and `Scaffold` (the style's drawing behind every screen); checks `LookTest`, `PartsScreenshotTest`
-- `themes/`: frozen copies of themes the owner wants to be able to bring back (Gen Z chaos, 13 November 2026), each with a README on putting it back; checked by `tests/themes/check.sh`
+- `themes/`: frozen copies of themes the owner wants to be able to bring back (Gen Z chaos, 13 November 2026; again as in 2.366, before the overhaul, 2 January 2027), each with a README on putting it back; checked by `tests/themes/check.sh`
 
 ### Server, accounts, safety and app health
 - `AppInfo.kt` (the "new version is ready" bar on Home and the "Please update" screen; reads `app.json` from the site, which the `pages` job writes: `min` in `web/app.json` is the oldest versionCode that still works, raise it only when an old app would really break)
