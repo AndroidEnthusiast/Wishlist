@@ -256,11 +256,16 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   left" and a "Put back" button ("Restore" goes: one word everywhere), a deleted wishlist is put back whole in one tap (new: the
   bin must remember which wishlist was deleted), ⋮ = Put everything back / Empty the bin; deleting for good always asks.
   If the wishlist is gone: put back asks which wishlist. "Put back" has its own icon (a turning arrow), not Reply's.
-- **Importing wishes, proposed** (the book): 1 "Where are your wishes now?" (GoWish, Giftful, Amazon, Bol.com, Etsy, Pinterest,
+- **Importing wishes, done** (owner, 2 January 2027): version 1, everything selected at the start. Proposal was: 1 "Where are your wishes now?" (GoWish, Giftful, Amazon, Bol.com, Etsy, Pinterest,
   Another website, In my notes), then the steps for that app, Paste, "Find my wishes" (Claude's pick), or 2 paste straight away
   with "How do I find the link?" under it. Then "8 wishes found" as photos, all selected, "Import to" New wishlist or your own;
   "Already on Birthday" is not selected. No wishes found: says why + Try another link / Open the page and import from there /
   Paste my wishes as text. Done: the wishlist itself with a card to share it (reservations elsewhere aren't imported).
+- **Your profile, proposed** (the book): 1 your photo on Home opens your profile straight away: photo, name, About me, "Edit
+  profile" (one sheet for all three), Bought and received, Bin, App settings (Claude's pick), or 2 a small menu first. A blue card
+  "Save your recovery key" until it's saved, then a row "Recovery key · Saved". The key's page shows the key at once (no Share:
+  it says to give it to nobody), "Use the key from my old phone" (asks before replacing), Backup file. Moves to App settings:
+  Theme, Blocked people, Delete my profile, the version. Your numbers and the **levels** (Gold … Iconic): asked whether they go.
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -307,8 +312,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Gift exchange
   - ✅ Shops and searching them
   - ✅ Bought, received and the bin
-  - 👉 Importing wishes
-  - ⬜ Your profile
+  - ✅ Importing wishes
+  - 👉 Your profile
   - ⬜ App settings
   - ⬜ First time, empty, offline and errors
   - ⬜ The whole app together, then building it

@@ -95,6 +95,14 @@ class ProfilePagesScreenshotTest : NavigationBase() {
         compose.runOnUiThread { Repo.updateMine(app, Repo.openMine) { ws -> ws.filter { it.id !in 91L..95L } } }
     }
 
+    // The profile, what opens from your picture, and the recovery key page: pictures of today for the design book.
+    @Test fun profile() {
+        compose.runOnUiThread { Shared.lastName = "Sam" }
+        each("profile", listOf("quiet")) { ProfileMain(androidx.compose.material3.SnackbarHostState()) {} }
+        each("safe", listOf("quiet")) { KeepSafePage(androidx.compose.material3.SnackbarHostState()) {} }
+        each("account", listOf("quiet")) { AccountSheet({}, {}, {}, {}, {}, {}) }
+    }
+
     // The Bin (D3 big round, owner 5 December 2026: "Restore on the row, tap for more"); Gen Z chaos keeps its page.
     @Test fun bin() {
         val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
