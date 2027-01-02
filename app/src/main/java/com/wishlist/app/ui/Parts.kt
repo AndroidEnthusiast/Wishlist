@@ -60,7 +60,7 @@ fun RowItem(
 ) {
     val k = ink
     Row(
-        modifier.fillMaxWidth().padding(bottom = if (k.chaos) 15.dp else 0.dp).loudCard(k, i).clip(RoundedCornerShape(20.dp))
+        modifier.fillMaxWidth().padding(bottom = if (k.chaos) 15.dp else 0.dp).loudCard(k, i)
             .then(if (onTap != null) Modifier.tap(label = label, onHold = onHold, onTap = onTap) else Modifier)
             .heightIn(min = minHeight).padding(vertical = 9.dp, horizontal = if (k.chaos) 12.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp)
@@ -81,7 +81,7 @@ fun ValueLine(name: String, value: String? = null, modifier: Modifier = Modifier
     val k = ink
     val card = k.chaos && LocalSheet.current == null
     Row(
-        modifier.fillMaxWidth().padding(bottom = if (card) 9.dp else 0.dp).then(if (card) Modifier.block(k, RoundedCornerShape(14.dp), k.card, 0.dp) else Modifier.clip(RoundedCornerShape(14.dp)))
+        modifier.fillMaxWidth().padding(bottom = if (card) 9.dp else 0.dp).then(if (card) Modifier.block(k, RoundedCornerShape(14.dp), k.card, 0.dp) else Modifier)
             .tap(sink = false, onTap = onTap).heightIn(min = 54.dp).padding(vertical = 8.dp, horizontal = if (card) 12.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -101,7 +101,7 @@ fun SwitchLine(name: String, on: Boolean, modifier: Modifier = Modifier, icon: G
     val k = ink
     val card = k.chaos && LocalSheet.current == null
     Row(
-        modifier.fillMaxWidth().padding(bottom = if (card) 9.dp else 0.dp).then(if (card) Modifier.block(k, RoundedCornerShape(14.dp), k.card, 0.dp) else Modifier.clip(RoundedCornerShape(14.dp)))
+        modifier.fillMaxWidth().padding(bottom = if (card) 9.dp else 0.dp).then(if (card) Modifier.block(k, RoundedCornerShape(14.dp), k.card, 0.dp) else Modifier)
             .tap(sink = false, role = Role.Switch, enabled = enabled) { onChange(!on) }.semantics { toggleableState = ToggleableState(on) }
             .heightIn(min = 54.dp).padding(vertical = 8.dp, horizontal = if (card) 12.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)

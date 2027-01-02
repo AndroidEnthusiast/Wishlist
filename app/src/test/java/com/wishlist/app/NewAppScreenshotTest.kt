@@ -181,7 +181,8 @@ class NewMessagesScreenshotTest : NewAppShots() {
         Repo.myWishes.take(2).forEach { Notifications.priceChanged(app, "m:x", it, (it.price ?: 1.0) * 1.1, it.price ?: 1.0) }
         press("Messages"); shot("messages", page = true); press("New chat"); shot("newchat"); back()
         press("Noor"); shot("chat", page = true); press("More options"); shot("chatmore"); back(); press("Send a wish or photo"); shot("chatplus"); press("A wish"); shot("sendwish"); back()
-        press("Love it", hold = true); shot("chathold"); back(2)
+        press("Love it", hold = true); shot("chathold"); back()
+        press("Yes, see you then", hold = true); shot("chatmine"); back(2)
         press("Notifications"); shot("notes"); press("got cheaper"); shot("notesopen"); back()
     }
 }
@@ -197,6 +198,7 @@ class NewGroupScreenshotTest : NewAppShots() {
         ), setOf("j")))
         settle(); open("Family"); shot("group", page = true)
         press("More options"); shot("groupmore"); press("Group settings"); shot("groupset"); back()
+        press("More options"); press("Leave group"); shot("groupleave"); back()
         press("Invite"); shot("groupinvite"); back()
         scrollDown(); press("Choose"); shot("groupchange"); back()
         back(); press("Add"); press("New wishlist group"); shot("newgroup"); press("Connected wishlist"); shot("connect"); back(2)
@@ -219,6 +221,7 @@ class NewExchangeScreenshotTest : NewAppShots() {
         press("Who shouldn’t buy"); shot("gxavoid"); back()
         press("Start the draw"); shot("gxdraw"); back()
         press("More options"); press("Gift exchange settings"); shot("gxset"); press("Choose the date"); shot("gxdate"); back()
+        press("More options"); press("Leave gift exchange"); shot("gxleave"); back()
         Exchanges.list = listOf(x(true, false)); settle(); shot("gxready", page = true)
         com.wishlist.app.ui.NamelessTalks.last = mapOf("x1:santa" to GxMsg(1, false, "What size are your socks?", "", false))
         Exchanges.list = listOf(x(true, true)); settle(); shot("gxyours", page = true)
@@ -291,6 +294,11 @@ class NewImportScreenshotTest : NewAppShots() {
 class NewStartScreenshotTest : NewAppShots() {
     override fun prepare() {
         super.prepare()
+        // The app keeps its lists and name in objects between checks: the second style starts as new too.
+        Repo.mineIds.forEach { id -> Repo.mine(app, id).wishes.forEach { Repo.dropFromBin(app, setOf(it.id)) } }
+        Shared.lastName = ""; Shared.lists = emptyList(); Friends.state = null
+        app.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit().clear().putBoolean("asked_background", true).commit()
+        ListStore.reset(); WishlistDb.reset(); Repo.load(app)
     }
     override val firstStart get() = true
     override fun seed() {}

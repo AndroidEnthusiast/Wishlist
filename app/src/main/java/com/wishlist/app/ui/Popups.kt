@@ -28,7 +28,7 @@ internal fun Popups(a: AppState, snack: SnackbarHostState, go: (Deep) -> Unit) {
     sharing?.let { w -> ShareWishSheet(w, snack) { sharing = null } }
     ReceivedFlow.asking?.let { (w, _) -> key(w.id) { PaidSheet(listOf(w), onClose = { ReceivedFlow.cancel() }) { p -> ReceivedFlow.cancel(); gotThem(ctx, listOf(w), p) } } }
     DeleteFlow.asking?.let { q ->
-        Ask(if (q.wishes.size == 1) tr("Delete this wish?") else tr("Delete %s?", wishesLabel(q.wishes.size)), tr("It goes for everyone on this wishlist."), tr("Delete"), onNo = { DeleteFlow.cancel() }) { DeleteFlow.confirm(ctx) }
+        Ask(if (q.wishes.size == 1) tr("Delete this wish?") else tr("Delete %s?", wishesLabel(q.wishes.size)), tr("It goes for everyone on this wishlist."), tr("Delete"), wish = q.wishes.singleOrNull(), onNo = { DeleteFlow.cancel() }) { DeleteFlow.confirm(ctx) }
     }
     PrivateHost(snack)
     ChatAbout(snack, go)

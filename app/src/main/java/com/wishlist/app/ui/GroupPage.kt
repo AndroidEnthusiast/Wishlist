@@ -142,7 +142,7 @@ internal fun Strip(name: String, photo: String?, list: GroupList?, i: Int, snack
     val first = name.ifBlank { tr("Someone") }
     // Gen Z chaos: each person on their own card, so no text sits on the circles behind it.
     Column(Modifier.padding(top = if (head == null) 20.dp else 14.dp).loudCard(k, i).padding(if (k.chaos) 12.dp else 0.dp)) {
-        Row(Modifier.fillMaxWidth().clip(round(18.dp)).tap(label = tr("Open"), onTap = onOpen).heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().tap(label = tr("Open"), onTap = onOpen).heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (head == null) Face(photo, name, 44.dp)
             Column(Modifier.weight(1f)) {
                 Title(head ?: first, size = 17f, max = 1)

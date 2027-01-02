@@ -66,7 +66,7 @@ internal fun HomePage(a: AppState) {
         NewVersion()
         KeyCard(mineWishes.size) { a.nav.openOnTop(RECOVERY) }
         Lead(lead, a)
-        if (mineWishes.size < 3) ValueLine(tr("Wishes from another app"), tr("Import")) { a.importing = "" }
+        if (mineWishes.size < 3) Column(Modifier.padding(top = if (ink.chaos) 14.dp else 0.dp)) { ValueLine(tr("Wishes from another app"), tr("Import")) { a.importing = "" } }
         Gap(if (ink.chaos) 14.dp else 18.dp)
         var n = 0
         lists.drop(1).forEach { l -> ListRow(l, n++) }
@@ -96,7 +96,7 @@ private fun Lead(l: HomeList, a: AppState) {
     val look = coverOf(LocalContext.current, l.key, l.wishes)
     val empty = l.wishes.isEmpty()
     val add = { a.addWish(if (l.key.startsWith("m:")) MyLists.saveKey(l.key.drop(2), false) else l.key.drop(2)) }
-    Column(Modifier.fillMaxWidth().padding(top = 2.dp).loudCard(k, 0).padding(if (k.chaos) 12.dp else 0.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(if (k.chaos) 14.dp else 26.dp)).tap(label = if (empty) tr("Add your first wish") else tr("Open"), onTap = if (empty) add else l.open)) {
+    Column(Modifier.fillMaxWidth().padding(top = 2.dp).loudCard(k, 0).padding(if (k.chaos) 12.dp else 0.dp).tap(label = if (empty) tr("Add your first wish") else tr("Open"), onTap = if (empty) add else l.open)) {
         Cover(look.pics, own = look.own, plus = empty)
         Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 4.dp, start = 2.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {

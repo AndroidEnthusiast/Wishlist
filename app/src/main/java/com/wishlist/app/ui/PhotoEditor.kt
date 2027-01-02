@@ -1,5 +1,6 @@
 package com.wishlist.app.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -92,7 +93,8 @@ fun PhotoEditor(src: String, kind: PhotoFor, onCancel: () -> Unit, onDone: (Stri
     var bad by remember { mutableStateOf(false) }
     val b = photo
     fun put(n: Placed) { if (b != null) p = n.kept(kind, b.width.toFloat(), b.height.toFloat()) }
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+    // Plain behind the photo: what falls away is dimmed, and that would cut through chaos's circles.
+    Column(Modifier.fillMaxSize().background(k.page).windowInsetsPadding(WindowInsets.systemBars)) {
         Bar(onCancel, title = when (kind) { PhotoFor.WISH -> tr("Edit photo"); PhotoFor.COVER -> tr("Cover photo"); PhotoFor.ME -> tr("Profile photo"); PhotoFor.LOGO -> tr("Shop logo") }, close = true) {
             val can = p != Placed()
             Words(tr("Reset"), Modifier.tap(enabled = can) { p = Placed() }.heightIn(min = 44.dp).padding(horizontal = 14.dp, vertical = 11.dp), size = 15.5f, weight = W6, color = if (can) k.ink else k.muted.copy(alpha = .5f))

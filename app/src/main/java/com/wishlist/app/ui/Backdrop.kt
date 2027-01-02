@@ -12,7 +12,13 @@ fun Modifier.backdrop(k: Ink): Modifier = background(k.page).then(if (!k.chaos) 
     val step = 18.dp.toPx(); val r = 1.2.dp.toPx()
     var y = step / 2
     while (y < size.height) { var x = step / 2; while (x < size.width) { drawCircle(dots, r, Offset(x, y)); x += step }; y += step }
-    drawCircle(Loud.hot.copy(alpha = .85f), 70.dp.toPx(), Offset(size.width * 0.92f, 90.dp.toPx()))
-    drawCircle(Loud.sun.copy(alpha = .85f), 40.dp.toPx(), Offset(size.width * 0.06f, 370.dp.toPx()))
-    drawCircle(Loud.lime.copy(alpha = .85f), 56.dp.toPx(), Offset(size.width * 0.98f, 650.dp.toPx()))
+    // Words start 20 dp from the edge: the yellow and the green one only peek in beside them, and in the dark the pink one is deep
+    // enough for white words (NewLookTest.wordsReadOnTheCircles).
+    drawCircle(Loud.hot.copy(alpha = if (k.dark) PINK_DARK else .85f), 70.dp.toPx(), Offset(size.width * 0.92f, 90.dp.toPx()))
+    drawCircle(Loud.sun.copy(alpha = .85f), 64.dp.toPx(), Offset((PEEK - 64).dp.toPx(), 370.dp.toPx()))
+    drawCircle(Loud.lime.copy(alpha = .85f), 80.dp.toPx(), Offset(size.width + (80 - PEEK).dp.toPx(), 650.dp.toPx()))
 })
+
+/** How far the circles at the sides come in, and how strong the pink one is in the dark. */
+internal const val PEEK = 17
+internal const val PINK_DARK = .6f

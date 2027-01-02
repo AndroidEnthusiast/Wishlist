@@ -87,7 +87,7 @@ private fun ShopBar(st: ShopBrowserState, shop: Shop, search: String?, importing
     val engine = Shops.isSearch(st.host)
     val here = remember(st.host, st.pageTitle, ShopCatalog.version) { if (st.host.isBlank() || st.host == shop.host) shop else ShopCatalog.byHost(ctx, st.host)?.shop ?: Shop(nameFromHost(st.host), "https://${st.host}/") }
     val more = rememberFold()
-    Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().background(k.page).heightIn(min = 54.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         IconTap(Icons.close, if (search != null) tr("Close") else tr("Close the shop"), onTap = onClose)
         if (!engine && !importing) ShopLogo(rememberTile(here), Modifier.size(30.dp))
         Words(if (engine) "Google" else shopTitle(here), Modifier.weight(1f).padding(horizontal = 10.dp), size = 16f, weight = W7, max = 1)

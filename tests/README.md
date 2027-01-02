@@ -12,7 +12,7 @@ The last line must say `ALL SUITES OK`. Each suite also exits with an error code
 
 | Folder | What it checks | Checks |
 |---|---|---|
-| `shared/test.js` | `tests/shared/same-answers.json` answered by `web/parse.js` and `web/occasion.js`; the app answers the same file in `SameAnswersTest.kt`, so app and web can't drift | 49 |
+| `shared/test.js` | `tests/shared/same-answers.json` answered by `web/parse.js`; the app answers the same file in `SameAnswersTest.kt`, so app and web can't drift | 49 |
 | `parse/parse_test.js` | `web/parse.js` reads product pages (prices, currencies, Amazon, JSON-LD, Funda, blocked pages); mirrors `Fetch.kt` | 63 |
 | `function/test.ts` | `supabase/functions/fetch-page/index.ts` in real Deno: private addresses, redirects, size and time limits, wrong keys, a group link as key | 101 |
 | `index-page/test.js` | `web/index.html` in jsdom: friends' page, invite page (Android vs. other devices), clipboard copy | 140 |
@@ -50,7 +50,7 @@ These run the real app code on a computer (Robolectric), not on a phone. A fresh
 
 (`shop/consent_test.js` was removed on 6 November 2026 with the shop scripts it checked: the owner asked to remove every bol.com fix.)
 
-`sql/occasion_test.sql` (not in `run-all.sh`, needs PostgreSQL): run `supabase-setup.sql` and `supabase-shared.sql` in an empty database with a role `anon`, then `psql -v ON_ERROR_STOP=1 -f sql/occasion_test.sql`. Checks a gift list's occasion: saved with only its known fields, kept when the note changes (also through the old `wl_sh_set_meta`), the item removed only when both are empty, wrong key refused, the inner function not callable. It ends with `ALL OCCASION CHECKS OK`. The occasion's date rules are checked in `index-page/test.js` (they live in `web/occasion.js`; the app's `Occasion.kt` follows the same rules but is not run here).
+`sql/occasion_test.sql` (not in `run-all.sh`, needs PostgreSQL): run `supabase-setup.sql` and `supabase-shared.sql` in an empty database with a role `anon`, then `psql -v ON_ERROR_STOP=1 -f sql/occasion_test.sql`. Checks a gift list's occasion: saved with only its known fields, kept when the note changes (also through the old `wl_sh_set_meta`), the item removed only when both are empty, wrong key refused, the inner function not callable. It ends with `ALL OCCASION CHECKS OK`. The app and the web pages no longer show occasions (3.0); the server still keeps them for older apps.
 
 `sql/quantity_test.sql` (needs PostgreSQL; run after `supabase-setup.sql`): reservations with a number (2.128): a single wish as before, 2 of 3 then the last one, changing your number, an older app reserving the rest, undo, a broken qty, unknown wish and device refused. Ends with `ALL QUANTITY CHECKS OK`. `sql/features_test.sql` (after setup, shared, friends, chat and `supabase-features.sql`): sizes for friends only, reactions (mine/theirs, strangers refused, taken off), gift list members, handing a list to a new owner (old token stops, only that member claims it, once; the new owner can renew the link). Ends with `ALL FEATURE CHECKS OK`.
 

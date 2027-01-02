@@ -1,6 +1,7 @@
 package com.wishlist.app
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import com.wishlist.app.ui.Ink
 import com.wishlist.app.ui.inkFor
@@ -85,5 +86,21 @@ class NewLookTest {
         val row = Regex("""(?:Choice|ValueLine|PlainButton)\(tr\("(?:Delete|Leave|Remove|Empty|Block)(?: [^"]*)?"\)[^\n]*""")
         val bad = ui.flatMap { f -> row.findAll(f.readText()).map { it.value }.filter { "danger = true" !in it && "Remove the date" !in it }.map { "${f.name}: ${it.take(90)}" }.toList() }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    /** A round edge around a row of words cuts letters off (the "6" of "6 wishes", 3.0): clip only what has a colour or a picture. */
+    @Test fun nothingCutsWords() {
+        val bad = ui.flatMap { f -> Regex("""fillMaxWidth\(\)[^\n]*?\.clip\([^\n]*?\)\)\.tap\(label""").findAll(f.readText()).map { "${f.name}: ${it.value.take(80)}" }.toList() }
+        assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    /** Chaos's circles behind a page: the side ones stay out of the words' way, the pink one is read over. */
+    @Test fun wordsReadOnTheCircles() {
+        assertTrue(com.wishlist.app.ui.PEEK < 20)
+        for (m in listOf("light", "dark", "black")) {
+            val k = inkFor("chaos", "blue", m)
+            val pink = com.wishlist.app.ui.Loud.hot.copy(alpha = if (k.dark) com.wishlist.app.ui.PINK_DARK else .85f).compositeOver(k.page)
+            assertTrue("$m: ${ratio(k.ink, pink)}", ratio(k.ink, pink) >= 4.5f)
+        }
     }
 }
