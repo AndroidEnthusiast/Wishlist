@@ -165,10 +165,16 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   a friend's wishlist): rows with face, name, "2 new wishes" and their two newest wishes. "Add a friend" beside the title: Send an invite (the link) first, then their code, your own code below (Copy, Make a
   new code). A request on top with Accept / Decline; sent requests with Cancel; "Opened from a link" below. No ⋮: holding a
   friend gives Chat, Report, Block, Unfriend (also on the friend's page). The birthday line goes.
-- **A friend's page, proposed** (the book): face, name and Chat on one line, their text, your private note only when there is one (written
-  behind the ⋮, with Report, Block and Unfriend). Then 1 their wishlists like your own Home, or 2 (Claude's pick) all their
+- **A friend's page is done** (owner, 2 January 2027: "Their wishes at once, with the wishlists as buttons";
+  `docs/designs/book/friend-page-1.html`): face, name and Chat on one line, their text, your private note only when there is one (written
+  behind the ⋮, with Report, Block and Unfriend). Then all their
   wishes at once with their wishlists as buttons above (All first). "New" on new wishes, those come first. One wishlist:
   its wishes straight away, as today. No birthday and no tabs on this page.
+- **A friend's wishlist, proposed** (the book): a friend's wishlist opened from a chat or notification lands on **their page with that
+  wishlist chosen**; a separate screen only for a link from someone who isn't a friend: 1 the wishlist's name leads, or 2
+  (Claude's pick) the person leads, like a friend's page. On both screens: search, and the order button with Newest first,
+  Their own order, Lowest / Highest price, a line, "Hide reserved wishes". ⋮: Share, Remove this wishlist. No longer shared:
+  says so, "Ask Sara for a new link", Remove it. No wishes yet: says so.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -197,8 +203,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Price history
   - ✅ Price changes of a whole wishlist
   - ✅ Friends and adding a friend
-  - 👉 A friend’s page
-  - ⬜ A friend’s wishlist
+  - ✅ A friend’s page
+  - 👉 A friend’s wishlist
   - ⬜ Reserving and your reserved gifts
   - ⬜ Messages and chat
   - ⬜ Notifications
