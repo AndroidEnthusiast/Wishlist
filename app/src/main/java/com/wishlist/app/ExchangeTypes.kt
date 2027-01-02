@@ -31,7 +31,9 @@ data class Exchange(
     val invited: List<Pair<String, String>>,
     /** The rules (organiser only): giver may not draw receiver. */
     val excl: List<Pair<String, String>>,
-    val blocked: GxStuck?, val me: GxMe
+    val blocked: GxStuck?, val me: GxMe,
+    /** The organiser: a reminder to draw a name went out today. Null: this server can't send them (yet). */
+    val reminded: Boolean? = null
 ) {
     fun nameOf(id: String) = members.firstOrNull { it.id == id }?.name?.ifBlank { null } ?: tr("Someone")
 }

@@ -70,10 +70,10 @@ internal fun rememberReserve(w: Wish, code: String, r: Boolean?, who: String?, o
     }
     return ReserveAct(state, reserveWords(w, c, state.orEmpty(), bought), bought, fold, tap) {
         Fold(fold, listOfNotNull(
-            if (bought) Choice(tr("I haven’t bought it yet"), Icons.undo) { Asks.clearBought(ctx, code, w.id); version++ }
-            else Choice(tr("I bought it"), Icons.bag) { Asks.setBought(ctx, code, w.id); version++; say(tr("Marked as bought")) { Asks.clearBought(ctx, code, w.id); version++ } },
+            if (bought) Choice(tr("Not bought yet"), Icons.cart) { Asks.clearBought(ctx, code, w.id); version++ }
+            else Choice(tr("I bought it"), Icons.cart) { Asks.setBought(ctx, code, w.id); version++; say(tr("Marked as bought")) { Asks.clearBought(ctx, code, w.id); version++ } },
             if (w.qty > 1) Choice(tr("Change how many"), Icons.edit) { onReserve(true) } else null,
-            Choice(tr("Unreserve"), Icons.close, line = true) {
+            Choice(tr("Unreserve"), Icons.minus, line = true) {
                 val n = c?.my ?: 1
                 onReserve(false)
                 say(tr("Not reserved any more")) { if (w.qty > 1 && onCount != null) onCount(n) else onReserve(true) }
@@ -84,9 +84,9 @@ internal fun rememberReserve(w: Wish, code: String, r: Boolean?, who: String?, o
 
 /** A wish on a wishlist where you reserve. */
 @Composable
-internal fun ReserveCell(w: Wish, i: Int, code: String, r: Boolean?, press: Modifier, who: String? = null, onReserve: (Boolean) -> Unit, onCount: ((Int) -> Unit)? = null, onAsk: () -> Unit) {
+internal fun ReserveCell(w: Wish, i: Int, code: String, r: Boolean?, press: Modifier, who: String? = null, onReserve: (Boolean) -> Unit, onCount: ((Int) -> Unit)? = null, onAsk: () -> Unit, fresh: Boolean = false, more: String? = null) {
     val act = rememberReserve(w, code, r, who, onReserve, onCount, onAsk)
-    WishCell(w, i, press = press, faded = act.state == "taken" || w.got, badge = Reactions.of(code, w.id).map { it.emoji }.distinct().take(3).joinToString("").ifEmpty { null }) {
+    WishCell(w, i, press = press, faded = act.state == "taken" || w.got, badge = Reactions.of(code, w.id).map { it.emoji }.distinct().take(3).joinToString("").ifEmpty { null }, fresh = fresh, more = more) {
         if (act.state != null) WallButton(act.text, act.state == "mine", act.state == "taken", Modifier.foldsFrom(act.fold), down = act.state == "taken") { act.tap() }
         else if (w.got) Small(tr("Already has this"), Modifier.padding(top = 8.dp, start = 2.dp))
     }

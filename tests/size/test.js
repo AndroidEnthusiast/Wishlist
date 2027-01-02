@@ -7,11 +7,11 @@ const path = require('path');
 
 const LIMIT = 400;
 const ALLOWED = {
-  'edit.js': 1809,
-  'group.js': 956,
-  'friends.js': 920,
-  'exchange.js': 772,
-  'together.js': 456,
+  'edit.js': 1801,
+  'group.js': 935,
+  'friends.js': 896,
+  'exchange.js': 771,
+  'together.js': 447,
 };
 
 const web = path.join(__dirname, '..', '..', 'web');

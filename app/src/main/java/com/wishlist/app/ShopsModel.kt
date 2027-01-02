@@ -137,6 +137,10 @@ internal class ShopBrowserState(private val ctx: Context, shop: Shop, search: St
     var reading by mutableStateOf(false)
     // The address of the page on screen when a product was recognised there (null: not a product page).
     var productAt by mutableStateOf<String?>(null)
+    /** What was read on that page: its photo, name and price next to "Add wish". */
+    var product by mutableStateOf<Meta?>(null)
+    /** The page didn't open (no connection, or the shop didn't answer). */
+    var failed by mutableStateOf(false)
     var checks by mutableIntStateOf(0)
     var hint by mutableStateOf(false)
     // The site on screen (owner, 7 November 2026): a site that isn't in My shops gets "+ My shops" at the top.
@@ -254,11 +258,13 @@ internal class ShopBrowserState(private val ctx: Context, shop: Shop, search: St
             val url = w.url ?: return
             if (productAt == url) return
             val html = js(w, "document.documentElement.outerHTML") ?: continue
-            val ok = withContext(Dispatchers.Default) {
-                try { parsePage(Jsoup.parse(html, url), URI(url).host ?: "", 200)?.let { !it.blocked && it.product } ?: false }
-                catch (e: Exception) { false }
+            val read = withContext(Dispatchers.Default) {
+                try { parsePage(Jsoup.parse(html, url), URI(url).host ?: "", 200)?.takeIf { !it.blocked && it.product } }
+                catch (e: Exception) { null }
             }
+            val ok = read != null
             if (web?.url != url) return
+            product = read
             productAt = if (ok) url else null
             if (ok) return
         }

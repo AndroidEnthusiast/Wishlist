@@ -93,6 +93,8 @@ async function checkShop(browser, shop) {
 
 // Finds the sharpest icon, makes the tile in the page (canvas) and saves it. Returns what was used.
 async function makeLogo(ctx, shop, seen) {
+  // Looked at by eye: what is found for this shop isn't its logo, so the app shows its name. A hand-picked `logo` ends it.
+  if (shop.noLogo && !shop.logo) { fs.rmSync(path.join(LOGOS, shop.id + '.webp'), { force: true }); return { sharp: false, why: 'name tile: ' + shop.noLogo }; }
   let manifest = [];
   if (seen.manifest) {
     try { const r = await ctx.request.get(seen.manifest, { timeout: 15000 }); const m = await r.json(); manifest = (m.icons || []).map(i => Object.assign({}, i, { src: new URL(i.src, seen.manifest).href })); } catch (e) { /* no manifest */ }
@@ -156,9 +158,10 @@ async function makeLogo(ctx, shop, seen) {
         const room = TILE * (1 - 2 * plan.pad), k = Math.min(room / s.w, room / s.h);
         og.drawImage(c, s.x, s.y, s.w, s.h, (TILE - s.w * k) / 2, (TILE - s.h * k) / 2, s.w * k, s.h * k);
       }
-      return { plan, w, h, webp: o.toDataURL('image/webp', 0.92) };
+      return { plan, w, h, plain: window.ShopTile.plain(og.getImageData(0, 0, TILE, TILE).data), webp: o.toDataURL('image/webp', 0.92) };
     }, { b64: body.toString('base64'), type, TILE: T.TILE });
-    if (!made) continue;
+    // One plain colour isn't a logo (owner, 2 January 2027: 23 tiles were).
+    if (!made || made.plain) continue;
     made.kind = t.kind;
     const score = (made.plan.sharp ? 10000 : 0) + Math.min(made.plan.src.w, made.plan.src.h);
     if (!best || score > best.score) best = Object.assign({ score, href: t.href }, made);

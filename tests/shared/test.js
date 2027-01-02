@@ -1,4 +1,4 @@
-// The web pages' half of tests/shared/same-answers.json: web/parse.js and web/occasion.js must give the answers
+// The web pages' half of tests/shared/same-answers.json: web/parse.js must give the answers
 // listed there. The app checks the same file (app/src/test/java/com/wishlist/app/SameAnswersTest.kt), so the app
 // and the web pages can't drift apart.
 const { JSDOM } = require("jsdom");
@@ -11,7 +11,6 @@ const w = dom.window;
 w.eval(web("i18n.js"));
 w.eval(web("parse-product.js"));
 w.eval(web("parse.js"));
-w.eval(web("occasion.js"));
 let fails = 0, n = 0;
 function check(name, cond) { n++; if (!cond) { fails++; console.log("FAIL " + name); } }
 for (const [text, want] of cases.toNum) {
@@ -25,11 +24,6 @@ for (const [text, host, want] of cases.currency) {
 for (const [text, want] of cases.cleanUrl) {
   const got = w.WLParse.cleanUrl(text);
   check("cleanUrl " + text + " = " + want + " (got " + got + ")", got === want);
-}
-for (const [o, today, want] of cases.occasion) {
-  const [y, m, d] = today.split("-").map(Number);
-  const got = w.occasionLine(o, new w.Date(y, m - 1, d));
-  check("occasion " + JSON.stringify(o) + " on " + today + " = " + JSON.stringify(want) + " (got " + JSON.stringify(got) + ")", got === want);
 }
 // Whole product pages (2.178): the same page, the same price, currency and "the page named the currency itself".
 for (const pg of cases.pages) {

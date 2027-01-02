@@ -1,5 +1,6 @@
 package com.wishlist.app.ui
 
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -79,3 +80,10 @@ internal fun FacesToTap(people: List<Person>, chosen: List<String>?, modifier: M
     }
 }
 
+
+/** A row that scrolls sideways runs to the edges of the screen, past the page's own space at the sides. */
+internal fun Modifier.layoutWide(edge: androidx.compose.ui.unit.Dp): Modifier = this.layout { m, c ->
+    val e = edge.roundToPx()
+    val p = m.measure(c.copy(minWidth = c.maxWidth + 2 * e, maxWidth = c.maxWidth + 2 * e))
+    layout(c.maxWidth, p.height) { p.place(-e, 0) }
+}

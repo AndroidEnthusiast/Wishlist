@@ -88,5 +88,7 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+        <!-- Accept, Decline and Reply on a notification (PushButtons.kt): only our own notifications can press them. -->
+        <receiver android:name=".PushButtons" android:exported="false" />
     </application>
 </manifest>

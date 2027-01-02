@@ -25,10 +25,10 @@ var view = loadView();
 // The friends' link of a shared wishlist goes through list/, which adds s=1. Such a list is put together by several
 // givers for someone else: there is no "most wanted" (nobody can say that for the person), and the givers see what's reserved.
 var SHARED_LIST = new URLSearchParams(location.search).get("s") === "1";
-var DEFAULT_SORT = SHARED_LIST ? "asis" : "star";
+var DEFAULT_SORT = "asis"; // the owner's own order, when they made one ("ord" in the about item)
 
 // Sorting and filtering, only for this visitor. The sort is remembered, the filters are not.
-var SORTS = SHARED_LIST ? ["asis", "low", "high"] : ["star", "asis", "low", "high"];
+var SORTS = ["asis", "low", "high"];
 var sortBy = loadSort(), maxPrice = null, onlyAvail = false, toolsOpen = false;
 
 function loadSort() {
@@ -209,7 +209,7 @@ function showCodeForm(msg) {
   $("bar").hidden = true;
   $("chips").hidden = true;
   $("tools").hidden = true;
-  $("about").hidden = true; $("sizes").hidden = true; $("occasion").hidden = true;
+  $("about").hidden = true; $("sizes").hidden = true;
   $("cover").hidden = true;
   $("note").hidden = true;
 }
@@ -259,7 +259,7 @@ function legacyCopy(text) {
 
 async function showInvite(key) {
   var v = $("view");
-  ["bar", "chips", "tools", "about", "cover", "note", "sizes", "occasion"].forEach(function (id) { $(id).hidden = true; });
+  ["bar", "chips", "tools", "about", "cover", "note", "sizes"].forEach(function (id) { $(id).hidden = true; });
   $("name").textContent = T("Wishlist invitation");
   $("sub").textContent = "";
   v.textContent = "";
@@ -451,23 +451,6 @@ function isRise(w) {
 }
 function changeClass(w) { return isDrop(w) ? " drop" : isRise(w) ? " rise" : ""; }
 
-// The gold label with a heart (owner, 15 November 2026: it was "Top wish" with a star). Givers read whose it is
-// (owner, 16 November 2026): "Jorai loves it", or "Loves it" when the name isn't known. Small cards show just the heart.
-function loveWords(owner) {
-  var first = String(owner || "").trim().split(/\s+/)[0].slice(0, 20);
-  return first ? T("{0} loves it", first) : T("Loves it");
-}
-function starBadge() {
-  var words = loveWords(list && list.owner);
-  var b = el("span", "badge star");
-  b.setAttribute("role", "img");
-  b.setAttribute("aria-label", words);
-  b.title = words;
-  b.appendChild(el("span", "ico", "♥"));
-  b.appendChild(el("span", "lbl", words));
-  return b;
-}
-
 // The share icon (Google's Material "share", Apache 2.0), for sharing a gift idea's shop link.
 function shareIcon() {
   var NS = "http://www.w3.org/2000/svg";
@@ -557,7 +540,6 @@ function card(w, compact, rows) {
   // The reservation is on the button now (owner, 23 November 2026); the label keeps "Owned" and "1 of 3 reserved".
   var status = got ? T("Owned") : WLRes.line(w, cnt[w.id]);
   var bx = el("div", "badges");
-  if (w.star && !got && !SHARED_LIST) bx.appendChild(starBadge());
   // Someone else's reservation: tapping the label asks if it's still being bought (together.js, 7 November 2026).
   if (status) bx.appendChild(el("span", "badge status", status));
   if (bx.childNodes.length) pic.appendChild(bx);
@@ -594,7 +576,7 @@ function card(w, compact, rows) {
     var canAsk = window.WLT && WLT.canAsk(w, r, cnt[w.id]);
     row.appendChild(WLRes.button(w, r, cnt[w.id], {
       busy: busy, set: function (on) { toggle(w, on); },
-      ask: canAsk ? function () { WLT.ask(code, w, list && list.occ); } : null
+      ask: canAsk ? function () { WLT.ask(code, w); } : null
     }));
   }
   body.appendChild(row);
@@ -626,9 +608,7 @@ function visibleItems() {
     // someone else reserved just above them (owner, 23 November 2026).
     var d = sinkRank(a.w) - sinkRank(b.w);
     if (d) return d;
-    if (sortBy === "star") {
-      d = (a.w.star && !a.w.got ? 0 : 1) - (b.w.star && !b.w.got ? 0 : 1);
-    } else if (sortBy === "low" || sortBy === "high") {
+    if (sortBy === "low" || sortBy === "high") {
       var pa = price(a.w), pb = price(b.w);
       if (pa === null || pb === null) d = (pa === null ? 1 : 0) - (pb === null ? 1 : 0);
       else d = sortBy === "low" ? pa - pb : pb - pa;
@@ -682,10 +662,6 @@ function render() {
   var showOwner = list.owner && !nameSaysOwner(list.name, list.owner);
   ow.textContent = showOwner ? T("Wishlist of {0}", String(list.owner).slice(0, 30)) : "";
   ow.hidden = !showOwner;
-  // The list's occasion (owner, 5 November 2026): "Birthday · in 3 weeks" (occasion.js).
-  var oc = $("occasion");
-  oc.textContent = window.occasionLine ? window.occasionLine(list.occ) : "";
-  oc.hidden = !oc.textContent;
   // Sizes were removed (owner, 17 November 2026): never shown, even when an older app still sends them.
   $("sizes").hidden = true;
   $("sub").textContent = T("Reserve a gift so nobody gives the same gift twice.");
@@ -766,7 +742,7 @@ async function refresh() {
     // A tap still on its way keeps what it shows.
     Object.keys(pend).forEach(function (id) { if (res[id] === undefined) delete m[id]; else m[id] = res[id]; });
     // The note for friends travels as one extra item of kind "about". It is not a wish.
-    var about = "", cover = "", cedit = "", occ = null, received = {};
+    var about = "", cover = "", cedit = "", ord = [], received = {};
     // Wishes the owner received after the occasion are in the bin with "recv" (2.128): remember them for the thank-you.
     (l.items || []).forEach(function (w) { if (w && w.bin && w.recv) received[w.id] = true; });
     // Wishes in the bin (deleted, kept 30 days so they can be restored) are not on the list.
@@ -775,7 +751,7 @@ async function refresh() {
         about = String(w.about || "");
         // The list's cover photo (2.105) and its text travel in the same item.
         cover = String(w.cover || ""); cedit = String(w.cedit || "");
-        occ = w.occ && typeof w.occ === "object" ? w.occ : null;
+        ord = Array.isArray(w.ord) ? w.ord.map(Number) : [];
         return false;
       }
       return !(w && w.bin);
@@ -783,7 +759,9 @@ async function refresh() {
     l.about = about;
     l.cover = cover;
     l.cedit = cedit;
-    l.occ = occ;
+    // The owner's own order (owner, 2 January 2027): new wishes first, then as they placed them (sortByOrder in the app).
+    if (ord.length) l.items = l.items.map(function (w, i) { return { w: w, i: i, at: ord.indexOf(Number(w.id)) }; })
+      .sort(function (a, b) { return a.at - b.at || a.i - b.i; }).map(function (r) { return r.w; });
     // Remember what this browser reserved, and say so when one of those gifts is no longer on the list, or (owner,
     // 4 November 2026) was marked as owned, so nobody buys a duplicate.
     var mine = readMyRes(), seen = {}, gone = [], goneIds = [], owned = [], thanks = [];
@@ -900,8 +878,6 @@ if (invite !== null) {
   showInvite(invite);
 } else {
   if (SHARED_LIST) {
-    var starOpt = $("sort").querySelector('option[value="star"]');
-    if (starOpt) starOpt.remove();
     $("note").textContent = T("Reserve what you’ll buy, so nobody buys it twice.");
   }
   code = readCode();

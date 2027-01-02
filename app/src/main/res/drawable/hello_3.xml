@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The welcome page's drawing 3: our own. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="250dp" android:height="250dp" android:viewportWidth="250" android:viewportHeight="250">
+    <path android:pathData="M0,0h250v250h-250z" android:fillColor="#dfe5d7"/>
+  <group android:translateX="25" android:translateY="25">
+    <path android:pathData="M34.0,182.0a66.0,6.0 0 1,0 132.0,0a66.0,6.0 0 1,0 -132.0,0z" android:fillColor="#11000000"/>
+    <path android:pathData="M58 146l-10 36M142 146l10 36" android:fillColor="#000000" android:strokeColor="#a87b48" android:strokeWidth="8" android:strokeLineCap="round"/>
+    <path android:pathData="M48 92c0-44 20-68 52-68s52 24 52 68v36H48z" android:fillColor="#66794f"/>
+    <path android:pathData="M120 27c20 8 32 30 32 65v36h-26c8-34 6-74-6-101z" android:fillColor="#536540"/>
+    <path android:pathData="M43.0,92.0h0.0a15.0,15.0 0 0 1 15.0,15.0v28.0a15.0,15.0 0 0 1 -15.0,15.0h-0.0a15.0,15.0 0 0 1 -15.0,-15.0v-28.0a15.0,15.0 0 0 1 15.0,-15.0z" android:fillColor="#72875a"/>
+    <path android:pathData="M157.0,92.0h0.0a15.0,15.0 0 0 1 15.0,15.0v28.0a15.0,15.0 0 0 1 -15.0,15.0h-0.0a15.0,15.0 0 0 1 -15.0,-15.0v-28.0a15.0,15.0 0 0 1 15.0,-15.0z" android:fillColor="#5b6e46"/>
+    <path android:pathData="M64.0,112.0h72.0a14.0,14.0 0 0 1 14.0,14.0v12.0a14.0,14.0 0 0 1 -14.0,14.0h-72.0a14.0,14.0 0 0 1 -14.0,-14.0v-12.0a14.0,14.0 0 0 1 14.0,-14.0z" android:fillColor="#7d9364"/>
+  </group>
+</vector>

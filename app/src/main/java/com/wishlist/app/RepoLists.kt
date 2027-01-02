@@ -150,6 +150,7 @@ fun Repo.deleteMine(c: Context, id: String): Boolean = synchronized(this) {
     OwnBin.myBin = binned + myBin.filter { b -> binned.none { it.id == b.id } }
     OwnBin.binOwner = OwnBin.binOwner + binned.associate { it.id to goneId }
     OwnBin.goneNames = OwnBin.goneNames + (goneId to d.name)
+    keepAbout(c, goneId, d.about)
     OwnCopies.copies = OwnCopies.copies - id
     AppPrefs.recent = recent - "m:$id"
     OwnLists.mineNames = mineNames - id

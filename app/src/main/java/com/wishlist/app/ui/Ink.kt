@@ -113,3 +113,6 @@ fun newLook(style: String, key: String, mode: String): Look {
 
 /** What a shop photo lies on: one soft light grey, so white photo backgrounds melt into it. */
 fun photoMat(k: Ink): Color = if (k.dark) Color(0xFFE5E5E4) else lerp(k.soft, Color.White, 0.25f)
+
+/** The colour a choice in App settings stands for. */
+internal fun shadeOf(key: String, dark: Boolean): Color = SHADES.getValue(key).let { Color(if (dark) it.dark else it.light) }

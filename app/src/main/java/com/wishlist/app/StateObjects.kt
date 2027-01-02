@@ -16,7 +16,8 @@ internal object StateObjects {
             AppInfo, AppPrefs, Bin, Calls, Celebrate, CurrencyChoice, DeleteFlow, FriendAbout, FriendLists,
             FriendNews, FriendPhotos, Groups, Iconic, ListCovers, ListOrder, ListStore, ListVisibility,
             LoveTip, MoreTip, PriceTrust, MoveFlow, Moved, NameGate, Notifications, Occasions, OwnBin, OwnLists, Reactions,
-            MyShops, RecoveryKey, Shared, SharedReservations, ShopCatalog, ShopIcons, ShopOwnLogo, ShopSizes, Shops, Show, Sync, Targets
+            MyShops, RecoveryKey, Shared, SharedReservations, ShopCatalog, ShopIcons, ShopOwnLogo, ShopSizes, Shops, Show, Sync, Targets,
+            NewApp, com.wishlist.app.ui.CoverPicks, com.wishlist.app.ui.Gifts, com.wishlist.app.ui.Leaving, com.wishlist.app.ui.NamelessTalks
         )
     }
 }

@@ -91,8 +91,8 @@ internal class GiftInviteState(private val ctx: Context, private val code: Strin
             try {
                 val l = GiftInvites.accept(ctx, code)
                 if (l == null) { busy = false; state = "gone"; return@launch }
-                party++
-                delay(1300)
+                // The old pop-up shows confetti first.
+                if (!NewApp.on) { party++; delay(1300) }
                 onJoined(l.code)
             } catch (e: Exception) {
                 busy = false

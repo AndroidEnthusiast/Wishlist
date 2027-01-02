@@ -175,6 +175,15 @@ object Bin {
         }
     }
 
+    /** Undo of [restore] on a shared wishlist: the wish is in the bin again, as it was. Throws when it couldn't be saved. */
+    suspend fun rebin(c: Context, e: BinEntry) {
+        val l = Shared.lists.firstOrNull { it.code == e.listCode } ?: return
+        Cloud.shPut(l.key, e.wish, listOf("bin", "binBy"))
+        binnedHere(c, l.code, e.wish.id, e.wish.bin)
+        if (Shared.active == l.code) Shared.refresh(c)
+        added(e)
+    }
+
     /** Deletes the wish for good (with its picture and any reservation). Throws when that failed. */
     suspend fun deleteForGood(c: Context, e: BinEntry) {
         if (e.listCode == null) {

@@ -38,6 +38,19 @@ suspend fun Exchanges.draw(c: Context, gx: String, without: Boolean): Exchanges.
     )
 }
 
+/** The organiser reminds everyone who hasn't drawn a name (the server knows who). False: one was sent today already. */
+suspend fun Exchanges.remind(c: Context, gx: String): Boolean {
+    val ok = Cloud.rpc("wl_gx_remind", base(c).put("p_gx", gx)).trim() == "true"
+    refresh(c)
+    return ok
+}
+
+/** The organiser makes a new invite link; the old one stops working. */
+suspend fun Exchanges.newLink(c: Context, gx: String) {
+    Cloud.rpc("wl_gx_new_link", base(c).put("p_gx", gx).put("p_link", Sync.newKey()))
+    refresh(c)
+}
+
 /** You open your name (the reveal moment). */
 suspend fun Exchanges.open(c: Context, gx: String): Exchange? {
     val t = Cloud.rpc("wl_gx_open", base(c).put("p_gx", gx)).trim()

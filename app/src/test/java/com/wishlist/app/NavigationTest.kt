@@ -47,7 +47,10 @@ abstract class NavigationBase {
     protected val compose = createAndroidComposeRule<MainActivity>()
     @get:Rule val rules: RuleChain = RuleChain.outerRule(setup).around(compose)
 
-    protected fun prepare() {
+    /** True: a phone that never had the app, so its first pages show. */
+    protected open val firstStart = false
+
+    protected open fun prepare() {
         val app = ApplicationProvider.getApplicationContext<android.app.Application>()
         WorkManagerTestInitHelper.initializeTestWorkManager(app, Configuration.Builder().build())
         Shadows.shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
@@ -56,7 +59,7 @@ abstract class NavigationBase {
         android.provider.Settings.Global.putFloat(app.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         // No welcome, no background question and a name, so no pop-up covers the screens.
         app.getSharedPreferences("wishlist", Context.MODE_PRIVATE).edit()
-            .putBoolean("welcomed", true).putBoolean("asked_background", true).putString("sh_me", "Sam").commit()
+            .putBoolean("welcomed", !firstStart).putBoolean("asked_background", true).putString("sh_me", if (firstStart) "" else "Sam").commit()
         // A new pretend phone: its own database (the app keeps both in objects between checks in one process).
         ListStore.reset(); WishlistDb.reset()
         Repo.load(app)

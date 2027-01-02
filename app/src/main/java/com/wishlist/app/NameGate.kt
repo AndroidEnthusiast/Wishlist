@@ -57,6 +57,12 @@ object NameGate {
         else { renameThen = action; renaming = true }
     }
 
+    /** The new app's sheet ([com.wishlist.app.ui.NameWhenNeeded]): the name is there, or asking stopped. */
+    fun named() { asking = false; val next = then; then = null; next?.invoke() }
+    fun stop() { asking = false; then = null }
+    fun renamed() { renaming = false; val next = renameThen; renameThen = null; next?.invoke() }
+    fun stopRename() { renaming = false; renameThen = null }
+
     @Composable
     fun Host() {
         val ctx = LocalContext.current

@@ -559,7 +559,7 @@
     // Owned wishes at the bottom (owner, 4 November 2026), then top wishes first.
     // Gifts someone else reserved go just above the owned ones (owner, 23 November 2026).
     var rank = function (w) { return w.got ? 2 : WLRes.state(w, other.res[w.id], (other.cnt || {})[w.id]) === "taken" ? 1 : 0; };
-    ws.sort(function (a, b) { return rank(a) - rank(b) || (b.star ? 1 : 0) - (a.star ? 1 : 0); });
+    ws.sort(function (a, b) { return rank(a) - rank(b); });
     var grid = el("div", "grid");
     ws.forEach(function (w) { grid.appendChild(card(w, false)); });
     v.appendChild(grid);
@@ -594,11 +594,6 @@
       pic.appendChild(back); pic.appendChild(im);
     } else pic.appendChild(el("span", null, "🎁"));
     var bx = el("div", "badges");
-    if (w.star && !got) {
-      // Your own: "Love it"; someone else's: "Sam loves it" (owner, 16 November 2026).
-      var lw = own ? T("Love it") : (member && member.name ? T("{0} loves it", String(member.name).trim().split(/\s+/)[0].slice(0, 20)) : T("Loves it"));
-      var s = el("span", "badge star"); s.appendChild(el("span", "ico", "♥")); s.appendChild(el("span", "lbl", lw)); bx.appendChild(s);
-    }
     // The reservation is on the button (owner, 23 November 2026).
     var status = got ? T("Owned") : own ? "" : WLRes.line(w, rc);
     var lcode = own ? me.list : member.list.code;
@@ -619,11 +614,6 @@
     row.appendChild(el("div", "price", typeof w.price === "number" ? money(w.price, w.cur) : T("No price")));
     if (own) {
       var acts = el("div", "actions");
-      var st = el("button", "ibtn" + (w.star ? " on" : ""), w.star ? "♥" : "♡");
-      st.type = "button"; st.title = w.star ? T("Remove from wishes you love") : T("Love it");
-      st.setAttribute("aria-label", st.title);
-      st.addEventListener("click", function () { setStar(w, !w.star); });
-      acts.appendChild(st);
       acts.appendChild(btn(T("Edit"), "outline small", function () { wishForm(w); }));
       acts.appendChild(btn(T("Delete"), "outline small", function () { WLDeleteAsk.page(T, w, function () { removeWish(w); }); }));
       row.appendChild(acts);
@@ -665,7 +655,7 @@
       v.appendChild(el("div", "center", T("Your wishlist is empty. Tap Add wish to add your first wish.")));
       return;
     }
-    var ws = mine.items.slice().sort(function (a, b) { return (b.star ? 1 : 0) - (a.star ? 1 : 0) || b.id - a.id; });
+    var ws = mine.items.slice().sort(function (a, b) { return b.id - a.id; });
     var grid = el("div", "grid");
     ws.forEach(function (w) { grid.appendChild(card(w, true)); });
     v.appendChild(grid);
@@ -684,17 +674,6 @@
     }
   }
   function snapshot() { return { name: mine.name, items: mine.items.slice() }; }
-
-  function setStar(w, on) {
-    var before = snapshot();
-    mine.items = mine.items.map(function (x) {
-      if (x.id !== w.id) return x;
-      var y = Object.assign({}, x);
-      if (on) y.star = true; else delete y.star;
-      return y;
-    });
-    saveMine(before);
-  }
 
   function removeWish(w) {
     var before = snapshot();

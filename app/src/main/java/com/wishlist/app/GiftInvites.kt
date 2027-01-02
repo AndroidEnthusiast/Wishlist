@@ -114,6 +114,7 @@ object News {
     /** Fetches and tells the news. Quietly does nothing without a profile or connection. */
     suspend fun poll(c: Context) {
         if (Friends.auth(c) == null) return
+        var exchanges = false
         lock.withLock {
             // This phone's device id (used for reservations) belongs to this profile, so a question about a gift you
             // reserved reaches you with a push.
@@ -137,6 +138,8 @@ object News {
                         // Only on the Notifications page, no buzz (owner).
                         "sh_declined" -> Notifications.add(c, "gl_declined", "s:$code", d.optString("who").ifBlank { tr("Someone") }, extra = d.optString("name"))
                         // A year without opening the app: a month before the lists are removed online (S4.3, 2.186).
+                        // Something happened in a gift exchange: it is told from the exchange's own news.
+                        "gx" -> exchanges = true
                         "cleanup" -> Alerts.notifyCleanup(c)
                         else -> if (kind.startsWith("ask")) Asks.told(c, kind, code, d)
                     }
@@ -145,5 +148,6 @@ object News {
             }
             if (upto > 0) Cloud.rpc("wl_news_done", Friends.auth(c)!!.put("p_device", Repo.deviceId).put("p_upto", upto))
         }
+        if (exchanges) Exchanges.poll(c)
     }
 }

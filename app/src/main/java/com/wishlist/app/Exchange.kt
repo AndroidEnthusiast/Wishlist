@@ -139,7 +139,8 @@ object Exchanges {
                 card(me.optJSONObject("list")), me.optBoolean("seen"), me.optBoolean("waiting"), me.optBoolean("has_santa"),
                 gf?.let { GxGiftee(it.optString("id"), it.optString("name"), it.optLong("pv"), it.optBoolean("web"), card(it.optJSONObject("list"))) },
                 me.optInt("unread_giftee"), me.optInt("unread_santa")
-            )
+            ),
+            if (g.has("reminded") && !g.isNull("reminded")) g.optBoolean("reminded") else null
         )
     }
 

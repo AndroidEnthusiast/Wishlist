@@ -50,6 +50,8 @@ object FriendNews {
         val out = HashMap<String, Int>()
         for (f in friends) {
             val lists = f.lists.mapNotNull { l -> try { Friends.fetchList(c, f.id, l.code) } catch (e: Exception) { null } }
+            // Kept for their rows on Friends (their newest photos).
+            FriendCache.loaded = FriendCache.loaded + f.lists.zip(lists).takeIf { lists.size == f.lists.size }.orEmpty().associate { (l, r) -> l.code to r }
             if (lists.size < f.lists.size && f.lists.isNotEmpty()) { counts[f.id]?.let { out[f.id] = it }; continue }
             out[f.id] = start(c, f.id, lists)
         }

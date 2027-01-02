@@ -169,11 +169,11 @@ const A = "AAAAAAAAAAAAAAAAAAAA", AT = "tokA_tokA_tokA_tokA_", LINK = "LNKABCDEF
   await sleep(200);
   await w.page.screenshot({ path: "s_group_member.png" });
   check("Anna’s list: no Owned by, its name already says whose it is", (await w.page.locator(".owner").count()) === 0);
-  check("Anna's list: top wish first with its label", (await w.page.locator(".card").first().locator(".badge.star").count()) === 1 && (await w.page.locator(".card .title").first().innerText()) === "Poetry book");
-  await w.page.locator(".card").first().getByRole("button", { name: "Reserve", exact: true }).click();
+  check("Anna's list: no hearts (owner, 2 January 2027)", (await w.page.locator(".badge.star").count()) === 0);
+  await w.page.locator(".card", { hasText: "Poetry book" }).getByRole("button", { name: "Reserve", exact: true }).click();
   await w.page.waitForSelector("button.act svg.lock");
   // The reservation is on the button, with a lock (owner, 23 November 2026).
-  check("reserved by you", (await w.page.locator(".card").first().locator("button.act").innerText()) === "Reserved by you");
+  check("reserved by you", (await w.page.locator(".card", { hasText: "Poetry book" }).locator("button.act").innerText()) === "Reserved by you");
   const dev = await w.page.evaluate(() => localStorage.getItem("wl_device"));
   check("the reservation is online with this browser's device", psql("select device from wl_reservations where list_code = 'ANNALIST' and item_id = 11") === dev);
   rpc("wl_reserve_item", { p_code: "ANNALIST", p_item: 12, p_device: "someone-else" });
@@ -203,11 +203,7 @@ const A = "AAAAAAAAAAAAAAAAAAAA", AT = "tokA_tokA_tokA_tokA_", LINK = "LNKABCDEF
   await w.page.waitForSelector(".card");
   const saved = JSON.parse(psql("select data from wl_items where list_code = (select web_list from wl_profiles where id = " + q(wendy) + ")"));
   check("wish saved online with its fields", saved.title === "Blue teapot" && saved.price === 24.95 && saved.cur === "EUR" && !("note" in saved) && saved.desc === "" && saved.image === "https://img.example/teapot.png" && saved.cat === "" && saved.got === false, saved);
-  // Top wish
-  await w.page.locator(".card .ibtn").first().click();
-  await sleep(300);
-  check("top wish saved", JSON.parse(psql("select data from wl_items where id = " + saved.id)).star === true);
-  check("top wish label on the card", (await w.page.locator(".card .badge.star").count()) === 1);
+  check("no heart button on your own wish (owner, 2 January 2027)", (await w.page.locator(".card .ibtn").count()) === 0);
   await w.page.screenshot({ path: "s_group_mine.png" });
   // A picture from this device
   await w.page.getByRole("button", { name: "Edit" }).click();
@@ -224,7 +220,7 @@ const A = "AAAAAAAAAAAAAAAAAAAA", AT = "tokA_tokA_tokA_tokA_", LINK = "LNKABCDEF
   const up = log.filter(x => x.fn === "storage").pop();
   const edited = JSON.parse(psql("select data from wl_items where id = " + saved.id));
   check("picture uploaded with the list's owner token", up && up.ok && up.size > 1000 && up.size < 200000, up);
-  check("edited wish keeps id and star, gets the uploaded picture", edited.star === true && edited.title === "Blue teapot, large" && edited.image.indexOf("/storage/v1/object/public/wish-photos/" + up.path) > 0, edited);
+  check("edited wish keeps its id, gets the uploaded picture", edited.title === "Blue teapot, large" && edited.image.indexOf("/storage/v1/object/public/wish-photos/" + up.path) > 0, edited);
   // Delete: "Delete wish?" first (owner, 27 November 2026; no tickbox on this page), Cancel keeps it, then Undo
   await w.page.locator(".card").getByRole("button", { name: "Delete" }).click();
   check("asks first, with the name", (await w.page.locator(".dlg.delq h2").innerText()) === "Delete wish?" && (await w.page.locator(".dlg .delname").innerText()) === "Blue teapot, large");

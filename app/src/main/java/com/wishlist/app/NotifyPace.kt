@@ -73,6 +73,8 @@ object NotifyPace {
                 l.takeLast(6).asReversed().forEach { style.addLine(it) }
                 if (l.size > 6) style.setSummaryText(tr("and %d more", l.size - 6))
                 b.setContentTitle(bundle.title(l.size)).setContentText(l.last()).setStyle(style).setNumber(l.size)
+                // Buttons are about one of them: several have only Reply (one chat).
+                if (!bundle.key.startsWith("msg:")) b.clearActions()
                 bundle.open?.let { o ->
                     o.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     b.setContentIntent(PendingIntent.getActivity(c, nid, o, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))

@@ -8,8 +8,8 @@ import androidx.compose.runtime.setValue
 /**
  * "My order" and a sort per list (owner, 16 November 2026). Drag a wish (hold and move) on any list you see in the
  * app, your own or a gift list: the list switches to "My order" and keeps the order you made. Only on this phone (in
- * the settings store, so an Export and the recovery key's copy bring it back); friends and the others on a gift list
- * keep their own sort. Each list remembers its own sort; a list never sorted uses the last sort you chose anywhere
+ * the settings store, so an Export and the recovery key's copy bring it back) and, for your own list, for friends
+ * ("ord" in the about item, Cloud.listItems); the others on a gift list keep their own sort. Each list remembers its own sort; a list never sorted uses the last sort you chose anywhere
  * ([Repo.sort]). New wishes go at the top of "My order"; owned wishes stay at the bottom, as in every sort.
  */
 object ListOrder {
@@ -47,6 +47,8 @@ object ListOrder {
     fun save(c: Context, key: String, ids: List<Long>) {
         prefs(c).edit().putString("order_$key", ids.joinToString(",")).putString("sort_$key", MINE).apply()
         version++
+        // Friends see your own order too (owner, 2 January 2027).
+        if (key == "mine_${Repo.openMine}") Sync.push()
     }
 }
 

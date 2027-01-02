@@ -48,7 +48,9 @@ internal class ChatModel(
     // Written offline, still on the phone (ChatOutbox.kt): shown after the others; [notSent] is the "Not sent" one tapped.
     var pending by mutableStateOf(ChatOutbox.shown(ctx, peer))
     var notSent by mutableStateOf<ChatMessage?>(null)
-    val shown: List<ChatMessage> get() = msgs + pending
+    /** Just deleted, while Undo is still on the screen. */
+    var hidden by mutableStateOf(emptySet<Long>())
+    val shown: List<ChatMessage> get() = (msgs + pending).filter { it.id !in hidden }
     var seenUpTo by mutableStateOf(0L)
 
     /**
@@ -224,13 +226,16 @@ internal class ChatModel(
     }
 
     /** Delete your own message for both of you. */
-    fun delete(m: ChatMessage) {
-        scope.launch {
+    fun delete(m: ChatMessage) { scope.launch { deleteNow(m) } }
+
+    suspend fun deleteNow(m: ChatMessage) {
+        run {
             try {
                 Chat.delete(ctx, m.id)
                 ChatPhotos.forget(ctx, m.content)
                 msgs = msgs.filter { it.id != m.id }
             } catch (e: Exception) {
+                hidden = hidden - m.id
                 snack.showToast(tr("Couldn’t reach the server. Check your connection."))
             }
         }

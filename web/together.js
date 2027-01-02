@@ -269,11 +269,6 @@
   }
 
   // ---------- "Is it still being bought?" ----------
-  function passed(occ) {
-    if (!occ || occ.k !== "own" || !/^\d{4}-\d{2}-\d{2}$/.test(String(occ.d || ""))) return false;
-    var t = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
-    return String(occ.d) < t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
-  }
   function left(until) {
     var h = Math.floor((Date.parse(until) - Date.now()) / 3600000);
     if (!isFinite(h)) return "";
@@ -343,7 +338,7 @@
       var keys = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length; });
       keys.slice(0, max).forEach(function (e) {
         var mine = by[e].some(function (r) { return r.m; });
-        var chip = el("button", "wlt-chip" + (mine ? " mine" : "") + (by[e].some(function (r) { return r.g; }) ? " glow" : "")); // g: Iconic (2.300)
+        var chip = el("button", "wlt-chip" + (mine ? " mine" : ""));
         chip.type = "button";
         chip.appendChild(el("span", "wlt-ce", e));
         chip.appendChild(el("span", "wlt-cn", String(by[e].length)));
@@ -389,37 +384,33 @@
     },
 
     // The "Reserved" label as a button that asks.
-    label: function (text, code, w, occ) {
+    label: function (text, code, w) {
       var b = el("button", "badge status wlt-ask", text);
       b.type = "button";
       b.title = T_("Ask if it’s still being bought");
-      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); window.WLT.ask(code, w, occ); });
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); window.WLT.ask(code, w); });
       return b;
     },
 
-    ask: function (code, w, occ) {
-      var gone = passed(occ);
+    ask: function (code, w) {
       dialog(T_("Someone reserved this"), function (box, close) {
-        box.appendChild(el("p", "wlt-p", gone ? T_("The occasion has passed, so you can’t ask about it any more.")
-          : T_("Want to buy “{0}” too? Ask if it’s still being bought. They have 2 days to answer; without an answer it becomes free.", title(w.title))));
+        box.appendChild(el("p", "wlt-p", T_("Want to buy “{0}” too? Ask if it’s still being bought. They have 2 days to answer; without an answer it becomes free.", title(w.title))));
         var row = el("div", "wlt-row");
-        row.appendChild(button(gone ? T_("Close") : T_("Cancel"), "outline", close));
-        if (!gone) {
-          var go = button(T_("Ask if it’s still being bought"), "", async function () {
-            go.disabled = true;
-            var r;
-            try {
-              var a = cfg.auth ? cfg.auth() : null;
-              r = await cfg.rpc("wl_ask", { p_code: code, p_item: w.id, p_device: cfg.device(), p_id: a ? a.p_id : "", p_token: a ? a.p_token : "" });
-            } catch (e) {
-              r = isMissing(e, "wl_ask") ? "missing" : "offline";
-            }
-            close();
-            cfg.toast(r === "missing" ? T_("Asking needs an update in Supabase first.") : said(r));
-            if (cfg.reload) cfg.reload();
-          });
-          row.appendChild(go);
-        }
+        row.appendChild(button(T_("Cancel"), "outline", close));
+        var go = button(T_("Ask if it’s still being bought"), "", async function () {
+          go.disabled = true;
+          var r;
+          try {
+            var a = cfg.auth ? cfg.auth() : null;
+            r = await cfg.rpc("wl_ask", { p_code: code, p_item: w.id, p_device: cfg.device(), p_id: a ? a.p_id : "", p_token: a ? a.p_token : "" });
+          } catch (e) {
+            r = isMissing(e, "wl_ask") ? "missing" : "offline";
+          }
+          close();
+          cfg.toast(r === "missing" ? T_("Asking needs an update in Supabase first.") : said(r));
+          if (cfg.reload) cfg.reload();
+        });
+        row.appendChild(go);
         box.appendChild(row);
       });
     },

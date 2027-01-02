@@ -90,7 +90,27 @@ server.listen(0, '127.0.0.1', () => {
     (err, out, errOut) => { server.close(); verify(dir, (out || '') + (errOut || '')); });
 });
 
-function verify(dir, out) {
+// Every logo we ship, opened in the browser: none is one plain colour (owner, 2 January 2027: 23 were).
+async function shippedLogos() {
+  const at = path.join(__dirname, '..', '..', 'web', 'shops', 'logos');
+  const files = fs.readdirSync(at).map(f => [f, 'data:image/webp;base64,' + fs.readFileSync(path.join(at, f)).toString('base64')]);
+  const browser = await require('playwright').chromium.launch();
+  const page = await browser.newPage();
+  await page.setContent('<canvas id="c" width="256" height="256"></canvas>');
+  await page.addScriptTag({ path: path.join(__dirname, 'tile.js') });
+  const bad = await page.evaluate(async all => {
+    const g = document.getElementById('c').getContext('2d', { willReadFrequently: true }), out = [];
+    for (const [name, src] of all) {
+      const im = new Image(); im.src = src; await im.decode(); g.drawImage(im, 0, 0, 256, 256);
+      if (window.ShopTile.plain(g.getImageData(0, 0, 256, 256).data)) out.push(name);
+    }
+    return out;
+  }, files);
+  await browser.close();
+  check('no shipped logo is one plain colour', files.length > 400 && bad.length === 0, bad);
+}
+
+async function verify(dir, out) {
   const st = JSON.parse(fs.readFileSync(path.join(dir, 'status.json'), 'utf8')).shops;
   check('the page is asked for as the app\'s shop browser (an Android WebView)', /; wv\)/.test(ua) && /Version\/4\.0/.test(ua), ua);
   check('a working shop with a framed icon: ok, sharp logo in its own blue', st.rim && st.rim.ok && st.rim.logo === true && st.rim.fill === '#0090e3', st.rim);
@@ -120,6 +140,7 @@ function verify(dir, out) {
     /Where the sharp logos came from:.*"wiki":2/.test(md) && /"homepage":2/.test(md) && /"google":1/.test(md) && /What Wikipedia answered:.*"logo found":1.*"logo from the article":1/.test(md), md);
   check('the report names the hidden shop, the unsure one and the one without a sharp logo',
     /Hidden until[^]*Gone shop/.test(md) && /Still shown[^]*Blocked shop/.test(md) && /Only a blurry logo[^]*Small shop/.test(md), md);
+  await shippedLogos();
   if (fails) console.log(out);
   console.log(fails ? `${fails} FAILED of ${n}` : `ALL PASSED (${n} checks)`);
   process.exit(fails ? 1 : 0);

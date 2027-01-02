@@ -125,7 +125,9 @@ internal class AppState(
     }
 
     /** Gift exchanges (2.129): one exchange ([gx]), or the list of them (null). */
-    fun openExchange(gx: String?, invite: Boolean = false) {
+    fun openExchange(key: String?, invite: Boolean = false) {
+        val gx = key?.substringBefore('#')
+        if (key != null && key.endsWith(ExchangeNag.SEND)) places.remindNow = gx
         if (invite && gx != null) places.inviteNow = gx
         places.exchange = gx
         closeAll(); places.homePage = null
@@ -134,8 +136,8 @@ internal class AppState(
 
     /** An exchange invitation: the exchange when it is on this phone, otherwise Join (or the list, with neither). */
     fun exchangeInvite(gx: String?, link: String?) {
-        if (gx != null && Exchanges.get(gx) != null) { openExchange(gx); return }
-        joinExchangeId = gx?.takeIf { it.isNotEmpty() }
+        if (gx != null && Exchanges.get(gx.substringBefore('#')) != null) { openExchange(gx); return }
+        joinExchangeId = gx?.substringBefore('#')?.takeIf { it.isNotEmpty() }
         joinExchangeLink = link
         openExchange(null)
     }

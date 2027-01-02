@@ -40,7 +40,9 @@ data class RemoteList(
     // The list's cover photo (2.105): its web address and its text (HeroEdit as JSON), or "".
     val cover: String = "", val coverEdit: String = "",
     // The list's occasion (Occasion.kt), or null.
-    val occ: Occasion? = null
+    val occ: Occasion? = null,
+    /** The owner made their own order; [wishes] are in it. */
+    val ordered: Boolean = false
 )
 
 /** A shared wishlist as an editor sees it: the list plus its public code (the one friends use). */
@@ -175,17 +177,20 @@ object Cloud {
      * on 17 November 2026 (owner) and are never sent.
      */
     fun listItems(
-        wishes: List<Wish>, about: String = "", cover: String = "", coverEdit: String = "", occ: Occasion? = null
+        wishes: List<Wish>, about: String = "", cover: String = "", coverEdit: String = "", occ: Occasion? = null, order: List<Long> = emptyList()
     ): JSONArray {
         val items = JSONArray()
         // What you paid ("Mark as bought") never goes online (owner, 1 December 2026).
         wishes.filter { !it.priv }.map { it.copy(paid = null) }
             .forEach { items.put(wishToJson(if (ImageStore.isLocal(it.image)) it.copy(image = "") else it)) }
-        if (about.isNotBlank() || cover.isNotEmpty() || occ != null) {
+        // Your own order (owner, 2 January 2027: friends see it too): the wishes' ids, never a private one's.
+        val ord = order.filter { id -> wishes.any { it.id == id && !it.priv && it.bin == 0L } }
+        if (about.isNotBlank() || cover.isNotEmpty() || occ != null || ord.isNotEmpty()) {
             val o = JSONObject().put("id", ABOUT_ITEM_ID).put("kind", "about").put("about", about)
                 .put("url", "").put("title", "")
             if (cover.isNotEmpty()) o.put("cover", cover).put("cedit", coverEdit)
             if (occ != null) o.put("occ", occ.toJson())
+            if (ord.isNotEmpty()) o.put("ord", JSONArray(ord))
             items.put(o)
         }
         return items
@@ -259,6 +264,7 @@ object Cloud {
         var cover = ""
         var coverEdit = ""
         var occ: Occasion? = null
+        var ord = emptyList<Long>()
         val wishes = ArrayList<Wish>()
         for (i in 0 until a.length()) {
             val item = a.getJSONObject(i)
@@ -267,12 +273,13 @@ object Cloud {
                 cover = item.optString("cover", "")
                 coverEdit = item.optString("cedit", "")
                 occ = Occasion.fromJson(item.optJSONObject("occ"))
+                ord = item.optJSONArray("ord")?.let { o2 -> (0 until o2.length()).map { o2.optLong(it) } }.orEmpty()
             } else wishes.add(wishFromJson(item))
         }
         return RemoteList(
             o.optString("name", "Wishlist"),
             if (cs == null) emptyList() else (0 until cs.length()).map { cs.getString(it) },
-            wishes, about, o.optString("owner", ""), cover, coverEdit, occ
+            if (ord.isEmpty()) wishes else sortByOrder(wishes, ord), about, o.optString("owner", ""), cover, coverEdit, occ, ord.isNotEmpty()
         )
     }
 

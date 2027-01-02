@@ -112,6 +112,9 @@ fun OfflineLine() {
         Small(tr("Everything is sent when you’re connected again."), Modifier.padding(top = 4.dp), size = 15f)
         Name(tr("You need internet to"), Modifier.padding(top = 18.dp, bottom = 4.dp))
         Small(tr("Reserve a gift, change a shared wishlist, open a shop or see new prices."), size = 15f)
-        BigButton(tr("OK"), Modifier.padding(top = 20.dp)) { st.close() }
+        var still by remember { mutableStateOf(false) }
+        val ctx = LocalContext.current
+        if (still) Small(tr("You’re still offline."), Modifier.padding(top = 14.dp).semantics { liveRegion = LiveRegionMode.Polite }, size = 15f, color = k.danger)
+        BigButton(tr("Try again"), Modifier.padding(top = 20.dp)) { if (isOnline(ctx)) st.close() else still = true }
     }
 }

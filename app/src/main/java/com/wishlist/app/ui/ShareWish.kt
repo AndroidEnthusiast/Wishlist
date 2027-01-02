@@ -48,3 +48,9 @@ internal fun ShareWishSheet(w: Wish, snack: SnackbarHostState, onClose: () -> Un
             b = { m -> if (link) BigButton(tr("Other apps"), m, Icons.share, soft = true) { st.close(); shareItem(ctx, w, !mine) } })
     }
 }
+
+/** Sends words or a link to another app (WhatsApp, Messages, mail). */
+internal fun sendText(c: Context, text: String) {
+    val i = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text)
+    c.startActivity(android.content.Intent.createChooser(i, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+}

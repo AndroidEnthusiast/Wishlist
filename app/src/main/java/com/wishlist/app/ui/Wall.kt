@@ -57,7 +57,7 @@ fun Wall(wishes: List<Wish>, state: LazyStaggeredGridState, modifier: Modifier =
 
 /** One wish: its photo, its name and its price. [under]: a button below it (reserving). [ticked]: null when not selecting. */
 @Composable
-fun WishCell(w: Wish, i: Int, modifier: Modifier = Modifier, press: Modifier = Modifier, faded: Boolean = false, ticked: Boolean? = null, move: Boolean = true, badge: String? = null, under: (@Composable ColumnScope.() -> Unit)? = null) {
+fun WishCell(w: Wish, i: Int, modifier: Modifier = Modifier, press: Modifier = Modifier, faded: Boolean = false, ticked: Boolean? = null, move: Boolean = true, badge: String? = null, fresh: Boolean = false, more: String? = null, under: (@Composable ColumnScope.() -> Unit)? = null) {
     val k = ink
     val ctx = LocalContext.current
     val ratio = (PhotoShape.of(ctx, w.image) ?: if (w.image.isBlank()) 1f else 0.85f).coerceIn(0.7f, 1.35f)
@@ -67,10 +67,11 @@ fun WishCell(w: Wish, i: Int, modifier: Modifier = Modifier, press: Modifier = M
                 Photo(w.image, Modifier.fillMaxWidth().aspectRatio(ratio), 20.dp, i = i)
                 if (ticked == true) Box(Modifier.matchParentSize().border(3.dp, if (k.chaos) Loud.hot else k.accent, RoundedCornerShape(if (k.chaos) 14.dp else 20.dp)))
                 if (ticked != null) TickMark(ticked, Modifier.align(Alignment.TopEnd).padding(9.dp))
+                if (fresh) Box(Modifier.align(Alignment.TopStart).padding(8.dp).clip(CircleShape).background(if (k.chaos) Loud.hot else k.accent).padding(horizontal = 10.dp, vertical = 4.dp)) { Words(tr("New"), size = 13f, weight = W7, color = if (k.chaos) Loud.ink else if (k.dark) Color(0xFF131313) else Color.White, line = 1.2f) }
                 if (badge != null) Box(Modifier.align(Alignment.BottomStart).padding(8.dp).clip(CircleShape).background(k.raised).padding(horizontal = 9.dp, vertical = 4.dp)) { Words(badge, size = 14f) }
             }
             Name(w.label, Modifier.padding(top = 8.dp, start = 2.dp, end = 2.dp), size = 15f, max = 2)
-            PriceWords(w, Modifier.padding(top = 1.dp, start = 2.dp, end = 2.dp))
+            PriceWords(w, Modifier.padding(top = 1.dp, start = 2.dp, end = 2.dp), more = more)
         }
         under?.invoke(this)
     }

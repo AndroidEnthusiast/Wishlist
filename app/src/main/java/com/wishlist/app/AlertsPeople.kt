@@ -19,8 +19,8 @@ fun Alerts.notifyFriend(c: Context, id: String, name: String, request: Boolean) 
     // Requests in one notification, approvals in another (owner, 7 November 2026: bundled per kind).
     val nid = if (request) 7_000_201 else 7_000_202
     val who = name.ifBlank { tr("Someone") }
-    val title = if (request) tr("%s wants to be your friend", who) else tr("%s approved your friend request", who)
-    val text = if (request) tr("Open Friends to approve or decline.") else tr("You can now see the wishlists %s shares with friends.", who)
+    val title = if (request) tr("%s wants to be your friend", who) else tr("%s accepted your friend request", who)
+    val text = if (request) tr("You’ll see each other’s wishlists and can chat.") else tr("You can now see the wishlists %s shares with friends.", who)
     val open = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_FRIENDS, true)
         .note(if (request) "friend_req" else "friend_ok", (if (request) "r:" else "p:") + id)
         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -33,9 +33,10 @@ fun Alerts.notifyFriend(c: Context, id: String, name: String, request: Boolean) 
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setContentIntent(pi)
         .setAutoCancel(true)
+    if (request) PushButtons.yesNo(c, n, nid, "r:$id")
     NotifyPace.post(c, nid, n, NotifyPace.Bundle(
         if (request) "fr_req" else "fr_ok", title,
-        { k -> if (request) tr("%d people want to be your friend", k) else tr("%d friend requests approved", k) }
+        { k -> if (request) tr("%d people want to be your friend", k) else tr("%d friend requests accepted", k) }
     ))
 }
 
@@ -90,6 +91,7 @@ fun Alerts.notifyGroup(c: Context, gid: String, title: String, text: String, not
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setContentIntent(pi)
         .setAutoCancel(true)
+    if (noteKind == "group_invite") PushButtons.invite(c, n, nid, pi, "g:$gid")
     NotifyPace.post(c, nid, n, NotifyPace.Bundle(
         "groups", title, { k -> tr("%d updates about your wishlist groups", k) }, NotifyPace.notesIntent(c)
     ))
@@ -103,7 +105,7 @@ fun Alerts.notifyExchange(c: Context, gx: String, title: String, text: String, n
     ensureChannel(c)
     val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     // Per exchange: its messages in one notification, its other news in another (owner, 7 November 2026).
-    val nid = (gx + (if (msg) "msg" else "news")).hashCode() * 31 + 37
+    val nid = exchangeNid(gx, msg)
     val open = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_EXCHANGE, gx).note(noteKind, noteList)
         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     val pi = PendingIntent.getActivity(c, nid, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -115,11 +117,17 @@ fun Alerts.notifyExchange(c: Context, gx: String, title: String, text: String, n
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setContentIntent(pi)
         .setAutoCancel(true)
+    if (noteKind == "gx_invite") PushButtons.invite(c, n, nid, pi, "x:$gx")
     NotifyPace.post(c, nid, n, NotifyPace.Bundle(
         "gx:$gx:" + (if (msg) "msg" else "news"), if (msg) text else title,
         { k -> if (msg) tr("%d new anonymous messages", k) else tr("%d updates in your gift exchange", k) }
     ))
 }
+
+private fun exchangeNid(gx: String, msg: Boolean) = (gx + (if (msg) "msg" else "news")).hashCode() * 31 + 37
+
+/** News of exchange [gx] that has no use any more goes (a reminder, once you drew a name). */
+internal fun Alerts.clearExchange(c: Context, gx: String) = (c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(exchangeNid(gx, false))
 
 /** A new message from friend [id] (2.98). Tapping opens the conversation. */
 fun Alerts.notifyMessage(c: Context, id: String, name: String, text: String) {
@@ -138,6 +146,7 @@ fun Alerts.notifyMessage(c: Context, id: String, name: String, text: String) {
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setContentIntent(pi)
         .setAutoCancel(true)
+    PushButtons.reply(c, n, nid, id)
     NotifyPace.post(c, nid, n, NotifyPace.Bundle(
         "msg:$id", text, { k -> tr("%1\$s · %2\$d new messages", name.ifBlank { tr("Someone") }, k) }
     ))

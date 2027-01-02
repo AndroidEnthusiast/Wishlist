@@ -126,13 +126,10 @@ const IOS = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/
   check("list/: givers see reservations", /so nobody buys it twice/.test(await t.page.locator("#note").innerText()) && !/owner/.test(await t.page.locator("#note").innerText()));
   check("list/: no js errors", t.errors.length === 0, t.errors);
   await t.ctx.close();
-  // the own list still has its most wanted
   t = await boot({ goto: false });
   await t.page.goto(t.base + "?c=" + CODE);
   await t.page.waitForSelector(".card");
-  await t.page.screenshot({ path: "s_topwish.png", clip: await t.page.locator(".card").first().boundingBox() });
-  check("Loves it label: gold, bold words, givers read whose (16 November 2026)", await t.page.locator(".badge.star").evaluate(b => getComputedStyle(b).backgroundColor === "rgb(255, 200, 61)" && Number(getComputedStyle(b).fontWeight) >= 700) && /(^| )[Ll]oves it$/.test(await t.page.locator(".badge.star .lbl").innerText()));
-  check("own list's friends page keeps most wanted", (await t.page.locator(".badge.star").count()) === 1 && (await t.page.locator('#sort option[value="star"]').count()) === 1);
+  check("own list's friends page: no hearts any more (owner, 2 January 2027)", (await t.page.locator('.badge.star, #sort option[value="star"]').count()) === 0);
   await t.ctx.close();
 
   // less motion: no confetti

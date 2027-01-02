@@ -49,6 +49,9 @@ object GiverDrops {
     fun lines(c: Context, code: String): Map<Long, String> =
         read(c, code).mapNotNull { (id, s) -> line(s)?.let { id to it } }.toMap()
 
+    /** What this phone saw last of the gifts reserved on list [code]: their prices. */
+    fun seen(c: Context, code: String): Map<Long, Seen> = read(c, code)
+
     /** A Co-op gift's line, from the wish itself. */
     fun line(w: Wish): String? = w.price?.let { line(Seen(it, w.oldPrice, w.currency)) }
 

@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
 data class ReservedGroup(val code: String, val name: String, val gift: Boolean, val items: List<ReservedItem>)
 
 /** One reserved gift: its name and picture ("" when unknown), shown with its photo (owner, 25 November 2026). */
-data class ReservedItem(val id: Long, val title: String, val image: String, val sold: Boolean = false, val drop: String? = null, val bought: Boolean = false)
+data class ReservedItem(val id: Long, val title: String, val image: String, val sold: Boolean = false, val drop: String? = null, val bought: Boolean = false, val price: Double? = null, val cur: String = "")
 
 object ReservedGifts {
     /** A friend's list's reserved gifts with the pictures this phone remembers. */
@@ -56,7 +56,8 @@ object ReservedGifts {
         val drops = GiverDrops.lines(c, code)
         // "I bought it" (2.335): only on this phone.
         val bought = Asks.bought(c, code)
-        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty(), id in sold, drops[id], id in bought) }
+        val prices = GiverDrops.seen(c, code)
+        return m.map { (id, t) -> ReservedItem(id, t, pics[id].orEmpty(), id in sold, drops[id], id in bought, prices[id]?.price, prices[id]?.cur.orEmpty()) }
     }
 
     /** What the phone remembers, without asking the server. */
@@ -89,7 +90,7 @@ object ReservedGifts {
             // A gift no longer reserved by you loses its "Bought" (reserved again later: not bought yet).
             Asks.bought(c, sl.code).filter { it !in mine }.forEach { Asks.clearBought(c, sl.code, it) }
             val bought = Asks.bought(c, sl.code)
-            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image, it.soldOut, GiverDrops.line(it), id in bought) } }
+            val items = mine.mapNotNull { id -> wishes[id]?.takeIf { it.bin == 0L }?.let { ReservedItem(id, it.label, it.image, it.soldOut, GiverDrops.line(it), id in bought, it.price, it.currency) } }
             if (items.isNotEmpty()) out += ReservedGroup(sl.code, sl.name, true, items)
         }
         return out

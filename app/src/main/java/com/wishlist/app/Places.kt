@@ -38,6 +38,8 @@ class Places {
 
     /** The gift exchange open in Gift exchanges, or null (the list of exchanges). */
     var exchange by mutableStateOf<String?>(null)
+    /** The gift exchange that opens with "Send reminder" on top (from a notification). */
+    var remindNow by mutableStateOf<String?>(null)
 
     /** Wishes are being selected (2.209): the app's bottom bar makes way for the action bar (Selecting.kt). */
     var selecting by mutableStateOf(false)

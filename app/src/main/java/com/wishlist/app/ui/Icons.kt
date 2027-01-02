@@ -55,6 +55,7 @@ object Icons {
     val down = Glyph("down", "M6 9l6 6 6-6")
     val up = Glyph("up", "M6 15l6-6 6 6")
     val back = Glyph("back", "M15 5l-7 7 7 7")
+    val next = Glyph("next", "M9 5l7 7-7 7")
     val calendar = Glyph("calendar", "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10.5h16M8 3.5v4M16 3.5v4")
     val photo = Glyph("photo", "M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM4 16l4.5-4.5 4 4 2.5-2.5 5 5M15.5 8.5h.01")
     val more = Glyph("more", "M5.5 12h.01M12 12h.01M18.5 12h.01", thin = 3.6f, bold = 4f)

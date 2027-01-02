@@ -30,6 +30,15 @@ check('the app\'s built-in shop list is the same as web/shops/shops.json',
   fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'shops', 'shops.json'), 'utf8'));
 for (const k of kinds) check('kind ' + k + ' has shops', list.shops.filter(s => s.kinds.includes(k)).length >= 10);
 
+// ---- the logos we ship (owner, 2 January 2027: 23 were one plain colour, others another company's) ----
+const shipped = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'web', 'shops', 'status.json'), 'utf8')).shops;
+const LOGO_DIR = path.join(__dirname, '..', '..', 'web', 'shops', 'logos');
+for (const s of list.shops) {
+  const file = path.join(LOGO_DIR, s.id + '.webp'), has = fs.existsSync(file);
+  check('shop ' + s.name + ': a logo is promised only when its file is there', !(shipped[s.id] && shipped[s.id].logo) || has);
+  if (s.noLogo && !s.logo) check('shop ' + s.name + ': shows its name, its logo was wrong', !has && !(shipped[s.id] && shipped[s.id].logo));
+}
+
 // ---- tiles from made-up icons ----
 function img(w, h, paint) {
   const d = new Uint8ClampedArray(w * h * 4);
@@ -39,6 +48,7 @@ function img(w, h, paint) {
   return d;
 }
 const WHITE = [255, 255, 255], BLUE = [0, 144, 227], RED = [221, 0, 26], CLEAR = [0, 0, 0, 0], BLACK = [17, 17, 17];
+check('a tile in one plain colour is no logo', T.plain(img(20, 20, () => RED)) && T.plain(img(20, 20, x => [200 + x, 0, 0])) && !T.plain(img(20, 20, x => x < 3 ? WHITE : RED)));
 const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x < x1 && y >= y0 && y < y1;
 const inRound = (x, y, x0, y0, x1, y1, r) => {
   if (!inRect(x, y, x0, y0, x1, y1)) return false;

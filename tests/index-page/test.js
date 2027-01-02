@@ -6,7 +6,6 @@ const WEB = path.join(__dirname, "..", "..", "web");
 const html = fs.readFileSync(process.argv[2] || path.join(WEB, "index.html"), "utf8")
   .replace('<script src="i18n.js?v=dev"></script>', () => "<script>" + fs.readFileSync(path.join(WEB, "i18n.js"), "utf8") + "</script>")
   .replace('<script src="theme.js?v=dev"></script>', () => "<script>" + fs.readFileSync(path.join(WEB, "theme.js"), "utf8") + "</script>")
-  .replace('<script src="occasion.js?v=dev"></script>', () => "<script>" + fs.readFileSync(path.join(WEB, "occasion.js"), "utf8") + "</script>")
   .replace('<script src="reserve.js?v=dev"></script>', () => "<script>" + fs.readFileSync(path.join(WEB, "reserve.js"), "utf8") + "</script>")
   .replace('<script src="friends.js?v=dev"></script>', () => "<script>" + fs.readFileSync(path.join(WEB, "friends.js"), "utf8") + "</script>");
 
@@ -87,7 +86,6 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   store.owner = "Robin <b>R</b>";
   own = await load("?c=abcd2345");
   check("Owned by the owner's name, as text (2.102)", own.window.document.getElementById("owner").textContent === "Wishlist of Robin <b>R</b>" && !own.window.document.getElementById("owner").hidden && !own.window.document.querySelector("#owner b"));
-  check("gold label reads the owner's first name, as text (16 November 2026)", [...own.window.document.querySelectorAll(".badge.star .lbl")].every(x => x.textContent === "Robin loves it"));
   delete store.owner;
   check("HTML in title is not injected", !doc.querySelector(".title b") && doc.body.innerHTML.includes("&lt;b&gt;X"));
   check("javascript: link not used", ![...doc.querySelectorAll("a")].some(a => a.href.startsWith("javascript")));
@@ -328,12 +326,10 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   check("about item is not shown as a wish", D(ms).querySelectorAll(".card").length === 6 && !titles(ms).includes(""));
   check("note for friends shown with line breaks, as text", D(ms).getElementById("about").textContent === "Size M\nNo candles <b>please</b>" && !D(ms).getElementById("about").hidden && !D(ms).querySelector("#about b"));
   // Gifts someone else reserved go below the free ones, owned last (owner, 23 November 2026).
-  check("default order: free first (most wanted first), then reserved, then owned", titles(ms).join("|") === "Book|Cheap mug|Mystery|Fancy watch|Reserved lamp|Old star got");
+  check("default order: free first, then reserved, then owned", titles(ms).join("|") === "Cheap mug|Book|Mystery|Fancy watch|Reserved lamp|Old star got");
   const byT = t => [...D(ms).querySelectorAll(".card")].find(c => c.querySelector(".title").textContent === t);
   const mc = ["Fancy watch", "Book", "Cheap mug", "Reserved lamp", "Mystery", "Old star got"].map(byT);
-  check("star badge on starred, not on others or on got ones", !!mc[0].querySelector(".badge.star") && !!mc[1].querySelector(".badge.star") && !mc[2].querySelector(".badge.star") && !mc[5].querySelector(".badge.star"));
-  check("star label text: givers read \"Loves it\" without a name (16 November 2026)", mc[0].querySelector(".badge.star .lbl").textContent === "Loves it" && mc[0].querySelector(".badge.star").getAttribute("aria-label") === "Loves it");
-  check("star + reserved: the star on the photo, Reserved on the button", mc[0].querySelectorAll(".badges > .badge").length === 1 && mc[0].querySelector(".badges").firstChild.classList.contains("star") && mc[0].querySelector("button.act.taken").textContent === "Reserved");
+  check("no heart on a card, also when an older app marked it (owner, 2 January 2027)", D(ms).querySelectorAll(".badge.star").length === 0 && !/♥/.test(D(ms).body.textContent));
   check("reserved without star: no badge, the greyed button", !mc[3].querySelector(".badges") && mc[3].querySelector("button.act.taken").textContent === "Reserved");
   check("no badges container when nothing to show", !mc[4].querySelector(".badges"));
   check("no notes on cards any more (owner, 6 December 2026)", D(ms).querySelectorAll(".wnote, .card .desc").length === 0);
@@ -347,23 +343,23 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   const sel = D(ms).getElementById("sort");
   sel.value = "asis"; fire(ms, sel, "change");
   check("sort: as listed", titles(ms).join("|") === "Cheap mug|Book|Mystery|Fancy watch|Reserved lamp|Old star got");
-  check("sort choice saved", ms.window.localStorage.getItem("wl_sort") === "asis" && !D(ms).getElementById("filterDot").hidden);
+  check("sort choice saved", ms.window.localStorage.getItem("wl_sort") === "asis" && D(ms).getElementById("filterDot").hidden);
   sel.value = "low"; fire(ms, sel, "change");
   check("sort: price low to high, no price last, owned at the bottom", titles(ms).join("|") === "Cheap mug|Book|Mystery|Reserved lamp|Fancy watch|Old star got");
   sel.value = "high"; fire(ms, sel, "change");
   check("sort: price high to low, no price last, owned at the bottom", titles(ms).join("|") === "Book|Cheap mug|Mystery|Fancy watch|Reserved lamp|Old star got");
-  sel.value = "star"; fire(ms, sel, "change");
+  sel.value = "asis"; fire(ms, sel, "change");
 
   const mp = D(ms).getElementById("maxp");
   mp.value = "30"; fire(ms, mp, "input");
-  check("max price 30: dearer ones hidden, no-price ones stay", titles(ms).join("|") === "Book|Cheap mug|Mystery|Old star got");
+  check("max price 30: dearer ones hidden, no-price ones stay", titles(ms).join("|") === "Cheap mug|Book|Mystery|Old star got");
   check("dot shows when a filter is on", !D(ms).getElementById("filterDot").hidden);
   mp.value = "abc"; fire(ms, mp, "input");
   check("junk in max price = no limit", titles(ms).length === 6);
   mp.value = "30"; fire(ms, mp, "input");
   const av = D(ms).getElementById("avail");
   av.click();
-  check("only available: reserved by others and got are hidden", titles(ms).join("|") === "Book|Cheap mug|Mystery");
+  check("only available: reserved by others and got are hidden", titles(ms).join("|") === "Cheap mug|Book|Mystery");
   check("filter keeps the panel focus (input not rebuilt)", D(ms).getElementById("maxp") === mp && mp.value === "30");
   pickCat(D(ms), "Tech");
   check("filters leaving nothing: message and clear button", D(ms).getElementById("view").textContent.includes("No wishes match your filters") && !!D(ms).querySelector("#view button.act"));
@@ -377,12 +373,12 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   let sr = await load("?c=ABCD2345", w => w.localStorage.setItem("wl_sort", "low"));
   check("remembered sort applies", D(sr).getElementById("sort").value === "low" && titles(sr)[0] === "Cheap mug");
   let sj = await load("?c=ABCD2345", w => w.localStorage.setItem("wl_sort", "<x>"));
-  check("junk sort falls back to most wanted first", titles(sj)[0] === "Book");
+  check("junk sort falls back to the list's own order", titles(sj)[0] === "Cheap mug");
 
   // other views
   let cv = await load("?c=ABCD2345", w => w.localStorage.setItem("wl_view", "grid"));
   const cc2 = [...D(cv).querySelectorAll(".card.compact")];
-  check("compact: star badge, no notes", !!cc2[0].querySelector(".badge.star") && [...D(cv).querySelectorAll(".card.compact .wnote")].length === 0);
+  check("compact: cards, no notes", cc2.length === 6 && [...D(cv).querySelectorAll(".card.compact .wnote")].length === 0);
 
   check("no cover: cover hidden", D(ms).getElementById("cover").hidden);
 
@@ -404,32 +400,16 @@ function check(name, cond) { console.log((cond ? "PASS " : "FAIL ") + name); if 
   check("cover from another site is not shown", D(co).getElementById("cover").hidden);
   delete ab.cover; delete ab.cedit;
 
-  // occasion (5 November 2026): travels in the about item, shown under the name as text
-  check("no occasion: line hidden", D(co).getElementById("occasion").hidden);
-  const soon = new Date(); soon.setDate(soon.getDate() + 10);
-  const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  ab.occ = {k: "own", n: "<b>Party</b>", d: ymd(soon)};
+  // The owner's own order (owner, 2 January 2027): "ord" in the about item; a wish that isn't in it yet comes first.
+  const ids = Object.fromEntries(items.filter(i => i.title).map(i => [i.title, i.id]));
+  ab.ord = [ids["Mystery"], ids["Cheap mug"], "x", 999, ids["Reserved lamp"]];
+  ab.occ = {k: "christmas"};
   co = await load("?c=ABCD2345");
-  const occEl = D(co).getElementById("occasion");
-  check("own occasion shown with countdown, as text", !occEl.hidden && occEl.textContent === "<b>Party</b> · in 10 days" && !occEl.querySelector("b"));
-  check("occasion is not a wish", D(co).querySelectorAll(".card").length === 6);
-  const OL = (o, y, m, d) => co.window.occasionLine(o, new Date(y, m - 1, d));
-  check("Christmas from 5 November: in 7 weeks", OL({k: "christmas"}, 2026, 11, 5) === "Christmas · in 7 weeks");
-  check("Sinterklaas on the day: today", OL({k: "sinterklaas"}, 2026, 12, 5) === "Sinterklaas · today");
-  check("Christmas moves on to next year", OL({k: "christmas"}, 2026, 12, 26) === "Christmas · in 12 months");
-  check("Mother's Day: 2nd Sunday of May", OL({k: "mother"}, 2027, 5, 1) === "Mother’s Day · in 8 days");
-  check("Father's Day: 3rd Sunday of June", OL({k: "father"}, 2026, 6, 21) === "Father’s Day · today");
-  check("Valentine's Day tomorrow", OL({k: "valentine"}, 2026, 2, 13) === "Valentine’s Day · tomorrow");
-  check("birthday just passed: next year", OL({k: "birthday", d: "07-14"}, 2026, 7, 15) === "Birthday · in 12 months");
-  check("birthday on 29 February in another year: the 28th", OL({k: "birthday", d: "02-29"}, 2027, 2, 27) === "Birthday · tomorrow");
-  check("anniversary in 3 weeks", OL({k: "anniversary", d: "03-26"}, 2027, 3, 5) === "Anniversary · in 3 weeks");
-  check("own occasion passed: nothing", OL({k: "own", n: "Party", d: "2026-11-04"}, 2026, 11, 5) === "");
-  check("own occasion without a name", OL({k: "own", d: "2026-11-06"}, 2026, 11, 5) === "Occasion · tomorrow");
-  check("unknown or broken occasions: nothing", OL({k: "zzz"}, 2026, 1, 1) === "" && OL(null, 2026, 1, 1) === "" && OL("x", 2026, 1, 1) === "" && OL({k: "birthday", d: "13-40"}, 2026, 1, 1) === "");
-  ab.occ = {k: "own", n: "Party", d: "2001-01-01"};
-  co = await load("?c=ABCD2345");
-  check("passed occasion: line hidden", D(co).getElementById("occasion").hidden);
-  delete ab.occ;
+  check("the owner's own order, new wishes first", titles(co).filter(t => ["Book", "Mystery", "Cheap mug"].includes(t)).join("|") === "Book|Mystery|Cheap mug");
+  check("dates are gone: an older app's occasion shows nothing (owner, 2 January 2027)", !/Christmas/.test(D(co).body.textContent));
+  ab.ord = "<b>"; co = await load("?c=ABCD2345");
+  check("a broken order changes nothing", titles(co)[0] === "Cheap mug");
+  delete ab.ord; delete ab.occ;
 
   // ---------- 2.128: sizes, quantity, exactness, the thank-you ----------
   ab.sz = {c: "M <b>", s: "43"};

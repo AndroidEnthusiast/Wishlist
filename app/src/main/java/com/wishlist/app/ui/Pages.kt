@@ -13,18 +13,14 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.wishlist.app.AppState
-import com.wishlist.app.BinScreen
-import com.wishlist.app.ExchangesScreen
 import com.wishlist.app.FriendScreen
 import com.wishlist.app.Friends
 import com.wishlist.app.FriendsScreen
-import com.wishlist.app.GroupScreen
 import com.wishlist.app.MessagesScreen
 import com.wishlist.app.Motion
 import com.wishlist.app.MovingLayer
 import com.wishlist.app.NotificationsScreen
 import com.wishlist.app.ProfileScreen
-import com.wishlist.app.ReceivedScreen
 import com.wishlist.app.RecoveryKeyDialog
 import com.wishlist.app.Repo
 import com.wishlist.app.ReservedScreen
@@ -52,33 +48,25 @@ internal fun NavGraphBuilder.pages(a: AppState, snack: SnackbarHostState, kind: 
         val here = remember(listKey) { a.openList(listKey) }
         if (!here) LaunchedEffect(listKey) { a.goHome() } else key(Shared.active, Repo.openMine) { ListPage(a, snack) }
     }
-    page(Route.MESSAGES) { BackHandler { a.goHome() }; MessagesScreen(snack, onProfile = { nav.openOnTop(Route.PROFILE) }) }
-    page(Route.SHOPS) {
-        BackHandler { a.goHome() }
-        ShopTabScreen(snack, onProfile = { nav.openOnTop(Route.PROFILE) }, onFound = { u, m -> a.addTarget = null; a.prefillMeta = m; a.fromShop = true; a.prefill = u; a.adding = true })
-    }
-    page(Route.FRIENDS) { BackHandler { a.goHome() }; FriendsScreen(snack, onProfile = { nav.openOnTop(Route.PROFILE) }, onOpenLink = { nav.openOnTop(Route.friend(it)) }) }
+    page(Route.MESSAGES) { MessagesPage(a, snack) }
+    page(Route.SHOPS) { ShopsPage(a, snack) }
+    page(Route.FRIENDS) { FriendsPage(a, snack) }
     page(Route.GROUP) { e ->
         val id = e.arguments?.getString("id").orEmpty()
-        key(id) { GroupScreen(id, snack, onBack = { nav.popBackStack() }, onOpenMine = { a.openMine(it) }) }
+        key(id) { GroupPage(a, id, snack) { nav.popBackStack() } }
     }
-    page(Route.EXCHANGES) { ExchangesScreen(snack, onOpenMine = { a.openMine(it) }, onNew = { a.newExchange = true }) }
-    page(Route.PROFILE) { ProfileScreen(snack) }
-    page(Route.SETTINGS) { SettingsScreen(snack) }
-    page(RECOVERY) { RecoveryKeyDialog { nav.popBackStack() } }
-    page(Route.BIN) { BinScreen(snack) }
-    page(Route.NOTES) { NotificationsScreen(snack) { key -> a.openNote(key) } }
-    page(Route.RECEIVED) { ReceivedScreen { nav.popBackStack() } }
-    page(Route.RESERVED) {
-        ReservedScreen(onClose = { nav.popBackStack() }) { g ->
-            nav.popBackStack(Route.MAIN, false)
-            if (!g.gift) a.openListByCode(g.code) else if (Shared.lists.any { it.code == g.code }) a.openGroup(g.code)
-        }
-    }
+    page(Route.EXCHANGES) { ExchangePage(a, snack) { if (!nav.popBackStack()) a.goHome() } }
+    page(Route.PROFILE) { ProfilePage(a, snack) { nav.popBackStack() } }
+    page(Route.SETTINGS) { SettingsPages(a, snack) { nav.popBackStack() } }
+    page(RECOVERY) { KeyPage(a, snack) { nav.popBackStack() } }
+    page(Route.BIN) { BinPage(a, snack) { nav.popBackStack() } }
+    page(Route.NOTES) { NotesPage(a, snack) { nav.popBackStack() } }
+    page(Route.RECEIVED) { BoughtPage(snack) { nav.popBackStack() } }
+    page(Route.RESERVED) { GiftsPage(a, snack) { nav.popBackStack() } }
     page(Route.FRIEND) { e ->
         val code = e.arguments?.getString("code").orEmpty()
         val fr = Repo.friends.firstOrNull { it.code == code }
         if (fr == null) LaunchedEffect(code) { nav.popBackStack() }
-        else key(code) { FriendScreen(fr, snack, onRemoved = { nav.popBackStack() }, chatWith = Friends.state?.friends?.firstOrNull { p -> p.lists.any { it.code == code } }?.id) }
+else key(code) { LinkPage(fr, snack) { nav.popBackStack() } }
     }
 }

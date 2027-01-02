@@ -32,7 +32,7 @@ try { psql("create role anon", "postgres"); } catch (e) { /* already there */ }
 // pg_net doesn't exist locally: a pretend net.http_post that only remembers the call.
 psql("create schema net; create table net.calls(url text, body jsonb); create function net.http_post(url text, body jsonb, headers jsonb) returns bigint language sql as 'insert into net.calls values (url, body) returning 1'; grant usage on schema net to anon; grant insert on net.calls to anon;");
 for (const f of ["supabase-setup.sql", "supabase-shared.sql", "supabase-friends.sql", "supabase-chat.sql", "supabase-push.sql", "supabase-groups.sql", "supabase-features.sql", "supabase-exchange.sql"])
-  psqlText(fs.readFileSync(path.join(ROOT, f), "utf8").replace(/create extension if not exists pg_net;/g, ""));
+  psqlText(fs.readFileSync(path.join(ROOT, f), "utf8").split("\n").filter(l => !/create extension|cron\.schedule/.test(l)).join("\n"));
 const types = {};
 psql("select proname || '=' || prorettype::regtype from pg_proc where proname like 'wl_%'").split("\n").forEach(l => { const [n, t] = l.split("="); types[n] = t; });
 

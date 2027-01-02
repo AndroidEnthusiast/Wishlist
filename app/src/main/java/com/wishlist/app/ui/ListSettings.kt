@@ -1,5 +1,6 @@
 package com.wishlist.app.ui
 
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -69,7 +70,10 @@ internal fun ListSettings(a: AppState, snack: SnackbarHostState, onClose: () -> 
             tr("Delete"), onNo = { deleting = false }
         ) {
             deleting = false; onClose()
-            a.scope.launch { Sync.dropOnline(ctx, Repo.mine(ctx, id)); a.goHome(); Repo.deleteMine(ctx, id); snack.showToast(tr("%s deleted", name)) }
+            a.scope.launch { Sync.dropOnline(ctx, Repo.mine(ctx, id)); a.goHome(); Repo.deleteMine(ctx, id)
+                // Undo puts it back whole, like the bin does.
+                if (snack.showToast(tr("%s deleted", name), if (n > 0) tr("Undo") else null) == SnackbarResult.ActionPerformed) Repo.goneLists().firstOrNull { it.name == name }?.let { Repo.restoreList(ctx, it) }
+            }
         }
     }
 }

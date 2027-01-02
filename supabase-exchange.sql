@@ -57,6 +57,11 @@ create table if not exists wl_gx_invites (
 create index if not exists wl_gx_invites_profile on wl_gx_invites (profile);
 -- The exchange photo as a file (2.185, see supabase-friends.sql "Photos as files").
 alter table wl_gx add column if not exists photo_url text not null default '';
+-- Reminders to draw a name (owner, 2 January 2027): the day the organiser last sent one, and what the server already
+-- told the organiser by itself (people who haven't drawn; the draw hasn't started).
+alter table wl_gx add column if not exists reminded_on date;
+alter table wl_gx add column if not exists late_told boolean not null default false;
+alter table wl_gx add column if not exists start_told boolean not null default false;
 
 -- One row per one-way rule: giver may not draw receiver. "Both ways" is two rows.
 create table if not exists wl_gx_excl (
@@ -72,7 +77,7 @@ create table if not exists wl_gx_excl (
 create table if not exists wl_gx_news (
   id bigserial primary key,
   profile text not null references wl_profiles(id) on delete cascade,
-  kind text not null,      -- drawn, changed, removed, cancelled, settings, organiser, declined, waiting, rules
+  kind text not null,      -- drawn, changed, removed, cancelled, settings, organiser, declined, waiting, rules, remind, late, start
   gx_id text not null default '',
   gx_name text not null default '',
   who text not null default '',
@@ -238,6 +243,21 @@ returns void language sql security definer set search_path = public as $$
     select p_profile, p_kind, x.id, x.name, coalesce(p_who, '') from wl_gx x where x.id = p_gx
 $$;
 
+-- News wakes the phone through the friends' news (wl_news, kind "gx", supabase-together.sql), which the "push" function
+-- already knows; an older app ignores it and hears it at its next background check. A problem here never stops anything.
+create or replace function wl_gx_news_wake()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from wl_push where id = new.profile) then
+    insert into wl_news (profile, kind, data) values (new.profile, 'gx', jsonb_build_object('gx', new.gx_id));
+  end if;
+  return new;
+exception when others then
+  return new;
+end $$;
+drop trigger if exists wl_gx_news_wake on wl_gx_news;
+create trigger wl_gx_news_wake after insert on wl_gx_news for each row execute function wl_gx_news_wake();
+
 -- Who drew [p_profile] (their Secret Santa), or null.
 create or replace function wl_gx_santa_of(p_gx text, p_profile text)
 returns text language sql stable security definer set search_path = public as $$
@@ -293,6 +313,8 @@ begin
     'invited', coalesce((select jsonb_agg(jsonb_build_object('id', i.profile, 'name', p.name) order by i.created_at)
       from wl_gx_invites i join wl_profiles p on p.id = i.profile where i.gx_id = x.id), '[]'::jsonb),
     'excl', case when org then wl_gx_bans(p_gx) else '[]'::jsonb end,
+    -- Organiser only: a reminder to draw a name was sent today.
+    'reminded', case when org then x.reminded_on is not distinct from current_date else null end,
     'blocked', blocked,
     'me', jsonb_build_object(
       'list', wl_gr_list_card(me.list_code),
@@ -582,7 +604,10 @@ begin
   select * into x from wl_gx where id = p_gx for update;
   update wl_gx set name = left(btrim(p_name), 60), budget = nullif(p_budget, 0),
     currency = left(coalesce(p_currency, ''), 8), day = p_day, theme = wl_gx_clean_theme(p_theme),
-    message = left(btrim(coalesce(p_message, '')), 300)
+    message = left(btrim(coalesce(p_message, '')), 300),
+    -- A later date: the server may tell the organiser again when it comes near.
+    late_told = late_told and not (p_day is distinct from x.day and p_day > current_date + 18),
+    start_told = start_told and not (p_day is distinct from x.day and p_day > current_date + 18)
   where id = p_gx;
   if x.budget is distinct from nullif(p_budget, 0) or x.day is distinct from p_day or x.currency is distinct from left(coalesce(p_currency, ''), 8) then
     perform wl_gx_news_add(m.profile, 'settings', p_gx, '') from wl_gx_members m where m.gx_id = p_gx and m.profile <> p_id;
@@ -704,12 +729,74 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- Who can draw a name but hasn't, without the organiser (they see "Draw a name" on their own page).
+create or replace function wl_gx_late(p_gx text)
+returns text[] language sql stable security definer set search_path = public as $$
+  select array_agg(m.profile order by m.joined_at) from wl_gx_members m join wl_gx x on x.id = m.gx_id
+  where m.gx_id = p_gx and x.drawn_at is not null and not x.revealed and m.gives_to is not null and not m.seen and m.profile <> x.organiser
+$$;
+
+-- The organiser sends a reminder: only people who haven't drawn get it, decided here and now. Once a day; false: one was
+-- already sent today. A new reminder replaces one that wasn't told yet.
+create or replace function wl_gx_remind(p_id text, p_token text, p_gx text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare x wl_gx; late text[];
+begin
+  perform wl_gx_check_org(p_id, p_token, p_gx);
+  select * into x from wl_gx where id = p_gx for update;
+  if x.drawn_at is null then raise exception 'not started'; end if;
+  if x.reminded_on = current_date then return false; end if;
+  late := wl_gx_late(p_gx);
+  if coalesce(array_length(late, 1), 0) = 0 then return true; end if;
+  update wl_gx set reminded_on = current_date where id = p_gx;
+  delete from wl_gx_news where gx_id = p_gx and kind = 'remind' and profile = any (late);
+  perform wl_gx_news_add(u, 'remind', p_gx, '') from unnest(late) u;
+  return true;
+end $$;
+
+-- A new invite link; the old one stops working. Everyone who joined stays.
+create or replace function wl_gx_new_link(p_id text, p_token text, p_gx text, p_link text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform wl_gx_check_org(p_id, p_token, p_gx);
+  if length(coalesce(p_link, '')) < 16 or length(p_link) > 64 then raise exception 'bad link'; end if;
+  update wl_gx set link = upper(p_link) where id = p_gx;
+end $$;
+
+-- Once a day (pg_cron, below), what the organiser hears by itself, each once:
+--  'late'  people who haven't drawn: 18 days before the date; a draw started later than that, or without a date: 3 days after its start.
+--  'start' the draw hasn't started 18 days before the date.
+create or replace function wl_gx_remind_run()
+returns void language plpgsql security definer set search_path = public as $$
+declare x wl_gx; n int;
+begin
+  for x in select * from wl_gx where not late_told and drawn_at is not null and not revealed and (day is null or day > current_date)
+      and case when day is null or drawn_at::date > day - 18 then drawn_at <= now() - interval '3 days' else day - current_date <= 18 end
+      for update skip locked loop
+    n := coalesce(array_length(wl_gx_late(x.id), 1), 0);
+    if n > 0 then
+      update wl_gx set late_told = true where id = x.id;
+      perform wl_gx_news_add(x.organiser, 'late', x.id, n::text);
+    end if;
+  end loop;
+  for x in select * from wl_gx where not start_told and drawn_at is null and day > current_date and day - current_date <= 18
+      and created_at <= now() - interval '1 day' for update skip locked loop
+    update wl_gx set start_told = true where id = x.id;
+    perform wl_gx_news_add(x.organiser, 'start', x.id, '');
+  end loop;
+end $$;
+create extension if not exists pg_cron;
+select cron.schedule('wl-gx-remind', '7 9 * * *', 'select public.wl_gx_remind_run()');
+
 -- You open the name you drew (the reveal moment). Returns the exchange.
 create or replace function wl_gx_open(p_id text, p_token text, p_gx text)
 returns jsonb language plpgsql security definer set search_path = public as $$
 begin
   perform wl_gx_check_member(p_id, p_token, p_gx);
   update wl_gx_members set seen = true where gx_id = p_gx and profile = p_id and gives_to is not null;
+  -- A reminder that wasn't told yet has no use any more; the organiser's neither once everyone has drawn.
+  delete from wl_gx_news where gx_id = p_gx and profile = p_id and kind = 'remind';
+  if coalesce(array_length(wl_gx_late(p_gx), 1), 0) = 0 then delete from wl_gx_news where gx_id = p_gx and kind = 'late'; end if;
   return wl_gx_json(p_gx, p_id);
 end $$;
 
@@ -869,7 +956,7 @@ revoke execute on function
   wl_gx_is_member(text, text), wl_gx_check_member(text, text, text), wl_gx_check_org(text, text, text),
   wl_gx_news_add(text, text, text, text), wl_gx_santa_of(text, text), wl_gx_unread(text, text, text),
   wl_gx_json(text, text), wl_gx_repair(text), wl_gx_slot(text, text, boolean), wl_gx_take_out(text, text),
-  wl_gx_pair(text, text, text), wl_gx_push_notify(), wl_gx_clean_theme(text)
+  wl_gx_pair(text, text, text), wl_gx_push_notify(), wl_gx_clean_theme(text), wl_gx_news_wake(), wl_gx_late(text), wl_gx_remind_run()
 from public, anon;
 
 grant execute on function wl_gx_photo_url(text, text, text, text) to anon;
@@ -897,6 +984,8 @@ grant execute on function
   wl_gx_excl_add(text, text, text, text, text, boolean),
   wl_gx_excl_del(text, text, text, text, text, boolean),
   wl_gx_draw(text, text, text, boolean),
+  wl_gx_remind(text, text, text),
+  wl_gx_new_link(text, text, text, text),
   wl_gx_open(text, text, text),
   wl_gx_list(text, text, text),
   wl_gx_reveal(text, text, text),
@@ -918,5 +1007,5 @@ create or replace function public.wl_script_versions() returns jsonb
   language sql stable security definer set search_path = public
   as $$ select coalesce(jsonb_object_agg(script, version), '{}'::jsonb) from public.wl_versions $$;
 grant execute on function public.wl_script_versions() to anon;
-insert into public.wl_versions (script, version, run_at) values ('supabase-exchange.sql', 1, now())
+insert into public.wl_versions (script, version, run_at) values ('supabase-exchange.sql', 2, now())
   on conflict (script) do update set version = excluded.version, run_at = now();

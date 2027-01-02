@@ -88,6 +88,9 @@ fun NavController.openOnTop(route: String) {
     }
 }
 
+/** A page opened from a page (Bin from your profile): Back goes to the one it came from. */
+fun NavController.openFrom(route: String) = navigate(route) { launchSingleTop = true }
+
 /**
  * Opens a tab of the bottom bar over Home or the list (whatever was on top closes). Its place inside the tab (a
  * friend's page, a chat) lives in Places (Places.kt), so it opens where you left it (owner, 8 November 2026).

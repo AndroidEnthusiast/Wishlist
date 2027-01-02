@@ -182,6 +182,17 @@ internal class ShopTabModel(
         open = Shop(first.shop.name, first.url(words))
     }
 
+    /** What is typed, looked up at one of the shops that are good at it ([i] in Shops.searchShops; the last is Google). */
+    fun searchAt(i: Int) {
+        val words = query.trim()
+        val shop = Shops.searchShops.getOrNull(i) ?: return
+        if (words.isEmpty()) return
+        if (!online()) { scope.launch { snack.showToast(tr("You’re offline. Search again when you’re connected.")) }; return }
+        Shops.pickedSearchShop(ctx, i)
+        searched = words
+        open = Shop(shop.shop.name, shop.url(words))
+    }
+
     /** "Search the web for 'x'": Google inside the app, with the search row. */
     fun searchWeb(q: String) {
         val words = q.trim()

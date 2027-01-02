@@ -325,12 +325,10 @@
   }
 
   function parseServer(r) {
-    var items = [], bin = [], about = "", occ = null;
+    var items = [], bin = [], about = "";
     (r.items || []).forEach(function (o) {
       if (o && o.kind === "about") {
         about = String(o.about || "");
-        // The list's occasion: shown here, set in the app (owner, 5 November 2026).
-        occ = o.occ && typeof o.occ === "object" ? o.occ : null;
       }
       else if (o && Number(o.id) > 0) {
         // Wishes in the bin are not on the list; they show in the Bin (menu) for 30 days, like in the app.
@@ -343,7 +341,6 @@
       name: String(r.name || "Wishlist"),
       cats: (r.cats || []).map(String),
       about: about,
-      occ: occ,
       items: items,
       bin: bin
     };
@@ -666,9 +663,7 @@
     var rows = items.map(function (w, i) { return { w: w, i: i }; });
     rows.sort(function (a, b) {
       var d = 0;
-      if (mode === "star") {
-        d = (a.w.star && !a.w.got ? 0 : 1) - (b.w.star && !b.w.got ? 0 : 1);
-      } else if (mode === "low" || mode === "high") {
+      if (mode === "low" || mode === "high") {
         var pa = a.w.price, pb = b.w.price;
         if (pa === null || pb === null) d = (pa === null ? 1 : 0) - (pb === null ? 1 : 0);
         else d = mode === "low" ? pa - pb : pb - pa;
@@ -784,7 +779,7 @@
     var canAsk = window.WLT && WLT.canAsk(w, res[w.id], cnt[w.id]);
     return WLRes.button(w, res[w.id], cnt[w.id], {
       set: function (on) { reserve(w, on); },
-      ask: canAsk ? function () { WLT.ask(code, w, content && content.occ); } : null
+      ask: canAsk ? function () { WLT.ask(code, w); } : null
     });
   }
 
@@ -1033,9 +1028,6 @@
     var ab = $("about");
     ab.textContent = content.about || "";
     ab.hidden = !content.about;
-    var oc = $("occasion");
-    oc.textContent = window.occasionLine ? window.occasionLine(content.occ) : "";
-    oc.hidden = !oc.textContent;
     renderPicker();
     renderViews();
     var shown = visibleItems();

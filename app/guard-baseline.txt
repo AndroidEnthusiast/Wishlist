@@ -184,6 +184,8 @@ state MoveFlow
 state Moved
 state NameGate
 state News
+# NewApp (2 January 2027, the overhaul): a switch for the big build, set once; it goes when the old screens go.
+state NewApp
 state Notifications
 state Occasions
 state OwnBin

@@ -43,7 +43,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /** What the photo is for: it decides the frame. */
-enum class PhotoFor { WISH, COVER, ME }
+enum class PhotoFor { WISH, COVER, ME, LOGO }
 
 /**
  * Where the photo lies behind its frame, all in parts of the frame, so the preview and the saved photo agree:
@@ -55,7 +55,7 @@ internal data class Placed(val turn: Int = 0, val shape: Int = 0, val zoom: Floa
 /** The frame's width and height (only the proportions count). */
 internal fun frameOf(kind: PhotoFor, shape: Int): Size = when (kind) {
     PhotoFor.COVER -> Size(300f, 158f)
-    PhotoFor.ME -> Size(272f, 272f)
+    PhotoFor.ME, PhotoFor.LOGO -> Size(272f, 272f)
     PhotoFor.WISH -> when (shape) { 1 -> Size(288f, 288f); 2 -> Size(300f, 200f); else -> Size(222f, 300f) }
 }
 
@@ -93,7 +93,7 @@ fun PhotoEditor(src: String, kind: PhotoFor, onCancel: () -> Unit, onDone: (Stri
     val b = photo
     fun put(n: Placed) { if (b != null) p = n.kept(kind, b.width.toFloat(), b.height.toFloat()) }
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
-        Bar(onCancel, title = when (kind) { PhotoFor.WISH -> tr("Edit photo"); PhotoFor.COVER -> tr("Cover photo"); PhotoFor.ME -> tr("Profile photo") }, close = true) {
+        Bar(onCancel, title = when (kind) { PhotoFor.WISH -> tr("Edit photo"); PhotoFor.COVER -> tr("Cover photo"); PhotoFor.ME -> tr("Profile photo"); PhotoFor.LOGO -> tr("Shop logo") }, close = true) {
             val can = p != Placed()
             Words(tr("Reset"), Modifier.tap(enabled = can) { p = Placed() }.heightIn(min = 44.dp).padding(horizontal = 14.dp, vertical = 11.dp), size = 15.5f, weight = W6, color = if (can) k.ink else k.muted.copy(alpha = .5f))
         }

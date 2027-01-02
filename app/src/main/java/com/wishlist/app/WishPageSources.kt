@@ -47,5 +47,5 @@ internal fun friendPageSource(code: String, id: Long, st: FriendListState, deco:
             Reserving(st.res[w.id], reserveLine(w, c), c) { on -> st.toggle(w, on) }
         }
     },
-    deco = deco, lover = lover
+    deco = deco, lover = lover, owner = lover, setCount = { w, n -> st.reserveCount(w, n) }
 )

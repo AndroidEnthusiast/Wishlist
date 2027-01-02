@@ -36,6 +36,8 @@ internal class ExchangeModel(private val ctx: Context) {
     suspend fun removeRule(gx: String, giver: String, receiver: String, both: Boolean) = Exchanges.removeRule(ctx, gx, giver, receiver, both)
     suspend fun draw(gx: String, without: Boolean): Exchanges.DrawResult = Exchanges.draw(ctx, gx, without)
     suspend fun reveal(gx: String): Boolean = Exchanges.reveal(ctx, gx)
+    suspend fun remind(gx: String): Boolean = Exchanges.remind(ctx, gx)
+    suspend fun newLink(gx: String) = Exchanges.newLink(ctx, gx)
     suspend fun handover(gx: String, next: String) = Exchanges.handover(ctx, gx, next)
     suspend fun saveSettings(gx: String, name: String, budget: Double?, currency: String, day: LocalDate?, theme: String, message: String) =
         Exchanges.saveSettings(ctx, gx, name, budget, currency, day, theme, message)

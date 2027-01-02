@@ -96,7 +96,7 @@ fun Alerts.giftLostText(title: String, owned: Boolean) =
 
 /**
  * A Friend invited you to a gift list (owner, 7 November 2026: "inviting and fun"): a colourful gift picture, the
- * list's name with 🎁, and tapping opens the invitation (Join / No thanks). Always told, like group invitations.
+ * list's name with 🎁, and tapping opens the invitation (Join / Decline). Always told, like group invitations.
  */
 fun Alerts.notifyGiftInvite(c: Context, code: String, who: String, name: String) {
     ensureChannel(c)
@@ -116,6 +116,7 @@ fun Alerts.notifyGiftInvite(c: Context, code: String, who: String, name: String)
         .setColor(0xFFFF7AA2.toInt())
         .setContentIntent(pi)
         .setAutoCancel(true)
+    PushButtons.invite(c, n, nid, pi, "i:$code")
     NotifyPace.post(c, nid, n, NotifyPace.Bundle(
         "gl_inv", title, { k -> tr("%d invitations to wishlists", k) }, NotifyPace.notesIntent(c)
     ))

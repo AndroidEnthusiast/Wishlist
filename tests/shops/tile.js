@@ -35,6 +35,13 @@
     return { colour: c, share: best.n / n, clear: false, clearShare: clearShare };
   }
 
+  // True when the whole tile is (nearly) one colour: there is no logo on it.
+  function plain(d) {
+    var lo = [255, 255, 255], hi = [0, 0, 0];
+    for (var i = 0; i < d.length; i += 4) for (var j = 0; j < 3; j++) { if (d[i + j] < lo[j]) lo[j] = d[i + j]; if (d[i + j] > hi[j]) hi[j] = d[i + j]; }
+    return Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) < 40;
+  }
+
   // The smallest box around everything that isn't the edge colour.
   function contentBox(d, w, box, bg) {
     var x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
@@ -215,6 +222,6 @@
   var BREAKS = /^error (404|410)$|ERR_NAME_NOT_RESOLVED|ERR_CERT_|ERR_SSL_|ERR_CONNECTION_REFUSED|ERR_ADDRESS_UNREACHABLE/;
   function breaks(why) { return !!why && BREAKS.test(String(why)); }
 
-  var api = { plan: plan, rankIcons: rankIcons, blocked: blocked, breaks: breaks, MIN_SHARP: MIN_SHARP, TILE: TILE };
+  var api = { plan: plan, plain: plain, rankIcons: rankIcons, blocked: blocked, breaks: breaks, MIN_SHARP: MIN_SHARP, TILE: TILE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ShopTile = api;
 })(this);
