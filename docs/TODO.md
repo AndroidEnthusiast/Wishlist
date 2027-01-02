@@ -156,6 +156,12 @@ Details of each item are in the doc named after it.
   Crashlytics' page; owner asked "What issues?" on 30 November 2026: steps given in the chat).
 - **R4, real shop pages:** whenever a price reads wrong, tap "Price is wrong?" and send the file (ongoing).
 
+## Shop logos to fix (found 2 January 2027, before the big build)
+- **23 logo files in `web/shops/logos/` are one plain colour:** Alo Yoga, Casio, Cookinglife, Cricut, Discogs, Drankdozijn,
+  Groupon, Ideal of Sweden, Kwantum, Loods 5, Maxi-Cosi, Muchachomalo, Name It, Nanoleaf, Napapijri, Paagman, Peeze, Picnic,
+  Polaroid, Social Deal, Swatch, Sweaty Betty, Uniqlo. Dozens more are blurry, cut off or another company's picture. Look at all
+  569 by eye, fix them, and add a check that a tile is never one plain colour.
+
 ## Parking lot (owner, 1 January 2027: implement it better later)
 - **Most wanted:** a better way to show which wishes you want most. The heart goes in the overhaul
   (`docs/decisions/overhaul.md`). Claude's idea: your own order could say it, the top wish is wanted most.

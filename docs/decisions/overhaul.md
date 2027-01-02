@@ -237,8 +237,16 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - At most one reminder a day per exchange (button: "Reminder sent today"), checked on the server. Without the app there is no
     push: that person has "Share link" in the sheet. Offline: "Couldn't send. Check your connection.", nothing is marked as sent.
   - The server sends these (scheduled, like the day-5 reminder in `supabase-together.sql`), not the phone: a sleeping phone may not miss it.
-  - Asked: what if the draw starts less than 18 days before, or there is no date (Claude: 3 days after the start of the draw)?
-    And the draw not started at 18 days (Claude: the organiser gets "You haven't started the draw yet").
+  - **Yes to all** (owner): the draw starts less than 18 days before, or there is no date: the organiser hears it 3 days after the
+    start of the draw. The draw not started at 18 days: the organiser gets "You haven't started the draw yet".
+- **Shops, proposed** (the book): 1 everything on one page: search, "My shops", "All shops" with kinds (Claude's pick; replaces
+  the two tabs of 19 December) or 2 two tabs as now. Both: the page is called "Shops"; "Add a shop" beside the title (web address,
+  then the name and logo fill themselves); "Recently opened" appears when you tap the search box; the letter strip shows
+  only while scrolling; the "Logos download on Wi-Fi" bar goes (all logos together are under 4 MB; they load by themselves); saving: the
+  bookmark in the shop, or hold a shop. Searching: shops that match, then 'Search for "blanket" at' Bol.com, Amazon, Coolblue,
+  Wehkamp, Zalando, de Bijenkorf, Google: one tap opens the results there, the row of shops stays on top. In a shop: the product you
+  are looking at (photo, name, price) next to "Add wish"; no product recognised: "Add wish" says to open a product first, or "Fill it in myself".
+  A shop that doesn't work: faded, "Not working", opens in Chrome.
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -282,8 +290,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ A chat
   - ✅ Notifications
   - ✅ Groups
-  - 👉 Gift exchange
-  - ⬜ Shops and searching them
+  - ✅ Gift exchange
+  - 👉 Shops and searching them
   - ⬜ Bought, received and the bin
   - ⬜ Importing wishes
   - ⬜ Your profile
