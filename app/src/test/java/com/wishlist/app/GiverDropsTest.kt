@@ -104,16 +104,12 @@ class GiverDropsTest {
     }
 
     @Test fun wiredInEverywhere() {
-        // FriendWatch looks at every friend's, group member's and giftee's list it reserved on.
+        // FriendWatch looks at every friend's, group member's and giftee's wishlist it reserved on.
         assertTrue(File(dir, "FriendWatch.kt").readText().contains("GiverDrops.check("))
-        // The switch in both styles, the tip after reserving, the line on Gifts I reserved in both styles.
-        for (f in listOf("SettingsPages.kt", "old/SettingsPages.kt")) assertTrue(f, File(dir, f).readText().contains("\"nt_giver\""))
+        // The switch on Notifications' settings, the tip after reserving, and where a tap on the news goes.
+        assertTrue(File(dir, "ui/SettingsPage.kt").readText().contains("\"nt_giver\""))
         assertTrue(File(dir, "FriendListModel.kt").readText().contains("tip()"))
-        for (f in listOf("Reserved.kt", "old/Reserved.kt")) assertTrue(f, File(dir, f).readText().contains(".drop?.let"))
-        // A tap opens the friend's list on the gift (both styles' Notifications page, and the push).
-        for (f in listOf("NotificationsScreen.kt", "old/NotificationsScreen.kt", "MainActivity.kt"))
-            assertTrue(f, File(dir, f).readText().contains("\"giver_drop\""))
-        // Gen Z chaos's Notifications page says "Back in stock" too (missing in 2.333).
-        assertTrue(File(dir, "old/NotificationsScreen.kt").readText().contains("\"stock\", \"giver_drop\" -> noteLine(n)"))
+        for (f in listOf("ui/NotesPage.kt", "MainActivity.kt")) assertTrue(f, File(dir, f).readText().contains("\"giver_drop\""))
     }
+
 }

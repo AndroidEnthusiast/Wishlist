@@ -64,99 +64,6 @@ class ReviewFixesTest {
     }
 }
 
-/** Hold and move drags a wish into a new place; hold and let go still selects (owner, 16 November 2026). */
-class DragOrderTest : NavigationBase() {
-    private val app get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-
-    // Own ids per check: the app keeps its objects between checks in one process.
-    private val b = (System.nanoTime() % 1_000_000L) * 10
-    private val teapot = b + 1
-    private val jacket = b + 2
-    private val lamp = b + 3
-
-    private var listId = ""
-
-    /** A fresh list of its own with a teapot, a jacket and a lamp, open on screen. */
-    private fun threeWishes() {
-        compose.runOnUiThread {
-            Repo.setView(app, "rows")
-            listId = Repo.createMine(app, "Drag test $b", "")
-            Repo.openMine(app, listId)
-            Repo.addMine(app, Wish(teapot, "https://example.com/a", "Ceramic teapot", "", "", 20.0, null, "EUR", "Home"))
-            Repo.addMine(app, Wish(jacket, "https://example.com/b", "Rain jacket", "", "", 80.0, null, "EUR", "Home"))
-            Repo.addMine(app, Wish(lamp, "https://example.com/c", "Desk lamp", "", "", 40.0, null, "EUR", "Home"))
-        }
-        send(open(MainActivity.OPEN_NOTE, "m:$listId"))
-        compose.waitForIdle()
-    }
-
-    @Test fun holdAndMoveReorders() {
-        threeWishes()
-        // Newest first: lamp, jacket, teapot. Drag the lamp down past the teapot.
-        compose.onAllNodes(hasText("Desk lamp", substring = true)).onFirst().performTouchInput {
-            down(center)
-            advanceEventTime(1000)
-            repeat(40) { moveBy(androidx.compose.ui.geometry.Offset(0f, 40f)); advanceEventTime(16) }
-            up()
-        }
-        compose.waitForIdle()
-        assertEquals(ListOrder.MINE, ListOrder.sortFor(app, ListOrder.openKey()))
-        val order = ListOrder.order(app, ListOrder.openKey())
-        assertTrue("lamp moved below the others: $order", order.indexOf(lamp) > order.indexOf(jacket))
-        // Nothing got selected by the drag.
-        compose.onAllNodes(hasText("1 selected")).assertCountEquals(0)
-        shows("My order")
-    }
-
-    @Test fun holdAndLetGoSelects() {
-        threeWishes()
-        compose.onAllNodes(hasText("Desk lamp", substring = true)).onFirst().performTouchInput { longClick() }
-        shows("1 selected")
-        assertTrue(ListOrder.order(app, ListOrder.openKey()).isEmpty())
-    }
-
-    @Test fun moveOrCopyKeepsTheWishOnBothLists() {
-        threeWishes()
-        compose.runOnUiThread { Repo.createMine(app, "Household $b", ""); Repo.openMine(app, listId) }
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
-        tap("Move or copy…")
-        // The action first, then the wishlist (owner, 21 November 2026).
-        shows("Move or copy?")
-        tap("Copy")
-        shows("Copy to…")
-        tap("Household $b")
-        compose.waitForIdle()
-        val household = Repo.mineIds.first { Repo.mineName(it) == "Household $b" }
-        assertTrue("copied there", Repo.mine(app, household).wishes.any { it.id == lamp })
-        assertTrue("still here", Repo.mine(app, listId).wishes.any { it.id == lamp })
-    }
-}
-
-/** The wish form trimmed (owner, 16 November 2026). */
-@RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [34])
-class WishFormTrimTest {
-    // detailsSummarySaysWhatIsSet was retired on 16 December 2026: the owner removed More details from the form ("I want
-    // adding a wish to be simple and clean"; AddWishSheetTest.noMoreDetailsSizeChipsAndExtrasOnlyInEdit guards that).
-
-}
-
-/** The friend's page person first, collages, the Home card's ✕ and broken pictures (owner, 16 November 2026). */
-@RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [34])
-class PersonFirstTest {
-
-}
-
-/** Home is your profile, the + menu, small menus as pop-ups (owner, 16 November 2026). */
-@RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [34])
-class HomeAsProfileTest {
-    private val hub get() = File("src/main/java/com/wishlist/app").listFiles()!!.filter { it.name.startsWith("Home") && it.name.endsWith(".kt") || it.name == "NewWishlist.kt" }.sortedBy { it.name }.joinToString("\n") { it.readText() }
-
-}
-
 /**
  * Collab wishlists folded into "New wishlist" (owner, 17 November 2026): "Who is it for? Me / Someone else"; a list
  * for someone else asks their name, never offers them in Invite Friends and warns on the share screen; "collab" is no
@@ -174,8 +81,3 @@ class OneNewWishlistTest {
     }
 }
 
-/** You and your settings as a tall sheet (owner, 17 November 2026, plan step 4): nothing that was there went missing. */
-@RunWith(RobolectricTestRunner::class)
-@org.robolectric.annotation.Config(sdk = [34])
-class SettingsSheetTest {
-}

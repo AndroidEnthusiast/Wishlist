@@ -346,4 +346,4 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ The first time
   - ✅ Empty, offline and errors
   - ✅ The whole app together (the book: one clickable app)
-  - 👉 Building it (`build.md`)
+  - ✅ Building it (`build.md`; version 3.0)

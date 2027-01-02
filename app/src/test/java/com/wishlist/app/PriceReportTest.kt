@@ -89,11 +89,10 @@ class PriceReportTest {
         }
     }
 
-    /** Owner, 7 December 2026: the link on a price page is "Report wrong price" (was "Price is wrong?"). */
-    @Test fun theLinkSaysReportWrongPrice() {
-        for (f in listOf("PriceHistory.kt", "old/PriceHistory.kt")) {
-            val t = java.io.File("src/main/java/com/wishlist/app/$f").readText()
-            assertTrue(f, t.contains("tr(\"Report wrong price\")") && !t.contains("tr(\"Price is wrong?\")"))
-        }
+    /** The price page offers it in one short question (owner, 2 January 2027: "Wrong price?"). */
+    @Test fun thePricePageAsksAboutAWrongPrice() {
+        val t = java.io.File("src/main/java/com/wishlist/app/ui/PricePage.kt").readText()
+        assertTrue(t.contains("tr(\"Wrong price?\")") && t.contains("st.report()"))
     }
+
 }

@@ -35,8 +35,7 @@ internal fun FormSteps(f: WishFormState, at: FormStep, edit: Wish?, pick: PhotoP
         FormStep.LINK -> OneField(tr("Link"), tr("Link"), f.url, tr("Paste a link"), 2000, tr("Done"), paste = true, onBack = back) { t ->
             val u = cleanUrl(t)
             if (t.isNotBlank() && u == null) tr("This isn’t a whole link. Copy it from the shop’s page.") else {
-                f.url = u.orEmpty(); f.field = f.url
-                if (u != null && u != edit?.url) f.photosFrom(u)
+                if (u == null) f.noLink() else { f.url = u; f.field = u; if (u != edit?.url) f.photosFrom(u) }
                 back(); null
             }
         }

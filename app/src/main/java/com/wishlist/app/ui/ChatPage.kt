@@ -64,7 +64,7 @@ internal fun FriendChat(peer: String, snack: SnackbarHostState, onBack: () -> Un
         head = { ChatHead(Friends.photos[peer], name, null, if (friend != null) ({ go(Deep.Person(peer, fromChat = true)) }) else null) },
         more = listOfNotNull(
             if (friend != null) Choice(tr("%s’s page", name), Icons.people) { go(Deep.Person(peer, fromChat = true)) } else null,
-            Choice(tr("Report"), Icons.flag, line = friend != null) { m.ask("report", peer) }, Choice(tr("Block"), Icons.block) { m.ask("block", peer) }
+            Choice(tr("Report"), Icons.flag, line = friend != null) { m.ask("report", peer) }, Choice(tr("Block"), Icons.block, danger = true) { m.ask("block", peer) }
         ),
         bar = { if (friend == null) Small(tr("You and %s are no longer friends, so you can’t send messages.", name), Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), size = 15f, align = TextAlign.Center) else ChatBar(chat, name, snack) },
         first = { Lock(tr("Only you and %s can read this", name)) }, loading = chat.loading && shown.isEmpty()

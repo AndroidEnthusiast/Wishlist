@@ -58,13 +58,10 @@ class CoopHistoryTest {
         assertEquals("s:AB12", coop.getStringExtra(MainActivity.OPEN_NOTE))
         assertFalse(coop.hasExtra(MainActivity.HISTORY_ID))
         assertEquals(83L, Targets.openIntent(c, 83L, "m:main").getLongExtra(MainActivity.HISTORY_ID, 0L))
-        assertTrue(File(src, "NotificationsScreen.kt").readText().contains("n.kind == \"target\" && !n.listKey.startsWith(\"s:\")"))
     }
 
     @Test fun aLinkThatCantBeReadOffersTheShopsPage() {
-        val add = File(src, "AddWish.kt").readText()
-        assertTrue(add.contains("if (st.cantRead && st.url.isNotBlank()) TextButton(") && add.contains("tr(\"Send the shop’s page\")"))
-        assertTrue(add.contains("ReportPageDialog(tr(\"Send the shop’s page\")"))
+        assertTrue(File(src, "ui/WishForm.kt").readText().contains("if (f.cantRead && !waits) PlainSend(f)"))
         // The file says what each step did, also when no page could be loaded at all.
         val h = PriceReport.header(w(86, null), "plain request", 0, null, "2.340", "nl-NL",
             listOf("plain request failed: SocketTimeoutException: Read timed out", "hidden browser: no page shown"))

@@ -12,9 +12,8 @@ import java.io.File
 class StatusBarStripTest {
     private fun src(f: String) = File("src/main/java/com/wishlist/app", f).readText()
 
-    @Test fun nothingIsDrawnUnderTheStatusBar() {
-        val d = src("DesignShapes.kt")
-        assertTrue(d.contains("WindowInsets.statusBars.getTop(") && d.contains("clipRect(top = bar) { chaosBackdrop(look) }"))
-        assertTrue("the small preview isn't at the top", src("Themer.kt").contains("lookBackdrop(look, fullScreen = false)"))
+    @Test fun pagesStartUnderTheStatusBar() {
+        for (f in listOf("ui/App.kt", "ui/Arrange.kt")) assertTrue(f, src(f).contains("windowInsetsPadding(WindowInsets.statusBars)"))
     }
+
 }

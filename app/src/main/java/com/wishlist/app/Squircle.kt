@@ -70,7 +70,7 @@ internal fun cornerCurve(radius: Float, smoothing: Float, limit: Float): CornerC
 
 /**
  * The outline: straight edges joined by smoothed corners (tl, tr, br, bl in pixels), drawn into [path] (emptied first;
- * the view morph reuses one on every frame, ListMorph.kt).
+ * a path can be reused on every frame).
  */
 internal fun squirclePath(size: Size, tl: Float, tr: Float, br: Float, bl: Float, smoothing: Float, path: Path = Path()): Path {
     val w = size.width; val h = size.height

@@ -38,7 +38,7 @@ internal fun personChoices(p: Person, m: PersonMenu, chat: Boolean): List<Choice
     return listOf(
         if (chat) Choice(tr("Chat with %s", name), Icons.chat) { go(Deep.Chat(p.id)) } else Choice(tr("Private note"), Icons.lock) { m.ask("note", p.id) },
         Choice(tr("Report"), Icons.flag, line = true) { m.ask("report", p.id) },
-        Choice(tr("Block"), Icons.block) { m.ask("block", p.id) },
+        Choice(tr("Block"), Icons.block, danger = true) { m.ask("block", p.id) },
         Choice(tr("Unfriend"), Icons.unfriend, danger = true) { m.ask("unfriend", p.id) }
     )
 }

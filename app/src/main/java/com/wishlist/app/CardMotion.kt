@@ -206,9 +206,7 @@ fun Modifier.motionCard(id: Long): Modifier = composed {
     }
     val gone = id in m.hidden
     val leave = m.leaving[id]
-    // While the view morphs (ListMorph.kt), only the new view's card says where it is.
-    val leaving = rememberLeaving()
-    this.onGloballyPositioned { if (!leaving()) m.bounds[id] = it.boundsInRoot() }
+    this.onGloballyPositioned { m.bounds[id] = it.boundsInRoot() }
         .graphicsLayer {
             val p = t.value
             val l = leave?.value ?: 0f

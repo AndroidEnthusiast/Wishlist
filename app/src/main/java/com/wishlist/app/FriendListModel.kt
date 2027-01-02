@@ -144,6 +144,5 @@ internal class FriendListState(
 
     /** The sort and the view are one choice for all lists (owner, 7 November 2026). */
     fun setSort(s: String) = Repo.setSort(ctx, s)
-    fun setView(v: String) = Repo.setView(ctx, v)
 
 }

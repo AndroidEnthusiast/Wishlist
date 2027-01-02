@@ -22,17 +22,9 @@ class AddWishSheetTest : NavigationBase() {
     private fun src(f: String) = File("src/main/java/com/wishlist/app", f).readText()
 
     @Test fun oneFieldForALinkOrAName() {
-        val f = form()
-        f.typed("Desk lamp")
-        assertEquals("Desk lamp", f.title); assertEquals("", f.url)
-        // A link typed by hand (not pasted) waits for the keyboard's Done.
-        f.field = "https://example.com/lam"
-        f.typed("https://example.com/lamp")
-        assertEquals("https://example.com/lamp", f.url); assertFalse(f.busy)
-        // Back to a name: the link goes.
-        f.typed("Lamp")
-        assertEquals("", f.url); assertEquals("Lamp", f.title)
-        assertTrue(looksLikeLink("https://shop.example/p")); assertFalse(looksLikeLink("a lamp from https"))
+        assertEquals("https://example.com/lamp", linkIn("https://example.com/lamp"))
+        assertEquals("typed without https", "https://www.ikea.com/nl/lamp", linkIn("www.ikea.com/nl/lamp"))
+        for (name in listOf("Desk lamp", "a lamp from https", "Dr. Martens", "No.5 perfume")) assertEquals(name, null, linkIn(name))
     }
 
     // The Paste button (owner, 23 December 2026, after Giftful): always there while the field is empty.
@@ -40,34 +32,23 @@ class AddWishSheetTest : NavigationBase() {
         assertEquals("https://shop.example/p", pasteInto("Look at this: https://shop.example/p"))
         assertEquals("Blue scarf", pasteInto("  Blue\n scarf "))
         assertEquals(null, pasteInto(null)); assertEquals(null, pasteInto("  \n"))
-        val f = form()
-        f.paste(null)
-        assertTrue(f.nothingToPaste); assertEquals("", f.field)
-        f.paste("Blue scarf")
-        assertFalse(f.nothingToPaste); assertEquals("Blue scarf", f.title); assertEquals("", f.url)
-        f.typed("")
-        assertEquals("✕ empties it", "", f.title)
-        f.paste("https://shop.example/p")
-        assertEquals("https://shop.example/p", f.url); assertTrue("reads the page at once", f.busy)
-        f.typed("")
-        assertEquals("", f.url); assertFalse(f.busy)
         // The clipboard is read on a tap only (Android tells the person each time an app reads it).
-        val s = src("AddWish.kt")
+        val s = src("ui/WishForm.kt")
         assertEquals(1, Regex("copiedText\\(ctx\\)").findAll(s).count())
-        assertTrue(s.contains("PasteButton { st.paste(copiedText(ctx)) }"))
+        assertTrue(s.contains("Nothing to paste yet. Copy a link first."))
     }
 
     @Test fun aPageThatCantBeReadIsSaid() {
         val f = form()
         f.useMeta(Meta("", "", "", null, "EUR", blocked = true))
         assertTrue(f.cantRead)
-        assertTrue(src("AddWish.kt").contains("Couldn’t read this page. Fill in the name and price, or share a screenshot."))
+        assertTrue(src("ui/WishForm.kt").contains("We couldn’t read this page. Fill in the name yourself; the link is saved."))
     }
 
     @Test fun somethingTypedMakesBackAsk() {
         val f = form()
         assertFalse(f.unsaved)
-        f.typed("Socks")
+        f.nameTyped("Socks"); f.title = "Socks"
         assertTrue(f.unsaved)
         val w = Wish(5, "", "Mug", "", "", null, null, "EUR", "")
         val e = form(w)

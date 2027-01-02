@@ -24,7 +24,7 @@ fun noteLine(n: PriceNote): String = when (n.kind) {
     "friend_ok" -> tr("accepted your friend request")
     "gift_binned" -> tr("Your reserved gift was moved to the bin")
     "gift_gone" -> tr("Your reserved gift was taken off the list")
-    "gift_owned" -> tr("Your reserved gift is already owned")
+    "gift_owned" -> tr("They already have a gift you reserved")
     "group_invite" -> tr("%s invited you to this wishlist group", n.currency)
     "group_declined" -> tr("declined “%s”", n.currency)
     "group_removed" -> tr("You are removed from this wishlist group")

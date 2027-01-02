@@ -74,7 +74,6 @@ class WishFormModelTest {
         f.url = "https://shop.example/ring"
         f.useMeta(Meta("Ring", "", "", null, "USD"))
         assertEquals("", f.price); assertFalse(f.priceToCheck)
-        assertTrue(src("AddWish.kt").contains("PriceField(st, Modifier.weight(1f))"))
         val h = form(); h.url = "https://shop.example/ring"
         h.useMeta(Meta("Ring", "", "", 349.99, "USD"))
         assertEquals("349.99", h.price)
@@ -99,7 +98,7 @@ class WishFormModelTest {
         f.field = "https://shop.example/ring"; f.url = f.field
         f.useMeta(Meta("Ring", "", "https://img.example/r.jpg", null, "USD", images = listOf("https://img.example/r.jpg", "https://img.example/r2.jpg")))
         f.err = "No price found on that page. Add it to track price drops."
-        f.typed("")
+        f.noLink()
         assertEquals("", f.err)
         assertTrue("the old product's photos go with its link", f.photos.isEmpty())
     }

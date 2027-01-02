@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 /*
  * The open list's state holder (the rebuild, owner 19 November 2026; MAP "How a screen is built"): what the list
  * screen ([HomeScreen] in ListScreen.kt) shows besides the wishes themselves (the category, the search, which wishes
- * are selected, which dialog is open), and everything a tap there changes (Reserve, ♥ Love it, the view, the sort).
+ * are selected, which dialog is open), and everything a tap there changes (Reserve, ♥ Love it, the sort).
  * Which wishes show, in which order, is decided by [shownWishes] and [keptOrder], plain functions the checks test.
  * The data stays in Repo (your lists) and Shared (wishlists you make with others).
  */
@@ -50,7 +50,6 @@ internal class ListModel(private val ctx: Context) {
     /** ♥ Love it on your own list. */
     fun toggleLove(w: Wish) = Repo.replace(ctx, w.copy(star = !w.star))
     /** Rows, Two per row or Large cards, for all your lists. */
-    fun setView(v: String) = Repo.setView(ctx, v)
     /** This list's sort ("My order" included). */
     fun setSort(listKey: String, s: String) = ListOrder.setSort(ctx, listKey, s)
 }

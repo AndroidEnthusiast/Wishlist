@@ -69,7 +69,7 @@ internal fun LinkPage(f: Friend, snack: SnackbarHostState, onBack: () -> Unit) {
         Choice(tr("Share"), Icons.share) { sendText(ctx, shareLink(f.code)) },
         Choice(tr("Remove this wishlist"), Icons.bin, danger = true, line = true) {
             onBack(); Repo.removeFriend(ctx, f.code)
-            app.scope.launch { if (snack.showToast(tr("Removed from Friends"), tr("Undo")) == SnackbarResult.ActionPerformed) Repo.addFriend(ctx, f) }
+            app.scope.launch { if (snack.showToast(tr("Removed from your friends"), tr("Undo")) == SnackbarResult.ActionPerformed) Repo.addFriend(ctx, f) }
         }
     ))
 }

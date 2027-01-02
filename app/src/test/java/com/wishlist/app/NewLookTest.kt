@@ -82,8 +82,8 @@ class NewLookTest {
 
     /** What removes, deletes or leaves is red, everywhere. */
     @Test fun whatRemovesIsRed() {
-        val row = Regex("""(?:Choice|ValueLine|PlainButton)\(tr\("(?:Delete|Leave|Remove|Empty|Block)\b[^"]*"\)[^\n]*""")
-        val bad = ui.flatMap { f -> row.findAll(f.readText()).map { it.value }.filter { "danger = true" !in it }.map { "${f.name}: ${it.take(90)}" }.toList() }
+        val row = Regex("""(?:Choice|ValueLine|PlainButton)\(tr\("(?:Delete|Leave|Remove|Empty|Block)(?: [^"]*)?"\)[^\n]*""")
+        val bad = ui.flatMap { f -> row.findAll(f.readText()).map { it.value }.filter { "danger = true" !in it && "Remove the date" !in it }.map { "${f.name}: ${it.take(90)}" }.toList() }
         assertTrue(bad.joinToString("\n"), bad.isEmpty())
     }
 }

@@ -53,8 +53,10 @@ class FriendPageTest : NavigationBase() {
         shows("Reserved by you")
         compose.onAllNodes(hasText("Reserved by you") and hasClickAction()).onFirst().performClick()
         repeat(4) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+        tap("Unreserve")
+        repeat(4) { compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
         assertEquals("no Unreserve? pop-up", 0, compose.onAllNodes(hasText("Unreserve?")).fetchSemanticsNodes().size)
-        shows("Unreserved"); shows("Undo")
+        shows("Not reserved any more"); shows("Undo")
     }
 
 }

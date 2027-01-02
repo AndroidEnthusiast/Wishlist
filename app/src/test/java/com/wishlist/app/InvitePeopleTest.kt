@@ -29,12 +29,12 @@ class InvitePeopleTest : NavigationBase() {
     private val src = File("src/main/java/com/wishlist/app")
     private fun read(vararg f: String) = f.joinToString("\n") { File(src, it).readText() }
 
-    @Test fun pickersOnlyOfferFriendsNotInOrInvited() {
-        assertTrue("val taken = g.members.map { it.id }.toSet() + g.invited" in read("GroupMembers.kt"))
-        assertTrue("Share group link" !in read("GroupMembers.kt"))
-        assertTrue("val taken = x.members.map { it.id }.toSet() + x.invited.map { it.first }" in read("ExchangeRows.kt"))
-        assertTrue("friends.filter { it.id !in t }" in read("GiftInviteViews.kt"))
-        // Who is on a Co-op list comes from the server: members first, then the invitations not taken up yet.
+    @Test fun whoIsInOrInvitedCantBeInvitedAgain() {
+        // One sheet for groups and gift exchanges: it gets who is in and who was invited already.
+        assertTrue("g.members.map { it.id }.toSet(), g.invited" in read("ui/GroupSheets.kt"))
+        assertTrue("x.members.map { it.id }.toSet(), x.invited.map { it.first }.toSet()" in read("ui/ExchangeSheets.kt"))
+        // Who is on a shared wishlist comes from the server: members first, then the invitations not taken up yet.
         assertTrue("ids(\"invited\").filter { it !in members }" in read("GiftInvites.kt"))
     }
+
 }

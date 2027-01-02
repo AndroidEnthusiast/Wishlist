@@ -310,6 +310,29 @@ class WishPressTest : NavigationBase() {
         aListIsOpen()
     }
 
+    /** Copying keeps the wish on both wishlists; what it was about stays as it is. */
+    @Test fun copyingKeepsTheWishOnBoth() {
+        start()
+        val name = "Household ${System.nanoTime()}"
+        compose.runOnUiThread { val was = Repo.openMine; Repo.createMine(app, name, ""); Repo.openMine(app, was) }
+        step()
+        press("Ceramic teapot", hold = true); press("Move or copy"); press("Copy"); press(name)
+        val there = Repo.mineIds.first { Repo.mineName(it) == name }
+        org.junit.Assert.assertTrue("copied there", Repo.mine(app, there).wishes.any { it.label == "Ceramic teapot" })
+        org.junit.Assert.assertTrue("still here", Repo.myWishes.any { it.id == 201L })
+    }
+
+    /** "Change the order": tap a wish to send it to the top; saved with Done, and then it is your own order. */
+    @Test fun yourOwnOrder() {
+        start()
+        press("Newest first"); press("Change the order")
+        compose.onAllNodes(hasContentDescription("Ceramic teapot, number", substring = true) and hasClickAction()).onFirst().performClick(); step()
+        press("Move to the top"); press("Done")
+        val order = ListOrder.order(app, ListOrder.openKey())
+        org.junit.Assert.assertEquals(ListOrder.MINE, ListOrder.sortFor(app, ListOrder.openKey()))
+        org.junit.Assert.assertEquals(201L, order.first())
+    }
+
     /** One choice, then how you got it (owner, 1 January 2027: "I got it" was poor copy). */
     @Test fun aGiftGoesToBoughtAndReceived() {
         start()

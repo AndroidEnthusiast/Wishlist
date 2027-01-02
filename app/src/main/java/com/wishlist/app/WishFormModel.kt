@@ -231,35 +231,10 @@ internal class WishFormState(
         }
     }
 
-    /**
-     * Typed into "Link or name": a whole link pasted reads its page at once ([go]); a link typed by hand waits for the
-     * keyboard's Done; anything else is the wish's name, and then there is no link.
-     */
-    fun typed(v: String) {
-        nothingToPaste = false
-        val before = field
-        field = v
-        val t = v.trim()
-        if (looksLikeLink(t)) {
-            url = t
-            if (v.length - before.length > 3) go(t)
-        } else {
-            reading?.cancel(); busy = false; lookingForPrice = false; cantRead = false
-            // What was said about the link's page goes with the link (owner, 10 December 2026: it stayed after clearing it).
-            if (url.isNotBlank()) { err = ""; checkPrice = false; photos = emptyList(); sizes = emptyList() }
-            url = ""
-            if (edit == null || edit.url.isBlank()) { title = v; if (v.isNotBlank()) nameErr = false }
-        }
-    }
-
-    /** Paste was tapped with nothing copied: said under the field until something is filled in. */
-    var nothingToPaste by mutableStateOf(false)
-        private set
-
-    /** Paste: the copied link reads its page at once, other text is the name ([pasteInto]). */
-    fun paste(copied: String?) {
-        val t = pasteInto(copied)
-        if (t == null) nothingToPaste = true else typed(t)
+    /** The link went (Edit wish › Link, emptied): what was said about its page and the product's photos go with it. */
+    fun noLink() {
+        reading?.cancel(); busy = false; lookingForPrice = false; cantRead = false
+        err = ""; checkPrice = false; photos = emptyList(); sizes = emptyList(); url = ""; field = ""
     }
 
     /** The name changed in its field: with no link, "Link or name" holds the name, so it follows. */

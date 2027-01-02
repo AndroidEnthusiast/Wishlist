@@ -109,7 +109,7 @@ private fun First(f: WishFormState, pick: PhotoPick, onRead: () -> Unit, more: @
     var nothing by remember { mutableStateOf(false) }
     fun next(raw: String) {
         val t = pasteInto(raw) ?: return
-        val url = if (looksLikeLink(t)) t else if (Regex("^(www\\.)?[\\w-]+(\\.[\\w-]+)+/\\S*$").matches(t)) "https://$t" else null
+        val url = linkIn(t)
         if (url != null) { f.field = url; f.go(url) } else { f.field = t; f.title = t }
         onRead()
     }

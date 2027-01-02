@@ -36,7 +36,7 @@ fun Alerts.notifyGiftLost(c: Context, code: String, gift: Boolean, id: Long, tit
         .setContentIntent(pi)
         .setAutoCancel(true)
     NotifyPace.post(c, nid, n, NotifyPace.Bundle(
-        "lost:$listKey", if (owned) tr("“%s” is already owned", title) else tr("“%s” was removed", title),
+        "lost:$listKey", if (owned) tr("They already have “%s”", title) else tr("“%s” was removed", title),
         { k -> tr("%1\$d gifts you reserved are no longer on %2\$s", k, place) }
     ))
 }
@@ -65,7 +65,7 @@ fun Alerts.giftLostTitle(place: String) = tr("A gift you reserved is no longer o
 
 /** "“AirPods” was removed. Tap to pick another gift." (or "…is already owned. …"). */
 fun Alerts.giftLostText(title: String, owned: Boolean) =
-    if (owned) tr("“%s” is already owned. Tap to pick another gift.", title) else tr("“%s” was removed. Tap to pick another gift.", title)
+    if (owned) tr("They already have “%s”. Tap to pick another gift.", title) else tr("“%s” was removed. Tap to pick another gift.", title)
 
 /**
  * A Friend invited you to a gift list (owner, 7 November 2026: "inviting and fun"): a colourful gift picture, the

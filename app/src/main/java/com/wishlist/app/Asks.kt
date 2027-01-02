@@ -113,7 +113,7 @@ object Asks {
         "recent" -> tr("It’s still being bought. You can ask again in a week.")
         "free" -> tr("It’s free now. You can reserve it.")
         "mine" -> tr("You reserved this one yourself.")
-        "passed" -> tr("The occasion has passed.")
+        "passed" -> tr("You can’t ask any more: the day it was for has passed.")
         else -> tr("Couldn’t ask. Check your connection.")
     }
 
@@ -184,7 +184,7 @@ object Asks {
                 if (!answer(ask, yes)) tr("This question was already answered.")
                 else if (yes) tr("Thanks! They’ll hear you’re still buying it.") else tr("Done. Someone else can reserve it now.")
             } catch (e: Exception) {
-                tr("Couldn’t answer. Check your connection and answer in Gifts I reserved.")
+                tr("Couldn’t answer. Check your connection and answer in Reserved gifts.")
             }
             Notifications.markRead(app, "ask", "v:", ask)
             Toast.makeText(app, msg, Toast.LENGTH_LONG).show()
@@ -235,7 +235,7 @@ object Asks {
             "ask_remind" -> {
                 Notifications.add(c, kind, "v:", t, wishId = ask, extra = where)
                 Alerts.notifyAutoAsk(c, kind, ask, tr("2 days left: still buying “%s”?", t),
-                    tr("Answer in Gifts I reserved, or it becomes free for others."))
+                    tr("Answer in Reserved gifts, or it becomes free for others."))
             }
         }
     }

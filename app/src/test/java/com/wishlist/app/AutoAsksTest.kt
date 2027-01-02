@@ -112,14 +112,15 @@ class AutoAsksTest {
     @Test fun wiredInEverywhere() {
         // The app says it can answer (only with a profile, so the question reaches it with a push).
         assertTrue(File(dir, "GiftInvites.kt").readText().contains("Asks.autoOn()"))
-        // Three answers on the question, in both styles (the same block).
-        val block = File(dir, "AskBlock.kt").readText()
-        assertTrue(block.contains("tr(\"Still buying\")") && block.contains("tr(\"I bought it\")") && block.contains("tr(\"Unreserve\")"))
-        // The grey Bought line in both styles; the lines on both Notifications pages.
-        for (f in listOf("Reserved.kt", "old/Reserved.kt")) assertTrue(f, File(dir, f).readText().contains("tr(\"Bought\")"))
-        for (f in listOf("NotificationsScreen.kt", "old/NotificationsScreen.kt")) assertTrue(f, File(dir, f).readText().contains("\"ask_auto\", \"ask_remind\" -> Asks.noteLine"))
+        // Three answers on the question, on Reserved gifts.
+        val page = File(dir, "ui/GiftsPage.kt").readText()
+        for (t in listOf("Yes, I am", "I bought it", "Unreserve")) assertTrue(t, page.contains("tr(\"$t\")"))
+        // The same question waits on Notifications.
+        val notes = File(dir, "ui/NotesPage.kt").readText()
+        assertTrue(notes.contains("\"ask_auto\"") && notes.contains("\"ask_remind\""))
         // The server: version 3 of supabase-together.sql, with the answers and the timer.
         val sql = File("../supabase-together.sql").readText()
         assertTrue(sql.contains("wl_ask_reply") && sql.contains("wl_ask_auto_on") && sql.contains("'supabase-together.sql', 3"))
     }
+
 }

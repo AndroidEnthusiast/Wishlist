@@ -31,10 +31,9 @@ class SoldOutTest {
         assertEquals("Sold out", soldLine(w(1, sold = 5L, url = "")))
     }
 
-    @Test fun everyCardAndTheWishPageShowTheLabel() {
-        for (f in listOf("RowCard.kt", "CompactCard.kt", "old/RowCard.kt", "old/CompactCard.kt", "old/WishCard.kt", "WishPage.kt"))
-            assertTrue(f, File(dir, f).readText().contains("if (w.soldOut)") && File(dir, f).readText().contains("SoldOutLabel("))
-        assertTrue(File(dir, "WishPageBody.kt").readText().contains("soldLine(w)"))
+    @Test fun everyCardAndTheWishPageSayIt() {
+        assertTrue("under every photo", File(dir, "ui/Wall.kt").readText().contains("if (w.soldOut) Words("))
+        assertTrue("on the wish's page", File(dir, "ui/WishBody.kt").readText().contains("soldLine(w)"))
     }
 
     @Test fun giversSeeItInGiftsIReserved() {

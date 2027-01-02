@@ -1,16 +1,6 @@
 package com.wishlist.app
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-
-/*
- * Add a wish and Edit wish (design reset part 7, owner 4 December 2026; docs/decisions/design-reset.md "Part 7"): the
- * prototype's sheet; since 16 December 2026 (owner, after Giftful's form; docs/decisions/shopping.md "Add a wish, the
- * new form") with labels above the boxes: "Link or name" (not when the link came with the form), the photo row, Name,
- * Price | Save to, size chips, Private, (Edit: category and how many) and the button. Used inside the + sheet (PlusSheet.kt), for
- * Edit and for Screenshot to wish ([WishDialog]); what it holds and does is WishFormState (WishFormModel.kt), its parts
- * are in AddWishParts.kt.
- */
+/* What Paste does in "Link or name" (ui/WishForm.kt). */
 
 /** What was copied in another app, as text; null when nothing was. Read only when Paste is tapped. */
 internal fun copiedText(ctx: android.content.Context): String? = try {
@@ -29,3 +19,7 @@ internal fun pasteInto(copied: String?): String? {
     Regex("https?://\\S+").find(t)?.value?.let { cleanUrl(it) }?.let { return it }
     return t.replace(Regex("\\s+"), " ").take(PASTED_NAME)
 }
+
+/** The link in what was typed or pasted into "Link or name", also without https://; null when it is a name. */
+internal fun linkIn(t: String): String? =
+    if (looksLikeLink(t)) t else if (Regex("^(www\\.)?[\\w-]+(\\.[\\w-]+)+/\\S*$").matches(t)) "https://$t" else null

@@ -31,7 +31,7 @@ class NotesGoneTest {
         assertEquals("", WishCols("u", "t", "d", "", null, null, "EUR", "", false, false, "n", "", "", 0L, "", 0L, false, 1, "", 0L, null, 0L, false, "").toWish(1L).desc)
         assertTrue(wishPageDetails(w, coop = false).none { it.second == "My words" || it.second == "Blue please" })
         assertTrue(File(src, "Sorting.kt").readText().contains("listOf(w.title, w.category, hostOfUrl(w.url))"))
-        assertFalse(File(src, "AddWishParts.kt").readText().contains("tr(\"Note\")"))
+        assertFalse(File(src, "ui/WishForm.kt").readText().contains("tr(\"Note\")"))
     }
 
     @Test fun theWebPagesHaveNoNotesEither() {
