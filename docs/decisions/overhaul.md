@@ -206,13 +206,19 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   itself; New / Earlier with the time; price drops together in one line that unfolds; tap opens it, swipe or hold deletes
   with Undo; ⋮ = Notification settings, Delete all (keeps unanswered questions, Undo instead of a question). A blue dot on
   the bell. On the phone itself also buttons (Accept / No thanks, Reply). Questions on top until answered.
-- **Wishlist groups, proposed** (the book): 1 person by person, each with their wishes as loose photos in a row (Claude's pick)
-  or 2 all wishes at once with faces as buttons; people who haven't joined yet are shown; "You bring “Birthday” · Change";
-  "New wishlist group" on one sheet (name, friends, your wishlist); joining always asks which wishlist you bring; removing
-  someone is in Group settings with Undo (was: only by holding); faces instead of a group photo (the photo goes).
-  Asked: **a group chat?** It was planned on 3 November 2026 but **never built** (Claude wrongly said it existed in the
-  Messages round). Claude's advice: leave it out of this overhaul and put it on the parking lot: new server part, and
-  locking messages for people without the app is hard. "All chats in Messages" then means friends and gift exchanges.
+- **Wishlist groups: person by person** (owner, 2 January 2027; `docs/designs/book/groups-1.html` and the book): each with their
+  wishes as loose photos in a row; people who haven't joined yet are shown; "Your connected wishlist: Birthday · Change";
+  "New wishlist group" on one sheet (name, friends, your wishlist); joining always asks which wishlist to connect; removing
+  someone is in Group settings with Undo (was: only by holding); faces instead of a group photo (still open: the owner asked what the
+  group photo is).
+  **No group chat now: parking lot** (owner; it was planned on 3 November 2026 but never built). "All chats in Messages"
+  means friends and gift exchanges.
+- **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
+  enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
+  is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
+  says what happens; (3) one word for one thing (Decline, never also "No thanks"; Take photo / Choose photo); (4) a line is
+  clear without the rest of the screen. Before showing a mock-up: read every text against these, and run
+  `python3 docs/designs/words.py <page>` (refused words) next to `icons.py`. The reviewed list is in the book ("Clearer words").
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
