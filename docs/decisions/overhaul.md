@@ -268,12 +268,20 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   "Save your recovery key" until it's saved, then a row "Recovery key · Saved". The key's page shows the key at once (no Share:
   it says to give it to nobody), "Use the key from my old phone" (asks before replacing), Backup file. Moves to App settings:
   Theme, Blocked people, Delete my profile, the version. Your numbers and the **levels** (Gold … Iconic): asked whether they go.
-- **App settings, proposed** (the book): 1 most on one page (Claude's pick): Light, dark and colour; Notifications (own page);
+- **App settings, done** (owner, 2 January 2027: "Most of it on one page, gen z chaos should stay and all of the changes we
+  made should be applied in gen z chaos style as well … Keep the other colours"): version 1. **Gen Z chaos stays**, and
+  Green and Black too (Claude's reading of "the other colours"; told the owner). Proposal was: 1 most on one page (Claude's pick): Light, dark and colour; Notifications (own page);
   Who can see new wishlists; Currency for new wishes; Blocked people (only when there are any); Share this app, Privacy,
   Licences, Delete my profile, the version; or 2 a short list with a page per row. Asked: Gen Z chaos goes (a second design:
   every screen is built twice, `old/`); Forest (green means cheaper), Black goes too; Blue, Purple, Teal, Pink stay.
   Notifications off on the phone: a card with "Open phone settings"; price checks held back by Android: the same card, "Allow".
   Delete my profile: who takes over shared things, then what is deleted, with "Save a backup file first".
+- **Gen Z chaos in the new design, proposed** (the book; owner, same day: "make absolutely sure gen z keeps its own authentic
+  design style while creating the new screens"): the new layouts, drawn with today's Gen Z chaos values (`DesignShapes.kt`:
+  tilts, 3 dp lines, hard shadows, dots, circles; your colour on buttons; Bungee, Bricolage Grotesque, Caveat). 1 everything
+  on tilted cards, as now (Claude's pick); 2 only the photos on cards. A wish without a photo keeps its candy colour. The
+  style of 2.366 is saved in `themes/gen-z-chaos-2.366/` (README: how to put it back). Every later screen is shown and built
+  in both styles; same layout, its own surfaces. App settings' first version: `docs/designs/book/app-settings-1.html`.
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -322,6 +330,7 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Bought, received and the bin
   - ✅ Importing wishes
   - ✅ Your profile
-  - 👉 App settings
+  - ✅ App settings
+  - 👉 Gen Z chaos in the new design
   - ⬜ First time, empty, offline and errors
   - ⬜ The whole app together, then building it
