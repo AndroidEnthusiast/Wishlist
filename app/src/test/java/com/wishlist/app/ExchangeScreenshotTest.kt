@@ -6,6 +6,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Test
 import java.time.LocalDate
@@ -67,6 +69,16 @@ class ExchangeScreenshotTest : NavigationBase() {
         open(null); shot("list_dark")
         open("gx1"); shot("before_dark")
         open("gx2"); shot("after_dark")
+    }
+
+    /** After the draw, as the organiser: who has opened their name. */
+    @Test fun organiserAfter() {
+        compose.mainClock.autoAdvance = false
+        pretend()
+        compose.runOnUiThread { Exchanges.list = Exchanges.list.map { if (it.id == "gx2") it.copy(organiser = it.members[0].id, organiserName = "Sam") else it } }
+        open("gx2")
+        compose.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.1f) }
+        shot("organiser")
     }
 
     @Test fun leaveAndRules() {

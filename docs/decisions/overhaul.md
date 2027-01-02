@@ -213,18 +213,38 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   **"Cover photo"** (owner), optional, set like a wishlist's; without one, the faces and wishes show which group it is.
   **No group chat now: parking lot** (owner; it was planned on 3 November 2026 but never built). "All chats in Messages"
   means friends and gift exchanges.
-- **Gift exchange, proposed** (the book): 1 your person first: big face, "You're buying for Jip", "Ask secretly", their wishes as
-  loose photos (Claude's pick) or 2 everything in a list. Before the draw: people with "Joined / Hasn't joined yet", "Who shouldn't
-  buy for each other" (was Rules; pairs, both ways), "Draw names" always at the bottom; guests read "Mum will draw the names.
-  You'll get a notification." After the draw: tap the gift, then confetti. Themes with emoji covers and "12 days to…" go: a
-  cover photo like everywhere else. "Draw check" becomes "3 people know who to buy for". One-way rules go (asked). "Show who
-  bought for whom" only for the organiser and only from the exchange date. Home never shows who you're buying for. Their page
-  opened from the exchange offers "Ask secretly" instead of "Chat", so nobody gives themselves away.
+- **Gift exchange: your person first** (owner, 2 January 2027): big face, "You're buying for Jip", **"Ask an anonymous question"**,
+  their wishes as loose photos. Gone (owner): themes, countdown, one-way rules. The 7-day reminder stays. Before the draw: people
+  with "Joined / Hasn't joined yet", "Who shouldn't buy for each other" (pairs, both ways). Cover photo like everywhere. "Show who
+  bought for whom": organiser only, from the exchange date. Home and every push never name who you're buying for. Their page opened
+  from the exchange has no open "Chat", only "Ask an anonymous question".
+  - **One word for it: you draw a name.** The organiser taps **"Start the draw"** (the server still pairs everyone at once, so it
+    never fails); then everyone taps **"Draw a name"** (the gift, confetti) = opens the name they already have.
+  - **"Your Secret Santa" and the shuffle icon there go** (owner: "weird"): the row is "Reply to the person buying for you" with
+    their last message and the chat icon ("Message the person buying for you" without one). In Messages: "The person buying for you", a "?" face.
+- **Reminder to draw a name** (owner asked for it, 2 January 2027; built in the one big build; in the book):
+  - **Only the organiser sees who hasn't drawn** ("2 of 5 people have drawn a name", "Only you can see this"). Participants get no
+    names and no count; the server already leaves `seen` empty for them (`supabase-exchange.sql`), keep that.
+  - **Organiser, 18 days before** (two and a half weeks; at least one person hasn't drawn): push "3 people haven't drawn a name
+    yet". A tap opens the exchange with the sheet "Send reminder to Jip and Noor" on top. Ignored: it stays as a card at the top of
+    Notifications (Send reminder / Not now). On the exchange page "Send reminder" is there at any time after the draw starts.
+  - **The reminder goes only to people who haven't drawn**; the server decides that at the moment of sending, not the phone.
+    They get a push "Draw a name for Family Christmas" and one card in Notifications ("Draw a name"); a new reminder replaces
+    the card, never a second one. Drawing a name takes the card and the push away. Everyone drawn: the organiser's card goes too,
+    and an old push opens "Everyone has drawn a name".
+  - Also: starting the draw tells all participants "You can draw a name now"; 7 days before, whoever hasn't drawn reads "You
+    haven't drawn a name yet" instead of "Do you have a gift yet?". The organiser is never in their own reminder; their own page shows "Draw a name".
+  - At most one reminder a day per exchange (button: "Reminder sent today"), checked on the server. Without the app there is no
+    push: that person has "Share link" in the sheet. Offline: "Couldn't send. Check your connection.", nothing is marked as sent.
+  - The server sends these (scheduled, like the day-5 reminder in `supabase-together.sql`), not the phone: a sleeping phone may not miss it.
+  - Asked: what if the draw starts less than 18 days before, or there is no date (Claude: 3 days after the start of the draw)?
+    And the draw not started at 18 days (Claude: the organiser gets "You haven't started the draw yet").
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
   says what happens; (3) one word for one thing (Decline, never also "No thanks"; Take photo / Choose photo); (4) a line is
-  clear without the rest of the screen. Before showing a mock-up: read every text against these, and run
+  clear without the rest of the screen. **The test (owner corrected it again, same day: "Ask secretly", "3 people know who to buy
+  for"): would someone who has never seen the app know what it says and what a tap does?** Before showing a mock-up: read every text against these, and run
   `python3 docs/designs/words.py <page>` (refused words) next to `icons.py`. The reviewed list is in the book ("Clearer words").
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
