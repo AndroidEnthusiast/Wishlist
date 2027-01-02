@@ -282,12 +282,17 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   on tilted cards, as now (Claude's pick); 2 only the photos on cards. A wish without a photo keeps its candy colour. The
   style of 2.366 is saved in `themes/gen-z-chaos-2.366/` (README: how to put it back). Every later screen is shown and built
   in both styles; same layout, its own surfaces. App settings' first version: `docs/designs/book/app-settings-1.html`.
-- **The first time, proposed** (the book; split from "empty, offline and errors": one topic per round). Now: 4 steps, then the
+- **The first time, done** (owner, 2 January 2027: version 1, the friend's wishlist before the name, the recovery key at 3 wishes; split from "empty, offline and errors": one topic per round). Now: 4 steps, then the
   notifications and background questions. New: 1 a page with photos ("Get started", "I used this app before" = recovery key,
   Privacy), then only your name (Claude's pick); or 2 both on one page. The wishlist is made for you ("Sam's wishlist"); Home
   shows "Add your first wish" and "Wishes from another app · Import". A friend's link opens the wishlist first, the name after.
   Reserving is explained in the share sheet the first time; the recovery key card comes on Home at 3 wishes ("Not now" leaves it
   in your profile); the phone asks about notifications at the first friend or price alert. The book has a Gen Z chaos button.
+- **Empty, offline and errors, proposed** (the book; `first-time-1.html` is the round before). Offline: 1 a line "You're
+  offline" at the top of every page (Claude's pick; a tap shows what still works), or 2 only when something fails. Own wishes
+  and messages are sent later; reserving and changing a shared wishlist need internet. A link added offline is saved as "Wish
+  from Lululemon"; name, photo and price are filled in later (new to build). Errors give the real reason: offline, our side,
+  no longer shared, an app that's too old. Empty pages: one look (pictures or an icon, a title, one line, a button if useful).
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -338,6 +343,6 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Your profile
   - ✅ App settings
   - ✅ Gen Z chaos in the new design
-  - 👉 The first time
-  - ⬜ Empty, offline and errors
+  - ✅ The first time
+  - 👉 Empty, offline and errors
   - ⬜ The whole app together, then building it
