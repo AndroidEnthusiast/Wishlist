@@ -288,7 +288,7 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   shows "Add your first wish" and "Wishes from another app · Import". A friend's link opens the wishlist first, the name after.
   Reserving is explained in the share sheet the first time; the recovery key card comes on Home at 3 wishes ("Not now" leaves it
   in your profile); the phone asks about notifications at the first friend or price alert. The book has a Gen Z chaos button.
-- **Empty, offline and errors, proposed** (the book; `first-time-1.html` is the round before). Offline: 1 a line "You're
+- **Empty, offline and errors, done** (owner, 2 January 2027: "A line at the top, and yes that name is okay"; `empty-offline-1.html`). Was proposed: offline: 1 a line "You're
   offline" at the top of every page (Claude's pick; a tap shows what still works), or 2 only when something fails. Own wishes
   and messages are sent later; reserving and changing a shared wishlist need internet. A link added offline is saved as "Wish
   from Lululemon"; name, photo and price are filled in later (new to build). Errors give the real reason: offline, our side,
@@ -344,5 +344,6 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ App settings
   - ✅ Gen Z chaos in the new design
   - ✅ The first time
-  - 👉 Empty, offline and errors
-  - ⬜ The whole app together, then building it
+  - ✅ Empty, offline and errors
+  - 👉 The whole app together (the book: one clickable app, with the owner)
+  - ⬜ Building it
