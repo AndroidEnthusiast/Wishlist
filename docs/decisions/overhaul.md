@@ -138,11 +138,14 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   friends' faces to tick, then "Send to Noor"; Copy link and Other apps; Who can see this wishlist. Only me or My friends: one
   question in the sheet before it opens to more people. **Your own link opens your own wishlist on your phone**, in place of
   the warning (owner agrees). Together: the same card, "Invite people", and "On this wishlist" (who's on it).
-- **Adding a wish, proposed** (the book; the + menu is its own round after this): 1 one box first ("Paste a link or type a name",
-  Paste, Take photo, Choose photo), then a big photo, name and price without boxes (Claude's pick); 2 three choices first,
-  then a small photo beside the name. Under "Wishlist": another wishlist, and "Make this wish private", so a private
-  wish is never online for a moment. Can't be read / already on a wishlist: one line at the top; adding still works. The
-  question before closing with something typed stays.
+- **Adding a wish is done** (owner, 2 January 2027; `docs/designs/book/add-1.html`): **one box first** ("Paste a link or type a name",
+  Paste, Take photo, Choose photo), then a **small photo** beside the name and price (no boxes), the shop's photos, sizes only
+  when the shop has them, "Wishlist: Birthday ›" and **"Make this wish private" directly in view** (not on a wishlist together;
+  also in Edit). Can't be read / already on a wishlist: one line at the top; adding still works. The question before
+  closing with something typed stays. Friends never see a private wish's photo in a cover.
+- **The + menu on Home, proposed** (the book): 1 it unfolds from the +, which turns into ✕ (Claude's pick): Add a wish, a line, New
+  wishlist, New group, New gift exchange, names only; 2 the + opens Add a wish at once, the other three below it. "Import
+  wishes" moves to the first minutes with the app and App settings (asked). Inside a wishlist "Add a wish" stays one tap.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -164,8 +167,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ A wish’s menu: what stays, what goes
   - ✅ A wishlist’s ⋮ menu, sorting and your own order
   - ✅ Sharing a wishlist
-  - 👉 Adding a wish
-  - ⬜ The + menu
+  - ✅ Adding a wish
+  - 👉 The + menu
   - ⬜ Editing a wish and its photo
   - ⬜ Price history
   - ⬜ Friends and a friend’s wishlist
