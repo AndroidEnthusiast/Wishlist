@@ -239,14 +239,21 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - The server sends these (scheduled, like the day-5 reminder in `supabase-together.sql`), not the phone: a sleeping phone may not miss it.
   - **Yes to all** (owner): the draw starts less than 18 days before, or there is no date: the organiser hears it 3 days after the
     start of the draw. The draw not started at 18 days: the organiser gets "You haven't started the draw yet".
-- **Shops, proposed** (the book): 1 everything on one page: search, "My shops", "All shops" with kinds (Claude's pick; replaces
-  the two tabs of 19 December) or 2 two tabs as now. Both: the page is called "Shops"; "Add a shop" beside the title (web address,
+- **Shops: everything on one page** (owner, 2 January 2027; `docs/designs/book/shops-1.html`): search, "My shops", "All shops" with
+  kinds; replaces the two tabs of 19 December. The page is called "Shops"; "Add a shop" beside the title (web address,
   then the name and logo fill themselves); "Recently opened" appears when you tap the search box; the letter strip shows
   only while scrolling; the "Logos download on Wi-Fi" bar goes (all logos together are under 4 MB; they load by themselves); saving: the
   bookmark in the shop, or hold a shop. Searching: shops that match, then 'Search for "blanket" at' Bol.com, Amazon, Coolblue,
   Wehkamp, Zalando, de Bijenkorf, Google: one tap opens the results there, the row of shops stays on top. In a shop: the product you
   are looking at (photo, name, price) next to "Add wish"; no product recognised: "Add wish" says to open a product first, or "Fill it in myself".
   A shop that doesn't work: faded, "Not working", opens in Chrome.
+- **Bought, received and the bin, proposed** (the book): "Bought and received" as loose photos by year, All / Bought / Received (Claude's
+  pick) or 2 rows by year. "You saved €12.21 by waiting for a lower price." One button "Mark as bought or received" (replaces
+  Bought myself + Received as a gift): choose wishes, "It was a gift" / "I bought it myself", then what you paid (today's
+  price filled in). Tap a wish: Put back on Birthday, Change what you paid, Delete (to the bin). The bin: photos with "3 days
+  left" and a "Put back" button ("Restore" goes: one word everywhere), a deleted wishlist is put back whole in one tap (new: the
+  bin must remember which wishlist was deleted), ⋮ = Put everything back / Empty the bin; deleting for good always asks.
+  If the wishlist is gone: put back asks which wishlist. "Put back" has its own icon (a turning arrow), not Reply's.
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -291,8 +298,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Notifications
   - ✅ Groups
   - ✅ Gift exchange
-  - 👉 Shops and searching them
-  - ⬜ Bought, received and the bin
+  - ✅ Shops and searching them
+  - 👉 Bought, received and the bin
   - ⬜ Importing wishes
   - ⬜ Your profile
   - ⬜ App settings
