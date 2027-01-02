@@ -202,10 +202,17 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   group = three people; gift exchange = crossing arrows; bag = a wishlist only, "I bought it" = a cart; settings = sliders;
   Select = tick in a circle (a bare tick = chosen); Move, Import and Change the order each their own; Unfriend, Unreserve and
   Leave no longer a cross or the back arrow. A "New ..." button has a +, a row in the + menu has the thing's own icon.
-- **Notifications, proposed** (the book): questions (friend request, invitation, "Still buying?") are answered in the notification
+- **Notifications is done** (owner, 2 January 2027: "Questions first, and the icons are clear"; `docs/designs/book/notifications-1.html`): questions (friend request, invitation, "Still buying?") are answered in the notification
   itself; New / Earlier with the time; price drops together in one line that unfolds; tap opens it, swipe or hold deletes
   with Undo; ⋮ = Notification settings, Delete all (keeps unanswered questions, Undo instead of a question). A blue dot on
-  the bell. On the phone itself also buttons (Accept / No thanks, Reply). 1 questions first (Claude's pick) or 2 newest first.
+  the bell. On the phone itself also buttons (Accept / No thanks, Reply). Questions on top until answered.
+- **Wishlist groups, proposed** (the book): 1 person by person, each with their wishes as loose photos in a row (Claude's pick)
+  or 2 all wishes at once with faces as buttons; people who haven't joined yet are shown; "You bring “Birthday” · Change";
+  "New wishlist group" on one sheet (name, friends, your wishlist); joining always asks which wishlist you bring; removing
+  someone is in Group settings with Undo (was: only by holding); faces instead of a group photo (the photo goes).
+  Asked: **a group chat?** It was planned on 3 November 2026 but **never built** (Claude wrongly said it existed in the
+  Messages round). Claude's advice: leave it out of this overhaul and put it on the parking lot: new server part, and
+  locking messages for people without the app is hard. "All chats in Messages" then means friends and gift exchanges.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -240,8 +247,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Your reserved gifts
   - ✅ Messages
   - ✅ A chat
-  - 👉 Notifications
-  - ⬜ Groups
+  - ✅ Notifications
+  - 👉 Groups
   - ⬜ Gift exchange
   - ⬜ Shops and searching them
   - ⬜ Bought, received and the bin
