@@ -176,11 +176,16 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   Their own order, Lowest / Highest price, a line, "Hide reserved wishes". ⋮: Share, Remove this wishlist. No longer shared:
   says so, "Ask Sara for a new link", Remove it. No wishes yet: says so.
 - **Reactions move to holding a wish**: a row of emojis above its menu; given ones stay as a small emoji on the photo; no "+ React" on cards.
-- **Reserving, proposed** (the book): one tap reserves, "Reserved. Noor won't see it" with Undo. Then 1 a tap on "Reserved by you" unfolds a
-  small menu (I bought it, a line, Unreserve; Claude's pick) or 2 a sheet after every reservation (Visit the shop, I bought
-  it, Unreserve). Unreserve happens at once with Undo, no "Are you sure?". Someone else's "Reserved ⌄": ask if they're still
+- **Reserving and reactions are done** (owner, 2 January 2027: "The small menu, and yes the reactions are good";
+  `docs/designs/book/reserving-1.html`): one tap reserves, "Reserved. Noor won't see it" with Undo. A tap on "Reserved by you" unfolds a
+  small menu (I bought it, a line, Unreserve). Unreserve happens at once with Undo, no "Are you sure?". Someone else's "Reserved ⌄": ask if they're still
   buying it (2 days, as today). More than one wanted: "3 wanted" by the price, "How many will you buy?" 1 / 2 / 3, later
   "Change how many". Reactions drawn: 5 emojis and + above the menu of a held wish. "Your reserved gifts" gets its own round.
+- **Your reserved gifts, proposed** (the book): "Gifts I reserved" becomes **"Gifts to give"**: "4 still to buy · €506.63" (the total only
+  when all prices are in one currency), a round tick per gift = I bought it, holding one gives the small menu, a tap opens
+  that gift (today the whole wishlist). 1 per person with their face (Claude's pick) or 2 Still to buy / Bought. "Now €6.70,
+  was €8.91" in green, "Sold out at IKEA". A question on top: "Still buying ...?" Yes / Let someone else. Opened from a row at
+  the top of Friends (only with something reserved) instead of behind the profile photo.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -211,8 +216,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Friends and adding a friend
   - ✅ A friend’s page
   - ✅ A friend’s wishlist
-  - 👉 Reserving and reactions
-  - ⬜ Your reserved gifts
+  - ✅ Reserving and reactions
+  - 👉 Your reserved gifts
   - ⬜ Messages and chat
   - ⬜ Notifications
   - ⬜ Groups
