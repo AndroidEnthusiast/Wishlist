@@ -206,13 +206,20 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   itself; New / Earlier with the time; price drops together in one line that unfolds; tap opens it, swipe or hold deletes
   with Undo; ⋮ = Notification settings, Delete all (keeps unanswered questions, Undo instead of a question). A blue dot on
   the bell. On the phone itself also buttons (Accept / No thanks, Reply). Questions on top until answered.
-- **Wishlist groups: person by person** (owner, 2 January 2027; `docs/designs/book/groups-1.html` and the book): each with their
+- **Wishlist groups is done: person by person** (owner, 2 January 2027; `docs/designs/book/groups-2.html`): each with their
   wishes as loose photos in a row; people who haven't joined yet are shown; "Your connected wishlist: Birthday · Change";
   "New wishlist group" on one sheet (name, friends, your wishlist); joining always asks which wishlist to connect; removing
-  someone is in Group settings with Undo (was: only by holding); faces instead of a group photo (still open: the owner asked what the
-  group photo is).
+  someone is in Group settings with Undo (was: only by holding); the group photo stays and is called
+  **"Cover photo"** (owner), optional, set like a wishlist's; without one, the faces and wishes show which group it is.
   **No group chat now: parking lot** (owner; it was planned on 3 November 2026 but never built). "All chats in Messages"
   means friends and gift exchanges.
+- **Gift exchange, proposed** (the book): 1 your person first: big face, "You're buying for Jip", "Ask secretly", their wishes as
+  loose photos (Claude's pick) or 2 everything in a list. Before the draw: people with "Joined / Hasn't joined yet", "Who shouldn't
+  buy for each other" (was Rules; pairs, both ways), "Draw names" always at the bottom; guests read "Mum will draw the names.
+  You'll get a notification." After the draw: tap the gift, then confetti. Themes with emoji covers and "12 days to…" go: a
+  cover photo like everywhere else. "Draw check" becomes "3 people know who to buy for". One-way rules go (asked). "Show who
+  bought for whom" only for the organiser and only from the exchange date. Home never shows who you're buying for. Their page
+  opened from the exchange offers "Ask secretly" instead of "Chat", so nobody gives themselves away.
 - **Clear words** (owner, same day: "don't call the connected wishlist "wishlist you bring" it's vague and unclear copy. This is the
   enth time I have to correct you on the copy. UX writing is imperative"): the wishlist you pick for a group or gift exchange
   is **"Connected wishlist"** (verb: connect). Rules for every text: (1) name the thing, no figures of speech; (2) a button
@@ -254,8 +261,8 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Messages
   - ✅ A chat
   - ✅ Notifications
-  - 👉 Groups
-  - ⬜ Gift exchange
+  - ✅ Groups
+  - 👉 Gift exchange
   - ⬜ Shops and searching them
   - ⬜ Bought, received and the bin
   - ⬜ Importing wishes
