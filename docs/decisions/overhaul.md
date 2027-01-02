@@ -170,11 +170,17 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   behind the ⋮, with Report, Block and Unfriend). Then all their
   wishes at once with their wishlists as buttons above (All first). "New" on new wishes, those come first. One wishlist:
   its wishes straight away, as today. No birthday and no tabs on this page.
-- **A friend's wishlist, proposed** (the book): a friend's wishlist opened from a chat or notification lands on **their page with that
-  wishlist chosen**; a separate screen only for a link from someone who isn't a friend: 1 the wishlist's name leads, or 2
-  (Claude's pick) the person leads, like a friend's page. On both screens: search, and the order button with Newest first,
+- **A friend's wishlist is done** (owner, 2 January 2027: "The person leads, and move reactions to holding a wish";
+  `docs/designs/book/friend-list-1.html`): a friend's wishlist opened from a chat or notification lands on **their page with that
+  wishlist chosen**; a separate screen only for a link from someone who isn't a friend: the person leads, like a friend's page. On both screens: search, and the order button with Newest first,
   Their own order, Lowest / Highest price, a line, "Hide reserved wishes". ⋮: Share, Remove this wishlist. No longer shared:
   says so, "Ask Sara for a new link", Remove it. No wishes yet: says so.
+- **Reactions move to holding a wish**: a row of emojis above its menu; given ones stay as a small emoji on the photo; no "+ React" on cards.
+- **Reserving, proposed** (the book): one tap reserves, "Reserved. Noor won't see it" with Undo. Then 1 a tap on "Reserved by you" unfolds a
+  small menu (I bought it, a line, Unreserve; Claude's pick) or 2 a sheet after every reservation (Visit the shop, I bought
+  it, Unreserve). Unreserve happens at once with Undo, no "Are you sure?". Someone else's "Reserved ⌄": ask if they're still
+  buying it (2 days, as today). More than one wanted: "3 wanted" by the price, "How many will you buy?" 1 / 2 / 3, later
+  "Change how many". Reactions drawn: 5 emojis and + above the menu of a held wish. "Your reserved gifts" gets its own round.
 - **Dates, birthdays and reminders go completely** (owner, same day: "disappear completely. No reminders etc."): a list's
   occasion, the birthday in your profile, friends' birthdays, countdowns and the reminders around them (`Occasion.kt`,
   `OccasionUi.kt`, `Reminders.kt`, `DayMonthPicker.kt`, `web/occasion.js` and who uses them), in the one big build. The last
@@ -204,8 +210,9 @@ Moved here word for word from `design-reset.md`; the plan is in `docs/HANDOFF.md
   - ✅ Price changes of a whole wishlist
   - ✅ Friends and adding a friend
   - ✅ A friend’s page
-  - 👉 A friend’s wishlist
-  - ⬜ Reserving and your reserved gifts
+  - ✅ A friend’s wishlist
+  - 👉 Reserving and reactions
+  - ⬜ Your reserved gifts
   - ⬜ Messages and chat
   - ⬜ Notifications
   - ⬜ Groups
