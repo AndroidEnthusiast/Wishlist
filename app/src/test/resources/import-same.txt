@@ -88,11 +88,10 @@ wish 998 B https://www.shop.example/1/ null USD star=false
 wish 996 C https://shop.example/2 null USD star=false
 wish 995 D  null USD star=false
 wish 994 E https://shop.example/3 null USD star=false
-occasion 2027-12-24 'Xmas' -> Occasion(kind=own, name=Xmas, date=2027-12-24)
-occasion 2027-01-10 '' -> Occasion(kind=own, name=Occasion, date=2027-01-10)
-occasion 2026-12-24 'Old' -> null
-occasion nope 'x' -> null
-occasion 2027-02-01 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz' -> Occasion(kind=own, name=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz, date=2027-02-01)
+## adding to a list (the fill-in waits)
+## adding to a list (the fill-in waits)
+## adding to a list (the fill-in waits)
+## adding to a list (the fill-in waits)
 ## adding to a list (the fill-in waits)
 added=2 to a gone list=0 nothing=0
 on the list T1 Teapot https://shop.example/t 20.0 star=true

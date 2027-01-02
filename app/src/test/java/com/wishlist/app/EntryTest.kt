@@ -26,22 +26,24 @@ class EntryTest : NavigationBase() {
         tabOn("Friends")
     }
 
-    @Test fun severalPriceChanges() {
+    @Test fun severalPriceDrops() {
+        // Several price drops at once open Notifications, where they are one line.
         send(Intent(app, MainActivity::class.java).putExtra(MainActivity.OPEN_PRICES, true))
-        shows("Price changes"); noBar()
+        shows("Notifications"); noBar()
         phoneBack()
         tabOn("Home")
     }
 
+
     @Test fun friendRequest() {
-        tap("Shopping")
+        tap("Shops")
         send(Intent(app, MainActivity::class.java).putExtra(MainActivity.OPEN_FRIENDS, true))
         tabOn("Friends")
         phoneBack()
         tabOn("Home")
     }
 
-    @Test fun birthdayOpensFriends() {
+    @Test fun aFriendsNotificationOpensFriends() {
         send(open(MainActivity.OPEN_FRIEND, "someone"))
         compose.waitForIdle()
         // Friends, at that person (unknown here: Friends shows its own page); Back leads Home in one or two steps.
@@ -79,15 +81,21 @@ class EntryTest : NavigationBase() {
     }
 
     @Test fun groupAndExchangeInvitations() {
-        // Not on this phone: the Join screen, which can't reach the server here.
+        // Not on this phone: the join sheet, which can't reach the server here, says so and has a way on.
         send(open(MainActivity.OPEN_GROUP, "unknown-group"))
-        shows("Wishlist group")
-        compose.onAllNodes(hasText("OK", substring = false) and hasClickAction()).fetchSemanticsNodes()
-        phoneBack()
-        send(open(MainActivity.OPEN_EXCHANGE, ""))
-        shows("Gift exchange")
+        cantReach()
+        send(open(MainActivity.OPEN_EXCHANGE, "unknown-exchange"))
+        cantReach()
         tabOn("Home")
     }
+
+    private fun cantReach() {
+        shows("Couldn’t open the invitation"); shows("Try again")
+        phoneBack()
+        compose.waitForIdle()
+        org.junit.Assert.assertEquals("Back closes it", 0, count("Couldn’t open the invitation"))
+    }
+
 
     @Test fun friendLinkAsksForAFriendRequest() {
         // Read on its own (deepOf): "Send Robin a friend request?" opens with the keyboard, which never settles on the
@@ -101,21 +109,23 @@ class EntryTest : NavigationBase() {
         )
     }
 
-    @Test fun webLinksOpenTheApp() {
-        // A collab wishlist invitation (App Link): the Join screen.
+    @Test fun aSharedWishlistsLinkShowsTheInvitation() {
         send(link("https://androidenthusiast.github.io/Wishlist/?j=ABCDEFGHJKLMNPQRSTUV"))
-        shows("Invitation to a wishlist")
+        cantReach()
     }
 
-    @Test fun groupLinkShowsTheJoinScreen() {
+
+    @Test fun aGroupsLinkShowsTheInvitation() {
         send(link("https://androidenthusiast.github.io/Wishlist/group/?g=ABCDEFGHJKLMNPQRSTUV"))
-        shows("Wishlist group")
+        cantReach()
     }
 
-    @Test fun exchangeLinkShowsGiftExchange() {
+
+    @Test fun anExchangesLinkShowsTheInvitation() {
         send(link("https://androidenthusiast.github.io/Wishlist/exchange/?x=ABCDEFGHJKLMNPQRSTUV"))
-        shows("Gift exchange")
+        cantReach()
     }
+
 
     @Test fun aListComesBackAfterAndroidClosedTheApp() {
         // The list on screen is named in its route. Another list became "open" in the app's memory (as when Android
@@ -159,7 +169,7 @@ class EntryTest : NavigationBase() {
         send(open(MainActivity.OPEN_NOTE, "m:$second"))
         compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
-        compose.onAllNodes(hasText("List settings") and hasClickAction()).onFirst().performClick()
+        compose.onAllNodes(hasText("Wishlist settings") and hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
         // In the app's memory another list is open again (as after Android closed it); only the settings are rebuilt.
         androidClosesTheApp { Repo.openMine(app, Repo.mineIds.first()) }
@@ -196,14 +206,13 @@ class EntryTest : NavigationBase() {
     }
 
     @Test fun rotatingKeepsTheScreen() {
-        tap("Friends")
-        fromSheet("App settings")
+        fromProfile("App settings")
         shows("App settings")
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         shows("App settings")
-        phoneBack()
-        tabOn("Friends")
+        phoneBack(); compose.waitForIdle(); phoneBack()
+        tabOn("Home")
         compose.onAllNodes(hasText("App settings", substring = false)).assertCountEquals(0)
     }
 }

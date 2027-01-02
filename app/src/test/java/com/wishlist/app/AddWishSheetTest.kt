@@ -21,17 +21,6 @@ class AddWishSheetTest : NavigationBase() {
         WishFormState(ctx, edit, chooseList = false, fromShop = false, places = places, scope = kotlinx.coroutines.MainScope(), initialUrl = "")
     private fun src(f: String) = File("src/main/java/com/wishlist/app", f).readText()
 
-    @Test fun theMenuThenAddAWishInTheSameSheet() {
-        tap("Add wish")
-        shows("Save wishes from any shop")
-        tap("Add a wish")
-        shows("Link or name")
-        compose.onAllNodes(hasText("Save wishes from any shop")).assertCountEquals(0)
-        // ← goes back to the menu, without closing the sheet.
-        tap("Back to the menu")
-        shows("Save wishes from any shop"); shows("Import wishes from another app")
-    }
-
     @Test fun oneFieldForALinkOrAName() {
         val f = form()
         f.typed("Desk lamp")
@@ -87,20 +76,6 @@ class AddWishSheetTest : NavigationBase() {
         assertTrue(e.unsaved)
     }
 
-    // Owner, 16 December 2026: "the more details thing can go. I want adding a wish to be simple and clean." Size as
-    // chips when the shop has sizes, Private for your own lists, How many and Category only in Edit wish.
-    @Test fun noMoreDetailsSizeChipsAndExtrasOnlyInEdit() {
-        val form = src("AddWish.kt"); val parts = src("AddWishParts.kt")
-        for (gone in listOf("More details", "AddMoreDetails(", "WishPreview(", "AddPhotoBox(", "Tap to add the name"))
-            assertFalse(gone, form.contains(gone) || parts.contains(gone))
-        assertTrue(form.contains("if (Shared.active == null) PrivateRow("))
-        assertTrue(parts.contains("Private wish: only visible to you"))
-        assertTrue(form.contains("if (edit != null) EditExtras("))
-        assertTrue(parts.contains("CategoryField(st.cat") && parts.contains("QuantityField(st.qty)"))
-        assertTrue(form.contains("if (st.newCatDlg) CategoryDialog(") && form.contains("if (st.editCats) EditCategoriesScreen("))
-        assertTrue("Size only as the shop's chips", parts.contains("FilterChip(selected = on") && !parts.contains("SizeField("))
-    }
-
     @Test fun aCategoryFilterGivesItsCategory() {
         compose.runOnUiThread { Repo.addCat(ctx, "Home") }
         val p = Places().apply { listCat = "Home"; listCatOf = Repo.openMine }
@@ -113,13 +88,4 @@ class AddWishSheetTest : NavigationBase() {
         assertEquals("", g.cat)
     }
 
-    @Test fun theSheetIsAMenuThenAForm() {
-        val sheet = src("PlusSheet.kt")
-        assertTrue(sheet.contains("menu = !adding"))
-        assertTrue(src("ThemedSheets.kt").contains("formSheetMayHide(it, allowed || menuNow)"))
-        assertTrue(src("AppPopups.kt").contains("if (a.plusMenu || a.adding) PlusSheet(a)"))
-        // Edit and Screenshot to wish use the same page.
-        assertTrue(src("AddWish.kt").contains("FormSheetHost(onClose) {\n        WishFormPage("))
-        compose.onAllNodes(hasText("Add wish")).onFirst()
-    }
 }

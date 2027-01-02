@@ -220,10 +220,11 @@ internal fun JoinGroup(a: AppState, link: String?, gid: String?, snack: Snackbar
     fun open(id: String) { onClose(); a.openWishGroup(id) }
     LaunchedEffect(tick) {
         state = "loading"
-        try { Groups.refresh(ctx) } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e }
+        // Offline is not the same as an invitation that is gone.
+        val reached = try { Groups.refresh(ctx); true } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; false }
         Groups.groups.firstOrNull { it.id == gid || (link != null && it.link == link) }?.let { open(it.id); return@LaunchedEffect }
         state = try {
-            if (link != null) { preview = Groups.preview(link); if (preview == null) "gone" else "ok" } else if (Groups.invites.any { it.group == gid }) "ok" else "gone"
+            if (link != null) { preview = Groups.preview(link); if (preview == null) "gone" else "ok" } else if (Groups.invites.any { it.group == gid }) "ok" else if (reached) "gone" else "offline"
         } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; "offline" }
         preview?.let { p -> if (Groups.group(p.id) != null) open(p.id) }
     }

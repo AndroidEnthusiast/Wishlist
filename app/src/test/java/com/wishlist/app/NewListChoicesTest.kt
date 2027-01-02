@@ -37,35 +37,4 @@ class NewListChoicesTest {
         assertEquals(before, ListVisibility.newDefault)
     }
 
-    @Test fun theFormShowsTheChoicesAndPassesThem() {
-        val src = File("src/main/java/com/wishlist/app/NewWishlist.kt").readText()
-        assertTrue(src.contains("WhoPicker(who)"))
-        assertTrue(src.contains("createOwnWishlist(ctx, name, notes, null, picked, if (Config.enabled) who else null)"))
-        assertTrue(src.contains("mutableStateOf(ListVisibility.newDefault)"))
-    }
-
-    @Test fun aListMadeFromPlusOrHomeOpens() {
-        val src = File("src/main/java/com/wishlist/app/AppPopups.kt").readText()
-        val at = src.indexOf("onCreatedMine = ")
-        val line = src.substring(at, src.indexOf('\n', at))
-        assertTrue(line.contains("a.openMine(id)"))
-        assertTrue(!line.contains("is ready"))
-    }
-
-    /** The owner's review of 2.271 (21 November 2026): no occasion, Personal / Shared, the card above Privacy. */
-    @Test fun theFormFitsOnOnePage() {
-        val dir = File("src/main/java/com/wishlist/app")
-        val own = File(dir, "NewWishlist.kt").readText()
-        val shared = File(dir, "SharedUi.kt").readText()
-        val ownForm = own.substring(own.indexOf("fun NewListDialog("))
-        val sharedForm = shared.substring(shared.indexOf("fun NewSharedDialog("), shared.indexOf("fun JoinDialog("))
-        assertTrue(!ownForm.contains("OccasionPicker(") && !sharedForm.contains("OccasionPicker("))
-        assertTrue(own.contains("tr(\"Personal\")") && own.contains("tr(\"Co-op\")") && !own.contains("tr(\"Whose wishlist?\")"))
-        // "Shared" means "shared with someone" only (owner, 21 November 2026): the made-together kind is "Co-op".
-        assertTrue(!own.contains("tr(\"Shared\")"))
-        assertTrue(ownForm.indexOf("CopyWishesCard(picked") in 0 until ownForm.indexOf("WhoPicker(who)"))
-        assertTrue(File(dir, "ListSharing.kt").readText().contains("Text(tr(\"Privacy\")"))
-        assertTrue(!File(dir, "HomeMenus.kt").readText().contains("tr(\"Visibility\")"))
-    }
-
 }

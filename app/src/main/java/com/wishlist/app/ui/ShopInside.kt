@@ -142,7 +142,7 @@ private fun AddBar(st: ShopBrowserState, importing: Boolean, modifier: Modifier,
 @Composable
 private fun WebPage(st: ShopBrowserState, start: String, modifier: Modifier) = AndroidView(
     factory = { c ->
-        fun at(url: String?) { url?.let { u -> try { URI(u).host?.removePrefix("www.") } catch (e: Exception) { null } }?.let { st.host = it } }
+        fun at(url: String?) { url?.let { u -> try { URI(u).host?.removePrefix("www.") } catch (_: java.net.URISyntaxException) { null } }?.let { st.host = it } }
         WebView(c).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true

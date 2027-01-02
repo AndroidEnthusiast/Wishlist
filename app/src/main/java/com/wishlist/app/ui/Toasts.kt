@@ -83,8 +83,8 @@ fun rememberOnline(): Boolean {
             override fun onAvailable(network: Network) { on = true }
             override fun onLost(network: Network) { on = isOnline(ctx) }
         }
-        try { cm?.registerDefaultNetworkCallback(cb) } catch (e: Exception) { }
-        onDispose { try { cm?.unregisterNetworkCallback(cb) } catch (e: Exception) { } }
+        try { cm?.registerDefaultNetworkCallback(cb) } catch (_: RuntimeException) { }
+        onDispose { try { cm?.unregisterNetworkCallback(cb) } catch (_: RuntimeException) { } }
     }
     return on
 }

@@ -1,5 +1,6 @@
 package com.wishlist.app
 
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -23,9 +24,9 @@ class WishPageTest : NavigationBase() {
         .copy(size = "M", note = "Sage green", qty = 2)
     private val mug = Wish(9202, "", "Plain mug", "", "", null, null, "EUR", "")
 
-    private fun openOwnList(view: String, design: String = "quiet") {
+    private fun openOwnList() {
         compose.runOnUiThread {
-            Repo.setLook(app, design, "light", Repo.palette); Repo.setView(app, view)
+            Repo.setLook(app, "quiet", "light", Repo.palette)
             // The pretend phone keeps its lists between checks of one run: add only what isn't there yet.
             // Exactly as written here, whatever an earlier check did to them.
             listOf(shirt, mug).forEach { w -> if (Repo.myWishes.none { it.id == w.id }) Repo.addMine(app, w) else Repo.replaceMine(app, w) }
@@ -34,30 +35,30 @@ class WishPageTest : NavigationBase() {
         compose.waitForIdle()
     }
 
-    private fun count(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().size
 
-    private fun pageOpen(design: String, view: String) {
-        openOwnList(view, design)
+    @Test fun aTapOpensItsPageWithOnlyWhatIsFilledIn() {
+        openOwnList()
         tap("Linen shirt")
         assertTrue(pageShown())
-        shows("Open in shop")
-        shows("Price history")
-                shows("−25% since added")
+        shows("Size: M"); shows("How many: 2")
+        assertTrue("the shop, next to the price", opens("Open the shop"))
+        assertTrue("the price opens its history", opens("Price history"))
         // Note and Note for givers are gone, old ones too (owner, 6 December 2026).
         assertEquals(0, count("Light and loose")); assertEquals(0, count("Sage green"))
-        shows("Size"); shows("How many")
-        assertEquals("Added by is for Co-op lists only", 0, count("Added by"))
         phoneBack()
         compose.waitForIdle()
         assertFalse("Back closes it", pageShown())
     }
 
+    /** Something on screen does this when tapped. */
+    private fun opens(what: String) = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher(what) { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.OnClick)?.label == what }).fetchSemanticsNodes().isNotEmpty()
+
     @Test fun noLinkMeansNoButtonOnYourOwnWish() {
-        openOwnList("rows")
+        openOwnList()
         tap("Plain mug")
         shows("Plain mug")
-        assertEquals("no Open in shop without a link", 0, count("Open in shop"))
-        assertEquals("no Price history without a link", 0, count("Price history"))
+        assertEquals("no Open in shop without a link", 0, if (opens("Open the shop")) 1 else 0)
+        assertFalse("no Price history without a price", opens("Price history"))
         assertEquals("no empty details", 0, count("Note"))
         // ⌄ closes it too.
         compose.onAllNodes(hasContentDescription("Close") and hasClickAction()).onLast().performClick()
@@ -65,23 +66,6 @@ class WishPageTest : NavigationBase() {
         assertFalse(pageShown())
     }
 
-    /** Delete from the page's ⋮: the page closes at once, "Moved to the bin" with Undo, and no "removed" message. */
-    @Test fun deleteFromThePageClosesItQuietly() {
-        openOwnList("grid")
-        val before = Repo.wishes.count { it.bin == 0L }
-        tap("Linen shirt")
-        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onLast().performClick()
-        compose.waitForIdle()
-        compose.onAllNodes(hasText("Delete") and hasClickAction()).onLast().performClick()
-        compose.waitForIdle()
-        assertEquals(before - 1, Repo.wishes.count { it.bin == 0L })
-        assertFalse("the page closed", pageShown())
-        shows("Moved to the bin")
-        assertEquals(0, count("This wish was removed"))
-        tap("Undo")
-        compose.waitForIdle()
-        assertEquals(before, Repo.wishes.count { it.bin == 0L })
-    }
 
     /** A Co-op notification opens the list, then the page (Reserve + Open in shop); the wish going closes it. */
     @Test fun aCoopNotificationOpensThePageThatClosesWhenTheWishGoes() {
@@ -99,8 +83,8 @@ class WishPageTest : NavigationBase() {
         settle()
         assertTrue("the page opened", pageShown())
         assertTrue(count("Reserve") > 0)
-        assertTrue(count("Open in shop") > 0)
-        assertTrue("Added by on a Co-op list", count("Added by") > 0)
+        assertTrue(opens("Open the shop"))
+        assertTrue("Added by on a Co-op list", count("Added by: Alex") > 0)
         // Someone else deleted it.
         compose.runOnUiThread { Shared.content = SharedContent("Clothing", wishes = emptyList()) }
         // Not the whole settle: the message stays 2.6 s (design reset part 6).
@@ -122,5 +106,24 @@ class WishPageTest : NavigationBase() {
     private fun pageShown(): Boolean {
         compose.waitForIdle()
         return compose.onAllNodes(androidx.compose.ui.test.hasTestTag(WISH_PAGE_TAG)).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    @Test fun onlyOthersListsSayTheWishWasRemoved() {
+        val m = WishPageModel { null }
+        m.show(1, WishPageSource("coop", { null }))
+        m.wishGone()
+        assertTrue(m.closing)
+        assertEquals("This wish was removed", m.closed())
+        m.show(1, WishPageSource("own", { null }))
+        m.wishGone()
+        assertNull("your own list only changes from this phone", m.closed())
+    }
+
+    @Test fun theDetailsAndSafeLinks() {
+        assertEquals(listOf("Size", "How many"), wishPageDetails(shirt, coop = false).map { it.first })
+        assertEquals("Added by", wishPageDetails(shirt.copy(by = "Alex"), coop = true).last().first)
+        assertTrue(wishPageDetails(mug, coop = true).isEmpty())
+        assertNull("only http(s) links open", shopLink(mug.copy(url = "javascript:alert(1)")))
+        assertEquals("https://shop.example/shirt", shopLink(shirt))
     }
 }

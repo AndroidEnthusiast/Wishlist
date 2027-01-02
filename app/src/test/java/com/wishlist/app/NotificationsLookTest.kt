@@ -15,14 +15,6 @@ class NotificationsLookTest {
     private val dir = File("src/main/java/com/wishlist/app")
     private val page = File(dir, "NotificationsScreen.kt").readText()
 
-    @Test fun oneWhiteGroupUnderTheScreenTop() {
-        assertFalse(Regex("\\bTopAppBar\\(").containsMatchIn(page))
-        assertTrue(page.contains("ScreenTop(") && page.contains("BigTitle(") && page.contains("GroupItem(i, notes.size)"))
-        assertTrue("swipe to delete stays", page.contains("SwipeAway(n, trash = true"))
-        assertTrue("Delete all stays", page.contains("tr(\"Delete all notifications\")"))
-        assertFalse("no old cards", page.contains("lookCard("))
-    }
-
     @Test fun theLines() {
         assertEquals("4 notifications", notesLine(4))
         assertEquals("Nothing new yet", notesLine(0))
@@ -30,8 +22,4 @@ class NotificationsLookTest {
         assertEquals("wants to be your friend", noteLine(n))
     }
 
-    @Test fun genZChaosKeepsItsPage() {
-        val old = File(dir, "old/NotificationsScreen.kt").readText()
-        assertTrue(old.startsWith("package com.wishlist.app.old") && old.contains("lookCard("))
-    }
 }

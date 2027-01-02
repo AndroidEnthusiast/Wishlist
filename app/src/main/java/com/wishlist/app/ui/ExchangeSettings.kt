@@ -121,10 +121,11 @@ internal fun JoinExchange(a: AppState, link: String?, gx: String?, snack: Snackb
     fun open(id: String) { onClose(); a.openExchange(id) }
     LaunchedEffect(tick) {
         state = "loading"
-        try { Exchanges.refresh(ctx) } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e }
+        // Offline is not the same as an invitation that is gone.
+        val reached = try { Exchanges.refresh(ctx); true } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; false }
         Exchanges.list.firstOrNull { it.id == gx || (link != null && it.link == link) }?.let { open(it.id); return@LaunchedEffect }
         state = try {
-            if (link != null) { preview = Exchanges.preview(link); if (preview == null) "gone" else "ok" } else if (Exchanges.invites.any { it.gx == gx }) "ok" else "gone"
+            if (link != null) { preview = Exchanges.preview(link); if (preview == null) "gone" else "ok" } else if (Exchanges.invites.any { it.gx == gx }) "ok" else if (reached) "gone" else "offline"
         } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; if (gxMissing(e)) "missing" else "offline" }
         preview?.let { p -> if (Exchanges.get(p.id) != null) open(p.id) }
     }

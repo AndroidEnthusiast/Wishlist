@@ -61,7 +61,7 @@ internal fun PersonAsks(m: PersonMenu, snack: SnackbarHostState, onGone: () -> U
     fun act(done: String, block: suspend () -> Unit) {
         stop()
         app.scope.launch {
-            try { block(); onGone(); snack.showToast(done) } catch (e: Exception) { snack.showToast(tr("Couldn’t do that. Check your connection.")) }
+            try { block(); onGone(); snack.showToast(done) } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; snack.showToast(tr("Couldn’t do that. Check your connection.")) }
         }
     }
     when (what) {
@@ -91,7 +91,7 @@ internal fun ReportSheet(id: String, name: String, snack: SnackbarHostState, onC
                     busy = true
                     app.scope.launch {
                         try { Safety.report(ctx, id, kinds[reason].first, note); st.close(); snack.showToast(tr("Thanks. Your report was sent.")) }
-                        catch (e: Exception) { busy = false; wrong = tr("Couldn’t send. Check your connection.") }
+                        catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; busy = false; wrong = tr("Couldn’t send. Check your connection.") }
                     }
                 }
             }

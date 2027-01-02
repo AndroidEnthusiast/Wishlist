@@ -161,7 +161,7 @@ private suspend fun openPhoto(src: String, max: Int): Bitmap? = withContext(Disp
         var n = 1
         while (maxOf(o.outWidth, o.outHeight) / (n * 2) >= max) n *= 2
         BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = n })
-    } catch (e: Exception) { null }
+    } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; null }
 }
 
 /** What is in the frame, as a new photo on this phone. */
@@ -183,7 +183,7 @@ internal suspend fun cutPhoto(c: Context, src: String, kind: PhotoFor, p: Placed
         val file = File(File(c.filesDir, "images").apply { mkdirs() }, "photo_" + System.currentTimeMillis() + ".jpg")
         FileOutputStream(file).use { out.compress(Bitmap.CompressFormat.JPEG, 90, it) }
         Uri.fromFile(file).toString()
-    } catch (e: Exception) { null } catch (e: OutOfMemoryError) { null }
+    } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; null } catch (e: OutOfMemoryError) { null }
 }
 
 /** Taking or choosing a photo; the copy on this phone comes back in [onPhoto] (null: it couldn't be used). */
@@ -197,7 +197,7 @@ fun rememberPhotoPick(onPhoto: (String?) -> Unit): PhotoPick {
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) scope.launch { got(ImageStore.import(ctx, u)) } }
     val uri = remember { lazy { androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", File(File(ctx.cacheDir, "share").apply { mkdirs() }, "photo_camera.jpg")) } }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) scope.launch { got(ImageStore.import(ctx, uri.value)) } }
-    return remember { PhotoPick({ try { camera.launch(uri.value) } catch (e: Exception) { got(null) } }, { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) }
+    return remember { PhotoPick({ try { camera.launch(uri.value) } catch (_: RuntimeException) { got(null) } }, { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) }
 }
 
 /** "Take photo" and "Choose photo" next to each other. */

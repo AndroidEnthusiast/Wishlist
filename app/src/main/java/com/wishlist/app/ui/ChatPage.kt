@@ -219,7 +219,7 @@ private fun ChatBar(chat: ChatModel, name: String, snack: SnackbarHostState) {
     TypeBar(chat.text, { chat.text = it }, if (chat.about != null) tr("Ask something about it") else tr("Message"), chat.sending, ready = chat.text.isNotBlank() || chat.about != null, plus = Modifier.foldsFrom(f), onPlus = { f.toggle() }) { chat.sendText() }
     Fold(f, listOf(
         Choice(tr("A wish"), Icons.gift) { chat.wishPick = true }, Choice(tr("A whole wishlist"), Icons.bag) { chat.listPick = true },
-        Choice(tr("Take photo"), Icons.camera, line = true) { try { take.launch(uri.value) } catch (e: Exception) {} },
+        Choice(tr("Take photo"), Icons.camera, line = true) { try { take.launch(uri.value) } catch (_: RuntimeException) {} },
         Choice(tr("Choose photo"), Icons.photo) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     ))
     if (chat.wishPick) SendWish({ chat.wishPick = false }) { w, code -> chat.about = ChatWish.of(w, code.orEmpty()) }

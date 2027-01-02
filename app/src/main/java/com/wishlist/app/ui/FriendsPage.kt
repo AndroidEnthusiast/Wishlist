@@ -88,7 +88,7 @@ private fun Everyone(a: AppState, snack: SnackbarHostState) {
     LaunchedEffect(tick, s?.friends?.map { it.id }) { s?.friends?.let { try { FriendNews.refresh(ctx, it) } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e } } }
     LaunchedEffect(places.addCode) { if (places.addCode != null) adding = true }
     LaunchedEffect(Unit) { Gifts.load(ctx) }
-    fun act(done: String, block: suspend () -> Unit) { a.scope.launch { snack.showToast(try { block(); done } catch (e: Exception) { tr("Couldn’t do that. Check your connection.") }) } }
+    fun act(done: String, block: suspend () -> Unit) { a.scope.launch { snack.showToast(try { block(); done } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; tr("Couldn’t do that. Check your connection.") }) } }
 
     val friends = s?.friends.orEmpty().sortedWith(compareByDescending<Person> { FriendNews.counts[it.id] ?: 0 }.thenBy { it.name.lowercase() })
     val alone = s != null && friends.isEmpty() && s.incoming.isEmpty() && s.outgoing.isEmpty()

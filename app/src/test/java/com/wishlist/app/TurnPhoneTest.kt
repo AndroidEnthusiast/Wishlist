@@ -26,11 +26,11 @@ class TurnPhoneTest : NavigationBase() {
     }
 
     @Test fun turningThePhoneKeepsTheOpenTab() {
-        tap("Shopping"); tabOn("Shopping")
+        tap("Shops"); tabOn("Shops")
         val before = compose.activity
         RuntimeEnvironment.setQualifiers("+land")
         compose.waitForIdle()
         assertSame("the screen wasn't restarted", before, compose.activity)
-        tabOn("Shopping")
+        tabOn("Shops")
     }
 }

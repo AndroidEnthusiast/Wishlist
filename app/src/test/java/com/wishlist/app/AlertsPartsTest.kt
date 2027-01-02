@@ -50,7 +50,7 @@ class AlertsPartsTest {
     @Test fun theChannelsKeepTheirIdsSoYourAndroidSettingsStay() {
         Alerts.ensureChannel(c)
         assertEquals(
-            listOf("birthdays", "exchange", "friends", "gift_lists", "groups", "messages", "occasions", "price_drops", "reactions", "reserved_bin"),
+            listOf("exchange", "friends", "gift_lists", "groups", "messages", "price_drops", "reactions", "reserved_bin"),
             nm.notificationChannels.map { it.id }.sorted()
         )
         // A channel you muted stays muted when the app sets its channels up again.

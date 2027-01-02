@@ -25,16 +25,6 @@ class ChatLookTest {
         assertEquals("Friday 5 December 2025", dayWords(at(2025, Calendar.DECEMBER, 5), now))
     }
 
-    @Test fun theBubblesAndCards() {
-        val b = File(dir, "ChatBubbles.kt").readText()
-        assertTrue("chaos keeps its bubbles", b.contains("com.wishlist.app.old.ChatRow("))
-        assertTrue("the time only under the last of a group (and under one still on the phone)", b.contains("if (last || m.state.isNotEmpty()) Row(") && b.contains("TimeAndTicks(m)"))
-        assertTrue("theirs white, cards white on both sides", b.contains("val fill = if (m.mine && !card) look.accent else look.pageGroupFill()"))
-        assertFalse("no day pill and no spinner", b.contains("lookChip(") || b.contains("CircularProgressIndicator"))
-        assertTrue(File(dir, "ChatCards.kt").readText().contains("fun ChatCard("))
-        assertTrue(File(dir, "ChatScreen.kt").readText().contains("next = shown.getOrNull(i + 1)"))
-    }
-
     /** Owner, 23 December 2026: "28 Nov" instead of "28-11-26". */
     @Test fun theDateNextToAChat() {
         val now = at(2026, Calendar.DECEMBER, 23, 15)
@@ -45,12 +35,4 @@ class ChatLookTest {
         assertEquals("New Year's Eve, seen on 1 January", "Yesterday", chatDate(at(2026, Calendar.DECEMBER, 31, 23), at(2027, Calendar.JANUARY, 1, 9)))
     }
 
-    /** Owner, 23 December 2026: people straight on the page, no box and no "1 chat". */
-    @Test fun messagesHasNoBoxesAndThePencilInTheBar() {
-        val m = File(dir, "MessagesList.kt").readText()
-        assertTrue(m.contains("com.wishlist.app.old.ConversationList(") && m.contains("ScreenTop(") && !m.contains("GroupItem(") && !m.contains("chatsLine"))
-        assertTrue(m.contains("Icon(AppIcons.Edit, tr(\"Start a chat\"))"))
-        assertFalse("nothing floats over the rows", m.contains("floatingActionButton") || m.contains("StartChatButton"))
-        assertTrue(File(dir, "old/MessagesList.kt").readText().contains("StartChatButton"))
-    }
 }

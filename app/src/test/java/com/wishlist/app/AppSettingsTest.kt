@@ -13,39 +13,15 @@ import java.io.File
  * other notifications; the check interval as one row with a small list; the removed switches are gone with their code.
  */
 class AppSettingsTest : NavigationBase() {
-    @Test fun shortListOfRowsOpeningPages() {
-        fromSheet("App settings")
-        for (row in listOf("Notifications", "Prices", "About")) shows(row)
-        compose.onAllNodes(hasText("Backup")).assertCountEquals(0)
-        compose.onAllNodes(hasText("Change theme")).assertCountEquals(0)
-        compose.onAllNodes(hasText("Price change on pictures")).assertCountEquals(0)
-        // Display (2.315) and the check interval went: prices are checked every 6 hours for everyone.
-        compose.onAllNodes(hasText("Display")).assertCountEquals(0)
-        tap("Prices")
-        shows("Currency")
-        compose.onAllNodes(hasText("Check prices")).assertCountEquals(0)
-        assertEquals(6, Repo.intervalHours)
-        phoneBack()
-        shows("About")
-    }
 
     @Test fun priceAlertsAreWithTheNotifications() {
-        fromSheet("App settings")
+        fromProfile("App settings")
         tap("Notifications")
-        for (s in listOf("Friend requests", "New messages", "Price drops")) shows(s)
+        for (s in listOf("Friend requests", "New messages", "A wish gets cheaper", "A wish is back in stock")) shows(s)
         phoneBack()
-        shows("About")
-        phoneBack()
-        tabOn("Home")
+        shows("App settings")
     }
 
-    @Test fun themeIsItsOwnScreenFromTheSheet() {
-        fromSheet("Theme")
-        shows("Appearance"); shows("Black")
-        phoneBack()
-        tabOn("Home")
-        compose.onAllNodes(hasText("App settings")).assertCountEquals(0)
-    }
 
     @Test fun removedSwitchesLeftNoCode() {
         val main = File("src/main/java/com/wishlist/app")

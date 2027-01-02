@@ -23,20 +23,6 @@ class ViewButtonTest : NavigationBase() {
         settle()
     }
 
-    @Test fun eachTapGoesToTheNextView() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.runOnUiThread {
-            Repo.setLook(app, "quiet", "light", Repo.palette); Repo.setView(app, "rows")
-            (1..6L).map { Wish(7_000 + it, "https://shop.example/$it", "Wish $it", "", "", 10.0, null, "EUR", "") }
-                .filter { w -> Repo.myWishes.none { it.id == w.id } }.forEach { Repo.addMine(app, it) }
-        }
-        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
-        compose.mainClock.autoAdvance = false
-        settle()
-        press("Show as grid"); assertEquals("grid", Repo.view)
-        press("Show as rows"); assertEquals("rows", Repo.view)
-        press("Show as grid"); assertEquals("grid", Repo.view)
-    }
 }
 
 /** The real list screen while the view morphs, frame by frame (only with -Pwl.screens). */

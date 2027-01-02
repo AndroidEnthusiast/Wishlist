@@ -124,7 +124,7 @@ internal class AppState(
         joinGroupLink = link
     }
 
-    /** Gift exchanges (2.129): one exchange ([gx]), or the list of them (null). */
+    /** Gift exchanges (2.129): one exchange. */
     fun openExchange(key: String?, invite: Boolean = false) {
         val gx = key?.substringBefore('#')
         if (key != null && key.endsWith(ExchangeNag.SEND)) places.remindNow = gx
@@ -139,7 +139,7 @@ internal class AppState(
         if (gx != null && Exchanges.get(gx.substringBefore('#')) != null) { openExchange(gx); return }
         joinExchangeId = gx?.substringBefore('#')?.takeIf { it.isNotEmpty() }
         joinExchangeLink = link
-        openExchange(null)
+        goHome()
     }
 
     fun openFriend(code: String) {

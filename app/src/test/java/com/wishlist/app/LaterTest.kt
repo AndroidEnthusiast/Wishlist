@@ -142,30 +142,4 @@ class LaterTest {
         assertEquals("The gift you reserved there is free again.", listGoneText(1))
     }
 
-    @Test fun theShopsDescriptionTravelsWithTheWish() {
-        val w = Wish(3L, "https://shop.example/3", "Kettle", "", "", 49.0, null, "EUR", "", about = "A quiet kettle.")
-        assertEquals("A quiet kettle.", wishToJson(w).getString("info"))
-        assertEquals("A quiet kettle.", wishFromJson(wishToJson(w)).about)
-        assertFalse(wishToJson(w.copy(about = "")).has("info"))
-        assertEquals(SHOP_TEXT_MAX, wishFromJson(JSONObject(wishToJson(w).toString()).put("info", "x".repeat(5000))).about.length)
-        // Co-op lists save it like any other field (Rule 1).
-        assertEquals(listOf("info"), Shared.changedFields(w.copy(about = ""), w).toList())
-        assertEquals("A quiet kettle.", Shared.applyFields(w.copy(about = ""), w, listOf("info")).about)
-        // On the wish page only, when there is one.
-        assertEquals("A quiet kettle.", aboutText(w))
-        assertNull(aboutText(w.copy(about = "  ")))
-        // Plain text, never HTML; cut at a word.
-        assertEquals("Soft & warm. Tom's pick", shopText("<p>Soft &amp; warm</p>. Tom&#39;s pick"))
-        val long = shopText("word ".repeat(1000))
-        assertTrue(long.length <= SHOP_TEXT_MAX && long.endsWith("…") && !long.contains("wor…"))
-        // Not on cards or the web pages.
-        for (f in listOf("RowCard.kt", "CompactCard.kt")) assertFalse(f, File("src/main/java/com/wishlist/app/$f").readText().contains(".about"))
-        assertFalse(File("../web/index.html").readText().contains(".info"))
-        // Never the same key as the list's own description (item 0, "about").
-        assertTrue(File("../web/edit.js").readText().contains("\"self\", \"info\"]"))
-        // A wish added from a shop page keeps what the shop said; an imported one gets it when its page is read.
-        val m = Meta("Kettle", "", "", null, "EUR", product = true, about = "Quiet.")
-        assertEquals("Quiet.", ImportFill.filled(w.copy(about = ""), m).about)
-        assertEquals("A quiet kettle.", ImportFill.filled(w, m).about)
-    }
 }

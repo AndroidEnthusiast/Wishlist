@@ -17,19 +17,21 @@ class ThemeStaysTest : NavigationBase() {
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { Repo.setLook(app, "quiet", "light", "blue") }
         settle()
-        compose.onAllNodes(hasContentDescription("Profile and settings")).onFirst().performClick(); settle()
-        compose.onAllNodes(hasText("Theme")).onFirst().performClick(); settle()
-        assertTrue(compose.onAllNodes(hasText("Appearance")).fetchSemanticsNodes().isNotEmpty())
+        compose.onAllNodes(hasContentDescription("Your profile")).onFirst().performClick(); settle()
+        compose.onAllNodes(hasText("App settings")).onFirst().performClick(); settle()
+        fun open() = compose.onAllNodes(hasText("Same as phone")).fetchSemanticsNodes().isNotEmpty()
+        assertTrue(open())
         compose.onAllNodes(hasText("Teal")).onFirst().performClick(); settle()
         assertEquals("teal", Repo.palette)
-        assertTrue("the Theme screen is still open", compose.onAllNodes(hasText("Appearance")).fetchSemanticsNodes().isNotEmpty())
-        // To Gen Z chaos and back (owner: that's where it closed, the whole app is swapped then).
+        assertTrue("App settings is still open", open())
+        // To Gen Z chaos and back (owner: that's where it closed once).
         compose.onAllNodes(hasText("Gen Z chaos")).onFirst().performClick(); settle()
         assertEquals("chaos", Repo.design)
-        assertTrue("still on Theme in Gen Z chaos", compose.onAllNodes(hasText("Appearance")).fetchSemanticsNodes().isNotEmpty())
-        compose.onAllNodes(hasText("Lilac")).onFirst().performClick(); settle()
+        assertTrue("still open in Gen Z chaos", open())
+        compose.onAllNodes(hasText("Purple")).onFirst().performClick(); settle()
         assertEquals("quiet", Repo.design)
-        assertTrue("still on Theme after leaving Gen Z chaos", compose.onAllNodes(hasText("Appearance")).fetchSemanticsNodes().isNotEmpty())
+        assertTrue("still open after leaving Gen Z chaos", open())
         compose.runOnUiThread { Repo.setLook(app, "quiet", "light", "blue") }
     }
+
 }

@@ -107,39 +107,46 @@ abstract class NavigationBase {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
     }
 
-    /** Profile sheet → one of its screens. */
-    protected fun fromSheet(item: String) {
-        tap("Profile and settings")
+    /** Your profile (your picture on Home) → one of its pages. */
+    protected fun fromProfile(item: String) {
+        tap("Your profile")
         tap(item)
     }
+
+    /** One of your own wishlists, opened as from a notification. */
+    protected fun openList(id: String = Repo.mineIds.first()) {
+        send(open(MainActivity.OPEN_NOTE, "m:$id"))
+        if (compose.mainClock.autoAdvance) compose.waitForIdle()
+    }
+
+    /** A wishlist is on screen: its ⋮ is there. */
+    protected fun aListIsOpen() = compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
+
+    protected fun count(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().size
+
+    /** Moves the clock by hand, for what never settles by itself (a text field's cursor, a menu unfolding). */
+    protected fun step(n: Int = 8) = repeat(n) { Thread.sleep(20); compose.mainClock.advanceTimeBy(150); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
 }
 
 class NavigationTest : NavigationBase() {
-    @Test fun appSettingsBackToHome() {
+    @Test fun appSettingsBackToYourProfile() {
         tabOn("Home")
-        fromSheet("App settings")
+        fromProfile("App settings")
         shows("App settings"); shows("Notifications"); noBar()
         phoneBack()
+        shows("Edit profile"); noBar()
+        phoneBack()
         tabOn("Home")
     }
 
-    @Test fun binBackToTheTabItWasOpenedFrom() {
-        // Before 2.154 Back from the Bin always went to Home; now it returns to Friends, where it was opened.
-        tap("Friends")
-        tabOn("Friends")
-        fromSheet("Bin")
-        shows("Bin"); noBar()
-        phoneBack()
-        tabOn("Friends")
-    }
-
-    @Test fun profileBackArrow() {
-        tap("Shopping")
-        tabOn("Shopping")
-        fromSheet("Profile")
-        noBar()
-        tap("Back")
-        tabOn("Shopping")
+    @Test fun everythingOfYoursIsOnYourProfile() {
+        for (p in listOf("Bin", "Bought and received")) {
+            fromProfile(p)
+            shows(p); noBar()
+            tap("Back")
+            phoneBack()
+            tabOn("Home")
+        }
     }
 
     @Test fun bellOpensNotificationsAndBackReturns() {
@@ -150,10 +157,9 @@ class NavigationTest : NavigationBase() {
         tabOn("Home")
     }
 
-    @Test fun onlyOneScreenOnTop() {
-        // App settings, then the bell's Notifications from a notification: Back goes straight to Home, not to App
-        // settings (one route on top at a time, as before).
-        fromSheet("App settings")
+    @Test fun aNotificationOverAnotherPageGoesBackHome() {
+        // A page opened from a notification takes the place of the page that was on top.
+        fromProfile("App settings")
         shows("App settings")
         send(android.content.Intent(ApplicationProvider.getApplicationContext(), MainActivity::class.java).putExtra(MainActivity.OPEN_NOTES, true))
         shows("Notifications")
@@ -161,103 +167,45 @@ class NavigationTest : NavigationBase() {
         tabOn("Home")
     }
 
-    @Test fun receivedAndReservedFromTheSheet() {
-        // Full-screen pop-ups until 2.156, routes now: Back returns to the tab they were opened on.
-        tap("Friends")
-        fromSheet("Bought & received")
-        shows("Bought & received"); noBar()
-        phoneBack()
-        tabOn("Friends")
-        fromSheet("Gifts I reserved")
-        shows("Gifts I reserved"); noBar()
-        tap("Back")
-        tabOn("Friends")
-    }
-
     @Test fun backOnATabGoesHome() {
         // Owner, 8 November 2026: Back on a tab's first page goes Home, also when a list was open before.
-        val id = Repo.mineIds.first()
-        send(open(MainActivity.OPEN_NOTE, "m:$id"))
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
+        openList(); aListIsOpen()
+        phoneBack()
         tap("Messages")
         tabOn("Messages")
-        tap("Shopping")
-        tabOn("Shopping")
+        tap("Shops")
+        tabOn("Shops")
         phoneBack()
         tabOn("Home")
     }
 
-    @Test fun messagesHasNoTabs() {
-        // Owner, 15 November 2026: only the conversations; friends are in the bottom bar, a chat starts with the round
-        // button (StartChatButton).
-        tap("Messages")
-        tabOn("Messages")
-        compose.onAllNodes(hasText("Chats", substring = false)).assertCountEquals(0)
-    }
-
-    @Test fun screensOnTopOfATabReturnToIt() {
-        // Profile from the Friends tab, then the bell: Back returns to Friends each time (the tab stays underneath).
-        tap("Friends")
-        fromSheet("Profile")
-        phoneBack()
-        tabOn("Friends")
-        tap("Notifications")
-        shows("Notifications")
-        phoneBack()
-        tabOn("Friends")
+    @Test fun aWishlistCoversTheWholeScreen() {
+        // The overhaul (1 January 2027): the floating bar shows on the four tabs only; Back goes Home.
+        openList(); aListIsOpen(); noBar()
         phoneBack()
         tabOn("Home")
     }
 
-    @Test fun giftExchangesKeepTheBarAndGoBackHome() {
-        // Gift exchanges (Home, a link, a notification): its own screen with the bottom bar, Home lit; ← returns Home.
-        tap("Friends")
-        send(open(MainActivity.OPEN_EXCHANGE, ""))
-        shows("Gift exchange")
-        tabOn("Home")
-        tap("Back")
-        tabOn("Home")
-        compose.onAllNodes(hasText("Gift exchange", substring = false)).assertCountEquals(0)
-    }
-
-    @Test fun aListHasTheBarAndGoesHome() {
-        // The open list is its own screen (2.160): the bottom bar shows with no tab lit, Back goes Home.
-        val id = Repo.mineIds.first()
-        send(open(MainActivity.OPEN_NOTE, "m:$id"))
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
-        compose.onAllNodes(hasContentDescription("Messages") and hasClickAction()).onFirst().assertExists()
-        compose.onAllNodes(hasContentDescription("Home") and isSelected()).assertCountEquals(0)
-        phoneBack()
-        tabOn("Home")
-    }
-
-    @Test fun createListFromHome() {
-        // The bottom bar's + on Home opens its menu (owner, 16 November 2026: no "Create list" tiles any more): Add a
-        // wish first, then the new lists. (Their forms aren't opened here: a blinking cursor never lets this pretend
-        // phone settle.) Back closes the menu, Home stays.
-        compose.onAllNodes(hasText("Create list", substring = false)).assertCountEquals(0)
-        tap("Add wish")
-        for (t in listOf("Add a wish", "Save wishes from any shop")) shows(t)
+    @Test fun plusOffersEveryNewThing() {
+        tap("Add")
+        for (t in listOf("New wishlist", "New wishlist group", "New gift exchange")) shows(t)
         phoneBack()
         compose.waitForIdle()
         tabOn("Home")
     }
 
-    @Test fun plusInsideAListAddsAWish() {
-        // Inside a list, + goes straight to Add a wish for that list; elsewhere it opens the menu (owner, 16 November
-        // 2026). Read from the code (the wish form's cursor never lets this pretend phone settle).
-        val src = java.io.File("src/main/java/com/wishlist/app/AppScreen.kt").readText()
-        val at = src.indexOf("val onAList = route == Route.LIST")
-        val block = src.substring(at, src.indexOf("} else a.plusMenu = true", at))
-        org.junit.Assert.assertTrue(block.contains("if (onAList) {") && block.contains("a.addWish(Shared.active"))
-        // addWish opens the form (AppModel.kt).
-        val model = java.io.File("src/main/java/com/wishlist/app/AppModel.kt").readText()
-        org.junit.Assert.assertTrue(model.contains("addFromMenu = fromMenu; adding = true }"))
-        // Opened straight from a list: Add a wish without ← (only ✕); from the menu: ← back to it (2.319, PlusSheet.kt).
-        val sheet = java.io.File("src/main/java/com/wishlist/app/PlusSheet.kt").readText()
-        org.junit.Assert.assertTrue(sheet.contains("onBack = if (a.addFromMenu)") && sheet.contains("a.addWish(Repo.lastSaveTo, fromMenu = true)"))
+    @Test fun plusInsideAWishlistAddsToThatWishlist() {
+        val app = ApplicationProvider.getApplicationContext<android.app.Application>()
+        var second = ""
+        compose.runOnUiThread { second = Repo.createMine(app, "Second list", "") }
+        openList(second)
+        org.junit.Assert.assertEquals(second, Repo.openMine)
+        compose.mainClock.autoAdvance = false
+        compose.onAllNodes(hasText("Add a wish") and hasClickAction()).onFirst().performClick()
+        step()
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performTextReplacement("Mug"); step()
+        compose.onAllNodes(hasText("Next") and hasClickAction()).onFirst().performClick(); step()
+        org.junit.Assert.assertTrue("the wish goes to the wishlist you are on", compose.onAllNodes(hasText("Second list", substring = true) and hasText("Wishlist", substring = true)).fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test fun friendsListFromALinkBackHome() {
@@ -266,20 +214,9 @@ class NavigationTest : NavigationBase() {
         compose.runOnUiThread { Repo.addFriend(app, Friend("TESTCODE1", "Robin’s wishlist")) }
         send(open(MainActivity.OPEN_NOTE, "c:TESTCODE1"))
         compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists() // "Remove this list" is in ⋮ (2.317)
-        noBar()
+        aListIsOpen(); noBar()
         phoneBack()
         tabOn("Home")
-    }
-
-    @Test fun priceChangesBackToWhereItWasOpened() {
-        // "All price changes" (a wish's price page, or a notification) from the Messages tab.
-        tap("Messages")
-        tabOn("Messages")
-        send(android.content.Intent(ApplicationProvider.getApplicationContext(), MainActivity::class.java).putExtra(MainActivity.OPEN_PRICES, true))
-        shows("Price changes"); noBar()
-        phoneBack()
-        tabOn("Messages")
     }
 
     @Test fun aTabTappedTwiceOpensOnce() {
@@ -292,219 +229,103 @@ class NavigationTest : NavigationBase() {
     }
 }
 
-/**
- * Its own class, so its own fresh process (build.gradle.kts, forkEvery): after the list's settings screen (its cover
- * photo part), Robolectric's pretend phone keeps Compose busy for the next check in the same process. Only seen on the
- * computer; each check class starts clean.
- */
+/** Its own class, so its own fresh process (build.gradle.kts, forkEvery). A wishlist's settings are a sheet over it. */
 class ListNavigationTest : NavigationBase() {
-    @Test fun listSettingsBackToTheList() {
-        // A notification about a wish on your own list opens that list; its ⚙ opens the list's settings.
-        val id = Repo.mineIds.first()
-        send(open(MainActivity.OPEN_NOTE, "m:$id"))
-        tap("More options"); tap("List settings")
-        // A sheet over the list since 17 November 2026 (owner); its X closes it (on a phone Back does too: the sheet's
-        // own window gets it, which this pretend phone can't send). The calm form since 2.327.
-        shows("Who can see it")
-        compose.onAllNodes(hasContentDescription("Close") and hasClickAction()).onFirst().performClick()
-        // The list again: its ⋮ is back, and Back from there goes Home.
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().assertExists()
-        phoneBack()
-        tabOn("Home")
+    @Test fun wishlistSettingsBackToTheWishlist() {
+        openList()
+        compose.mainClock.autoAdvance = false
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onFirst().performClick(); step()
+        compose.onAllNodes(hasText("Wishlist settings") and hasClickAction()).onFirst().performClick(); step()
+        org.junit.Assert.assertTrue(count("Who can see this wishlist") > 0)
+        phoneBack(); step()
+        org.junit.Assert.assertEquals(0, count("Who can see this wishlist"))
+        aListIsOpen()
+        phoneBack(); step()
+        compose.onAllNodes(hasContentDescription("Home") and isSelected()).onFirst().assertExists()
     }
 }
 
-/**
- * Screens with a one-line top bar scroll (2.211, owner 15 November 2026: "nothing happens when I scroll on home",
- * Wishlist settings "can't scroll down anymore"): the collapsing title of other screens used up every swipe.
- */
+/** Home scrolls (2.211, owner 15 November 2026: "nothing happens when I scroll on home"). */
 class ScrollTest : NavigationBase() {
     private fun topOf(text: String) =
         compose.onAllNodes(hasText(text, substring = true), useUnmergedTree = true).onFirst().fetchSemanticsNode().boundsInRoot.top
 
-    private fun swipeUpMoves(text: String) {
+    @Test fun homeScrolls() {
+        val app = ApplicationProvider.getApplicationContext<android.app.Application>()
+        compose.runOnUiThread { repeat(9) { i -> Repo.createMine(app, "List $i", "") } }
         compose.waitForIdle()
-        val before = topOf(text)
-        // The top window: a sheet (Wishlist settings, 17 November 2026) or the screen.
+        val before = topOf("List 0")
         compose.onAllNodes(androidx.compose.ui.test.isRoot()).onLast().performTouchInput { swipeUp(startY = bottom * 0.75f, endY = bottom * 0.25f) }
         compose.waitForIdle()
-        org.junit.Assert.assertTrue("$text did not move: the page didn't scroll", topOf(text) < before - 20f)
-    }
-
-    @Test fun listSettingsScrolls() {
-        val id = Repo.mineIds.first()
-        // The calm form (2.327) fits a phone with little in it; a second list ("Delete this wishlist") and a long
-        // description make it longer than the screen, as on a real phone.
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.runOnUiThread { Repo.createMine(app, "Second list", "") }
-        send(open(MainActivity.OPEN_NOTE, "m:$id"))
-        tap("More options"); tap("List settings")
-        shows("Wishlist settings")
-        // A description of five lines (the most the field shows) adds the rest.
-        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[1].performTextReplacement("Line one\nLine two\nLine three\nLine four\nLine five")
-        swipeUpMoves("Description")
-    }
-
-    @Test fun homeScrolls() {
-        // Enough on Home to scroll: a few lists.
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.runOnUiThread { repeat(4) { i -> Repo.createMine(app, "List $i", "") } }
-        swipeUpMoves("List 0")
+        val left = compose.onAllNodes(hasText("List 0", substring = true), useUnmergedTree = true).fetchSemanticsNodes()
+        org.junit.Assert.assertTrue("the page didn't scroll", left.isEmpty() || topOf("List 0") < before - 20f)
     }
 }
 
-/** A long press on a wish starts selecting; ⋮ opens the wish's sheet (owner, 12 November 2026). */
+/** Holding a wish, its menu, and selecting (the overhaul, 1 January 2027). */
 class WishPressTest : NavigationBase() {
-    /**
-     * Owner, 27 November 2026: "a wish only gets selected when I lift my finger". The hold ticks it at once, while the
-     * finger is still down; moving the finger afterwards drags it and takes the tick away.
-     */
-    @Test fun theHoldTicksAtOnceAndMovingDrags() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+    private val app get() = ApplicationProvider.getApplicationContext<android.app.Application>()
+    private val got get() = Repo.myBin.any { it.id == 201L && it.recv > 0L }
+
+    private fun start() {
+        compose.mainClock.autoAdvance = false
         compose.runOnUiThread {
-            Repo.addMine(app, Wish(101, "https://example.com/a", "Glass teapot", "", "", 20.0, null, "EUR", "Home"))
-            Repo.addMine(app, Wish(102, "https://example.com/b", "Wool jacket", "", "", 80.0, null, "EUR", "Home"))
+            listOf(Wish(201, "https://example.com/a", "Ceramic teapot", "", "", 39.95, 104.95, "EUR", ""), Wish(202, "https://example.com/b", "Rain jacket", "", "", 80.0, null, "EUR", ""))
+                .forEach { w -> Repo.dropFromBin(app, setOf(w.id)); if (Repo.myWishes.any { it.id == w.id }) Repo.replaceMine(app, w) else Repo.addMine(app, w) }
         }
-        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
-        compose.waitForIdle()
-        val card = compose.onAllNodes(hasText("Glass teapot", substring = true)).onFirst()
-        card.performTouchInput { down(center) }
-        // The finger stays down past the long-press time.
-        compose.mainClock.advanceTimeBy(1200)
-        compose.waitForIdle()
-        shows("1 selected")
-        card.performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(0f, 200f)); moveBy(androidx.compose.ui.geometry.Offset(0f, 200f)) }
-        compose.waitForIdle()
-        compose.onAllNodes(hasText("1 selected")).assertCountEquals(0)
-        card.performTouchInput { up() }
-        compose.waitForIdle()
-        compose.onAllNodes(hasText("1 selected")).assertCountEquals(0)
-        // The other checks here start with their own wishes only.
-        compose.runOnUiThread { listOf(101L, 102L).forEach { Repo.trash(app, it) } }
+        openList(); step()
+    }
+    private fun press(text: String, hold: Boolean = false) {
+        val n = compose.onAllNodes((hasText(text, substring = true) or hasContentDescription(text)) and hasClickAction()).onFirst()
+        if (hold) n.performTouchInput { longClick(durationMillis = 700) } else n.performClick()
+        step()
     }
 
-    @Test fun longPressSelectsAndMoreOpensTheSheet() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.runOnUiThread {
-            Repo.addMine(app, Wish(1, "https://example.com/a", "Ceramic teapot", "", "", 20.0, null, "EUR", "Home"))
-            Repo.addMine(app, Wish(2, "https://example.com/b", "Rain jacket", "", "", 80.0, null, "EUR", "Home"))
-        }
-        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
-        compose.waitForIdle()
-        compose.onAllNodes(hasText("Ceramic teapot", substring = true)).onFirst()
-            .performTouchInput { longClick() }
-        shows("1 selected")
-        // The action bar takes the bottom bar's place (2.209): Move to… and Delete, no Home or + while selecting.
-        compose.onAllNodes(hasText("Move or copy…") and hasClickAction()).onFirst().assertExists()
-        compose.onAllNodes(hasText("Delete") and hasClickAction()).assertCountEquals(1)
-        compose.onAllNodes(hasContentDescription("Add wish")).assertCountEquals(0)
-        // The cards' own ⋮, share and bin are gone while selecting.
-        compose.onAllNodes(hasContentDescription("More")).assertCountEquals(0)
-        // A tap ticks another one.
-        compose.onAllNodes(hasText("Rain jacket", substring = true)).onFirst().performClick()
-        shows("2 selected")
-        // Everything ticked: "Select all" goes.
-        compose.onAllNodes(hasText("Select all")).assertCountEquals(0)
-        // Back stops selecting.
-        phoneBack()
-        compose.waitForIdle()
-        compose.onAllNodes(hasText("2 selected")).assertCountEquals(0)
-        // ⋮ opens the sheet: the wish's name at the top, then its actions.
-        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
-        compose.waitForIdle()
-        for (t in listOf("Mark as bought", "Mark as received", "Edit", "Share", "Move or copy…", "Private", "Price history")) shows(t)
-    }
-}
-
-/**
- * A wishlist's ⋮ is a bottom sheet with Visibility as its own sheet; a long press on a wishlist does nothing (owner,
- * 15 November 2026). The wish form starts with the photo, then Top wish and Private, then the link.
- */
-class WishlistSheetTest : NavigationBase() {
-    @Test fun dotsOpenTheSheetAndVisibility() {
-        compose.waitForIdle()
-        // A long press opens nothing.
-        compose.onAllNodes(hasText("My wishlist", substring = false)).onFirst().performTouchInput { longClick() }
-        compose.waitForIdle()
-        compose.onAllNodes(hasText("Edit name")).assertCountEquals(0)
-        // The ⋮: the sheet with its rows and the current Visibility under its name.
-        compose.onAllNodes(hasContentDescription("More for", substring = true) and hasClickAction()).onFirst().performClick()
-        compose.waitForIdle()
-        for (t in listOf("Share", "Edit name", "Privacy", "Delete wishlist")) shows(t)
-        compose.onAllNodes(hasText("Visible to")).assertCountEquals(0)
-        tap("Privacy")
-        compose.waitForIdle()
-        for (t in listOf("Only you", "Friends", "Anyone with the link")) shows(t)
+    @Test fun holdingAWishUnfoldsItsMenuAndATapOutsideClosesIt() {
+        start()
+        press("Ceramic teapot", hold = true)
+        for (t in listOf("Edit", "Share", "Move or copy", "Delete")) org.junit.Assert.assertTrue(t, count(t) > 0)
+        phoneBack(); step()
+        org.junit.Assert.assertEquals(0, count("Move or copy"))
+        org.junit.Assert.assertEquals("nothing happened to it", 2, Repo.myWishes.count { it.id in setOf(201L, 202L) })
     }
 
-    /**
-     * The form's order (design reset part 7, owner 4 December 2026; before, 16 November 2026: link, photo, chips, name and
-     * price): the photo box with name, price and shop next to it, the one "Link or name" field, the paste chip, More
-     * details, Save to and the button. No Love it (only the heart), no Category (the wish's ⋮), no Exactly this.
-     */
-}
+    @Test fun deletingIsAtOnceWithUndo() {
+        start()
+        press("Ceramic teapot", hold = true); press("Delete")
+        org.junit.Assert.assertTrue(Repo.myWishes.none { it.id == 201L })
+        press("Undo")
+        org.junit.Assert.assertTrue(Repo.myWishes.any { it.id == 201L })
+    }
 
-/**
- * The Add a wish form's order (moved out of WishlistSheetTest on 7 December 2026: it only reads a file, and starting the
- * whole app for it let the app's start-up work race with it, which failed now and then on GitHub).
- */
-class AddWishOrderTest {
-    @Test fun formOrderLinkFirstWhenAdding() {
-        val src = java.io.File("src/main/java/com/wishlist/app/AddWish.kt").readText()
-        // Since 16 December 2026 (owner, after Giftful's form; docs/decisions/shopping.md): Link or name (when the link
-        // isn't known), the photo row, Name, Price | Save to, size chips, Private, Edit's extras, the button.
-        val order = listOf("tr(\"Link or name\")", "PasteButton {", "WishPhotoRow(", "NameField(", "PriceField(st, Modifier.weight(1f))", "SaveToField(", "SizeChips(", "PrivateRow(", "EditExtras(", "onClick = { saveNow() }")
-        val at = order.map { src.indexOf(it) }
-        org.junit.Assert.assertTrue("in the prototype's order: $at", at.all { it >= 0 } && at == at.sorted())
-        for (gone in listOf("Love it", "CategoryField(", "Exactly this", "FormHeading(", "Product link", "AddMoreDetails(", "WishPreview("))
-            org.junit.Assert.assertFalse(gone, src.contains(gone))
+    @Test fun selectingSeveral() {
+        start()
+        press("More options"); press("Select wishes")
+        org.junit.Assert.assertTrue(count("Tap the wishes you want") > 0)
+        press("Ceramic teapot"); org.junit.Assert.assertTrue(count("1 selected") > 0)
+        press("Rain jacket"); org.junit.Assert.assertTrue(count("2 selected") > 0)
+        for (t in listOf("Bought or received", "Move", "Copy", "Delete")) org.junit.Assert.assertTrue(t, count(t) > 0)
+        phoneBack(); step()
+        org.junit.Assert.assertEquals("Back stops selecting", 0, count("2 selected"))
+        aListIsOpen()
+    }
+
+    /** One choice, then how you got it (owner, 1 January 2027: "I got it" was poor copy). */
+    @Test fun aGiftGoesToBoughtAndReceived() {
+        start()
+        press("Ceramic teapot", hold = true); press("Mark as bought or received"); press("It was a gift")
+        org.junit.Assert.assertTrue(got)
+        org.junit.Assert.assertNull("nothing was paid", Repo.myBin.single { it.id == 201L }.paid)
+        press("Undo")
+        org.junit.Assert.assertTrue("back on its wishlist", Repo.myWishes.any { it.id == 201L } && !got)
+    }
+
+    @Test fun whatYouPaidAndSaved() {
+        start()
+        press("Ceramic teapot", hold = true); press("Mark as bought or received"); press("I bought it")
+        org.junit.Assert.assertTrue("today’s price is filled in", count("39.95") > 0)
+        press("Save")
+        org.junit.Assert.assertEquals(39.95, Repo.myBin.single { it.id == 201L }.paid!!, 0.0)
+        org.junit.Assert.assertTrue("what you saved", compose.onAllNodes(hasText("65.00", substring = true)).fetchSemanticsNodes().isNotEmpty())
     }
 }
-
-// TopWishTest and AllWishesTest were retired on 17 November 2026: the owner dropped Home's "All your wishes" and
-// "Loved" pages together with the chips that opened them (docs/decisions/screens.md).
-
-/**
- * "I have it" (owner, 12 November 2026: it replaces Owned and Received), since 1 December 2026 "Mark as received". It
- * goes straight to Bought & received with no question: at once off
- * the list, the total down, "Moved to Bought & received" + Undo. "Mark as bought" asks what you paid first.
- */
-class HaveItTest : NavigationBase() {
-    @Test fun movesToReceivedGifts() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.runOnUiThread {
-            Repo.addMine(app, Wish(41, "https://example.com/v", "Vase", "", "", 25.0, null, "EUR", "Home"))
-            Repo.addMine(app, Wish(42, "https://example.com/m", "Mug", "", "", 10.0, null, "EUR", "Home"))
-        }
-        org.junit.Assert.assertEquals("€35.00", totalValue(Repo.myWishes))
-        send(open(MainActivity.OPEN_NOTE, "m:" + Repo.mineIds.first()))
-        compose.waitForIdle()
-        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
-        compose.waitForIdle()
-        tap("Mark as received")
-        compose.waitForIdle()
-        org.junit.Assert.assertTrue("no question", compose.onAllNodes(hasText("You have it!")).fetchSemanticsNodes().isEmpty())
-        org.junit.Assert.assertEquals(1, Repo.myWishes.size)
-        org.junit.Assert.assertTrue(Repo.myBin.any { it.recv > 0L })
-        org.junit.Assert.assertEquals("the total went down", 1, Repo.myWishes.count { it.price != null })
-        shows("Moved to Bought & received")
-    }
-
-    /** With animations on too the wish leaves at once: no "Got it!" stamp any more (owner, 23 December 2026). */
-    @Test fun leavesAtOnceWithoutAStamp() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        android.provider.Settings.Global.putFloat(app.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
-        val lamp = Wish(43, "https://example.com/l", "Lamp", "", "", 30.0, null, "EUR", "Home")
-        compose.runOnUiThread { Repo.addMine(app, lamp); ReceivedFlow.receive(app, lamp) }
-        org.junit.Assert.assertTrue(Repo.myWishes.none { it.id == 43L })
-        org.junit.Assert.assertEquals(listOf(43L), ReceivedFlow.moved!!.ids)
-        compose.runOnUiThread { ReceivedFlow.undo(app) }
-        org.junit.Assert.assertTrue(Repo.myWishes.any { it.id == 43L })
-        compose.runOnUiThread { Repo.receive(app, Repo.openMine, setOf(43L)) }
-        val main = java.io.File("src/main/java/com/wishlist/app").walk().filter { it.extension == "kt" }.joinToString { it.readText() }
-        for (gone in listOf("StampOverlay(", "PiggyIcon(", "PiggyDialog(")) org.junit.Assert.assertFalse(gone, main.contains(gone))
-        org.junit.Assert.assertTrue("the golden padlock stays", main.contains("fun RestingPadlock("))
-    }
-}
-

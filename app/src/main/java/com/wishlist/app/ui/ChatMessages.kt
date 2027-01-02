@@ -84,7 +84,7 @@ internal fun rememberOpening(m: ChatMessage, onPhoto: (File) -> Unit): () -> Uni
             "exchange" -> go(Deep.Exchange(c.text, Exchanges.parseLink(c.url)))
             "giftlist" -> if (!m.mine) go(Deep.GiftInvite(c.text))
             "list" -> if (c.text.isNotEmpty()) go(Deep.FriendList(c.text))
-            "photo" -> scope.launch { try { ChatPhotos.load(ctx, c)?.let(onPhoto) } catch (e: Exception) {} }
+            "photo" -> scope.launch { try { ChatPhotos.load(ctx, c)?.let(onPhoto) } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e } }
             else -> c.about?.let { go(Deep.WishIn(it.code, it.id)) }
         }
     }

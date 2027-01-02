@@ -709,7 +709,7 @@ list L2 'Garden' about='for the garden' cats=[Tech, House, Garden] code=null pho
   copies 3=false lists=[L2] original=L2
   copies 1=true lists=[main, L2] original=main
 list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
-bin main 'Mine' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+bin main 'Mine' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 bin L2 'Garden' gone=null bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 sync=[2, 1, 4]
 pref about=Sizes: M
@@ -753,7 +753,7 @@ db list L2 'Garden' about='for the garden' cats=[Tech, House, Garden] code=null 
   db wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
   db wish cat=Garden,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
 db list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null token=null photos=[]
-db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 db bin L2 bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 db cats=[Tech, House, Garden] friends=[Friend(code=FRIENDAA, name=Sam)]
 db history 1 [10.0, 12.5]
@@ -777,7 +777,7 @@ list L2 'Garden' about='for the garden' cats=[Tech, House, Garden] code=null pho
 list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
   copies 2=false lists=[T1] original=T1
-bin main 'Mine' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+bin main 'Mine' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 bin L2 'Garden' gone=null bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 sync=[1, 4]
 pref about=Sizes: M
@@ -821,7 +821,7 @@ db list L2 'Garden' about='for the garden' cats=[Tech, House, Garden] code=null 
   db wish cat=Garden,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
 db list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null token=null photos=[]
   db wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
-db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 db bin L2 bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 db cats=[Tech, House, Garden] friends=[Friend(code=FRIENDAA, name=Sam)]
 db history 1 [10.0, 12.5]
@@ -845,7 +845,7 @@ list L2 'Garden' about='for the garden' cats=[Tech, House, Garden] code=null pho
 list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
   copies 2=false lists=[T1] original=T1
-bin main 'Mine' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+bin main 'Mine' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 bin L2 'Garden' gone=null bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 sync=[3, 1, 9]
 pref about=Sizes: M
@@ -889,7 +889,7 @@ db list L2 'Garden' about='for the garden' cats=[Tech, House, Garden] code=null 
   db wish cat=Garden,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
 db list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null token=null photos=[]
   db wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
-db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 db bin L2 bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 db cats=[Tech, House, Garden] friends=[Friend(code=FRIENDAA, name=Sam)]
 db history 1 [10.0, 12.5]
@@ -913,7 +913,7 @@ list L2 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
 list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
   copies 2=false lists=[T1] original=T1
-bin main 'Main list' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+bin main 'Main list' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 bin L2 'Wishlist' gone=null bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 sync=[3, 1, 9]
 pref about=Sizes: M
@@ -957,7 +957,7 @@ db list L2 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null token=nul
   db wish cat=Garden,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
 db list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null token=null photos=[]
   db wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
-db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 db bin L2 bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 db cats=[Tech, House, Garden] friends=[Friend(code=FRIENDAA, name=Sam)]
 db history 1 [10.0, 12.5]
@@ -967,8 +967,8 @@ db history 4 [10.0]
 open=L2 ids=[main, L2, T1] names={T1=Birthday, L2=Wishlist, main=Main list} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false interval=3 last=777 saveTo=mine
-friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
+instant=true drops=false interval=6 last=777 saveTo=mine
+friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, m:L2=5000, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Main list' about='Sizes: M' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=House,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
@@ -981,7 +981,7 @@ list L2 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
 list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
   copies 2=false lists=[T1] original=T1
-bin main 'Main list' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+bin main 'Main list' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 bin L2 'Wishlist' gone=null bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 sync=[3, 1, 9]
 pref about=Sizes: M
@@ -997,7 +997,7 @@ pref friends=[{"code":"FRIENDAA","name":"Sam"}]
 pref hero=
 pref hero_cut=
 pref hero_edit={"scale":1,"x":0,"y":0,"text":"","tx":0.5,"ty":0.75,"rot":0,"bright":0,"color":4294967295,"box":false,"tsize":0.1599999964237213,"cl":-1,"ct":-1,"cw":-1,"ch":-1}
-pref instant_delete=false
+pref instant_delete=true
 pref interval=3
 pref lastCheck=777
 pref last_save_to=mine
@@ -1010,7 +1010,7 @@ pref mine_open=L2
 pref name=Mine
 pref notify_drops=false
 pref palette=teal
-pref recent={"s:SHARED11":T7,"m:T1":T6}
+pref recent={"s:SHARED11":T7,"m:T1":T6,"m:L2":5000}
 pref sort=az
 pref style=chaos
 pref style_colours=
@@ -1025,7 +1025,7 @@ db list L2 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null token=nul
   db wish cat=Garden,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
 db list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null token=null photos=[]
   db wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
-db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 db bin L2 bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 db cats=[Tech, House, Garden] friends=[Friend(code=FRIENDAA, name=Sammy)]
 db history 1 [10.0, 12.5]
@@ -1035,8 +1035,8 @@ db history 4 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false interval=3 last=777 saveTo=mine
-friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
+instant=true drops=false interval=6 last=777 saveTo=mine
+friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, m:main=5000, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
@@ -1047,10 +1047,11 @@ list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
   copies 2=false lists=[T1] original=T1
 bin main 'Main list' gone=Main list bin=T8,cat=House,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
-bin main 'Wishlist' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+bin main 'Wishlist' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 bin main 'Wishlist' gone=null bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 sync=[3, 1, 1, 4, 9]
 pref about=Sizes: M
+pref about_gone_T8=Sizes: M
 pref bin=[{"id":9,"url":"https:\/\/shop.example\/p\/9","title":"Old mug","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false,"bin":999}]
 pref bin_owner={"9":"L2"}
 pref cats=Tech
@@ -1063,7 +1064,7 @@ pref friends=[{"code":"FRIENDAA","name":"Sam"}]
 pref hero=
 pref hero_cut=
 pref hero_edit={"scale":1,"x":0,"y":0,"text":"","tx":0.5,"ty":0.75,"rot":0,"bright":0,"color":4294967295,"box":false,"tsize":0.1599999964237213,"cl":-1,"ct":-1,"cw":-1,"ch":-1}
-pref instant_delete=false
+pref instant_delete=true
 pref interval=3
 pref lastCheck=777
 pref last_save_to=mine
@@ -1075,7 +1076,7 @@ pref mine_open=main
 pref name=Mine
 pref notify_drops=false
 pref palette=teal
-pref recent={"s:SHARED11":T7,"m:T1":T6}
+pref recent={"s:SHARED11":T7,"m:T1":T6,"m:main":5000}
 pref sort=az
 pref style=chaos
 pref style_colours=
@@ -1089,69 +1090,7 @@ db list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null token=n
 db list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null token=null photos=[]
   db wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
 db bin gone_T8 bin=T8,cat=House,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
-db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
-db bin main bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
-db cats=[Tech, House, Garden] friends=[Friend(code=FRIENDAA, name=Sammy)]
-db history 1 [10.0, 12.5]
-db history 2 [10.0]
-db history 4 [10.0]
-## restored to another list
-open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
-cats=[Tech, House, Garden] code=null token=null photos=[]
-look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false interval=3 last=777 saveTo=mine
-friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
-hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
-list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
-  wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
-  wish cat=Garden,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
-  copies 3=false lists=[main] original=main
-  copies 1=true lists=[main] original=main
-list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
-  wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
-  copies 2=false lists=[T1] original=T1
-bin main 'Wishlist' gone=null bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
-bin main 'Wishlist' gone=null bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
-sync=[3, 1, 4, 9]
-pref about=Sizes: M
-pref bin=[{"id":9,"url":"https:\/\/shop.example\/p\/9","title":"Old mug","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false,"bin":999}]
-pref bin_owner={"9":"L2"}
-pref cats=Tech
-Home
-pref cats_merged=true
-pref db_only=true
-pref device=device-1
-pref font=google_sans
-pref friends=[{"code":"FRIENDAA","name":"Sam"}]
-pref hero=
-pref hero_cut=
-pref hero_edit={"scale":1,"x":0,"y":0,"text":"","tx":0.5,"ty":0.75,"rot":0,"bright":0,"color":4294967295,"box":false,"tsize":0.1599999964237213,"cl":-1,"ct":-1,"cw":-1,"ch":-1}
-pref instant_delete=false
-pref interval=3
-pref lastCheck=777
-pref last_save_to=mine
-pref look_v2=true
-pref mine_copies={"main":[1]}
-pref mine_gone={"gone_T8":"Main list"}
-pref mine_ids=["main","L2"]
-pref mine_open=main
-pref name=Mine
-pref notify_drops=false
-pref palette=teal
-pref recent={"s:SHARED11":T7,"m:T1":T6}
-pref sort=az
-pref style=chaos
-pref style_colours=
-pref theme=light
-pref view=grid
-pref wishes=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"priv":true,"qty":2,"exact":"similar"}]
-pref wishes_backup=[{"id":1,"url":"https:\/\/shop.example\/p\/1","title":"Teapot","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false},{"id":2,"url":"https:\/\/shop.example\/p\/2","title":"Lamp ABC123","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Tech","got":false,"star":true,"priv":true,"qty":2,"exact":"similar"}]
-db list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null token=null photos=[]
-  db wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
-  db wish cat=Garden,cur=EUR,desc=,got=false,id=1,image=,old=null,price=12.5,title=Blue teapot,url=https://shop.example/p/1
-db list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null token=null photos=[]
-  db wish cat=Tech,cur=EUR,desc=,exact=similar,got=false,id=2,image=,old=null,price=10.0,qty=2,star=true,title=Lamp ABC123,url=https://shop.example/p/2
-db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,star=true,title=Book,url=https://shop.example/p/4
+db bin main bin=T5,cat=Books,cur=EUR,desc=,got=true,id=4,image=,old=null,price=10.0,recv=T5,title=Book,url=https://shop.example/p/4
 db bin main bin=999,cat=House,cur=EUR,desc=,got=false,id=9,image=,old=null,price=10.0,title=Old mug,url=https://shop.example/p/9
 db cats=[Tech, House, Garden] friends=[Friend(code=FRIENDAA, name=Sammy)]
 db history 1 [10.0, 12.5]
@@ -1161,8 +1100,8 @@ db history 4 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false interval=3 last=777 saveTo=mine
-friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
+instant=true drops=false interval=6 last=777 saveTo=mine
+friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, m:main=5000, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
@@ -1174,6 +1113,7 @@ list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
   copies 2=false lists=[T1] original=T1
 sync=[3, 1]
 pref about=Sizes: M
+pref about_gone_T8=Sizes: M
 pref bin=[{"id":9,"url":"https:\/\/shop.example\/p\/9","title":"Old mug","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false,"bin":999}]
 pref bin_owner={"9":"L2"}
 pref cats=Tech
@@ -1186,7 +1126,7 @@ pref friends=[{"code":"FRIENDAA","name":"Sam"}]
 pref hero=
 pref hero_cut=
 pref hero_edit={"scale":1,"x":0,"y":0,"text":"","tx":0.5,"ty":0.75,"rot":0,"bright":0,"color":4294967295,"box":false,"tsize":0.1599999964237213,"cl":-1,"ct":-1,"cw":-1,"ch":-1}
-pref instant_delete=false
+pref instant_delete=true
 pref interval=3
 pref lastCheck=777
 pref last_save_to=mine
@@ -1198,7 +1138,7 @@ pref mine_open=main
 pref name=Mine
 pref notify_drops=false
 pref palette=teal
-pref recent={"s:SHARED11":T7,"m:T1":T6}
+pref recent={"s:SHARED11":T7,"m:T1":T6,"m:main":5000}
 pref sort=az
 pref style=chaos
 pref style_colours=
@@ -1218,8 +1158,8 @@ db history 2 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false interval=3 last=777 saveTo=mine
-friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
+instant=true drops=false interval=6 last=777 saveTo=mine
+friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, m:main=5000, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
@@ -1231,6 +1171,7 @@ list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=null photos=[]
   copies 2=false lists=[T1] original=T1
 sync=[3, 1]
 pref about=Sizes: M
+pref about_gone_T8=Sizes: M
 pref bin=[{"id":9,"url":"https:\/\/shop.example\/p\/9","title":"Old mug","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false,"bin":999}]
 pref bin_owner={"9":"L2"}
 pref cats=Tech
@@ -1243,7 +1184,7 @@ pref friends=[{"code":"FRIENDAA","name":"Sam"}]
 pref hero=
 pref hero_cut=
 pref hero_edit={"scale":1,"x":0,"y":0,"text":"","tx":0.5,"ty":0.75,"rot":0,"bright":0,"color":4294967295,"box":false,"tsize":0.1599999964237213,"cl":-1,"ct":-1,"cw":-1,"ch":-1}
-pref instant_delete=false
+pref instant_delete=true
 pref interval=3
 pref lastCheck=777
 pref last_save_to=mine
@@ -1255,7 +1196,7 @@ pref mine_open=main
 pref name=Mine
 pref notify_drops=false
 pref palette=teal
-pref recent={"s:SHARED11":T7,"m:T1":T6}
+pref recent={"s:SHARED11":T7,"m:T1":T6,"m:main":5000}
 pref sort=az
 pref style=chaos
 pref style_colours=
@@ -1276,8 +1217,8 @@ db history 2 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=az
-instant=false drops=false interval=3 last=777 saveTo=mine
-friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
+instant=true drops=false interval=6 last=777 saveTo=mine
+friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, m:main=5000, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
@@ -1289,6 +1230,7 @@ list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=LINKCODE photo
   copies 2=false lists=[T1] original=T1
 sync=[3, 1]
 pref about=Sizes: M
+pref about_gone_T8=Sizes: M
 pref bin=[{"id":9,"url":"https:\/\/shop.example\/p\/9","title":"Old mug","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false,"bin":999}]
 pref bin_owner={"9":"L2"}
 pref cats=Tech
@@ -1301,7 +1243,7 @@ pref friends=[{"code":"FRIENDAA","name":"Sam"}]
 pref hero=
 pref hero_cut=
 pref hero_edit={"scale":1,"x":0,"y":0,"text":"","tx":0.5,"ty":0.75,"rot":0,"bright":0,"color":4294967295,"box":false,"tsize":0.1599999964237213,"cl":-1,"ct":-1,"cw":-1,"ch":-1}
-pref instant_delete=false
+pref instant_delete=true
 pref interval=3
 pref lastCheck=777
 pref last_save_to=mine
@@ -1313,7 +1255,7 @@ pref mine_open=main
 pref name=Mine
 pref notify_drops=false
 pref palette=teal
-pref recent={"s:SHARED11":T7,"m:T1":T6}
+pref recent={"s:SHARED11":T7,"m:T1":T6,"m:main":5000}
 pref sort=az
 pref style=chaos
 pref style_colours=
@@ -1334,8 +1276,8 @@ db history 2 [10.0]
 open=main ids=[main, T1] names={T1=Birthday, main=Wishlist} name=Wishlist about=dig
 cats=[Tech, House, Garden] code=null token=null photos=[]
 look=chaos/light/teal/ font=google_sans view=grid sort=new
-instant=false drops=false interval=3 last=777 saveTo=mine
-friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, s:SHARED11=T7}
+instant=true drops=false interval=6 last=777 saveTo=mine
+friends=[Friend(code=FRIENDAA, name=Sammy)] device=device-1 recent={m:T1=T6, m:main=5000, s:SHARED11=T7}
 hero= edit=HeroEdit(scale=1.0, x=0.0, y=0.0, text=, tx=0.5, ty=0.75, rotation=0, bright=0.0, color=4294967295, box=false, textSize=0.16, cropL=-1.0, cropT=-1.0, cropW=-1.0, cropH=-1.0) cut=
 list main 'Wishlist' about='dig' cats=[Tech, House, Garden] code=null photos=[]
   wish cat=Garden,cur=EUR,desc=,got=false,id=3,image=,old=null,price=null,title=Spade,url=https://shop.example/p/3
@@ -1347,6 +1289,7 @@ list T1 'Birthday' about='my day' cats=[Tech, House, Garden] code=LINKCODE photo
   copies 2=false lists=[T1] original=T1
 sync=[3, 1]
 pref about=Sizes: M
+pref about_gone_T8=Sizes: M
 pref bin=[{"id":9,"url":"https:\/\/shop.example\/p\/9","title":"Old mug","desc":"","image":"","price":10,"old":null,"cur":"EUR","cat":"Home","got":false,"bin":999}]
 pref bin_owner={"9":"L2"}
 pref cats=Tech
@@ -1359,7 +1302,7 @@ pref friends=[{"code":"FRIENDAA","name":"Sam"}]
 pref hero=
 pref hero_cut=
 pref hero_edit={"scale":1,"x":0,"y":0,"text":"","tx":0.5,"ty":0.75,"rot":0,"bright":0,"color":4294967295,"box":false,"tsize":0.1599999964237213,"cl":-1,"ct":-1,"cw":-1,"ch":-1}
-pref instant_delete=false
+pref instant_delete=true
 pref interval=3
 pref lastCheck=777
 pref last_save_to=mine
@@ -1371,7 +1314,7 @@ pref mine_open=main
 pref name=Mine
 pref notify_drops=false
 pref palette=teal
-pref recent={"s:SHARED11":T7,"m:T1":T6}
+pref recent={"s:SHARED11":T7,"m:T1":T6,"m:main":5000}
 pref sort=az
 pref style=chaos
 pref style_colours=

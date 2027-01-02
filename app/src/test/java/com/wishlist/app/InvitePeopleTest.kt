@@ -29,18 +29,6 @@ class InvitePeopleTest : NavigationBase() {
     private val src = File("src/main/java/com/wishlist/app")
     private fun read(vararg f: String) = f.joinToString("\n") { File(src, it).readText() }
 
-    @Test fun oneInvitePeopleEverywhere() {
-        val pages = read("GroupScreen.kt", "ExchangeScreen.kt", "ListSettings.kt")
-        for (gone in listOf("Share group link", "Share exchange link", "tr(\"Share link\")", "tr(\"Invite friends\")")) assertFalse(gone, gone in pages)
-        assertTrue(Regex("tr\\(\"Invite people\"\\)").findAll(pages).count() >= 4)
-        assertTrue("GroupShareSheet(" in read("GroupScreen.kt") && "ExchangeShareSheet(" in read("ExchangeDialogs.kt"))
-        // No naked link on the Co-op share screen: one sheet, opened right after making the list too; since 2.320 the
-        // design reset's Share sheet, which keeps the people on the list under the friends.
-        val share = read("ShareSheet.kt")
-        assertTrue("if (coop != null) CoopPeople(st)" in share && "shareLink(" !in share)
-        assertTrue("SharedShareDialog(justMade = a.inviteMade, snack = snack)" in read("AppPopups.kt"))
-    }
-
     @Test fun pickersOnlyOfferFriendsNotInOrInvited() {
         assertTrue("val taken = g.members.map { it.id }.toSet() + g.invited" in read("GroupMembers.kt"))
         assertTrue("Share group link" !in read("GroupMembers.kt"))

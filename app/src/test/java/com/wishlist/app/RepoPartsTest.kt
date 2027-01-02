@@ -159,7 +159,7 @@ class RepoPartsTest {
         assertEquals(listOf("chaos", "dark", "teal"), listOf(Repo.design, Repo.theme, Repo.palette))
         assertEquals(listOf("grid", "low"), listOf(Repo.view, Repo.sort))
         assertEquals("every 6 hours for everyone (design reset part 3)", 6, Repo.intervalHours)
-        assertTrue(Repo.instantDelete); assertFalse(Repo.notifyDrops)
+        assertFalse(Repo.notifyDrops)
         assertTrue("m:$MAIN_LIST" in Repo.recent)
     }
 

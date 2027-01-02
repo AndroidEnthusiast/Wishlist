@@ -12,8 +12,8 @@ import java.io.File
  * mess can't creep back unnoticed:
  *  1. Every app file stays under [LIMIT] lines. Files that were bigger when the guards came are in [ALLOWED] with
  *     their size then: they may shrink, never grow, and leave the list once under the limit. Never add a file to it.
- *  2. Rebuilt screens only draw ([REBUILT]): they never change shared data themselves (your lists, shared lists,
- *     friends, groups, exchanges, visibility, occasions); that goes through their state holder.
+ *  2. Screens (ui/) only draw: they never change shared data themselves (your lists, shared lists,
+ *     friends, groups, exchanges, visibility); that goes through a state holder ([DIRECT]: the last exceptions).
  *  3. Your own data has one front door (the data rebuild, owner 19 November 2026): the parts of Repo (OwnLists, OwnBin,
  *     OwnCopies, AppPrefs, FriendLists) are only touched in Data.kt and the Repo*.kt files; everything else reads and
  *     changes them through Repo (Repo.myWishes, Repo.trash, …), so saving always goes through Repo.persist. The same for
@@ -25,6 +25,7 @@ import java.io.File
  */
 class ArchitectureTest {
     private val dir = File("src/main/java/com/wishlist/app")
+    private fun kt() = dir.listFiles()!!.toList() + File(dir, "ui").listFiles()!!
     private fun lines(f: String) = File(dir, f).readLines().size
 
     companion object {
@@ -35,59 +36,23 @@ class ArchitectureTest {
         // Empty since 2.263 (the data rebuild, owner 19 November 2026): every app file is under the limit.
         )
 
-        /** Screens rebuilt to "layout + state holder": they only draw. Every newly rebuilt screen joins this list. */
-        val REBUILT = listOf(
-            "Home.kt", "HomeHero.kt", "HomeTop.kt", "HomeNotices.kt", "HomeBlocks.kt", "HomeMenus.kt", "HomeCards.kt", "NewWishlist.kt",
-            // Friends and Profile (19 November 2026): their state holder is PeopleModel.kt.
-            "PeopleParts.kt", "FriendsTab.kt", "FriendsRows.kt", "FriendPage.kt", "AddFriend.kt", "Profile.kt", "ProfileEdit.kt", "DayMonthPicker.kt",
-            // The open list (19 November 2026): its state holder is ListModel.kt.
-            "ListScreen.kt", "ListWishItem.kt", "ListViewButtons.kt", "ListDrag.kt",
-            // Gift exchange (19 November 2026): its state holder is ExchangeModel.kt.
-            "ExchangeParts.kt", "ExchangesList.kt", "ExchangeNew.kt", "ExchangeScreen.kt", "ExchangeDialogs.kt",
-            "ExchangeRows.kt", "ExchangeSettings.kt", "ExchangeChat.kt",
-            // Wishlist groups (19 November 2026): their state holder is GroupModel.kt.
-            "GroupsParts.kt", "GroupListPick.kt", "GroupNew.kt", "GroupJoin.kt", "GroupScreen.kt", "GroupMembers.kt", "GroupSettings.kt",
-            // Messages (19 November 2026): one chat's state holder is ChatModel.kt.
-            "MessagesList.kt", "ChatScreen.kt", "ChatBubbles.kt", "ChatParts.kt",
-            // The photo editor (19 November 2026): its state holder is HeroEditorState.kt.
-            "HeroEditor.kt", "HeroEditorParts.kt", "HeroPicture.kt",
-            // My shops (19 November 2026): its state holders are in ShopsModel.kt.
-            "ShopsScreen.kt", "ShopBrowser.kt",
-            // The app's frame (19 November 2026): its state holder is AppModel.kt.
-            "AppScreen.kt", "AppPopups.kt",
-            // The Add / Edit wish form (19 November 2026; the design reset's sheet since 2.319): its state holder is WishFormModel.kt.
-            "AddWish.kt", "AddWishParts.kt", "WishFormParts.kt", "PlusSheet.kt",
-            // A friend's list (19 November 2026): its state holder is FriendListModel.kt.
-            "Friend.kt",
-            // App settings (19 November 2026): its state holder is SettingsModel.kt.
-            "Settings.kt", "SettingsPages.kt",
-            // A list's cover photo (19 November 2026): its state holder is CoverModel.kt.
-            "CoverViews.kt",
-            // A wish's price page (19 November 2026): its state holders are in PriceModel.kt.
-            "PriceHistory.kt", "PriceChart.kt",
-            // Gift list invitations (19 November 2026): their state holders are in GiftInviteModel.kt.
-            "GiftInviteViews.kt",
-            // A shared wishlist's dialogs (19 November 2026): their state holder is SharedListModel.kt.
-            "SharedUi.kt", "SharedManage.kt",
-            // Reactions on wishes (19 November 2026): the row's state holder is ReactionModel.kt.
-            "ReactionViews.kt",
-            // Screenshot to wish (20 November 2026): its state holder is ShotsModel.kt; the editor's mini cards.
-            "ShotsFlow.kt", "HeroEditorPreview.kt",
-            // The Shopping list (6 December 2026): its state holder is ShoppingModel.kt.
-            "ShoppingScreen.kt",
-            // "Bought myself" on Bought & received (6 December 2026): the Shopping list's state holder too.
-            "BoughtMyself.kt"
+        /**
+         * The screens (everything in ui/, the overhaul of January 2027) draw; changing shared data goes through a state
+         * holder. These few files still do small changes themselves, with how many: only fewer, never a new file.
+         */
+        val DIRECT: Map<String, Int> = mapOf(
+            "BinPage.kt" to 5, "BoughtPage.kt" to 4, "Connect.kt" to 2, "FirstTime.kt" to 4, "FriendsPage.kt" to 2, "ListSettings.kt" to 7, "NotesPage.kt" to 2, "SettingsPage.kt" to 4, "TheirPage.kt" to 1, "WishFormSteps.kt" to 3
         )
 
         /** A store's data set straight away ("Exchanges.list = …"; only the checks' pretend data may). */
         val STORE_SET = Regex("\\b(Repo|Shared|Friends|Groups|Exchanges|Chat)\\.[a-z][A-Za-z]*(\\[[^\\]]*])? = ")
 
         /** A call that changes shared data: Store.set…(), .delete…(), .leave(), … */
-        val WRITES = Regex("\\b(Repo|Shared|Friends|Groups|Exchanges|ListVisibility|Occasions|MyLists|Chat|ChatPhotos|Shops|Show|CurrencyChoice|ListCovers|Targets|GiftInvites|Reactions)\\.(set|add|delete|remove|rename|create|leave|put|update|replace|trash|reserve|move|copy|open(?!Key)|hide|join|answer|new|cancel|invite|decline|send|seen|save(?!Key)|reveal|handover|draw|settings|takeover|react|upload|forget|mark|restore|detach|accept)[A-Za-z]*\\(")
+        val WRITES = Regex("\\b(Repo|Shared|Friends|Groups|Exchanges|ListVisibility|MyLists|Chat|ChatPhotos|Shops|Show|CurrencyChoice|ListCovers|Targets|GiftInvites|Reactions)\\.(set|add|delete(?!dListOf)|remove|rename|create|leave|put|update|replace|trash|reserve|move|copy|open(?!Key)|hide|join|answer|new|cancel|invite|decline|send|seen|save(?!Key)|reveal|handover|draw|settings|takeover|react|upload|forget|mark|restore|detach|accept)[A-Za-z]*\\(")
     }
 
     @Test fun everyFileStaysSmall() {
-        val tooBig = dir.listFiles()!!.filter { it.name.endsWith(".kt") }
+        val tooBig = kt().filter { it.name.endsWith(".kt") }
             .filter { it.readLines().size > LIMIT && it.name !in ALLOWED }
             .map { "${it.name}: ${it.readLines().size} lines" }
         assertTrue("Split these files (under $LIMIT lines each; MAP \"How a screen is built\"): $tooBig", tooBig.isEmpty())
@@ -102,42 +67,43 @@ class ArchitectureTest {
         }
     }
 
-    @Test fun rebuiltScreensOnlyDraw() {
-        for (f in REBUILT) {
-            val hits = File(dir, f).readLines().mapIndexedNotNull { i, l -> (WRITES.find(l) ?: STORE_SET.find(l))?.let { "$f:${i + 1} ${it.value}" } }
-            assertTrue("A rebuilt screen changes shared data itself; move it into its state holder: $hits", hits.isEmpty())
-        }
+    @Test fun screensOnlyDraw() {
+        val now = File(dir, "ui").listFiles()!!.associate { f -> f.name to f.readLines().sumOf { WRITES.findAll(it).count() + STORE_SET.findAll(it).count() } }.filterValues { it > 0 }
+        val more = now.filter { (f, n) -> n > (DIRECT[f] ?: 0) }
+        assertTrue("A screen changes shared data itself; move it into its state holder: $more", more.isEmpty())
+        val less = DIRECT.filter { (f, n) -> (now[f] ?: 0) < n }.keys
+        assertTrue("Fewer now, well done: lower these in DIRECT: $less", less.isEmpty())
     }
 
     @Test fun ownDataOnlyThroughRepo() {
         val part = Regex("\\b(OwnLists|OwnBin|OwnCopies|AppPrefs|FriendLists)\\.")
-        val hits = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name != "Data.kt" && !it.name.startsWith("Repo") }
+        val hits = kt().filter { it.name.endsWith(".kt") && it.name != "Data.kt" && !it.name.startsWith("Repo") }
             .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> part.find(l)?.let { "${f.name}:${i + 1} ${l.trim()}" } } }
         assertTrue("Use Repo's doors (Repo.trash, Repo.myWishes, …), not its parts directly: $hits", hits.isEmpty())
         assertTrue(part.containsMatchIn("OwnLists.myWishes = x"))
         val friendPart = Regex("\\b(FriendPhotos|FriendAbout|FriendVisibility)\\.")
-        val friendHits = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name !in setOf("Friends.kt", "FriendsPhotos.kt", "FriendsAbout.kt", "FriendsVisible.kt", "FriendsLinks.kt") }
+        val friendHits = kt().filter { it.name.endsWith(".kt") && it.name !in setOf("Friends.kt", "FriendsPhotos.kt", "FriendsAbout.kt", "FriendsVisible.kt", "FriendsLinks.kt") }
             .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> friendPart.find(l)?.let { "${f.name}:${i + 1} ${l.trim()}" } } }
         assertTrue("Use Friends' doors (Friends.setPhoto, Friends.visible, …), not its parts directly: $friendHits", friendHits.isEmpty())
         // Shared (2.258): its save engine and reservation state only inside its own files.
         val sharedPart = Regex("\\b(SharedReservations\\.|Shared\\.(scope|lock|pending|stamp|write|saveLists|readCache|writeCache|rememberName)\\b)")
         val sharedFiles = setOf("Shared.kt", "SharedMembership.kt", "SharedWishes.kt", "SharedDetails.kt", "SharedReservations.kt")
-        val sharedHits = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name !in sharedFiles }
+        val sharedHits = kt().filter { it.name.endsWith(".kt") && it.name !in sharedFiles }
             .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> sharedPart.find(l)?.let { "${f.name}:${i + 1} ${l.trim()}" } } }
         assertTrue("Use Shared's doors (Shared.put, Shared.reserve, …), not its insides: $sharedHits", sharedHits.isEmpty())
         // Groups (2.259): its photo part only inside its own files.
         val groupFiles = setOf("Groups.kt", "GroupsMembership.kt", "GroupsPhotos.kt", "GroupsLinks.kt")
-        val groupHits = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name !in groupFiles }
+        val groupHits = kt().filter { it.name.endsWith(".kt") && it.name !in groupFiles }
             .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> Regex("\\bGroupPhotos\\.").find(l)?.let { "${f.name}:${i + 1} ${l.trim()}" } } }
         assertTrue("Use Groups' doors (Groups.photos, Groups.setPhoto, …), not its parts: $groupHits", groupHits.isEmpty())
         // Gift exchanges (2.260): its photo part only inside its own files.
         val gxFiles = setOf("Exchange.kt", "ExchangeNews.kt", "ExchangeMembership.kt", "ExchangeDraw.kt", "ExchangeTypes.kt")
-        val gxHits = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name !in gxFiles }
+        val gxHits = kt().filter { it.name.endsWith(".kt") && it.name !in gxFiles }
             .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> Regex("\\bExchangePhotos\\.").find(l)?.let { "${f.name}:${i + 1} ${l.trim()}" } } }
         assertTrue("Use Exchanges' doors (Exchanges.photos, Exchanges.setPhoto, …), not its parts: $gxHits", gxHits.isEmpty())
         // Notifications (2.261): the price queue only inside Alerts' own files.
         val alertFiles = setOf("Alerts.kt", "AlertsPrices.kt", "AlertsLists.kt", "AlertsPeople.kt")
-        val alertHits = dir.listFiles()!!.filter { it.name.endsWith(".kt") && it.name !in alertFiles }
+        val alertHits = kt().filter { it.name.endsWith(".kt") && it.name !in alertFiles }
             .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> Regex("\\bPriceAlertQueue\\.").find(l)?.let { "${f.name}:${i + 1} ${l.trim()}" } } }
         assertTrue("Use Alerts' doors (Alerts.collectPrices, Alerts.notifyDrop, …), not its insides: $alertHits", alertHits.isEmpty())
         assertFalse(part.containsMatchIn("MyOwnLists.x"))

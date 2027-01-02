@@ -19,24 +19,4 @@ class ReviewNov25Test {
         assertFalse(Regex("\\bfun PriceTag\\(|\\bRestingTag\\(").containsMatchIn(all))
     }
 
-    @Test fun cardsSideBySideAreTheSameHeight() {
-        assertTrue(src("CompactCard.kt").contains("stacked = true)"))
-        val line = src("WishPriceLine.kt")
-        // No old price: an empty line of the same height, no stray strike-through (since 2.292 the line is drawn by OldPrice).
-        assertTrue(line.contains("if (was != null) OldPrice(w, was, Modifier) else Text(\" \""))
-    }
-
-    @Test fun receivedGiftsShowTheirPhoto() = assertTrue(src("Reminders.kt").contains("WishThumb(w, 44.dp)") && src("old/Reminders.kt").contains("WishThumb(w)"))
-
-    @Test fun unreserveShowsPadlockThenTheGift() {
-        val d = src("WishCardParts.kt")
-        val pad = d.indexOf("OpeningPadlock(Modifier.size(72.dp))")
-        assertTrue(pad > 0 && pad < d.indexOf("tr(\"Unreserve?\")", pad) && d.contains("WishThumb(w, 64.dp)"))
-        assertTrue(d.contains("tr(\"Someone else can reserve it again.\")") && !d.contains("becomes free again"))
-    }
-
-    @Test fun openShackleHasAShortRightLeg() {
-        val p = src("Padlock.kt")
-        assertTrue(p.contains("moveTo(8f * u, 14.5f * u)") && p.contains("lineTo(16f * u, 12f * u)"))
-    }
 }

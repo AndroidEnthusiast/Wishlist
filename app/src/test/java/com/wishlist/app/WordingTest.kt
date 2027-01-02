@@ -12,7 +12,7 @@ import java.io.File
 class WordingTest {
     private val dir = File("src/main/java/com/wishlist/app")
     private val texts: Map<String, List<String>> by lazy {
-        dir.listFiles()!!.filter { it.name.endsWith(".kt") }.associate { f ->
+        (dir.listFiles()!! + File(dir, "ui").listFiles()!!).filter { it.name.endsWith(".kt") }.associate { f ->
             f.name to Regex("tr\\(\"([^\"]*)\"").findAll(f.readText()).map { it.groupValues[1] }.toList()
         }
     }
@@ -26,25 +26,25 @@ class WordingTest {
     }
 
     @Test fun whoCanSeeItTheSameEverywhere() {
-        // "Only you" · "Friends" · "Anyone with the link" (owner's choice).
-        val old = listOf("Only me", "My friends", "Friends + anyone with the link", "Friends + link", "Your friends in the app", "Your friends and anyone with the link")
+        // "Only me" · "My friends" · "Anyone with the link" (owner, 1 January 2027).
+        val old = listOf("Only you", "Friends + anyone with the link", "Friends + link", "Your friends in the app", "Your friends and anyone with the link", "My Friends")
         val bad = all().filter { (_, t) -> t in old }
-        assertTrue("Use Only you / Friends / Anyone with the link: $bad", bad.isEmpty())
-        val sharing = texts.getValue("ListSharing.kt")
-        assertTrue(sharing.containsAll(listOf("Only you", "Friends", "Anyone with the link")))
+        assertTrue("Use Only me / My friends / Anyone with the link: $bad", bad.isEmpty())
+        for (t in listOf("Only me", "My friends", "Anyone with the link")) assertTrue(t, all().any { it.second == t })
     }
 
-    @Test fun oneNameForCoopWishlists() {
-        // A Co-op wishlist is any list built together (a household list too), never "plan gifts together".
-        val bad = all().filter { (_, t) -> Regex("(?i)plan gifts").containsMatchIn(t) }
-        assertTrue("Say co-op wishlist: $bad", bad.isEmpty())
-        assertTrue(texts.getValue("NewWishlist.kt").contains("Collaborate on a wishlist with two or more people."))
+
+    @Test fun oneNameForSharedWishlists() {
+        // A shared wishlist is any list made together (a household list too), never "plan gifts together" or "co-op".
+        val bad = all().filter { (_, t) -> Regex("(?i)plan gifts|co-op|collab").containsMatchIn(t) }
+        assertTrue("Say shared wishlist: $bad", bad.isEmpty())
     }
 
-    @Test fun groupsExplainedAndFriendsLowerCase() {
-        assertTrue(texts.getValue("PlusMenu.kt").contains("Always know what to give each other"))
+
+    @Test fun friendsInLowerCase() {
         // "Friends" with a capital only as the tab's name or at the start of a sentence.
         val bad = all().filter { (_, t) -> Regex("(?<![.?!] |^)(?<!the |Open |Go to |page under )Friends\\b(?! tab)").containsMatchIn(t) && t != "Friends" }
         assertTrue("friends in lower case mid-sentence: $bad", bad.isEmpty())
     }
+
 }

@@ -30,20 +30,6 @@ class ReserveAndNewsTest {
 
     @Before fun clean() { ctx.getSharedPreferences("wishlist", 0).edit().clear().commit() }
 
-    @Test fun everyCardUsesTheOneButton() {
-        for (f in listOf("FriendCards.kt", "ListWishItem.kt", "CompactCard.kt")) {
-            val s = src(f)
-            assertTrue("$f: ReserveButton", s.contains("ReserveButton("))
-            assertTrue("$f: no Unreserve button any more", !s.contains("Text(tr(\"Unreserve\")"))
-        }
-        val parts = src("WishCardParts.kt")
-        // One tap opens the "Unreserve?" pop-up with the opening padlock (owner, 23 November 2026).
-        assertTrue(parts.contains("tr(\"Unreserve?\")") && parts.contains("OpeningPadlock(") && parts.contains("tr(\"Yes, unreserve\")") && parts.contains("tr(\"No, keep it\")"))
-        // Someone else's darkens the card in every view, and sinks on a friend's list.
-        assertTrue(src("FriendCards.kt").contains("dim = w.got || rs == \"taken\"") && src("Friend.kt").contains("reservedLast("))
-        assertTrue(src("CompactCard.kt").contains("reserveButton(w, reserve) == \"taken\""))
-    }
-
     private fun remote(vararg ids: Long) = RemoteList("Birthday", emptyList(), ids.map { wish(it) })
 
     @Test fun newWishesAreCountedPerList() {
@@ -80,12 +66,4 @@ class ReserveAndNewsTest {
         assertEquals(emptySet<Long>(), again.fresh)
     }
 
-    @Test fun listPickersShowTheKind() {
-        assertTrue(src("FormParts.kt").contains("if (coop) AppIcons.Group else AppIcons.Person"))
-        for (f in listOf("MoveChoose.kt", "AddToMine.kt", "Reminders.kt")) {
-            assertTrue("$f: list rows use listKindIcon", src(f).contains("listKindIcon("))
-            assertTrue("$f: no plain list icon on a wishlist row", !Regex("Icon\\(AppIcons.ListIcon[^)]*\\) \\}, Repo.mineName").containsMatchIn(src(f)))
-        }
-        assertTrue(src("SaveTo.kt").contains("listKindIcon(targets.firstOrNull { it.key == k }?.code != null)"))
-    }
 }

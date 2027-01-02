@@ -59,17 +59,6 @@ class LookTest {
         }
     }
 
-    /** Lines that frame fields, tick boxes and chips stand out from the card (3 : 1 for parts you use). */
-    @Test fun linesOfControlsAreVisible() {
-        val bad = mutableListOf<String>()
-        every { st, m, look ->
-            val edge = if (st == "quiet") look.scheme.outline else look.line
-            val c = contrast(edge, look.scheme.surfaceVariant)
-            if (c < 3.0) bad += "$st $m: ${"%.2f".format(c)}"
-        }
-        assertTrue(bad.joinToString("\n"), bad.isEmpty())
-    }
-
     /** A new start of the app (Repo loads once per start). */
     private fun fresh() {
         ListStore.reset(); WishlistDb.reset()

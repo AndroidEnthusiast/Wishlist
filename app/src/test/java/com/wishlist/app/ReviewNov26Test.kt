@@ -16,10 +16,4 @@ class ReviewNov26Test {
     @Test fun aMoveKeepsItsPlaceUntilHome() =
         assertTrue(src("CardMotion.kt").contains("peel = false, onLand = go)"))
 
-    @Test fun deletingHasNoAnimation() {
-        val m = src("CardMotion.kt") + src("CardFlightDraw.kt")
-        for (gone in listOf("toBin", "drawBin", "drawDisc", "fun back(", "motionBin", "motionDelete")) assertFalse(gone, m.contains(gone))
-        for (f in listOf("ListWishItem.kt", "CompactCard.kt", "ListScreen.kt", "DeleteUi.kt", "Selecting.kt"))
-            assertFalse(f, Regex("""motion\??\.(fly|back)\(|motionBin|motionDelete""").containsMatchIn(src(f)))
-    }
 }

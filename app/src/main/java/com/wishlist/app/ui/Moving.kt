@@ -101,7 +101,7 @@ internal fun UndoMessages(snack: androidx.compose.material3.SnackbarHostState) {
         if (undone(text + (d.failed?.let { ". " + tr("Some couldn’t move.") + " " + it } ?: ""))) MoveFlow.undo(ctx, d, scope) else MoveFlow.finish(d)
     }
     val rc = ReceivedFlow.moved
-    LaunchedEffect(rc) { if (rc != null) { if (undone(tr("%s moved to Bought and received", wishesLabel(rc.ids.size)))) ReceivedFlow.undo(ctx) else if (ReceivedFlow.moved === rc) ReceivedFlow.done() } }
+    LaunchedEffect(rc) { if (rc != null) { if (undone(tr("%s moved to Bought and received", wishesLabel(rc.ids.size)) + rc.saved?.let { ". " + tr("You saved %s", it) }.orEmpty())) ReceivedFlow.undo(ctx) else if (ReceivedFlow.moved === rc) ReceivedFlow.done() } }
     val ad = AddToMine.done
     LaunchedEffect(ad) { if (ad != null) { if (undone(tr("Added to %s", Repo.mineName(ad.first)))) AddToMine.undo(ctx, ad.first, ad.second); AddToMine.done = null } }
 }

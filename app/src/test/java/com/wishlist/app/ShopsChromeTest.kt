@@ -5,41 +5,24 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * "Open in Chrome" (owner, 30 November 2026): for every shop, also one opened from its tile (a shop that refuses the
- * app's browser, like bol.com, was a dead end there), and in the row of shops only an icon (the words were "very big
- * in that row"). Its name is still read out.
- */
+/** "Open in Chrome" (owner, 30 November 2026): for every shop, in its ⋮: some shops refuse the app's browser. */
 class ShopsChromeTest : NavigationBase() {
     private fun settle() = repeat(10) { Thread.sleep(30); compose.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
-    private fun shops() {
-        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
-        compose.mainClock.autoAdvance = false; settle(); tap("Shopping"); settle()
-    }
-    private fun chromeButtons() = compose.onAllNodes(hasContentDescription("Open in Chrome") and hasClickAction()).fetchSemanticsNodes().size
-    private fun chromeWords() = compose.onAllNodes(hasText("Open in Chrome")).fetchSemanticsNodes().size
 
-    @Test fun aShopOpenedFromItsTileCanOpenInChrome() {
-        shops()
+    @Test fun aShopCanOpenInChrome() {
+        compose.mainClock.autoAdvance = false; settle(); tap("Shops"); settle()
         // Action is one of the first shops of All shops (A–Z), on screen at once.
-        compose.onAllNodes(hasContentDescription("Action") and hasClickAction()).onFirst().performClick(); settle()
-        assertEquals("one Open in Chrome button", 1, chromeButtons())
+        compose.onAllNodes(hasText("Action") and hasClickAction()).onFirst().performClick(); settle()
+        compose.onAllNodes(hasContentDescription("More options") and hasClickAction()).onLast().performClick(); settle()
+        assertEquals(1, compose.onAllNodes(hasText("Open in Chrome")).fetchSemanticsNodes().size)
     }
 
-    @Test fun inASearchItIsOnlyAnIcon() {
-        pretendOnline = true
-        try {
-            shops()
-            compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("wool blanket")
-            compose.onAllNodes(hasSetTextAction()).onFirst().performImeAction(); settle()
-            assertEquals("one Open in Chrome button, at the end of the row", 1, chromeButtons())
-            assertEquals("no words in the row", 0, chromeWords())
-        } finally { pretendOnline = null }
-    }
+
 }

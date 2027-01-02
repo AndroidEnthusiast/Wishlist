@@ -70,7 +70,7 @@ fun Typing(
 
 /** Asks for the keyboard once the sheet has come up. */
 @Composable
-fun FocusSoon(f: FocusRequester, on: Boolean = true) { if (on) LaunchedEffect(Unit) { delay(320); try { f.requestFocus() } catch (e: Exception) {} } }
+fun FocusSoon(f: FocusRequester, on: Boolean = true) { if (on) LaunchedEffect(Unit) { delay(320); try { f.requestFocus() } catch (_: IllegalStateException) {} } }
 
 /** A soft box to type in, with buttons at its end. */
 @Composable

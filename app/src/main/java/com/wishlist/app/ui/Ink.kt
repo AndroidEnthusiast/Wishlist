@@ -41,7 +41,7 @@ private val SHADES = mapOf(
     "indigo" to Shade(0xFF6A35C0, 0xFFECE3FB, 0xFFB79CFF, 0xFF30264A),
     "teal" to Shade(0xFF0B6D68, 0xFFD6EFEC, 0xFF4FD6CA, 0xFF163835),
     "berry" to Shade(0xFFA82058, 0xFFFBE1EA, 0xFFF58AB0, 0xFF452030),
-    "green" to Shade(0xFF1A7A41, 0xFFD9F0E1, 0xFF6ED79C, 0xFF1A3A28)
+    "green" to Shade(0xFF18743D, 0xFFD9F0E1, 0xFF6ED79C, 0xFF1A3A28)
 )
 
 /** Chaos's four loud colours. */

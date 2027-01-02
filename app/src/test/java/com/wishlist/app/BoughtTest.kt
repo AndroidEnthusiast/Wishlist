@@ -63,14 +63,6 @@ class BoughtTest {
         assertEquals(0.0, perfume.savedFor(paidOnSave(perfume, "")), 0.0)
     }
 
-    /** Every page where you can mark wishes shows the message: Bought & received had no place for it. */
-    @Test fun boughtAndReceivedShowsTheMessage() {
-        for (f in listOf("Reminders.kt", "old/Reminders.kt"))
-            assertTrue(f, java.io.File("src/main/java/com/wishlist/app/$f").readText().contains("snackbarHost = { snack?.let { AppSnackbarHost(it) } }"))
-        for (f in listOf("AppScreen.kt", "old/AppScreen.kt"))
-            assertTrue(f, java.io.File("src/main/java/com/wishlist/app/$f").readText().contains("LocalAppSnack provides snack"))
-    }
-
     /** The paid price stays on the phone and in the backup (owner): saved, read back, never sent online. */
     @Test fun thePaidPriceNeverGoesOnline() {
         val b = perfume.copy(recv = 5L, bin = 5L, got = true, paid = 39.95)
@@ -85,4 +77,30 @@ class BoughtTest {
         assertTrue("shPut leaves the paid price out", src.contains(".copy(paid = null)"))
     }
 
+    @Test fun markAsBoughtKeepsThePaidPriceAndPutBackForgetsIt() {
+        start()
+        Repo.addMine(c, perfume)
+        Repo.receive(c, MAIN_LIST, setOf(31L), paid = 39.95)
+        val b = Repo.myBin.single()
+        assertTrue(b.bought); assertEquals(39.95, b.paid!!, 0.0); assertTrue(Repo.myWishes.isEmpty())
+        assertEquals(money(65.0, "EUR"), com.wishlist.app.ui.savedWords(Repo.myBin))
+        // Kept after the app starts again (the database).
+        ListStore.flush(); ListStore.reset(); WishlistDb.reset()
+        Repo::class.java.getDeclaredField("loaded").apply { isAccessible = true }.setBoolean(Repo, false)
+        Repo.load(c)
+        assertEquals(39.95, Repo.myBin.single().paid!!, 0.0)
+        assertTrue(Repo.unreceive(c, 31))
+        assertNull(Repo.myWishes.single().paid)
+        assertNull(com.wishlist.app.ui.savedWords(Repo.myBin))
+        // Mark as received: no paid price.
+        Repo.receive(c, MAIN_LIST, setOf(31L))
+        assertFalse(Repo.myBin.single().bought)
+    }
+
+    @Test fun whatYouSavedPerCurrency() {
+        val usd = perfume.copy(id = 33, currency = "USD", price = 5.0, oldPrice = 6.0)
+        assertEquals(money(65.0, "EUR"), savedNow(listOf(perfume), mapOf(31L to 39.95)))
+        assertNull("no saving", savedNow(listOf(perfume), mapOf(31L to 104.95)))
+        assertEquals(money(65.0, "EUR") + "+", savedNow(listOf(usd, perfume), mapOf(31L to 39.95, 33L to 5.0)))
+    }
 }

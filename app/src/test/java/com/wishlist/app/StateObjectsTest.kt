@@ -17,7 +17,7 @@ class StateObjectsTest {
     private fun withState(): Set<String> {
         val found = HashSet<String>()
         val start = Regex("""^\s*(?:internal |private )?object (\w+)[^\n{]*\{""", RegexOption.MULTILINE)
-        val state = Regex("""mutable(?:Int|Long|Float|Double)?State(?:Of|MapOf|ListOf)\(""")
+        val state = Regex("""mutable(?:Int|Long|Float|Double)?State(?:Of|MapOf|ListOf)(?:<[^()]*>)?\(""")
         dir.walkTopDown().filter { it.isFile && it.name.endsWith(".kt") }.forEach { f ->
             val s = f.readText()
             for (m in start.findAll(s)) {
@@ -37,7 +37,7 @@ class StateObjectsTest {
         val found = withState()
         assertTrue("the search finds them (${found.size})", found.size >= 30 && "Shared" in found && "Notifications" in found)
         val made = File(dir, "StateObjects.kt").readText().substringAfter("listOf<Any>(").substringBefore(")")
-            .split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+            .split(",").map { it.trim().substringAfterLast('.') }.filter { it.isNotEmpty() }.toSet()
         assertEquals("add these to StateObjects.make()", emptySet<String>(), found - made)
     }
 

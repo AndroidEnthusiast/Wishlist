@@ -75,7 +75,7 @@ internal fun NotesPage(a: AppState, snack: SnackbarHostState, onBack: () -> Unit
         Notifications.markAllRead(ctx)
         for (f in listOf<suspend () -> Unit>({ Friends.refresh(ctx) }, { Groups.refresh(ctx) }, { Exchanges.refresh(ctx) }, { Asks.refresh() })) try { f() } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e }
     }
-    fun act(done: String, block: suspend () -> Unit) { a.scope.launch { snack.showToast(try { block(); done } catch (e: Exception) { tr("Couldn’t do that. Check your connection.") }) } }
+    fun act(done: String, block: suspend () -> Unit) { a.scope.launch { snack.showToast(try { block(); done } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; tr("Couldn’t do that. Check your connection.") }) } }
     val asked = Friends.state?.incoming.orEmpty().map { p ->
         val n = p.name.ifBlank { tr("Someone") }
         Question("r" + p.id, n, tr("Wants to be your friend"), Friends.photos[p.id], null, tr("Accept"), { act(tr("You and %s are friends now", n)) { people.answer(p.id, true) } }) { act(tr("Request declined")) { people.answer(p.id, false) } }

@@ -40,7 +40,7 @@ internal object NamelessTalks {
 }
 
 /** When a message of a nameless chat was sent, in milliseconds (the server sends it as text). */
-internal fun timeOf(s: String): Long = try { java.time.OffsetDateTime.parse(s.replace(' ', 'T')).toInstant().toEpochMilli() } catch (e: Exception) { try { java.time.Instant.parse(s).toEpochMilli() } catch (e: Exception) { 0L } }
+internal fun timeOf(s: String): Long = try { java.time.OffsetDateTime.parse(s.replace(' ', 'T')).toInstant().toEpochMilli() } catch (_: java.time.DateTimeException) { try { java.time.Instant.parse(s).toEpochMilli() } catch (_: java.time.DateTimeException) { 0L } }
 
 /** One row of Messages. */
 internal class Talk(val key: String, val name: String, val line: String, val at: Long, val unread: Int, val photo: String? = null, val pic: String = "", val nameless: Boolean = false)

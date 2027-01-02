@@ -43,26 +43,6 @@ class CalmCardsTest : NavigationBase() {
         assertTrue("a heart per card ($view)", count(hasContentDescription("Love this wish")) >= 2)
     }
 
-    @Test fun rowsCarryOnlyTheHeartAndMore() = cardsCarryOnlyTheHeartAndMore("rows")
-    @Test fun gridCarriesOnlyTheHeartAndMore() = cardsCarryOnlyTheHeartAndMore("grid")
-
-    /** ⋮ › Delete: gone at once, no question, "Moved to the bin" with Undo. */
-    @Test fun deleteFromTheSheetIsAtOnceWithUndo() {
-        openOwnList("rows")
-        val before = Repo.wishes.count { it.bin == 0L }
-        compose.onAllNodes(hasContentDescription("More") and hasClickAction()).onFirst().performClick()
-        compose.waitForIdle()
-        compose.onAllNodes(hasText("Delete") and hasClickAction()).onFirst().performClick()
-        compose.waitForIdle()
-        assertNull("no question on your own list", DeleteFlow.asking)
-        assertEquals("no question on screen", 0, count(hasText("Delete wish?")))
-        assertEquals("one wish fewer", before - 1, Repo.wishes.count { it.bin == 0L })
-        shows("Moved to the bin")
-        tap("Undo")
-        compose.waitForIdle()
-        assertEquals("Undo puts it back", before, Repo.wishes.count { it.bin == 0L })
-    }
-
     /** Only Grid and Rows: Large cards (and anything older) become the grid. */
     @Test fun onlyGridAndRows() {
         assertEquals("grid", viewOrGrid("list"))

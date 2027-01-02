@@ -23,30 +23,4 @@ class FriendWishesTest {
         assertEquals("a photo on their phone isn't copied", "", AddToMine.copyOf(theirs.copy(image = "file:///x.jpg"), 1).image)
     }
 
-    @Test fun reserveIsACompactPillOnEveryCard() {
-        for (f in listOf("CompactCard.kt", "WishCardParts.kt")) assertTrue(f, src(f).contains("LocalCardButton provides true"))
-    }
-
-    /** Owner, 18 November 2026: Reserve left, the ⋮ last on every card; on shared wishlists Share goes into the ⋮. */
-    @Test fun cardButtonsInOneOrder() {
-        for (f in listOf("ListWishItem.kt", "FriendCards.kt")) assertTrue(f, src(f).contains("CardButtons(") && src(f).contains("cardIcon("))
-        // Share goes into the ⋮ whenever the reservation button shows (since 23 November 2026 also someone else's).
-        assertTrue(src("ListWishItem.kt").contains("if (rs == null) IconButton(onClick = { shareItem("))
-        val cb = src("WishCardParts.kt")
-        assertTrue(cb.indexOf("reserve()") < cb.indexOf("icons()") && cb.indexOf("icons()") < cb.indexOf("more()"))
-    }
-
-    @Test fun importWishesLastInThePlusMenu() {
-        // Owner, 23 December 2026 (mock-up A2): a line of words under the cards (6 December: above gift exchange).
-        val b = src("PlusMenu.kt")
-        assertTrue(b.indexOf("tr(\"Gift exchange\")") in 0 until b.indexOf("tr(\"Import wishes from another app\")"))
-        assertTrue(!b.contains("Import a list"))
-    }
-
-    @Test fun reactHidesOnceYouReacted() {
-        val r = src("ReactionViews.kt") + src("ReactionModel.kt")
-        // Tapping yours takes it away at once (owner, 20 November 2026), so "+ React" shows whenever you have none.
-        assertTrue(r.contains("if (deco.canReact && !reacted) Row("))
-        assertTrue(r.contains("else react(item, if (mine) \"\" else emoji)"))
-    }
 }

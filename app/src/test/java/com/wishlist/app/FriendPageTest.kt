@@ -48,29 +48,6 @@ class FriendPageTest : NavigationBase() {
 
     @After fun noServer() { Cloud.pretendServer = null }
 
-    @Test fun oneListIsRightOnThePage() {
-        friend(listOf(FriendList("L1", "Birthday", 2)))
-        shows("Magdalena"); shows("Message"); shows("Add a private note")
-        shows("Watercolour set"); shows("Reserve")
-        assertEquals("no covers", 0, compose.onAllNodes(hasText("Wishlists")).fetchSemanticsNodes().size)
-        assertEquals("no tools on the page", 0, compose.onAllNodes(hasText("Newest", substring = true)).fetchSemanticsNodes().size)
-        val file = "build/outputs/roborazzi/friendpage_one.png"
-        compose.guard(file); captureScreenRoboImage(file)
-        // The heading opens the full list: the new top with only the count, and the tools.
-        compose.onAllNodes(hasText("2 wishes") and hasClickAction(), useUnmergedTree = false).onFirst().performClick()
-        repeat(8) { compose.mainClock.advanceTimeBy(300); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
-        compose.onAllNodes(hasText("Search this list", substring = true)).fetchSemanticsNodes()
-        tap("Search this list")
-        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Close search")).onFirst().performClick()
-        assertEquals("no total on a friend's list", 0, compose.onAllNodes(hasText("€56.50", substring = true)).fetchSemanticsNodes().size)
-    }
-
-    @Test fun twoListsAreCovers() {
-        friend(listOf(FriendList("L1", "Birthday", 2), FriendList("L2", "Mexico", 2)))
-        shows("Wishlists"); shows("Birthday"); shows("Mexico")
-        shows("Add a private note")
-    }
-
     @Test fun reservedByYouUnreservesWithUndo() {
         friend(listOf(FriendList("L1", "Birthday", 2)), reserved = setOf(301L))
         shows("Reserved by you")
@@ -80,11 +57,4 @@ class FriendPageTest : NavigationBase() {
         shows("Unreserved"); shows("Undo")
     }
 
-    @Test fun theCodeKeepsItsPromises() {
-        val dir = File("src/main/java/com/wishlist/app")
-        val friend = File(dir, "Friend.kt").readText()
-        assertFalse("no loose bin icon in a friend's bar", friend.contains("Icon(AppIcons.Delete, tr(\"Remove this list\"))"))
-        assertTrue(File(dir, "FriendTop.kt").readText().contains("tr(\"Remove this list\")"))
-        assertTrue("dark Reserved by you", File(dir, "WishCardParts.kt").readText().contains("Color(0xFF1B1B1F)"))
-    }
 }

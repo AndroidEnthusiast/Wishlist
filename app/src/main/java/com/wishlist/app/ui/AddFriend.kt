@@ -101,6 +101,6 @@ private fun MyCode(code: String, onBack: () -> Unit, say: (String) -> Unit) {
     PlainButton(tr("Make a new code"), Modifier.padding(top = 4.dp)) { sure = true }
     if (sure) Ask(tr("Make a new code?"), tr("Your old code and the invites you sent stop working. The friends you have stay."), tr("Make a new code"), danger = false, onNo = { sure = false }) {
         sure = false
-        app.scope.launch { try { people.newCode() } catch (e: Exception) { say(tr("Couldn’t reach the server. Check your connection.")) } }
+        app.scope.launch { try { people.newCode() } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; say(tr("Couldn’t reach the server. Check your connection.")) } }
     }
 }

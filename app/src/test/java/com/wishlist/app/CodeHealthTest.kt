@@ -21,7 +21,9 @@ class CodeHealthTest {
     private val dir = File("src/main/java/com/wishlist/app")
     private val baselineFile = File("guard-baseline.txt")
 
-    private fun files() = dir.listFiles()!!.filter { it.name.endsWith(".kt") }.sortedBy { it.name }
+    /** The data and state holders, and the screens in ui/ (named "ui/Home.kt" in the baseline). */
+    private fun files() = (dir.listFiles()!!.toList() + File(dir, "ui").listFiles()!!).filter { it.name.endsWith(".kt") }.sortedBy { nameOf(it) }
+    private fun nameOf(f: File) = f.relativeTo(dir).path
 
     private fun baseline(kind: String): List<List<String>> = baselineFile.readLines()
         .map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }
@@ -33,14 +35,14 @@ class CodeHealthTest {
      */
     @Test fun noRegexThatAndroidCannotRun() {
         val bad = listOf("(?U)", "UNICODE_CHARACTER_CLASS")
-        val hits = (files() + File(dir, "old").listFiles()!!.filter { it.name.endsWith(".kt") })
+        val hits = files()
             .flatMap { f -> f.readLines().mapIndexedNotNull { i, l -> if (bad.any { l.contains(it) } && !l.trimStart().startsWith("//")) "${f.name}:${i + 1}" else null } }
         assertTrue("Android can't run these regex features: $hits", hits.isEmpty())
     }
 
     @Test fun silentCatchesOnlyGoDown() {
         val was = baseline("catch").associate { it[1] to it[2].toInt() }
-        val now = files().associate { it.name to KtScan.silentCatches(it.readText()) }.filterValues { it.isNotEmpty() }
+        val now = files().associate { nameOf(it) to KtScan.silentCatches(it.readText()) }.filterValues { it.isNotEmpty() }
         val grew = now.filter { (f, lines) -> lines.size > (was[f] ?: 0) }
             .map { (f, lines) -> "$f: ${lines.size} (was ${was[f] ?: 0}), at lines $lines" }
         assertTrue(

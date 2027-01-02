@@ -97,7 +97,7 @@ internal fun AskStill(code: String, w: Wish, owner: String?, snack: SnackbarHost
                 val r = try { Asks.ask(ctx, code, w.id) } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; "offline" }
                 st.close()
                 snack.showToast(Asks.said(r))
-                if (r == "ok") try { News.poll(ctx) } catch (e: Exception) {}
+                if (r == "ok") try { News.poll(ctx) } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e }
             }
         }
         PlainButton(tr("Cancel")) { st.close() }

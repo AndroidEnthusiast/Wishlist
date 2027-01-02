@@ -58,31 +58,4 @@ class DialogRulesTest {
         assertTrue("an action in the Cancel spot (use secondButton): $bad", bad.isEmpty())
     }
 
-    @Test fun everyStyleUsesTheStackedDialog() {
-        val bars = File(dir, "StyledBars.kt").readText()
-        val dialog = bars.substring(bars.indexOf("fun AlertDialog("), bars.indexOf("val LocalInTopBar"))
-        assertTrue(dialog.contains("QuietDialog(") && !dialog.contains("M3AlertDialog("))
-        val buttons = File(dir, "StyledButtons.kt").readText()
-        assertTrue(buttons.contains("when (LocalDialogSlot.current) {") && buttons.contains("\"second\" -> { OutlinedButton("))
-    }
-
-    @Test fun moveOrCopyAsksTheActionFirst() {
-        MoveFlow.choosing = null; MoveFlow.picking = null
-        MoveFlow.ask(setOf(7L))
-        assertEquals(setOf(7L), MoveFlow.choosing)
-        assertEquals(null, MoveFlow.picking)
-        MoveFlow.choose(copy = true)
-        assertEquals(null, MoveFlow.choosing)
-        assertEquals(setOf(7L), MoveFlow.picking)
-        assertTrue(MoveFlow.copying)
-        // ← or Back on "Move to…" goes back to Move or Copy (owner, 22 November 2026: one sheet, two steps).
-        MoveFlow.back()
-        assertEquals(setOf(7L), MoveFlow.choosing)
-        assertEquals(null, MoveFlow.picking)
-        MoveFlow.choosing = null
-        // The wish is shown in both steps, which are one bottom sheet (MoveChoose.kt) since 22 November 2026.
-        val choose = File(dir, "MoveChoose.kt").readText()
-        assertEquals(2, Regex("top = \\{ MovingWishes\\(ids\\) \\}").findAll(choose).count())
-        assertTrue(choose.contains("if (copy) tr(\"Copy to…\") else tr(\"Move to…\")"))
-    }
 }

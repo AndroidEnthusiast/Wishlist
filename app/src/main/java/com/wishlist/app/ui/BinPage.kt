@@ -71,14 +71,14 @@ internal fun BinPage(a: AppState, snack: SnackbarHostState, onBack: () -> Unit) 
         lit = key; delay(3500); lit = null
     }
     fun say(text: String, undo: (suspend () -> Unit)? = null) {
-        app.scope.launch { if (snack.showToast(text, if (undo == null) null else tr("Undo")) == SnackbarResult.ActionPerformed) try { undo?.invoke() } catch (e: Exception) { snack.showToast(tr("Couldn’t do that. Check your connection.")) } }
+        app.scope.launch { if (snack.showToast(text, if (undo == null) null else tr("Undo")) == SnackbarResult.ActionPerformed) try { undo?.invoke() } catch (x: Exception) { if (x is kotlinx.coroutines.CancellationException) throw x; snack.showToast(tr("Couldn’t do that. Check your connection.")) } }
     }
     fun putOn(e: BinEntry, to: String) { Repo.putBackOn(ctx, e.wish, to); say(tr("Put back on %s", Repo.mineName(to))) { Repo.backInBin(ctx, e.wish, to) } }
     fun put(e: BinEntry) {
         if (e.listCode == null) { if (Repo.deletedListOf(e.wish.id) != null) homeless = e else putOn(e, Repo.ownerOf(e.wish.id)); return }
         busy = e.key
         app.scope.launch {
-            val ok = try { Bin.restore(ctx, e); true } catch (x: Exception) { false }
+            val ok = try { Bin.restore(ctx, e); true } catch (x: Exception) { if (x is kotlinx.coroutines.CancellationException) throw x; false }
             busy = null
             if (ok) say(tr("Put back on %s", e.listName)) { Bin.rebin(ctx, e) } else say(tr("Couldn’t put it back. Check your connection."))
         }
@@ -117,7 +117,7 @@ internal fun BinPage(a: AppState, snack: SnackbarHostState, onBack: () -> Unit) 
             app.scope.launch {
                 gone.forEach { Repo.restoreList(ctx, it) }
                 var bad = 0
-                items.forEach { e -> try { if (e.listCode == null) Repo.putBackOn(ctx, e.wish, Repo.ownerOf(e.wish.id)) else Bin.restore(ctx, e) } catch (x: Exception) { bad++ } }
+                items.forEach { e -> try { if (e.listCode == null) Repo.putBackOn(ctx, e.wish, Repo.ownerOf(e.wish.id)) else Bin.restore(ctx, e) } catch (x: Exception) { if (x is kotlinx.coroutines.CancellationException) throw x; bad++ } }
                 snack.showToast(if (bad == 0) tr("Everything is put back") else tr("Some wishes couldn’t be put back. Check your connection."))
             }
         },
@@ -136,7 +136,7 @@ internal fun BinPage(a: AppState, snack: SnackbarHostState, onBack: () -> Unit) 
             tr("Delete for good"), onNo = { forGood = null }
         ) {
             forGood = null
-            app.scope.launch { snack.showToast(try { Bin.deleteForGood(ctx, e); tr("Deleted for good") } catch (x: Exception) { tr("Couldn’t delete that wish. Check your connection.") }) }
+            app.scope.launch { snack.showToast(try { Bin.deleteForGood(ctx, e); tr("Deleted for good") } catch (x: Exception) { if (x is kotlinx.coroutines.CancellationException) throw x; tr("Couldn’t delete that wish. Check your connection.") }) }
         }
     }
     if (emptying) Ask(

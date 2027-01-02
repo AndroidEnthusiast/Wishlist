@@ -17,6 +17,9 @@ internal object StateObjects {
             FriendNews, FriendPhotos, Groups, ListCovers, ListOrder, ListStore, ListVisibility,
             PriceTrust, MoveFlow, Moved, NameGate, Notifications, OwnBin, OwnLists, Reactions,
             MyShops, RecoveryKey, Shared, SharedReservations, ShopCatalog, ShopIcons, ShopOwnLogo, ShopSizes, Shops, Show, Sync, Targets,
+            FriendVisibility, Friends, History, AddToMine, BrokenPhotos, Exchanges, GroupPhotos, Asks, ReceivedFlow,
+            ResCounts, ChatAboutFlow, WishFocus, ServerNotice, com.wishlist.app.ui.PhotoShape, ExchangePhotos, ListLink, PrivateFlow, Chat,
+            Safety, FriendCache,
             com.wishlist.app.ui.CoverPicks, com.wishlist.app.ui.Gifts, com.wishlist.app.ui.Leaving, com.wishlist.app.ui.NamelessTalks
         )
     }

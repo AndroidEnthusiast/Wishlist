@@ -247,6 +247,19 @@ class NewShopsScreenshotTest : NewAppShots() {
 
 /** Bought and received, and the bin with a deleted wishlist in it. */
 class NewBinScreenshotTest : NewAppShots() {
+
+    @Test fun bin() = rounds {
+        val ids = Repo.myWishes.map { it.id }
+        Repo.receive(app, Repo.openMine, setOf(ids[0])); Repo.receive(app, Repo.openMine, setOf(ids[1]), 40.0)
+        Repo.trash(app, ids[2])
+        val gone = createOwnWishlist(app, "Living together", "", Repo.myWishes.take(2).map { it.copy(id = it.id + 50_000) }); Repo.deleteMine(app, gone)
+        press("Your profile"); press("Bought"); shot("bought", page = true)
+        press("Options"); shot("boughtone"); back(2)
+        press("Bin"); shot("bin", page = true); press("Options"); shot("binone"); back()
+        press("More options"); shot("binmore"); press("Empty the bin"); shot("binempty"); back(3)
+        ids.take(3).forEach { id -> Repo.myBin.firstOrNull { it.id == id }?.let { Repo.putBackOn(app, it, Repo.openMine) } }
+        Repo.goneLists().forEach { g -> Repo.dropFromBin(app, g.wishes.map { it.id }.toSet()) }
+    }
 }
 
 /** Your profile, the recovery key and App settings. */
